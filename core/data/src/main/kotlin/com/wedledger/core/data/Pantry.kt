@@ -15,9 +15,20 @@ import java.time.LocalDate
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** One line of an invoice as it is typed or read: [amount] of [unit] at [rate] each. [packMilli] says what a tin or sack holds, where the unit is a package. */
-data class InvoiceLine(val itemId: String, val name: String, val amount: BigDecimal, val unit: MeasureUnit, val rate: Money, val packMilli: Long? = null, val dueOn: LocalDate? = null) {
-    val total get() = Money.of(rate.toDecimal().multiply(amount))
+/**
+ * One line of an invoice as it is typed or read: [amount] of [unit] at [rate] each. [packMilli] says what a tin or sack holds, where the unit is a package. [printed] is the
+ * amount written next to the line: shops round it to whole rupees, and then that is what counts.
+ */
+data class InvoiceLine(val itemId: String, val name: String, val amount: BigDecimal, val unit: MeasureUnit, val rate: Money, val packMilli: Long? = null, val dueOn: LocalDate? = null, val printed: Money? = null) {
+    val calculated get() = Money.of(rate.toDecimal().multiply(amount))
+    val total get() = printed ?: calculated
+    /** Whether the printed amount is the calculated one but for rounding: up to a rupee, and what a rate rounded to the paisa can be off by over this many units. */
+    val adds: Boolean get() { val p = printed ?: return true; val off = (p - calculated).let { if (it.isNegative) -it else it }; return off.paise <= 100 + amount.toBigInteger().toLong() / 2 }
+
+    companion object {
+        /** "18 kg for 1,000 rupees": the rate follows from the amount. */
+        fun whole(itemId: String, name: String, amount: BigDecimal, unit: MeasureUnit, total: Money, packMilli: Long? = null) = InvoiceLine(itemId, name, amount, unit, Money.of(total.toDecimal().divide(amount, 2, java.math.RoundingMode.HALF_UP)), packMilli, printed = total)
+    }
 }
 
 /** A grocery invoice. [printedTotal] is what stands on the bill: if the lines don't come to it, the app says so and saves nothing. */
@@ -59,14 +70,16 @@ class Pantry @Inject constructor(private val desk: Desk) {
         val p = n.purchase; val k = kitchen(); if (n.lines.isEmpty()) refuse(Problem.REQUIRED, "lines"); val v = books.vendor(p.vendorId) ?: refuse(Problem.REQUIRED, "vendor")
         if (listOf(p.discount, p.tax, p.freight).any { it.isNegative }) refuse(Problem.NOT_POSITIVE, "amount")
         val sized = n.lines.mapIndexed { i, l ->
-            val item = k.item(l.itemId) ?: refuse(Problem.NOT_FOUND, "line$i"); check(Rules.amount(l.rate, "line$i")); val size = l.unit.milli ?: l.packMilli ?: refuse(Problem.PACK_SIZE_UNKNOWN, "line$i", item.name)
-            if (l.unit.dimension != null && l.unit.dimension != item.dimension) refuse(Problem.WRONG_UNIT, "line$i", item.name); val q = Qty.of(l.amount, l.unit, size) ?: refuse(Problem.NOT_A_NUMBER, "line$i"); if (!q.isPositive) refuse(Problem.NOT_POSITIVE, "line$i"); Triple(l, q, size)
+            val item = k.item(l.itemId) ?: refuse(Problem.NOT_FOUND, "line$i"); check(Rules.amount(l.total, "line$i")); if (l.rate.isNegative) refuse(Problem.NOT_POSITIVE, "line$i"); val size = l.unit.milli ?: l.packMilli ?: refuse(Problem.PACK_SIZE_UNKNOWN, "line$i", item.name)
+            if (l.unit.dimension != null && l.unit.dimension != item.dimension) refuse(Problem.WRONG_UNIT, "line$i", item.name); val q = Qty.of(l.amount, l.unit, size) ?: refuse(Problem.NOT_A_NUMBER, "line$i"); if (!q.isPositive) refuse(Problem.NOT_POSITIVE, "line$i"); if (!l.adds) refuse(Problem.TOTAL_MISMATCH, "line$i", item.name); Triple(l, q, size)
         }
         val goods = n.lines.sumMoney { it.total }; val total = StockRules.invoiceTotal(goods, p.discount, p.tax, p.freight, p.roundOff); check(Rules.amount(total, "total"))
         if (n.printedTotal != null && n.printedTotal != total) refuse(Problem.TOTAL_MISMATCH, "total", Format.money(n.printedTotal - total, plus = true)); if (p.roundOff.paise !in -99..99) refuse(Problem.TOO_LARGE, "roundOff")
         val e = insertExpense(NewExpense(Expense(p.expenseId, w, p.side, v.name, total, p.date, n.categoryId, p.ceremonyId, v.id, source = Source.GROCERY, sourceId = p.id, invoiceNo = p.invoiceNo, tax = p.tax.takeIf { it.isPositive }, billed = p.invoiceNo.isNotBlank(), dueOn = n.dueOn, documentId = p.documentId), payNow = n.payNow, evenIfDouble = n.evenIfDouble))
         dao.add(p.copy(weddingId = w, goods = goods, total = total, expenseId = e.id, status = PurchaseStatus.POSTED, at = now)); val cost = StockRules.landed(n.lines.map { it.total }, total)
         val lines = sized.mapIndexed { i, (l, q, size) -> PurchaseLine(newId(), w, p.id, l.itemId, l.name.ifBlank { k.item(l.itemId)!!.name }, l.amount.toPlainString(), l.unit, size, q, l.rate, l.total, cost[i], l.dueOn, i).also { dao.add(it) } }
+        // What a tin or sack holds is remembered, so it has to be asked only once.
+        for ((l, _, size) in sized) if (l.unit.isPackage && dao.listPackSize(w).none { it.itemId == l.itemId && it.unit == l.unit && it.milli == size }) dao.add(PackSize(newId(), w, l.itemId, l.unit, size))
         if (n.receiveInto != null) { store(k, n.receiveInto); for (l in lines) dao.add(StockMove(newId(), w, l.itemId, n.receiveInto, MoveKind.RECEIVED, l.quantity, l.cost, p.date, l.id, at = now)) }
         if (v.stage != VendorStage.BOOKED && v.stage != VendorStage.COMPLETED) dao.change(v.copy(stage = VendorStage.BOOKED, updatedAt = now)); p.id
     }

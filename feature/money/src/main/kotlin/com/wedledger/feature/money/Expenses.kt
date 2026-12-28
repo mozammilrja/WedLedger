@@ -24,18 +24,7 @@ fun Screens.money() {
     screen(Scr.S081) { ExpenseForm(Scr.S081, it) }; screen(Scr.S082) { ExpenseDetail(it) }; screen(Scr.S083) { ExpenseForm(Scr.S083, it?.let { x -> "e:$x" }) }; screen(Scr.S084) { Scheduled() }; screen(Scr.S085) { Find(it) }; screen(Scr.S086) { Tags() }; screen(Scr.S089) { CsvPreview() }; screen(Scr.S091) { LedgerList(it) }
 }
 
-@Composable
-internal fun BillLine(b: Books, e: Expense, onClick: () -> Unit) { val due = b.due(e); val how = b.paymentsFor(e).firstOrNull()?.first?.method
-    Line(e.title, listOfNotNull(dayMonth(e.date), how?.label(), b.rootOf(e.categoryId).label()).joinToString(" · "), value = rs(b.net(e)), tag = t(when { e.held.isPositive -> R.string.on_hold; !due.isPositive -> R.string.paid; b.paid(e).isPositive -> R.string.partial; else -> R.string.due }), tagTone = when { e.held.isPositive -> Tone.WARN; !due.isPositive -> Tone.GOOD; b.paid(e).isPositive -> Tone.WARN; else -> Tone.BAD }, plainTag = true, onClick = onClick)
-}
-@Composable
-internal fun PaymentLine(b: Books, p: Payment, onClick: () -> Unit) = Line(p.payee.ifBlank { t(R.string.payment) }, listOfNotNull(dayMonth(p.date), p.method.label(), p.reference.ifBlank { null }).joinToString(" · "), value = rs(p.amount), valueTone = if (p.status.counts) Tone.PLAIN else Tone.SOFT, tag = when { p.status != PaymentStatus.CLEARED -> p.status.label(); b.unallocated(p).isPositive -> t(R.string.advance); else -> null }, tagTone = if (p.status == PaymentStatus.BOUNCED) Tone.BAD else Tone.WARN, struck = p.status == PaymentStatus.REVERSED, plainTag = true, onClick = onClick)
-@Composable fun PaymentStatus.label() = t(when (this) { PaymentStatus.CLEARED -> R.string.cleared; PaymentStatus.UNVERIFIED -> R.string.not_verified; PaymentStatus.AWAITING -> R.string.awaiting_clearance; PaymentStatus.BOUNCED -> R.string.bounced; PaymentStatus.REVERSED -> R.string.reversed })
 
-/** Who can be named as the one who pays: an account of the wedding, or a relative who will get the money back. */
-@Composable internal fun payerOptions(b: Books) = b.accounts.filter { !it.archived }.map { Option("a:${it.id}", it.name, it.last4.takeIf { x -> x.isNotBlank() }?.let { x -> "*$x" }, if (it.kind == AccountKind.CASH) Sym.Payments else Sym.AccountBalance) } + b.members.filter { !it.archived }.map { Option("m:${it.id}", it.name, t(R.string.paid_from_own_pocket), Sym.Person) }
-internal fun Payment.paidFrom(x: String) = if (x.startsWith("m:")) copy(funding = Funding.MEMBER, memberId = x.drop(2), accountId = null) else copy(funding = Funding.ACCOUNT, accountId = x.drop(2).ifBlank { null }, memberId = null)
-internal fun Books.defaultPayer() = (accounts.find { it.isDefault && !it.archived } ?: accounts.firstOrNull { !it.archived })?.let { "a:${it.id}" }.orEmpty()
 
 /**
  * Adding and changing an expense. [arg] says what is already known: c: a category, y: a ceremony, v: a vendor, k: a contract, e: the expense to change. A second bill with

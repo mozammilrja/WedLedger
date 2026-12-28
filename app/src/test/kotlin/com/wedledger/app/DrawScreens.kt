@@ -60,9 +60,11 @@ class DrawScreens(private val part: Int) {
                 CompositionLocalProvider(LocalTexts provides texts, LocalConfiguration provides texts.configuration, LocalHub provides world.hub, LocalScreenModel provides m, LocalGo provides Go(null) { }, LocalWeddingDraft provides draft) { WedLedgerTheme(dark, lang) { Box(Modifier.fillMaxSize().background(Wl.color.surface)) { screens[scr]!!.invoke(world.argument(scr.name)) } } }
             }
         }
-        for (scr in mine) for ((lang, dark) in if (full) listOf(Lang.EN to false, Lang.EN to true, Lang.HI to false, Lang.HI to true) else listOf(Lang.EN to false)) {
+        var food = false
+        for (scr in mine.sortedBy { world.isKitchen(it.name) }) for ((lang, dark) in if (full) listOf(Lang.EN to false, Lang.EN to true, Lang.HI to false, Lang.HI to true) else listOf(Lang.EN to false)) {
             val name = "${scr.id}_${lang.name.lowercase()}_${if (dark) "dark" else "light"}"
             try {
+                if (!food && world.isKitchen(scr.name)) { now = null; rule.waitForIdle(); runBlocking { world.kitchen(); world.hub.kitchen.first { k -> k?.dishes?.size == 3 }; world.hub.plans.first { p -> p?.list("rescue")?.size == 1 }; world.hub.papers.first { p -> p?.setting("crew.pack") != null } }; food = true }
                 now = Triple(scr, lang, dark); rule.waitForIdle(); Thread.sleep(60); rule.waitForIdle()
                 val root = rule.onAllNodes(isRoot()).fetchSemanticsNodes().last(); look(root, name, problems)
                 rule.onRoot().captureToImage().asAndroidBitmap().let { b -> File(dir, "$name.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) } }

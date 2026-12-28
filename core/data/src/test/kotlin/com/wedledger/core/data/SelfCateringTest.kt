@@ -53,6 +53,25 @@ class SelfCateringTest {
         assertEquals(Money.ZERO, p.books().total.actual); assertEquals("the payment is still there, as an advance", 2_200.rupees, p.books().advanceTotal); assertEquals(Money.ZERO, p.kitchen().stockValue); assertTrue(p.kitchen().isSound); assertTrue(p.kitchen().purchases.isEmpty()); assertEquals(1, p.dao.listPurchase("w").size)
     }
 
+    @Test fun `the amount printed on a bill counts, but only if it is the same but for rounding`() = runTest {
+        p.wedding(Mode.GROOM); p.bank(50_000.rupees); p.vendor("Agarwal", VendorKind.SUPPLIER)
+        // 2.35 kg at 47.50 is 111.625: the shop writes 112.
+        val potatoes = line("potatoes", "2.35", MeasureUnit.KILOGRAM, 0).copy(rate = Money(47_50)); p.pantry.buy("w", newId(), invoice("a", "Agarwal", listOf(potatoes.copy(printed = 112.rupees)), into = "w:home", printed = 112.rupees)).ok(); assertEquals(112.rupees, p.books().total.actual); assertEquals(112.rupees, p.kitchen().stockValue)
+        p.pantry.buy("w", newId(), invoice("b", "Agarwal", listOf(potatoes.copy(printed = 121.rupees)))).refused(Problem.TOTAL_MISMATCH, "Potatoes"); assertEquals("two swapped digits were caught", 1, p.books().expenses.size)
+        // "18 kg for 1,000 rupees" has no exact rate, and still costs exactly 1,000.
+        val sugar = InvoiceLine.whole("w:i:sugar", "", BigDecimal(18), MeasureUnit.KILOGRAM, 1_000.rupees); assertEquals(Money(55_56), sugar.rate); p.pantry.buy("w", newId(), invoice("c", "Agarwal", listOf(sugar), into = "w:home")).ok(); assertEquals(1_112.rupees, p.books().total.actual); assertEquals(1_000.rupees, p.kitchen().stock("w:i:sugar").value)
+        // A large quantity makes the rounded rate drift, but never the money.
+        val salt = InvoiceLine.whole("w:i:salt", "", BigDecimal(7_000), MeasureUnit.KILOGRAM, 33_333.rupees); assertTrue(salt.adds); p.pantry.buy("w", newId(), invoice("d", "Agarwal", listOf(salt), into = "w:home")).ok(); assertEquals(33_333.rupees, p.kitchen().stock("w:i:salt").value); assertTrue(p.kitchen().isSound)
+    }
+    @Test fun `what a tin holds is asked once and remembered`() = runTest {
+        p.wedding(Mode.GROOM); p.vendor("Agarwal", VendorKind.SUPPLIER); repeat(2) { p.pantry.buy("w", newId(), invoice("a$it", "Agarwal", listOf(line("refinedoil", "2", MeasureUnit.TIN, 2_150, 15_000_000)))).ok() }; p.pantry.buy("w", newId(), invoice("b", "Agarwal", listOf(line("refinedoil", "1", MeasureUnit.TIN, 800, 5_000_000)))).ok()
+        assertEquals(listOf(5_000_000L, 15_000_000L), p.kitchen().packs("w:i:refinedoil").map { it.milli }.sorted()); assertTrue(p.kitchen().packs("w:i:paneer").isEmpty()); assertEquals(Qty(65_000_000), p.kitchen().line("w:i:refinedoil")!!.pending)
+    }
+    @Test fun `plates served at the meals are added up for the ceremony`() = runTest {
+        p.wedding(Mode.GROOM); p.registry.saveCeremony("w", newId(), Ceremony("y", "w", Side.GROOM, "Reception")).ok(); fun meal(id: String, served: Int?) = RegisterLine(id, "w", Side.GROOM, "plates", "Meal $id", ceremonyId = "y", count = 100, target = served, amount = 500.rupees)
+        p.registry.savePlates("w", newId(), meal("a", null)).ok(); assertNull("not counted isn't zero", p.books().ceremony("y")!!.guestsServed); p.registry.savePlates("w", newId(), meal("a", 104)).ok(); p.registry.savePlates("w", newId(), meal("b", 40)).ok(); assertEquals(144, p.books().ceremony("y")!!.guestsServed); assertEquals("an agreement isn't an expense", Money.ZERO, p.books().total.actual)
+    }
+
     @Test fun `changing the number of guests changes the list and doesn't double it`() = runTest {
         p.wedding(Mode.GROOM); p.registry.saveCeremony("w", newId(), Ceremony("f", "w", Side.GROOM, "Feast")).ok(); p.pantry.saveDish("w", newId(), Dish("d", "w", "f", "Pulao", adults = 500), listOf(RecipeLine("r", "w", "d", "w:i:basmatirice", kg(12), 100))).ok(); p.pantry.needsFromMenu("w", newId(), "f", "Menu").ok(); assertEquals(kg(60), p.kitchen().line("w:i:basmatirice")!!.needed)
         p.pantry.setServings("w", newId(), "f", 600, 0).ok(); p.pantry.needsFromMenu("w", newId(), "f", "Menu").ok(); assertEquals(kg(72), p.kitchen().line("w:i:basmatirice")!!.needed); assertTrue(p.books().expenses.isEmpty())

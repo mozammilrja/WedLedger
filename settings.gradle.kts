@@ -13,4 +13,4 @@ listOf("common", "model", "finance", "inventory", "testing").forEach { include("
 listOf("database", "security", "data", "designsystem", "localization", "ui", "camera").forEach { include(":core:$it") }
 
 include(":app")
-listOf("start", "home", "events", "money", "vendors", "guests").forEach { include(":feature:$it") }
+listOf("start", "home", "events", "money", "vendors", "guests", "kitchen").forEach { include(":feature:$it") }

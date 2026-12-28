@@ -1,0 +1,585 @@
+a_child_eats	A child eats	बच्चा खाता है
+absent	Absent	ग़ैरहाज़िर
+add_dish	Add dish	व्यंजन जोड़ें
+add_equipment	Add fuel or equipment	ईंधन या बर्तन जोड़ें
+add_grocery_item	Add grocery item	किराना वस्तु जोड़ें
+add_grocery_purchase	Add grocery purchase	किराना ख़रीद जोड़ें
+add_group	Add group	समूह जोड़ें
+add_helpers	Add helpers	सहायक जोड़ें
+add_item	Add item	वस्तु जोड़ें
+add_line	Add line	पंक्ति जोड़ें
+add_rate	Add a price	भाव जोड़ें
+add_store	Add a store	भंडार जोड़ें
+add_supplier	Add supplier	सप्लायर जोड़ें
+add_to_kitchen_list	Add to the kitchen list	रसोई सूची में जोड़ें
+adults	Adults	वयस्क
+advance_amount	%1$s in advance	%1$s अग्रिम
+advances_and_open_wages	Advances & open wages	अग्रिम व बाक़ी मज़दूरी
+after_returns	After returns	वापसी के बाद
+all_bills	All bills	सभी बिल
+all_checked	All checked	सब जाँचे गए
+all_ingredients	All ingredients together	सारी सामग्री एक साथ
+all_separated	All separate	सब अलग
+all_stores	All stores	सभी भंडार
+already_in_the_bill	It was already paid for with the bill	इसका पैसा बिल में पहले ही गिना जा चुका है
+asked	Asked	पूछा गया
+average_amount	%1$s on average	औसत %1$s
+average_per_plate	%1$s per plate on average · %2$d meals	औसत %1$s प्रति प्लेट · %2$d भोजन
+back_by	back by %1$s	%1$s तक वापस
+back_n_of	%1$d of %2$d back	%2$d में से %1$d वापस
+balance_is	balance %1$s	शेष %1$s
+balance_note	%1$s paid so far	अब तक %1$s दिए
+batch	Batch	बैच
+batches	Batches	बैच
+best	Best	सबसे सस्ता
+best_before	Best before %1$s	%1$s तक ठीक
+best_before_date	Best before	कब तक ठीक
+beverage	Beverage	पेय
+beverages	Beverages	पेय
+bill_all_wages	Bill the wages	मज़दूरी का बिल बनाएँ
+bill_by_bill	Bill by bill	बिल दर बिल
+bill_is_higher	The bill is %1$s higher than what was agreed and served.	बिल तय और परोसी गई प्लेटों से %1$s ज़्यादा है।
+bill_is_lower	%1$s hasn't been billed yet.	%1$s का बिल अभी नहीं आया।
+bill_mismatch	The lines come to %1$s, the bill says %2$s: %3$s. Please check a line, the tax or the discount.	पंक्तियों का जोड़ %1$s है, बिल पर %2$s है: %3$s। कृपया पंक्ति, कर या छूट जाँचें।
+bill_of	Bill of %1$s	%1$s का बिल
+bill_scan_note	Photograph a shop's bill. The app reads printed text, checks the sum and asks you before anything is saved.	दुकान के बिल की फ़ोटो लें। ऐप छपा हुआ पाठ पढ़ता है, जोड़ जाँचता है और सहेजने से पहले आपसे पूछता है।
+billed	Billed	बिल बना
+billed_and_open	Billed, not here yet	बिल बना, अभी नहीं आया
+bills_note	Every grocery bill, newest first. A return lowers the bill it belongs to.	हर किराना बिल, नया सबसे ऊपर। वापसी उसी बिल को घटाती है।
+books_say	The books say %1$s	हिसाब में %1$s है
+both_together	Both together	दोनों मिलाकर
+bought	Bought	ख़रीदा
+bought_amount	%1$s bought	%1$s ख़रीदा
+bought_and_left	%1$s bought · %2$s left	%1$s ख़रीदा · %2$s बाक़ी
+boxes_empty	Note who gets how many boxes and when they are fresh.	लिखें किसे कितने डिब्बे और वे कब ताज़ा मिलेंगे।
+boxes_note	%1$s in all	कुल %1$s
+breakfast	Breakfast	नाश्ता
+briefed	Briefed	समझा दिया
+bring_back	Bring back	वापस रखें
+brought_back	Brought back	वापस आया
+buffet_island	Buffet island	बुफ़े टापू
+buy	Buying	ख़रीद
+by_count	Pieces	गिनती
+by_diet	By diet	आहार के अनुसार
+by_group	By group	समूह के अनुसार
+by_kind	By kind	प्रकार के अनुसार
+by_store	By store	भंडार के अनुसार
+by_supplier	By supplier	सप्लायर के अनुसार
+by_volume	Litres	लीटर
+by_weight	Weight	वज़न
+can_be_returned	Can be returned	वापस हो सकता है
+captain	Captain	कैप्टन
+care_and_food	Care & food	देखभाल व भोजन
+carried_by	Carried by	किसने पहुँचाया
+catalogue_note	Names in English and Hindi. Prices are yours: none are filled in.	नाम अंग्रेज़ी और हिन्दी में। भाव आपके अपने: पहले से कोई नहीं भरा।
+catering_board_note	Food, cooks, equipment and service in one place	भोजन, रसोइये, बर्तन और सेवा एक जगह
+catering_summary_note	%1$d plates served · %2$d crew meals · %3$d sweet boxes	%1$d प्लेट परोसी · %2$d स्टाफ़ भोजन · %3$d मिठाई डिब्बे
+catering_vendors	Catering vendors	कैटरिंग वेंडर
+change	Change	बदलें
+change_guests	Number of guests	मेहमानों की संख्या
+change_guests_note	All dishes of %1$s are then cooked for this number.	%1$s के सभी व्यंजन इसी संख्या के लिए बनेंगे।
+change_it	To change	बदलना है
+checked_by	Checked by	किसने जाँचा
+checks_the_sum	Checks the sum	जोड़ जाँचता है
+children	Children	बच्चे
+choose_item	Choose the item	वस्तु चुनें
+choose_photos	Choose photos	फ़ोटो चुनें
+close_grocery_books	Close the grocery books	किराना हिसाब बंद करें
+close_grocery_note	All bills paid, all goods delivered, and whoever agrees signs here.	सब बिल चुकता, सब सामान आया, और जो सहमत है वह यहाँ हस्ताक्षर करता है।
+collected	Collected	ले गए
+comes_later	It comes later	बाद में आएगा
+comes_later_on	Comes later, on	बाद में आएगा, तारीख़
+coming_n	%1$d coming	%1$d आ रहे हैं
+common_recipes_note	Or begin with a common recipe. Its quantities are ordinary ones; the cook's own figures always count more.	या किसी आम व्यंजन से शुरू करें। मात्राएँ सामान्य हैं; रसोइये का अपना हिसाब हमेशा ऊपर रहेगा।
+community_kitchen	Community kitchen	सामुदायिक रसोई
+compare_rates	Compare prices	भाव मिलाएँ
+compare_with_the_bill	Compare with the bill	बिल से मिलाएँ
+containers	Containers	डिब्बे
+contracts	Contracts	अनुबंध
+cook_and_labour	Cook & labour	रसोइया व मज़दूरी
+cook_says	The cook's own figure	रसोइये का अपना हिसाब
+cooked_food_left	Cooked food left over	बचा हुआ पका खाना
+cooking_empty	Write down when the fire is lit, sweets are made and meals are served.	लिखें कब भट्ठी जलेगी, मिठाई बनेगी और भोजन परोसा जाएगा।
+cooking_schedule	Cooking schedule	पकाने का समय
+cooks	Cooks	रसोइये
+cooks_figure_note	If the cook names an amount for the whole dish, it is used as it is, whatever the number of guests.	अगर रसोइया पूरे व्यंजन की मात्रा बताए तो वही ली जाती है, मेहमान कितने भी हों।
+cooks_helpers_and_rent	Cooks, helpers, fuel & rent	रसोइये, सहायक, ईंधन व किराया
+cooks_list	Cook's list	हलवाई की सूची
+cooks_list_by_photo	Cook's list from a photo	फ़ोटो से हलवाई की सूची
+cooks_own_figure	The cook says, for the whole dish	पूरे व्यंजन के लिए रसोइया कहता है
+cost_of_all	Cost of all	सबका ख़र्च
+costs_more_than_quote	%1$s more per guest than the full-service price, %2$s in all.	पूरी सेवा के भाव से प्रति मेहमान %1$s ज़्यादा, कुल %2$s।
+count	Count	गिनें
+count_item	Count: %1$s	गिनती: %1$s
+count_plates	not counted	गिनी नहीं
+counted	Really there	सचमुच है
+counted_	Counted	गिना गया
+counted_again	Counted again	दोबारा गिना
+counter	Counter	काउंटर
+counters_empty	Add chaat, dosa, jalebi and other live stalls with their place and power.	चाट, डोसा, जलेबी और दूसरे स्टॉल उनकी जगह व बिजली के साथ जोड़ें।
+counters_note	Where they stand, who cooks there, and whether gas and power were checked	कहाँ लगेंगे, कौन पकाएगा, और गैस-बिजली जाँची गई या नहीं
+course	Course	कोर्स
+credits_of	%1$s credit agreed	%1$s की छूट तय हुई
+crew_packs_n	%1$d crew meals	%1$d स्टाफ़ भोजन
+crew_packs_note	For photographers, decorators, drivers and guards. Not part of the guests' plates.	फ़ोटोग्राफ़र, सजावट, ड्राइवर और गार्ड के लिए। मेहमानों की प्लेटों में शामिल नहीं।
+crockery_empty	Count plates, glasses and chafing dishes when they come and when they go back.	प्लेट, गिलास और चेफ़िंग डिश आते व लौटते समय गिनें।
+crockery_note	Count what comes and what goes back.	जो आए और जो लौटे, दोनों गिनें।
+damaged	Damaged	ख़राब हुआ
+days	Days	दिन
+deliveries	Deliveries	डिलीवरी
+deliveries_note	Bills whose goods come in several lots, or haven't come yet	बिल जिनका सामान कई बार में आता है या अभी आया नहीं
+deliveries_open	Deliveries still open	बाक़ी डिलीवरी
+deliveries_open_n	%1$d delivery open|%1$d deliveries open	%1$d डिलीवरी बाक़ी|%1$d डिलीवरी बाक़ी
+diet	Diet	आहार
+dinner	Dinner	रात का खाना
+discount	Discount	छूट
+dish	Dish	व्यंजन
+dishes	Dishes	व्यंजन
+doesnt_add	Doesn't add up	जोड़ नहीं मिलता
+donated	Given away	दान किया
+drinks_empty	Add welcome drinks, tea, coffee and juice bars.	स्वागत पेय, चाय, कॉफ़ी और जूस बार जोड़ें।
+drinks_note	%1$d servings planned	%1$d गिलास की योजना
+earned_amount	%1$s earned	%1$s कमाए
+edit_group	Change group	समूह बदलें
+edit_line	Change line	पंक्ति बदलें
+egg	With egg	अंडे सहित
+enough_for	Enough for	कितनों के लिए
+enter	Enter	लिखें
+enter_the_bill	Enter the bill	बिल लिखें
+equipment_hint	Gas cylinder, large pots…	गैस सिलेंडर, बड़े देग…
+equipment_note	Gas, coal, pots, chafing dishes, water jars and ice, with what has to go back	गैस, कोयला, देग, चेफ़िंग डिश, पानी के जार और बर्फ़, और क्या लौटाना है
+expires_soon	Expires within three days	तीन दिन में ख़राब हो जाएगा
+export	Export	एक्सपोर्ट
+extra	Extra	अतिरिक्त
+extra_plates_n	%1$d extra plate|%1$d extra plates	%1$d अतिरिक्त प्लेट|%1$d अतिरिक्त प्लेटें
+food_pickup	Food pickup	भोजन पिकअप
+food_rescue	Food rescue	बचा भोजन दान
+food_safety_note	Pass on only food from trays nobody touched, kept above 60 °C or below 5 °C, and only within a few hours.	सिर्फ़ वही भोजन दें जो छुआ नहीं गया, 60 °C से ऊपर या 5 °C से नीचे रखा गया, और कुछ ही घंटों के भीतर।
+food_wastage_and_leftover_settlement	Food waste & leftovers	भोजन बर्बादी व बचत
+food_waste_empty	After the meal, note how many plates were left and where they went.	भोजन के बाद लिखें कितनी प्लेटें बचीं और कहाँ गईं।
+food_waste_note	Of %1$d plates served, this part was thrown away.	परोसी गई %1$d प्लेटों में से इतना फेंका गया।
+food_waste_note_unknown	Enter the plates served to see the share.	हिस्सा देखने के लिए परोसी गई प्लेटें लिखें।
+food_zone	Food zone	भोजन क्षेत्र
+for_how_many	For how many	कितनों के लिए
+for_servings	%1$s for %2$d plates	%2$d प्लेट के लिए %1$s
+for_the_job	for the whole job	पूरे काम के लिए
+for_whom_and_shelf_life	For whom, how long fresh	किसके लिए, कब तक ताज़ा
+freight	Freight	भाड़ा
+from_calculator	From the calculator	कैलकुलेटर से
+from_store	From store	किस भंडार से
+from_the_menu	From the menu	मेन्यू से
+from_time	From	कब से
+fssai_number	FSSAI number	FSSAI नंबर
+fuel_vessels_and_rent	Fuel, vessels & rent	ईंधन, बर्तन व किराया
+full_day	Full day	पूरा दिन
+full_service_caterer	Full-service caterer	पूरी सेवा वाला कैटरर
+full_service_part	Full-service caterer	पूरी सेवा वाला कैटरर
+full_service_price_per_guest	Full-service price per guest	पूरी सेवा का भाव प्रति मेहमान
+gas_and_fuel	Gas & fuel	गैस व ईंधन
+give_an_advance	Give an advance	अग्रिम दें
+give_away	Give away	दान करें
+give_back_by	Give back by	कब तक लौटाना
+given_away	Given away	दान किया
+given_to	Given to	किसे दिया
+goods	Goods	सामान
+goods_have_arrived	The goods are here	सामान आ गया
+goods_note	They go into the store at once. Switch this off if they are delivered later.	सीधे भंडार में जाएगा। बाद में आना हो तो बंद करें।
+grocery_budget	Grocery budget	किराना बजट
+grocery_catalogue	Grocery catalogue	किराना सूची
+grocery_groups	Grocery groups	किराना समूह
+grocery_report	Grocery report	किराना रिपोर्ट
+grocery_report_note	What was bought, less what went back. Stock and cooking change nothing here.	जो ख़रीदा, घटा जो लौटाया। भंडार और पकाने से यहाँ कुछ नहीं बदलता।
+group	Group	समूह
+groups	Groups	समूह
+groups_above_budget	The groups come to %1$s more than the grocery budget.	समूहों का जोड़ किराना बजट से %1$s ज़्यादा है।
+gst_and_cess	GST & cess	GST व सेस
+guaranteed_plates	Guaranteed plates	गारंटी प्लेटें
+half_day	Half day	आधा दिन
+half_days_n	%1$d half day|%1$d half days	%1$d आधा दिन|%1$d आधे दिन
+handed_out	Handed out	बाँट दिए
+handwriting	Handwriting	हाथ की लिखावट
+handwriting_note	Often only partly readable. What isn't certain is left for you to fill in.	अक्सर पूरी पढ़ी नहीं जाती। जो पक्का नहीं, वह आपके भरने के लिए छोड़ा जाता है।
+head_cook	Head cook	मुख्य रसोइया
+headcount_note	What the caterer is paid for at least, even if fewer guests come	कैटरर को कम से कम इतने का पैसा मिलेगा, चाहे मेहमान कम आएँ
+helpers	Helpers	सहायक
+helpers_extra	helpers extra	सहायक अलग
+helpers_included	with helpers	सहायक सहित
+helpers_note	If the price includes the helpers, they are never charged a second time.	अगर क़ीमत में सहायक शामिल हैं तो उनका पैसा दोबारा नहीं गिना जाता।
+helpers_screen_note	Mark who came each day. Wages and overtime follow from that.	हर दिन लिखें कौन आया। मज़दूरी और ओवरटाइम उसी से बनता है।
+helpers_wages_and_attendance	Helpers, wages & attendance	सहायक, मज़दूरी व हाज़िरी
+hire_a_cook	Hire a cook	रसोइया तय करें
+holds	holds	में आता है
+hours	Hours	घंटे
+how_many	How many	कितने
+how_many_came	How many of %1$d came	%1$d में से कितने आए
+hygiene_checked	Hygiene checked	सफ़ाई जाँची
+in_store_n	%1$s in store	%1$s भंडार में
+in_store_worth	In store, worth %1$s	भंडार में, क़ीमत %1$s
+in_the_contract	in the contract	अनुबंध में
+incident_credits_agreed	Credits agreed for problems	समस्याओं पर तय छूट
+included_no_wage	The cook's price covers this group. They are counted, but earn nothing extra.	यह समूह रसोइये की क़ीमत में शामिल है। गिने जाते हैं, पर अलग पैसा नहीं।
+ingredient	Ingredient	सामग्री
+ingredients	Ingredients	सामग्री
+invoice_item_by_item	Bill, item by item	बिल, हर वस्तु अलग
+invoice_note	Add the lines as they stand on the bill. The sum is checked before it is saved.	पंक्तियाँ वैसे ही लिखें जैसे बिल पर हैं। सहेजने से पहले जोड़ जाँचा जाता है।
+invoice_total	Bill total	बिल का कुल
+is_agreed	It is agreed	तय हो गया
+is_agreed_note	Until then it's only a draft and counts nowhere	तब तक सिर्फ़ मसौदा है और कहीं नहीं गिना जाता
+islands_empty	Add the buffet lines with their place, width and queue.	बुफ़े की लाइनें उनकी जगह, चौड़ाई और क़तार के साथ जोड़ें।
+islands_note	Service lines, handwash and the way for wheelchairs	परोसने की लाइनें, हाथ धोने की जगह और व्हीलचेयर का रास्ता
+issue_note	What went from the store to the cook	भंडार से रसोइये को क्या गया
+issue_to_the_kitchen	Issue to the kitchen	रसोई को दें
+issued_so_far	Issued so far	अब तक दिया
+items	Items	वस्तुएँ
+items_n	%1$d item|%1$d items	%1$d वस्तु|%1$d वस्तुएँ
+kitchen_helpers	Kitchen helpers	रसोई सहायक
+kitchen_list	Kitchen list	रसोई सूची
+kitchen_step	Kitchen step	रसोई का काम
+labour_contract_note	A cook or halwai for a fixed price, while the family buys the groceries	तय क़ीमत पर रसोइया या हलवाई, जबकि किराना परिवार ख़रीदता है
+labour_only	Labour only	सिर्फ़ मज़दूरी
+late_n	%1$d late	%1$d देर से
+ledger_note	Every bill, payment and return with this supplier, and what is left	इस सप्लायर का हर बिल, भुगतान और वापसी, और क्या बाक़ी है
+left_amount	%1$s left	%1$s बाक़ी
+left_in_store	Left in the store	भंडार में बचा
+leftovers	Leftovers	बचा सामान
+leftovers_note	What was left after the wedding, and where it went	शादी के बाद क्या बचा और कहाँ गया
+lines_n	%1$d line|%1$d lines	%1$d पंक्ति|%1$d पंक्तियाँ
+lists_taken_over	Lists taken over	ली गई सूचियाँ
+lock_menu	Lock the menu	मेन्यू पक्का करें
+lost_or_broken	Lost or broken	खोया या टूटा
+low	Low	कम
+low_items_n	%1$d item running low|%1$d items running low	%1$d वस्तु कम है|%1$d वस्तुएँ कम हैं
+lunch	Lunch	दोपहर का खाना
+meal	Meal	भोजन
+meal_and_plates	Meal & plates	भोजन व प्लेटें
+meals	Meals	भोजन
+measured_by	Measured by	माप
+menu_and_service	Menu & service	मेन्यू व सेवा
+menus_note	Tap a ceremony to plan its dishes.	व्यंजन तय करने के लिए रस्म पर टैप करें।
+missing_n	%1$s is missing. The difference stays visible in the report.	%1$s कम है। यह फ़र्क़ रिपोर्ट में दिखता रहेगा।
+missing_pieces	%1$d missing	%1$d कम
+money_comes_back	The money comes back	पैसा वापस आएगा
+money_comes_back_note	%1$s was paid already. Switch this off to keep it as an advance with the supplier.	%1$s पहले ही दिए जा चुके हैं। सप्लायर के पास अग्रिम रखने के लिए बंद करें।
+more_n	%1$s more than in the books. The difference stays visible in the report.	हिसाब से %1$s ज़्यादा। यह फ़र्क़ रिपोर्ट में दिखता रहेगा।
+move_between_stores	Move between stores	भंडार बदलें
+move_goods	Move goods	सामान पहुँचाएँ
+move_note	Home, venue kitchen, tea counter: who carried what where	घर, वेन्यू रसोई, चाय काउंटर: कौन क्या कहाँ ले गया
+moved_in	Moved in	अंदर आया
+moved_out	Moved out	बाहर गया
+movements	Movements	आवाजाही
+name_in_english	Name in English	नाम अंग्रेज़ी में
+name_of_the_cook	Name of the cook	रसोइये का नाम
+name_or_role	Name or task	नाम या काम
+needs_note	An estimate from the usual rates. A plan is no expense.	सामान्य भाव से अनुमान। योजना ख़र्च नहीं होती।
+never_paid_by_itself	A bill is never marked as paid on its own	बिल अपने आप कभी चुकता नहीं माना जाता
+no_batch	Without batch	बिना बैच
+no_bill_yet	no bill yet	अभी बिल नहीं
+no_caterers	No caterer yet	अभी कोई कैटरर नहीं
+no_caterers_note	A vendor appears here as soon as there is a catering contract or bill.	कैटरिंग का अनुबंध या बिल होते ही वेंडर यहाँ दिखेगा।
+no_cook_note	Add the halwai or bawarchi with the price for the whole job.	हलवाई या बावर्ची को पूरे काम की क़ीमत के साथ जोड़ें।
+no_cook_yet	No cook yet	अभी कोई रसोइया नहीं
+no_dishes	No dishes yet	अभी कोई व्यंजन नहीं
+no_dishes_note	Add a dish and what goes into it. The kitchen list follows from the number of guests.	व्यंजन और उसकी सामग्री जोड़ें। रसोई सूची मेहमानों की संख्या से बनती है।
+no_equipment	Nothing rented yet	अभी कुछ किराये पर नहीं
+no_equipment_note	Add gas cylinders, pots, water jars or ice.	गैस सिलेंडर, देग, पानी के जार या बर्फ़ जोड़ें।
+no_helpers	No helpers yet	अभी कोई सहायक नहीं
+no_helpers_note	Add a person or a group with their daily wage.	व्यक्ति या समूह को उनकी दिहाड़ी के साथ जोड़ें।
+no_ingredients	No ingredients yet	अभी कोई सामग्री नहीं
+no_ingredients_note	Add what goes into the dish and for how many plates it is enough.	व्यंजन में क्या लगता है और कितनी प्लेटों के लिए काफ़ी है, जोड़ें।
+no_item_note	Add it as your own item. It can then be used everywhere.	इसे अपनी वस्तु के रूप में जोड़ें। फिर हर जगह काम आएगी।
+no_keeper	No storekeeper named	भंडारी तय नहीं
+no_lines	No lines yet	अभी कोई पंक्ति नहीं
+no_lines_note	Add the first line of the bill.	बिल की पहली पंक्ति जोड़ें।
+no_longer_works_here	No longer works here	अब यहाँ काम नहीं करते
+no_needs	The list is empty	सूची ख़ाली है
+no_needs_note	Photograph the cook's list, take it from the menu, or type it.	हलवाई की सूची की फ़ोटो लें, मेन्यू से लें, या लिखें।
+no_overtime_rate	No overtime wage is set, so overtime is only noted.	ओवरटाइम का भाव तय नहीं, इसलिए सिर्फ़ लिखा जाता है।
+no_package_size	When you first buy a tin, sack or crate of this, the app asks how much is in it.	जब पहली बार टिन, बोरी या क्रेट लेंगे, ऐप पूछेगा उसमें कितना है।
+no_plates	No meals yet	अभी कोई भोजन नहीं
+no_plates_note	Enter for each meal how many plates are promised, and at what price.	हर भोजन के लिए लिखें कितनी प्लेटें तय हैं और किस भाव पर।
+no_purchases	No bills yet	अभी कोई बिल नहीं
+no_purchases_note	Bills appear here once they are saved.	सहेजे गए बिल यहाँ दिखेंगे।
+no_rates	No prices yet	अभी कोई भाव नहीं
+no_rates_note	Note what each supplier asks. The app compares them per kilo, litre or piece.	हर सप्लायर का भाव लिखें। ऐप उन्हें प्रति किलो, लीटर या नग मिलाता है।
+no_recipe	no recipe	सामग्री नहीं
+no_second_expense	Goods were paid for when they were bought. Issuing them adds no expense.	सामान का पैसा ख़रीदते समय गिना गया। देने से कोई ख़र्च नहीं जुड़ता।
+no_suppliers	No suppliers yet	अभी कोई सप्लायर नहीं
+no_suppliers_note	Add the kirana shop, the dairy and the mandi agent.	किराना दुकान, डेयरी और मंडी वाले को जोड़ें।
+no_udhaar	Nothing owed	कोई उधार नहीं
+no_udhaar_note	All supplier bills are paid.	सप्लायरों के सब बिल चुकता हैं।
+no_waste	Nothing wasted	कुछ बर्बाद नहीं
+no_waste_note	Note spoiled milk or a torn sack here, so the stock stays right.	ख़राब दूध या फटी बोरी यहाँ लिखें ताकि भंडार सही रहे।
+nobody_paid_directly	Nobody, we pay them	किसी के नहीं, हम देते हैं
+non_veg	Non-vegetarian	मांसाहारी
+not_billed	not billed	बिल नहीं बना
+not_billed_amount	%1$s not billed	%1$s का बिल नहीं बना
+not_in_catalogue	not in the catalogue	सूची में नहीं
+not_planned	Not planned	तय नहीं
+nothing_left_over	Everything was used, given away or sent back.	सब काम आया, दान हुआ या लौटाया गया।
+nothing_moved	Nothing moved yet	अभी कुछ नहीं पहुँचाया
+nothing_moved_note	When goods go to the venue, note it here. The value goes with them.	सामान वेन्यू जाए तो यहाँ लिखें। क़ीमत साथ जाती है।
+nothing_on_the_way	Nothing on the way	कुछ आना बाक़ी नहीं
+nothing_on_the_way_note	All billed goods are in the store.	बिल का सारा सामान भंडार में है।
+nothing_to_return	Nothing to return	लौटाने को कुछ नहीं
+nothing_to_return_note	Only goods that came with a bill and are still in the store can go back.	सिर्फ़ वही लौट सकता है जो बिल से आया और अभी भंडार में है।
+now_cooking	In progress	चल रहा है
+of_budget	%1$s of the budget	बजट का %1$s
+of_five	/ 5.0	/ 5.0
+on	On	चालू
+on_site	On site	पहुँच गए
+on_this_phone	On this phone	इसी फ़ोन पर
+on_time	On time	समय पर
+one_expense_note	This bill is one expense in the ledger. Paying it later adds nothing.	यह बिल खाते में एक ही ख़र्च है। बाद में चुकाने से कुछ नहीं जुड़ता।
+one_holds	1 %1$s holds	1 %1$s में
+open_n	%1$s open	%1$s बाक़ी
+open_udhaar	Open udhaar	बाक़ी उधार
+opening_note	For goods you already had. They have a value but are no expense of this wedding.	जो सामान पहले से था। उसकी क़ीमत है पर इस शादी का ख़र्च नहीं।
+opening_stock	Opening stock	पहले से मौजूद
+other_names	Other names	दूसरे नाम
+other_names_hint	chawal, basmati	चावल, बासमती
+overtime	Overtime	ओवरटाइम
+overtime_h	%1$s h overtime	%1$s घंटे ओवरटाइम
+overtime_hours	Overtime hours	ओवरटाइम घंटे
+overtime_per_hour	Overtime per hour and person	ओवरटाइम प्रति घंटा व व्यक्ति
+overtime_terms	Overtime	ओवरटाइम
+own_dish	A dish of your own	अपना व्यंजन
+own_helpers	Your own helpers	आपके अपने सहायक
+own_kitchen	Your own kitchen	अपनी रसोई
+package_	Package	पैकिंग
+package_of	Package of %1$s	%1$s की पैकिंग
+package_sizes	Package sizes	पैकिंग के माप
+package_unknown	The app doesn't know yet how much one %1$s of this holds.	ऐप अभी नहीं जानता कि इसके 1 %1$s में कितना आता है।
+paid_ahead	Paid ahead	पहले दिए
+paid_already	Paid already	भुगतान हो गया
+paid_of_the_bills	Paid	चुकता
+paid_so_far_	Paid so far	अब तक दिया
+partly	Partly	कुछ
+partly_settled	partly paid	कुछ चुकता
+pay	Pay	भुगतान करें
+pay_a_supplier	Pay a supplier	सप्लायर को भुगतान
+pay_until	To be paid by	कब तक चुकाना
+payment_no_expense	The bills are in the books already, so this payment adds no expense.	बिल पहले से खाते में हैं, इसलिए इस भुगतान से कोई ख़र्च नहीं जुड़ता।
+per	per	प्रति
+per_day	per day	प्रति दिन
+per_guest	per guest	प्रति मेहमान
+per_hour	per hour	प्रति घंटा
+per_plate_note	These are common amounts to begin with. Change them to what your cook says.	ये शुरुआत के लिए आम मात्राएँ हैं। अपने रसोइये के कहे अनुसार बदलें।
+per_plate_served	Per plate served	प्रति परोसी प्लेट
+photograph	Photograph	फ़ोटो लें
+photograph_the_list	Photograph the list	सूची की फ़ोटो लें
+pick_up_on	Pick up on	कब लेना है
+pickup_time	Pickup time	पिकअप समय
+place	Place	जगह
+place_and_width	Place & width of the aisle	जगह व रास्ते की चौड़ाई
+places	Places	जगहें
+plan	Planning	योजना
+plate	plate	प्लेट
+plates_and_rate	%1$d plates × %2$s	%1$d प्लेट × %2$s
+plates_locked	%1$d plates locked	%1$d प्लेटें पक्की
+plates_n	%1$d plate|%1$d plates	%1$d प्लेट|%1$d प्लेटें
+plates_served	Plates served	परोसी गई प्लेटें
+plates_wasted	plates thrown away	प्लेटें फेंकी गईं
+please_check	Please check	कृपया जाँचें
+posted	Saved	सहेजा गया
+power_and_water	Power, gas & water	बिजली, गैस व पानी
+price	Price	क़ीमत
+price_each	Price each	एक की क़ीमत
+price_for_the_whole_job	Price for the whole job	पूरे काम की क़ीमत
+price_includes_helpers	The price includes the helpers	क़ीमत में सहायक शामिल हैं
+price_includes_helpers_note	Then helpers who work under this cook are never charged extra	तब इस रसोइये के सहायकों का अलग पैसा नहीं गिना जाएगा
+price_of_extra_plates	Price of extra plates	अतिरिक्त प्लेट का भाव
+price_per_pack	Price per meal	प्रति भोजन भाव
+price_per_plate	Price per plate	प्रति प्लेट भाव
+printed_text	Printed text	छपा हुआ पाठ
+put_into_store	Put into the store	भंडार में रखें
+quantity_calculator	Quantity calculator	मात्रा कैलकुलेटर
+queue_and_access	Queue & access	क़तार व रास्ता
+rate_is	%1$s per %2$s	%1$s प्रति %2$s
+rate_is_estimate	The usual rate is only used for estimates. A bill always counts as it is.	सामान्य भाव सिर्फ़ अनुमान के लिए है। बिल हमेशा जैसा है वैसा गिना जाता है।
+rate_note_hint	Brand, quality, valid until…	ब्रांड, गुणवत्ता, कब तक…
+rate_per	Rate per %1$s	भाव प्रति %1$s
+ration_groups	Ration groups	राशन समूह
+raw_goods_spoiled	Raw goods spoiled	कच्चा सामान ख़राब हुआ
+ready_to_close	Ready	तैयार
+receive_goods	Receive goods	सामान लें
+receive_note	Weigh first, then confirm. Only what is confirmed goes into the store.	पहले तौलें, फिर पक्का करें। जो पक्का हुआ वही भंडार में जाता है।
+received	Received	मिला
+received_n	%1$s received	%1$s मिला
+recipes_and_ingredients	Recipes & ingredients	व्यंजन व सामग्री
+recipes_note	Change the number of guests and the kitchen list follows.	मेहमानों की संख्या बदलें, रसोई सूची अपने आप बदलेगी।
+reconcile_note	%1$d guaranteed + %2$d extra (%3$s)	%1$d गारंटी + %2$d अतिरिक्त (%3$s)
+record_waste	Record waste	बर्बादी लिखें
+recorded_by	Recorded by	किसने लिखा
+reduce_the_bill	Lower the bill	बिल घटाएँ
+remaining_after_pay	Left after this payment	इस भुगतान के बाद बाक़ी
+remember_this	Remember this	याद रखें
+remove_dish	Remove dish	व्यंजन हटाएँ
+remove_item	Remove item	वस्तु हटाएँ
+remove_store	Remove store	भंडार हटाएँ
+required	Needed	चाहिए
+rescue_empty	Arrange before the wedding who takes untouched food, and when.	शादी से पहले तय करें कि बचा साफ़ भोजन कौन और कब ले जाएगा।
+rescue_note	Who fetches untouched food, when, and who hands it over	साफ़ बचा भोजन कौन ले जाएगा, कब, और कौन सौंपेगा
+reserved	Reserved	आरक्षित
+reserved_elsewhere	%1$s is kept for another ceremony	%1$s दूसरी रस्म के लिए रखा है
+reserved_n	%1$s reserved	%1$s आरक्षित
+rest_is_missing	Some of it didn't come	कुछ सामान नहीं आया
+rest_is_missing_note	Will the rest be delivered later? If not, the bill is lowered by its value.	क्या बाक़ी बाद में आएगा? नहीं तो बिल उतना घटाया जाता है।
+return_goods	Return goods	सामान लौटाएँ
+return_item	Return %1$s	%1$s लौटाएँ
+return_or_credit	Return or credit	वापसी या छूट
+return_to_supplier	Return to supplier	सप्लायर को लौटाएँ
+returned_goods	Returned goods	लौटाया सामान
+returns_note	Goods leave the store and the supplier's bill gets lower, in one step.	सामान भंडार से निकलता है और सप्लायर का बिल घटता है, एक साथ।
+returns_to_supplier	Returns to suppliers	सप्लायर को वापसी
+roster_empty	Add captains, runners and the washing-up team.	कैप्टन, परोसने वाले और बर्तन धोने वाली टीम जोड़ें।
+roster_note	Who serves where, and from when	कौन कहाँ परोसेगा और कब से
+round_off	Rounding	राउंड ऑफ़
+rules_of_the_zone	Rules: utensils, oil, signs	नियम: बर्तन, तेल, सूचना
+safety_check	Safety check	सुरक्षा जाँच
+save_amount	Save %1$s	%1$s बचाएँ
+save_invoice	Save bill	बिल सहेजें
+save_item	Save item	वस्तु सहेजें
+save_purchase	Save purchase	ख़रीद सहेजें
+saves_against_quote	%1$s less per guest than the full-service price, %2$s in all.	पूरी सेवा के भाव से प्रति मेहमान %1$s कम, कुल %2$s।
+scan_a_bill	Scan a bill	बिल स्कैन करें
+scanned_bills	Scanned bills	स्कैन किए बिल
+score_out_of_five	Score out of 5	5 में से अंक
+search_item_any_language	Search: rice, chawal, चावल…	खोजें: चावल, rice, chawal…
+seats_missing_n	%1$d seat missing|%1$d seats missing	%1$d सीट कम|%1$d सीटें कम
+sent_back	Sent back	लौटाया
+sent_back_n	%1$s sent back	%1$s लौटाया
+separated	Separate	अलग
+served_n	%1$d served	%1$d परोसी
+service_issues_empty	Note what went wrong during a meal, and what the caterer agreed to take off the bill.	भोजन के समय क्या गड़बड़ हुई और कैटरर ने कितना घटाना माना, लिखें।
+service_issues_note	A credit changes nothing until it is taken off the bill.	छूट बिल से घटाने तक कुछ नहीं बदलती।
+service_team	Service team	सेवा टीम
+serviceware	Serviceware	बर्तन
+servings	Servings	गिलास
+settled_by_this	paid in full by this	इससे पूरा चुकता
+several_items	Several items	कई वस्तुएँ
+shared	Shared	बाँटा
+shopping_checklist	Shopping checklist	ख़रीदारी सूची
+short_note	%1$s of %2$s was billed but won't come. The bill gets %3$s lower.	%2$s का %1$s बिल में था पर नहीं आएगा। बिल %3$s घटेगा।
+shortage	Shortage	कमी
+should_cost	It should cost	इतना होना चाहिए
+sign_grocery_note	Whoever signs confirms that all grocery bills are right and paid.	हस्ताक्षर करने वाला पक्का करता है कि सब किराना बिल सही और चुकता हैं।
+signed_off_by	Signed off by	किसने पक्का किया
+snacks	Snacks	नाश्ता व चाट
+staff	Staff	स्टाफ़
+stall	Stall	स्टॉल
+still_incomplete	Still incomplete	अभी अधूरा
+still_open	Still open	अभी बाक़ी
+still_there	Still there	अभी मौजूद
+still_to_buy	Still to buy	ख़रीदना बाक़ी
+still_to_come	Still to come	आना बाक़ी
+still_to_count	Still to count	गिनना बाक़ी
+stock	Stock	भंडार
+stock_adds_up	Stock adds up	भंडार का जोड़
+stock_is_no_expense	These figures show where the goods went. The money was spent when they were bought.	ये आँकड़े बताते हैं सामान कहाँ गया। पैसा ख़रीदते समय ख़र्च हुआ।
+stock_note	What is really in the store, at what it cost	भंडार में सचमुच क्या है, लागत के भाव से
+store	Store	भंडार
+store_is_empty	The store is empty	भंडार ख़ाली है
+store_is_empty_note	Goods appear here when a bill is saved or a delivery is confirmed.	बिल सहेजने या डिलीवरी पक्की करने पर सामान यहाँ दिखेगा।
+storekeeper	Storekeeper	भंडारी
+stores	Stores	भंडार
+supplier	Supplier	सप्लायर
+supplier_credits	Supplier takes off	सप्लायर घटाएगा
+supplier_details	Supplier details	सप्लायर का विवरण
+supplier_rates	Supplier prices	सप्लायर के भाव
+suppliers_note	Kirana shops, mandi agents and dairies, whoever is owed most first	किराना दुकानें, मंडी वाले और डेयरी, जिनका सबसे ज़्यादा बाक़ी वे ऊपर
+sweet_box	Sweet boxes	मिठाई के डिब्बे
+tables	Tables	मेज़ें
+take_invoice_back	Take this bill back	यह बिल वापस लें
+take_invoice_back_note	For a bill entered by mistake. The goods leave the store, the expense is reversed, and both stay visible in the history.	ग़लती से लिखे बिल के लिए। सामान भंडार से निकलता है, ख़र्च उलटा जाता है, और दोनों इतिहास में दिखते रहते हैं।
+take_over	Take over	ले लें
+take_reserved_too	Take reserved goods too	आरक्षित भी लें
+taken_back	Taken back	वापस लिए
+taken_on	Taken on	कब लिया
+tap_to_buy	Tap a price to buy at it.	उस भाव पर ख़रीदने के लिए टैप करें।
+task	Task	काम
+tasted_by	Tasted by	किसने चखा
+tasted_dish	Tasted dish	चखा व्यंजन
+tasting_empty	Give each dish a score at the tasting and note what should change.	चखते समय हर व्यंजन को अंक दें और क्या बदलना है लिखें।
+tasting_note	%1$d dishes tasted · %2$d to change	%1$d व्यंजन चखे · %2$d बदलने हैं
+team	Team	टीम
+teams_empty	Add each kitchen team with its zone and FSSAI number.	हर रसोई टीम उसके क्षेत्र और FSSAI नंबर के साथ जोड़ें।
+teams_note	%1$d people in the kitchens	रसोइयों में %1$d लोग
+there_is	%1$s is there	%1$s मौजूद है
+thrown_away	Thrown away	फेंका गया
+ticking_is_no_purchase	Ticking only helps while shopping. Enter the bill to record what was bought.	टिक सिर्फ़ ख़रीदारी में मदद के लिए है। ख़रीद दर्ज करने के लिए बिल लिखें।
+to_check	To check	जाँचना है
+to_check_n	%1$d to check	%1$d जाँचने हैं
+to_come	To come	आना है
+to_give_back_n	%1$d thing has to go back|%1$d things have to go back	%1$d चीज़ लौटानी है|%1$d चीज़ें लौटानी हैं
+to_review	You check it	आप जाँचेंगे
+to_store	To store	किस भंडार में
+to_the_kitchen	To the kitchen	रसोई को
+together	Together	कुल मिलाकर
+together_amount	%1$s together	कुल %1$s
+too_few_plates	too few plates	प्लेटें कम हैं
+total_labour_and_helper_cost	Total labour & helper cost	कुल मज़दूरी व सहायक ख़र्च
+total_on_the_bill	Total on the bill	बिल पर कुल
+transport_and_other	Transport, sweets & other	परिवहन, मिठाई व अन्य
+true_cost_note	Groceries, cooks, helpers, fuel and rent over the number of guests	किराना, रसोइये, सहायक, ईंधन और किराया, मेहमानों में बाँटकर
+true_cost_per_guest	True cost per guest	प्रति मेहमान असली ख़र्च
+type_the_list	Type the list	सूची लिखें
+udhaar	Udhaar	उधार
+udhaar_amount	%1$s udhaar	%1$s उधार
+udhaar_note	Switched off, the bill stays open as udhaar with the supplier	बंद रहने पर बिल सप्लायर के पास उधार रहता है
+unit	Unit	इकाई
+unlock	Unlock	खोलें
+unopened	Unopened	बंद पैकिंग
+unopened_back	Unopened, back to store	बंद सामान वापस भंडार में
+unreadable	Unreadable	पढ़ा नहीं गया
+usual_rate	Usual rate	सामान्य भाव
+usual_rate_is	usually %1$s per %2$s	आम तौर पर %1$s प्रति %2$s
+variance_note	Differences found when counting	गिनती में मिले फ़र्क़
+vessels_and_equipment	Vessels & equipment	बर्तन व उपकरण
+vip_empty	Add tables where elders and officiants are served at their seats.	वे मेज़ें जोड़ें जहाँ बुज़ुर्गों और रस्म कराने वालों को बैठे-बैठे परोसा जाएगा।
+vip_note	%1$d seats served at the table, %2$d elders and VIPs invited	मेज़ पर सेवा की %1$d सीटें, %2$d बुज़ुर्ग व VIP आमंत्रित
+vip_table	VIP table	VIP मेज़
+vips_and_elders	VIPs & elders	VIP व बुज़ुर्ग
+wage_per_person	Wage per person	प्रति व्यक्ति मज़दूरी
+wages_not_billed	%1$s of wages isn't in the books yet.	%1$s मज़दूरी अभी खाते में नहीं है।
+wages_note	What was earned or agreed, less what was paid	जो कमाया या तय हुआ, घटा जो दिया गया
+waiting_for_review	Waiting for your check	आपकी जाँच बाक़ी
+warn_below	Warn when less than	इससे कम होने पर बताएँ
+waste	Waste	बर्बादी
+waste_and_damage	Waste & damage	बर्बादी व नुकसान
+waste_note	Spoiled, torn or rained on. Kept apart from what was cooked.	ख़राब, फटा या भीगा सामान। पकाए गए से अलग रखा जाता है।
+wasted	Wasted	बर्बाद
+wasted_or_damaged	Wasted or damaged	बर्बाद या ख़राब
+water_and_ice	Water & ice	पानी व बर्फ़
+water_empty	Add bottles, jars and ice with their place and time.	बोतलें, जार और बर्फ़ उनकी जगह व समय के साथ जोड़ें।
+water_need	%1$d guests drink about %2$s litres a day in mild weather, more in summer.	%1$d मेहमान सामान्य मौसम में दिन में क़रीब %2$s लीटर पानी पीते हैं, गर्मी में ज़्यादा।
+water_note	Bottles, jars and ice, and whether they have arrived	बोतलें, जार और बर्फ़, और वे आए या नहीं
+water_or_ice	Water or ice	पानी या बर्फ़
+we_cook_ourselves	We cook ourselves	हम ख़ुद बनाते हैं
+weighed	Weighed	तौला गया
+what_is_cooked	What is cooked or served	क्या बनेगा या परोसा जाएगा
+what_is_it	What is it	क्या है
+what_is_served	What is served	क्या परोसा जाएगा
+what_the_kitchen_needs	What the kitchen needs	रसोई को क्या चाहिए
+what_to_change	What to change	क्या बदलना है
+what_was_left	What was left	क्या बचा
+where_the_goods_went	Where the goods went	सामान कहाँ गया
+which_list	Which list	कौन सी सूची
+who_cooks	Who cooks	कौन पकाएगा
+who_goes_shopping	Who goes shopping?	ख़रीदने कौन जाएगा?
+who_takes_it	Who takes it	कौन ले जाएगा
+whole_amount_note	The whole amount for this item, as paid or billed	इस वस्तु की पूरी रक़म, जितनी दी या बिल में है
+whole_menu	Whole menu	पूरा मेन्यू
+with_a_caterer	With a caterer	कैटरर के साथ
+without_price_n	%1$d without a price	%1$d बिना भाव
+works_under	Works under	किसके साथ काम करते हैं
+worth	Worth	क़ीमत
+write_to_kitchen_list	Write the kitchen list	रसोई सूची बनाएँ
+written_as	Written as: %1$s	लिखा है: %1$s
+written_to_list	Kitchen list written	रसोई सूची बन गई
+zone	Zone	क्षेत्र
+zone_and_equipment	Zone & equipment	क्षेत्र व उपकरण
+zones_empty	Add separate areas for vegetarian, Jain, halal or allergy-safe food, as your guests need.	मेहमानों की ज़रूरत के अनुसार शाकाहारी, जैन, हलाल या एलर्जी-मुक्त भोजन के अलग क्षेत्र जोड़ें।
+zones_note	Own utensils, own oil and clear signs for each	हर एक के अपने बर्तन, अपना तेल और साफ़ सूचना
+base_contract	Guaranteed plates	गारंटी प्लेटें
+net_groceries	Groceries, less returns	किराना, वापसी घटाकर
+supplier_rates_note	What each supplier asks, compared per kilo, litre or piece. The cheapest comes first.	हर सप्लायर का भाव, प्रति किलो, लीटर या नग मिलाकर। सबसे सस्ता पहले।

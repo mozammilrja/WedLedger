@@ -60,6 +60,11 @@ class Registry @Inject constructor(private val desk: Desk) {
     /** A line of a list (a tip, a toll, a rented shuttle) that became an expense. */
     suspend fun postLine(w: String, op: String, l: RegisterLine, n: NewExpense) = desk.write(w, op, "register.post") { if (dao.getRegisterLine(w, l.id)?.expenseId != null) refuse(Problem.ALREADY_RECORDED); val e = insertExpense(n.copy(expense = n.expense.copy(source = Source.REGISTER, sourceId = l.id))); put(l.copy(amount = e.amount, expenseId = e.id)); e.id }
 
+    /** The plates of one meal. What was served there also counts for the ceremony, for the cost per plate and the waste. */
+    suspend fun savePlates(w: String, op: String, l: RegisterLine) = desk.write(w, op, "plates") {
+        put(l); val c = books.ceremony(l.ceremonyId); if (c != null) { val served = dao.listRegisterLine(w).filter { it.list == l.list && it.ceremonyId == c.id }.mapNotNull { it.target }; dao.change(c.copy(guestsServed = served.takeIf { it.isNotEmpty() }?.sum(), updatedAt = now)) }; l.id
+    }
+
     // ---- everything without rules of its own
     suspend fun save(w: String, op: String, record: Any) = desk.write(w, op, "save." + record.javaClass.simpleName) { put(record) }
     suspend fun saveAll(w: String, op: String, records: List<Any>) = desk.write(w, op, "save.all") { records.forEach { put(it) }; w }
