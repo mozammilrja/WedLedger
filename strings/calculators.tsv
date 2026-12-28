@@ -1,0 +1,228 @@
+add_gst	Add GST	GST जोड़ें
+albums	Albums	एल्बम
+all_calculators	All calculators	सभी कैलकुलेटर
+all_in_plate_price	All-in price per plate	सब मिलाकर प्रति प्लेट
+and_off	And off, fixed	और घटे, एकमुश्त
+area_sq_ft	Area	क्षेत्रफल
+beverage_calculator	Drinks calculator	पेय कैलकुलेटर
+beverage_plan	Drinks for all guests	सब मेहमानों के लिए पेय
+book_now_saves	Buying or booking now would save about %1$s.	अभी ख़रीदने या बुक करने से क़रीब %1$s बचेंगे।
+box_each	Box & ribbon, each	डिब्बा व रिबन, प्रति
+boxes_each	Boxes: %1$d · %2$s for each family	डिब्बे: %1$d · प्रति परिवार %2$s
+budget_calc_note	Includes a buffer of %1$s	%1$s गुंजाइश सहित
+budget_without_reserve	Budget without a reserve	रिज़र्व के बिना बजट
+buffer	Buffer	गुंजाइश
+buses	Buses & vans	बसें व वैन
+calculators_post_nothing	A calculator only calculates. Nothing is added to your expenses.	कैलकुलेटर सिर्फ़ हिसाब करता है। आपके ख़र्च में कुछ नहीं जुड़ता।
+cards_and_each	Cards: %1$d · %2$s for each family	कार्ड: %1$d · प्रति परिवार %2$s
+cars	Cars	कारें
+check_marked_fields	Please check the marked fields.	कृपया चिह्नित जगहें जाँचें।
+close_family	Close family	क़रीबी परिवार
+clothing_and_jewellery	Clothing & jewellery	वस्त्र व आभूषण
+cold_drinks	Cold drinks	ठंडे पेय
+cold_drinks_each	Cold drinks per guest	ठंडे पेय प्रति मेहमान
+contingency_and_buffer_calculator	Emergency reserve	आपात रिज़र्व
+copied	Copied	कॉपी हुआ
+copy_result	Copy	कॉपी करें
+corkage	Corkage	कॉर्केज
+costs_that_grow	Costs that grow with guests	मेहमानों से बढ़ने वाला ख़र्च
+dairy_and_paneer	Dairy & paneer	दूध व पनीर
+deductions	Deductions	कटौती
+diesel	Diesel	डीज़ल
+diesel_per_hour	Diesel per hour	डीज़ल प्रति घंटा
+diesel_price	Diesel price per litre	डीज़ल भाव प्रति लीटर
+digital_card_design	Digital card design	डिजिटल कार्ड डिज़ाइन
+discount_calculator	Discount calculator	छूट कैलकुलेटर
+drinks_hint	Two to three cold drinks and one cup of tea or coffee per guest are common for an evening.	एक शाम के लिए प्रति मेहमान दो-तीन ठंडे पेय और एक कप चाय या कॉफ़ी आम है।
+driver_allowance	Drivers' allowance	ड्राइवर भत्ता
+driver_per_night	Driver, per night	ड्राइवर, प्रति रात
+drone_and_extras	Drone & extras	ड्रोन व अन्य
+dry_fruit_and_spices	Dry fruit & spices	मेवे व मसाले
+each	Each	प्रति
+emi_and_wedding_loan_calculator	Loan EMI calculator	लोन EMI कैलकुलेटर
+enter_guests	Enter the number of guests.	मेहमानों की संख्या लिखें।
+enter_loan	Enter the amount and 1 to 600 months.	रक़म और 1 से 600 महीने लिखें।
+enter_mileage	Enter how far a litre goes.	लिखें एक लीटर में कितना चलती है।
+enter_shares	Enter at least one share.	कम से कम एक हिस्सा लिखें।
+entrance_and_path	Entrance & path	प्रवेश व रास्ता
+estimated_grocery_cost	Estimated grocery cost	किराना का अनुमान
+everything_else	Everything else	बाक़ी सब
+exact_items	Work it out item by item	हर वस्तु अलग निकालें
+extra_km	Extra kilometres	अतिरिक्त किलोमीटर
+extra_mattresses	Extra mattresses	अतिरिक्त गद्दे
+extras	Extras	अतिरिक्त काम
+family_split_calculator	Family expense split	परिवारों में बँटवारा
+film	Film	फ़िल्म
+film_per_day	Film, per day	फ़िल्म, प्रति दिन
+fleet_estimate	Vehicles for the wedding	शादी की गाड़ियाँ
+fleet_hint	If fuel isn't in the price, add it with the fuel calculator.	अगर भाव में ईंधन शामिल नहीं तो ईंधन कैलकुलेटर से जोड़ें।
+floral_and_stage_decor_calculator	Flowers & stage	फूल व स्टेज
+flowers_hint	Flowers cost more on busy wedding dates. Ask early.	शादियों के मौसम में फूल महँगे होते हैं। जल्दी पूछें।
+food	Food	भोजन
+food_hint	Amounts per person that are common for a dinner. Your cook may ask for others.	रात के खाने की आम मात्राएँ प्रति व्यक्ति। आपका रसोइया अलग बता सकता है।
+food_per_guest	Food per guest	भोजन प्रति मेहमान
+food_still_to_buy	Food still to buy	भोजन जो ख़रीदना है
+for_ceremonies	For %1$d ceremony|For %1$d ceremonies	%1$d रस्म के लिए|%1$d रस्मों के लिए
+for_days	For %1$d day|For %1$d days	%1$d दिन के लिए|%1$d दिनों के लिए
+for_portions	For %1$d portion|For %1$d portions	%1$d थाली के लिए|%1$d थालियों के लिए
+friends	Friends	मित्र
+fuel_calculator	Fuel cost calculator	ईंधन ख़र्च कैलकुलेटर
+generator_hire	Generator hire	जनरेटर किराया
+gift_budget_calculator	Gift budget calculator	उपहार बजट कैलकुलेटर
+gifts_and_average	Gifts: %1$d · %2$s on average	उपहार: %1$d · औसत %2$s
+glass_size	Size of a glass	गिलास का माप
+glasses_and_litres	Glasses: %1$d · %2$s litres	गिलास: %1$d · %2$s लीटर
+gold_price_calculator	Gold price & making charge	सोने का भाव व बनवाई
+gold_still_to_buy	Gold still to buy	सोना जो ख़रीदना है
+grain_and_pulses	Grain & pulses	अनाज व दाल
+grocery_hint	A first guess by kind of food. For a real list, work it out item by item.	खाने के प्रकार से पहला अनुमान। असली सूची के लिए हर वस्तु अलग निकालें।
+grocery_quantity_calculator	Grocery quantity calculator	किराना मात्रा कैलकुलेटर
+gst	GST	GST
+gst_calculator	GST calculator	GST कैलकुलेटर
+gst_is_inside	GST is included	GST शामिल है
+gst_on_the_fee	GST on the fee	शुल्क पर GST
+gst_rates_change	GST rates change. Use the one on your bill or quote.	GST की दरें बदलती हैं। अपने बिल या कोटेशन की दर लें।
+hallmark_per_piece	Hallmark fee per piece	हॉलमार्क शुल्क प्रति नग
+helpers_and_staff	Helpers & staff	सहायक व स्टाफ़
+hotel_room_and_tariff_calculator	Hotel cost calculator	होटल ख़र्च कैलकुलेटर
+in_the_end	In the end	आख़िर में
+inflation_and_price_hike_calculator	What waiting costs	रुकने से कितना महँगा
+interest	Interest	ब्याज
+interest_and_rest	interest %1$s · left %2$s	ब्याज %1$s · बाक़ी %2$s
+interest_per_year	Interest per year	सालाना ब्याज
+invitation_budget	Invitations in all	निमंत्रण कुल
+invitation_card_and_postage_calculator	Invitations & postage	निमंत्रण व डाक
+jewel_tax_note	With %1$s GST · pieces: %2$d	%1$s GST सहित · नग: %2$d
+jewellery_gst_and_hallmark_calculator	Jewellery total with GST	आभूषण कुल, GST सहित
+keep_as_draft	Keep as draft	मसौदा रखें
+keepsake_each	Keepsake, each	यादगार उपहार, प्रति
+keepsakes	Keepsakes	यादगार उपहार
+kept_calculations	Kept calculations	रखे गए हिसाब
+kilometres	Distance	दूरी
+km_per_litre	Km per litre	किमी प्रति लीटर
+last_minute_cash	Last-minute cash	आख़िरी समय का पैसा
+less	Less	कम
+licence_and_corkage	Licence & corkage	लाइसेंस व कॉर्केज
+lights	Lights	लाइटें
+litres_n	%1$s litres	%1$s लीटर
+litres_of_diesel	With %1$s litres of diesel	%1$s लीटर डीज़ल के साथ
+live_counters_per_plate	Live counters, per plate	लाइव काउंटर, प्रति प्लेट
+loan_amount	Loan amount	लोन की रक़म
+loan_hint	On a reducing balance. Banks add fees; ask for the whole cost.	घटती बाक़ी पर। बैंक शुल्क भी लेते हैं; पूरा ख़र्च पूछें।
+loan_note	%1$s over %2$d months	%1$s, %2$d महीनों में
+metal_calc_note	%1$s g at %2$s per gram	%1$s ग्राम, %2$s प्रति ग्राम
+month_by_month	Month by month	महीने दर महीने
+month_n	Month %1$d	महीना %1$d
+monthly_instalment	Monthly instalment	मासिक क़िस्त
+months	Months	महीने
+more_guests	More guests	और मेहमान
+more_guests_add	%1$d more guest adds %2$s|%1$d more guests add %2$s	%1$d और मेहमान से %2$s बढ़ेंगे|%1$d और मेहमानों से %2$s बढ़ेंगे
+more_guests_than_planned	More guests than planned	तय से ज़्यादा मेहमान
+needed_at_once	No time left to save: this is missing now.	बचाने का समय नहीं: इतना अभी कम है।
+nights	Nights	रातें
+numbers_too_large	These numbers are too large.	ये संख्याएँ बहुत बड़ी हैं।
+oil_and_ghee	Oil & ghee	तेल व घी
+outside_vendor_fee	Fee for outside vendors	बाहरी वेंडर शुल्क
+per_guest_hint	Food, stay, gifts and cards grow with every guest. Hall, stage and clothes don't.	भोजन, ठहरना, उपहार और कार्ड हर मेहमान से बढ़ते हैं। हॉल, स्टेज और कपड़े नहीं।
+per_km	Per kilometre	प्रति किलोमीटर
+per_vehicle	Per vehicle	प्रति गाड़ी
+photo_and_film_package	Photo & film package	फ़ोटो व फ़िल्म पैकेज
+photography_and_album_package_calculator	Photography & albums	फ़ोटोग्राफ़ी व एल्बम
+photos_and_music	Photos & music	फ़ोटो व संगीत
+photos_per_day	Photos, per day	फ़ोटो, प्रति दिन
+plates_come_to	%1$d plate: %2$s|%1$d plates: %2$s	%1$d प्लेट: %2$s|%1$d प्लेटें: %2$s
+portions	portions	थालियाँ
+portions_note	Guests: %1$d · reserve: %2$s	मेहमान: %1$d · अतिरिक्त: %2$s
+postage	Postage	डाक ख़र्च
+postage_each	Postage, each	डाक ख़र्च, प्रति
+power_and_cleaning	Power & cleaning	बिजली व सफ़ाई
+price_later	Price if you wait	रुकने पर क़ीमत
+price_per_album	Price per album	भाव प्रति एल्बम
+price_per_bus_and_day	Per bus and day	प्रति बस व दिन
+price_per_car_and_day	Per car and day	प्रति कार व दिन
+price_per_card	Price per card	भाव प्रति कार्ड
+price_per_cup	Price per cup	भाव प्रति कप
+price_per_glass	Price per glass	भाव प्रति गिलास
+price_per_kg	Price per kg	भाव प्रति किलो
+price_per_km	Price per km	भाव प्रति किमी
+price_per_litre	Price per litre	भाव प्रति लीटर
+price_per_mattress	Per mattress & night	प्रति गद्दा व रात
+price_per_sq_ft	Price per sq ft	भाव प्रति वर्ग फ़ुट
+price_per_table	Price per table	भाव प्रति मेज़
+price_with_gst	Price with GST	GST सहित क़ीमत
+price_without_gst	Price without GST	GST रहित क़ीमत
+printed_cards	Printed cards	छपे कार्ड
+put_aside	Put aside in all	कुल बचत
+rain_and_weather	Rain & weather	बारिश व मौसम
+rate_from	Rate of %1$s	%1$s का भाव
+raw_ingredients	Raw ingredients	कच्ची सामग्री
+recommended_reserve	Recommended reserve	सुझाया गया रिज़र्व
+relatives	Relatives	रिश्तेदार
+rent	Rent	किराया
+rent_per_day	Rent per day	किराया प्रति दिन
+reserve_note	%1$s of %2$s	%2$s का %1$s
+return_gift_and_sweet_box_calculator	Return gifts & sweet boxes	रिटर्न गिफ़्ट व मिठाई डिब्बे
+return_gift_estimate	Return gifts in all	रिटर्न गिफ़्ट कुल
+rice_dish	Biryani or pulao	बिरयानी या पुलाव
+rise	Rise	बढ़त
+rise_hint	Nobody knows future prices. These percentages are guesses you can change.	आगे के भाव कोई नहीं जानता। ये प्रतिशत अनुमान हैं, बदल सकते हैं।
+room_block_total	All rooms together	सब कमरे मिलाकर
+rooms_and_nights	Rooms: %1$d · nights: %2$d	कमरे: %1$d · रातें: %2$d
+rotis	Rotis & naan	रोटी व नान
+running_hours	Hours it runs	कितने घंटे चलेगा
+save_every_month	Save every month	हर महीने बचाएँ
+saved_already	Saved already	अब तक बचाया
+saving_hint	Interest is only an assumption. Without it you are on the safe side.	ब्याज सिर्फ़ अनुमान है। उसके बिना हिसाब सुरक्षित रहता है।
+saving_note	For %1$d month, to reach %2$s|For %1$d months, to reach %2$s	%1$d महीने तक, %2$s के लिए|%1$d महीनों तक, %2$s के लिए
+savings_goal	Goal	लक्ष्य
+savings_goal_and_deposit_planner	Savings planner	बचत योजना
+sent_by_post	Sent by post	डाक से भेजे
+service_charge	Service charge	सेवा शुल्क
+settle_hint	TDS is what you keep back as tax and pay to the government. Leave it at 0 if you don't have to.	TDS वह कर है जो आप काटकर सरकार को देते हैं। ज़रूरी न हो तो 0 रहने दें।
+show	Show	दिखाएँ
+silver_price_calculator	Silver price calculator	चाँदी कैलकुलेटर
+someone_else_	Someone else	कोई और
+spare_cards	Spare cards	अतिरिक्त कार्ड
+split_hint	Enter shares: 1 and 1 is half each, 2 and 1 is two thirds and one third.	हिस्से लिखें: 1 और 1 यानी आधा-आधा, 2 और 1 यानी दो तिहाई और एक तिहाई।
+split_calc_note	Only a calculation. To divide a real expense, open it in the ledger.	सिर्फ़ हिसाब। असली ख़र्च बाँटने के लिए उसे खाते में खोलें।
+stage_and_canopy	Stage & canopy	स्टेज व मंडप
+stage_per_ceremony	Stage, per ceremony	स्टेज, प्रति रस्म
+starters	Starters, pieces	स्टार्टर, नग
+still_to_pay	Still to pay	अभी देना है
+sugar_and_sweets	Sugar & sweets	चीनी व मिठाई
+sweets	Sweets	मिठाई
+sweets_per_box	Sweets per box	मिठाई प्रति डिब्बा
+sweets_price_per_kg	Sweets, price per kg	मिठाई, भाव प्रति किलो
+table_flowers	Table flowers	मेज़ के फूल
+taxable_amount	Amount before tax	कर से पहले की रक़म
+tds	TDS	TDS
+tea_and_coffee	Tea & coffee	चाय व कॉफ़ी
+tea_and_coffee_each	Tea or coffee per guest	चाय या कॉफ़ी प्रति मेहमान
+tent_and_carpet	Tent & carpet	टेंट व कालीन
+tent_and_power	Tent, lights & power	टेंट, लाइट व बिजली
+tent_hint	About 15 sq ft per seated guest, more with a stage and buffet.	बैठे मेहमान के लिए क़रीब 15 वर्ग फ़ुट, स्टेज और बुफ़े के साथ ज़्यादा।
+tent_lighting_and_generator_calculator	Tent, lights & generator	टेंट, लाइट व जनरेटर
+todays_rates	Today's rates	आज के भाव
+tolls_and_parking	Tolls & parking	टोल व पार्किंग
+total_interest	Interest in all	कुल ब्याज
+travel_fleet_and_fuel_calculator	Transport cost calculator	परिवहन ख़र्च कैलकुलेटर
+use_as_reserve	Use as reserve	रिज़र्व बनाएँ
+use_as_wedding_budget	Use as wedding budget	शादी का बजट बनाएँ
+use_budget_note	The wedding budget becomes %1$s. It is %2$s now. The change stays visible in the history.	शादी का बजट %1$s होगा। अभी %2$s है। बदलाव इतिहास में दिखता रहेगा।
+use_reserve_note	The reserve becomes %1$s. It is %2$s now.	रिज़र्व %1$s होगा। अभी %2$s है।
+value_of_the_work	Value of the work	काम की क़ीमत
+vegetables	Vegetables	सब्ज़ियाँ
+vehicles	Vehicles	गाड़ियाँ
+vehicles_and_days	Vehicles: %1$d · days: %2$d	गाड़ियाँ: %1$d · दिन: %2$d
+vendor_gives_back	The vendor has to give this back	वेंडर को इतना लौटाना है
+vendor_settlement_calculator	Vendor settlement	वेंडर का हिसाब
+venue_and_decoration	Venue & decoration	वेन्यू व सजावट
+venue_hint	Many venues ask a fee if caterer or decorator come from outside.	कई वेन्यू बाहर के कैटरर या सजावट पर शुल्क लेते हैं।
+venue_rental_and_corkage_calculator	Venue rent & fees	वेन्यू किराया व शुल्क
+venue_still_to_book	Venue still to book	वेन्यू जो बुक करना है
+venue_total	Venue in all	वेन्यू कुल
+wedding_budget_calculator	Wedding budget calculator	शादी बजट कैलकुलेटर
+weight_in_grams	Weight	वज़न
+with_gst	with %1$s GST	%1$s GST सहित
+you_save	You save %1$s	%1$s की बचत
+your_figures	Your figures	आपके आँकड़े
