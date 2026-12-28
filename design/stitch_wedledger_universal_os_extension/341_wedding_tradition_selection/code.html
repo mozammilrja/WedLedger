@@ -1,0 +1,388 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>341 — Wedding Tradition Selection | WedLedger</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D71921',
+        'success': '#137333',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EA',
+        'on-success-container': '#0D5224',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3D6',
+        'on-warning-container': '#5C3600',
+        'light-primary': '#AE0012',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFDAD6',
+        'light-on-primary-container': '#410002',
+        'light-secondary': '#3F3F46',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E4E4E7',
+        'light-on-secondary-container': '#18181B',
+        'light-tertiary': '#00598D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E8F2FF',
+        'light-on-tertiary-container': '#003354',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F7F7F8',
+        'light-on-background': '#141416',
+        'light-surface': '#F7F7F8',
+        'light-surface-dim': '#E4E4E7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F1F3',
+        'light-surface-container': '#EAEAEF',
+        'light-surface-container-high': '#E2E2E7',
+        'light-surface-container-highest': '#D8D8DF',
+        'light-on-surface': '#141416',
+        'light-surface-variant': '#E4E4E7',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#D4D4D8',
+        'light-inverse-surface': '#18181B',
+        'light-inverse-on-surface': '#F4F4F5',
+        'light-inverse-primary': '#FFB4AC',
+        'dark-primary': '#FF544C',
+        'dark-on-primary': '#2B0002',
+        'dark-primary-container': '#690007',
+        'dark-on-primary-container': '#FFDAD6',
+        'dark-secondary': '#D4D4D8',
+        'dark-on-secondary': '#18181B',
+        'dark-secondary-container': '#27272A',
+        'dark-on-secondary-container': '#F4F4F5',
+        'dark-tertiary': '#97CBFF',
+        'dark-on-tertiary': '#003354',
+        'dark-tertiary-container': '#004A77',
+        'dark-on-tertiary-container': '#E8F2FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121214',
+        'dark-on-background': '#F4F4F5',
+        'dark-surface': '#121214',
+        'dark-surface-dim': '#0E0E10',
+        'dark-surface-bright': '#27272A',
+        'dark-surface-container-lowest': '#0E0E10',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#1F1F23',
+        'dark-surface-container-high': '#27272C',
+        'dark-surface-container-highest': '#303036',
+        'dark-on-surface': '#F4F4F5',
+        'dark-surface-variant': '#27272A',
+        'dark-on-surface-variant': '#A1A1AA',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#2E2E34',
+        'dark-inverse-surface': '#F4F4F5',
+        'dark-inverse-on-surface': '#18181B',
+        'dark-inverse-primary': '#AE0012',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col justify-between px-page-margin py-gutter-lg gap-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Onboarding Top Bar -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-mono text-label-sm tabular-nums">
+          <span data-design-text-token="label-sm">SCR-341 · 1/10</span>
+        </span>
+        <span class="inline-flex items-center gap-gutter-xs font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Offline ready" class="inline-block w-2 h-2 rounded-full bg-success"></span>
+          <span data-design-text-token="label-sm" data-i18n="offline">OFFLINE</span>
+        </span>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs">
+        <button id="langToggle" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+          <span data-design-text-token="label-md">EN / हिन्दी</span>
+        </button>
+        <button id="themeToggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light or dark theme" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">contrast</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-gutter-lg">
+      <!-- Progress Bar -->
+      <div class="w-full h-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+        <div class="h-full w-1/12 bg-accent rounded-full"></div>
+      </div>
+
+      <!-- Heading -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-lg-mobile" data-i18n="title">
+          Choose wedding tradition
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md" data-i18n="subtitle">
+          Select one or combine multiple traditions. Religion and community are completely optional and never inferred.
+        </p>
+      </section>
+
+      <!-- Multi-select hint -->
+      <div class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">lock</span>
+          <span class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md" data-i18n="privacyNote">
+            Kept private on-device · Multi-select enabled
+          </span>
+        </div>
+        <span id="selectedCount" class="font-mono text-label-sm tabular-nums text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">1 SELECTED</span>
+      </div>
+
+      <!-- Tradition Grid -->
+      <section aria-label="Wedding traditions" class="grid grid-cols-2 gap-gutter-sm">
+        <button type="button" data-tradition="Muslim" aria-pressed="true" class="tradition-card text-left rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-2 border-light-primary dark:border-dark-primary p-gutter-md flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md" data-i18n="tMuslim">Muslim</span>
+            <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary check-icon" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          </div>
+          <span class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md" data-i18n="tMuslimSub">Nikah, Mahr, Walima</span>
+        </button>
+
+        <button type="button" data-tradition="Hindu" aria-pressed="false" class="tradition-card text-left rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md" data-i18n="tHindu">Hindu</span>
+            <span class="material-symbols-outlined text-title-md text-light-outline dark:text-dark-outline check-icon" aria-hidden="true">radio_button_unchecked</span>
+          </div>
+          <span class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md" data-i18n="tHinduSub">Regional, Havan, Phera</span>
+        </button>
+
+        <button type="button" data-tradition="Buddhist" aria-pressed="false" class="tradition-card text-left rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md" data-i18n="tBuddhist">Buddhist</span>
+            <span class="material-symbols-outlined text-title-md text-light-outline dark:text-dark-outline check-icon" aria-hidden="true">radio_button_unchecked</span>
+          </div>
+          <span class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md" data-i18n="tBuddhistSub">Vihara, Vandana, Dana</span>
+        </button>
+
+        <button type="button" data-tradition="Christian" aria-pressed="false" class="tradition-card text-left rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md" data-i18n="tChristian">Christian</span>
+            <span class="material-symbols-outlined text-title-md text-light-outline dark:text-dark-outline check-icon" aria-hidden="true">radio_button_unchecked</span>
+          </div>
+          <span class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md" data-i18n="tChristianSub">Church, Vows, Banns</span>
+        </button>
+
+        <button type="button" data-tradition="Sikh" aria-pressed="false" class="tradition-card text-left rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md" data-i18n="tSikh">Sikh</span>
+            <span class="material-symbols-outlined text-title-md text-light-outline dark:text-dark-outline check-icon" aria-hidden="true">radio_button_unchecked</span>
+          </div>
+          <span class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md" data-i18n="tSikhSub">Anand Karaj, Langar</span>
+        </button>
+
+        <button type="button" data-tradition="Jain" aria-pressed="false" class="tradition-card text-left rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md" data-i18n="tJain">Jain</span>
+            <span class="material-symbols-outlined text-title-md text-light-outline dark:text-dark-outline check-icon" aria-hidden="true">radio_button_unchecked</span>
+          </div>
+          <span class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md" data-i18n="tJainSub">Digambara, Shvetambara</span>
+        </button>
+
+        <button type="button" data-tradition="Parsi" aria-pressed="false" class="tradition-card text-left rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md" data-i18n="tParsi">Parsi / Zoroastrian</span>
+            <span class="material-symbols-outlined text-title-md text-light-outline dark:text-dark-outline check-icon" aria-hidden="true">radio_button_unchecked</span>
+          </div>
+          <span class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md" data-i18n="tParsiSub">Adarni, Lagna customs</span>
+        </button>
+
+        <button type="button" data-tradition="Civil" aria-pressed="false" class="tradition-card text-left rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md" data-i18n="tCivil">Civil / Registered</span>
+            <span class="material-symbols-outlined text-title-md text-light-outline dark:text-dark-outline check-icon" aria-hidden="true">radio_button_unchecked</span>
+          </div>
+          <span class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md" data-i18n="tCivilSub">Court, Special Marriage Act</span>
+        </button>
+
+        <button type="button" data-tradition="Interfaith" aria-pressed="false" class="tradition-card text-left rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md" data-i18n="tInterfaith">Interfaith</span>
+            <span class="material-symbols-outlined text-title-md text-light-outline dark:text-dark-outline check-icon" aria-hidden="true">radio_button_unchecked</span>
+          </div>
+          <span class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md" data-i18n="tInterfaithSub">Dual ceremony groups</span>
+        </button>
+
+        <button type="button" data-tradition="Secular" aria-pressed="false" class="tradition-card text-left rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md" data-i18n="tSecular">Secular / Custom</span>
+            <span class="material-symbols-outlined text-title-md text-light-outline dark:text-dark-outline check-icon" aria-hidden="true">radio_button_unchecked</span>
+          </div>
+          <span class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md" data-i18n="tSecularSub">Blank-slate ceremonies</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- Bottom Actions -->
+    <footer class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+        <span data-design-text-token="label-lg" data-i18n="ctaPrimary">Continue to denomination &amp; region</span>
+      </button>
+      <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg">
+        <span data-design-text-token="label-lg" data-i18n="ctaSkip">Skip religion &amp; create custom wedding</span>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const dict = {
+        en: {
+          title: 'Choose wedding tradition',
+          subtitle: 'Select one or combine multiple traditions. Religion and community are completely optional and never inferred.',
+          privacyNote: 'Kept private on-device · Multi-select enabled',
+          tMuslim: 'Muslim', tMuslimSub: 'Nikah, Mahr, Walima',
+          tHindu: 'Hindu', tHinduSub: 'Regional, Havan, Phera',
+          tBuddhist: 'Buddhist', tBuddhistSub: 'Vihara, Vandana, Dana',
+          tChristian: 'Christian', tChristianSub: 'Church, Vows, Banns',
+          tSikh: 'Sikh', tSikhSub: 'Anand Karaj, Langar',
+          tJain: 'Jain', tJainSub: 'Digambara, Shvetambara',
+          tParsi: 'Parsi / Zoroastrian', tParsiSub: 'Adarni, Lagna customs',
+          tCivil: 'Civil / Registered', tCivilSub: 'Court, Special Marriage Act',
+          tInterfaith: 'Interfaith', tInterfaithSub: 'Dual ceremony groups',
+          tSecular: 'Secular / Custom', tSecularSub: 'Blank-slate ceremonies',
+          ctaPrimary: 'Continue to denomination & region',
+          ctaSkip: 'Skip religion & create custom wedding',
+          offline: 'OFFLINE'
+        },
+        hi: {
+          title: 'विवाह परंपरा चुनें',
+          subtitle: 'एक या अधिक परंपराएं चुनें। धर्म और समुदाय वैकल्पिक हैं और कभी स्वतः अनुमानित नहीं किए जाते।',
+          privacyNote: 'डिवाइस पर निजी · बहु-चयन सक्षम',
+          tMuslim: 'मुस्लिम', tMuslimSub: 'निकाह, महर, वलीमा',
+          tHindu: 'हिंदू', tHinduSub: 'क्षेत्रीय, हवन, फेरे',
+          tBuddhist: 'बौद्ध', tBuddhistSub: 'विहार, वंदना, दान',
+          tChristian: 'ईसाई', tChristianSub: 'चर्च, प्रतिज्ञा, बैन्स',
+          tSikh: 'सिख', tSikhSub: 'आनंद कारज, लंगर',
+          tJain: 'जैन', tJainSub: 'दिगंबर, श्वेतांबर',
+          tParsi: 'पारसी / ज़ोरोस्ट्रियन', tParsiSub: 'अदरनी, लग्न रीति',
+          tCivil: 'सिविल / पंजीकृत', tCivilSub: 'न्यायालय, विशेष विवाह',
+          tInterfaith: 'अंतर-धार्मिक', tInterfaithSub: 'दोहरे समारोह समूह',
+          tSecular: 'धर्मनिरपेक्ष / कस्टम', tSecularSub: 'स्वतंत्र समारोह',
+          ctaPrimary: 'संप्रदाय और क्षेत्र चुनें',
+          ctaSkip: 'धर्म छोड़ें और कस्टम विवाह बनाएं',
+          offline: 'ऑफ़लाइन'
+        }
+      };
+
+      let lang = 'en';
+      document.getElementById('langToggle').addEventListener('click', function () {
+        lang = lang === 'en' ? 'hi' : 'en';
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          const key = el.getAttribute('data-i18n');
+          if (dict[lang][key]) el.textContent = dict[lang][key];
+        });
+      });
+
+      document.getElementById('themeToggle').addEventListener('click', function () {
+        document.documentElement.classList.toggle('dark');
+      });
+
+      const cards = document.querySelectorAll('.tradition-card');
+      const countEl = document.getElementById('selectedCount');
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          const pressed = card.getAttribute('aria-pressed') === 'true';
+          card.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+          const icon = card.querySelector('.check-icon');
+          if (!pressed) {
+            card.classList.remove('border', 'border-light-outline-variant', 'dark:border-dark-outline-variant');
+            card.classList.add('border-2', 'border-light-primary', 'dark:border-dark-primary');
+            icon.textContent = 'check_circle';
+            icon.style.fontVariationSettings = "'FILL' 1";
+            icon.classList.remove('text-light-outline', 'dark:text-dark-outline');
+            icon.classList.add('text-light-primary', 'dark:text-dark-primary');
+          } else {
+            card.classList.remove('border-2', 'border-light-primary', 'dark:border-dark-primary');
+            card.classList.add('border', 'border-light-outline-variant', 'dark:border-dark-outline-variant');
+            icon.textContent = 'radio_button_unchecked';
+            icon.style.fontVariationSettings = "'FILL' 0";
+            icon.classList.remove('text-light-primary', 'dark:text-dark-primary');
+            icon.classList.add('text-light-outline', 'dark:text-dark-outline');
+          }
+          const active = document.querySelectorAll('.tradition-card[aria-pressed="true"]').length;
+          countEl.textContent = active + ' SELECTED';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

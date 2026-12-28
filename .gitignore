@@ -1,0 +1,21 @@
+# Original Stitch export; its contents are extracted unchanged in design/ (checksums in design/SHA256SUMS)
+/stitch_wedledger_universal_os_extension.zip
+# Build outputs and machine-specific settings
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+/captures/
+/release/
+__pycache__/
+# Signing material never belongs in git
+*.jks
+*.keystore
+*.p12
+/release-keystore.properties
+# Verification output that can be made again
+/verification/native/
+/verification/compare/
+/verification/tmp/
