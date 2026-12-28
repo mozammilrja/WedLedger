@@ -10,6 +10,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -99,7 +101,7 @@ private fun Privacy() { val go = LocalGo.current
         block { Panel(gap = 16.dp) { Point(Sym.ShieldLock, t(R.string.on_device_encrypted_storage), t(R.string.on_device_encrypted_note)); Point(Sym.CloudOff, t(R.string.backup_only_when_you_want), t(R.string.backup_only_when_you_want_note)) } }
     }
 }
-@Composable private fun Point(icon: String, title: String, note: String) = Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) { Icon(icon, 20.dp, Wl.color.primary); Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) { Txt(title, Wl.type.title); Txt(note, Wl.type.body, Wl.color.soft) } }
+@Composable private fun Point(icon: String, title: String, note: String) = Beside(gap = 12.dp, align = Alignment.Top) { Icon(icon, 20.dp, Wl.color.primary); Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) { Txt(title, Wl.type.title); Txt(note, Wl.type.body, Wl.color.soft) } }
 
 @Composable
 private fun Language() { val go = LocalGo.current; val shell = LocalShell.current; val now = LocalLang.current
@@ -108,13 +110,14 @@ private fun Language() { val go = LocalGo.current; val shell = LocalShell.curren
         block(gap = 8) { Pickable("English", "Total budget · Scan bill · Review and confirm", now == Lang.EN) { if (now != Lang.EN) shell.switchLanguage() } }; block { Pickable("हिन्दी (Hindi)", "कुल बजट · बिल स्कैन करें · जाँचें और पुष्टि करें", now == Lang.HI) { if (now != Lang.HI) shell.switchLanguage() } }
     }
 }
-@Composable private fun Pickable(title: String, note: String, on: Boolean, onClick: () -> Unit) = Panel(Modifier.semantics { this[androidx.compose.ui.semantics.SemanticsProperties.Selected] = on }, onClick, on) { Row(verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f), Arrangement.spacedBy(4.dp)) { Txt(title, Wl.type.titleL); Txt(note, Wl.type.body, Wl.color.soft) }; Icon(if (on) Sym.CheckCircle else Sym.RadioButtonUnchecked, 22.dp, if (on) Wl.color.primary else Wl.color.outline) } }
+@Composable private fun Pickable(title: String, note: String, on: Boolean, onClick: () -> Unit) = Panel(Modifier.semantics { this[androidx.compose.ui.semantics.SemanticsProperties.Selected] = on }, onClick, on) { Beside(gap = 0.dp) { Column(Modifier.weight(1f), Arrangement.spacedBy(4.dp)) { Txt(title, Wl.type.titleL); Txt(note, Wl.type.body, Wl.color.soft) }; Icon(if (on) Sym.CheckCircle else Sym.RadioButtonUnchecked, 22.dp, if (on) Wl.color.primary else Wl.color.outline) } }
 
 @Composable
 private fun Appearance() { val go = LocalGo.current; val m = model(); val dark = Wl.color.dark
     Page(Scr.S006, state = null, bottom = { MainButton(t(R.string._continue), { go(Scr.S007) }) }) {
         block { Heading(t(R.string.choose_appearance), note = t(R.string.appearance_note)) }
-        block { Row(Modifier.height(IntrinsicSize.Min), Arrangement.spacedBy(12.dp)) { for (d in listOf(false, true)) WedLedgerTheme(d, LocalLang.current) { Panel(Modifier.weight(1f).fillMaxHeight().semantics { this[androidx.compose.ui.semantics.SemanticsProperties.Selected] = d == dark }, { m.choose { it.copy(theme = if (d) ThemeChoice.DARK else ThemeChoice.LIGHT) } }, d == dark) { Box(Modifier.fillMaxWidth().height(72.dp).background(Wl.color.surface, Radius.field).padding(12.dp)) { Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { Meter(0.6f to Tone.DARK, 0.2f to Tone.ACCENT); Txt("₹12,34,567", Wl.type.mono) } }; Txt(t(if (d) R.string.dark_mode else R.string.light_mode), Wl.type.title) } } } }
+        block { val tile: @Composable (Boolean, Modifier) -> Unit = { d, mod -> WedLedgerTheme(d, LocalLang.current) { Panel(mod.semantics { this[androidx.compose.ui.semantics.SemanticsProperties.Selected] = d == dark }, { m.choose { it.copy(theme = if (d) ThemeChoice.DARK else ThemeChoice.LIGHT) } }, d == dark) { Box(Modifier.fillMaxWidth().heightIn(min = 72.dp).background(Wl.color.surface, Radius.field).padding(12.dp)) { Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { Meter(0.6f to Tone.DARK, 0.2f to Tone.ACCENT); Txt("₹12,34,567", Wl.type.mono) } }; Txt(t(if (d) R.string.dark_mode else R.string.light_mode), Wl.type.title) } } }
+            if (largeLetters()) Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { tile(false, Modifier.fillMaxWidth()); tile(true, Modifier.fillMaxWidth()) } else Row(Modifier.height(IntrinsicSize.Min), Arrangement.spacedBy(12.dp)) { tile(false, Modifier.weight(1f).fillMaxHeight()); tile(true, Modifier.weight(1f).fillMaxHeight()) } }
         block { MainButton(t(R.string.follow_the_phone), { m.choose { it.copy(theme = ThemeChoice.SYSTEM) } }, kind = if (prefs().theme == ThemeChoice.SYSTEM) Kind.DARK else Kind.OUTLINE) }
     }
 }
@@ -157,8 +160,9 @@ private fun FileAccess() = PermissionPage(Scr.S012, Sym.FolderOpen, t(R.string.s
 
 @Composable
 private fun PinPage(scr: Scr, step: String, title: String, note: String, pin: String, onPin: (String) -> Unit, message: String?, good: Boolean, bottom: @Composable ColumnScope.() -> Unit) = Frame(scr, back = LocalGo.current::back, bottom = bottom) { m ->
-    Column(m.fillMaxWidth().padding(horizontal = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Heading(title, step, note); Column(Modifier.weight(1f), Arrangement.spacedBy(16.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) { PinDots(pin.length); if (message != null) Box(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) { if (good) Tag(message, Tone.GOOD) else Txt(message, Wl.type.body, Wl.color.bad, align = TextAlign.Center) } }
+    // With large letters the page scrolls, so every key keeps its size.
+    val large = largeLetters(); Column(m.fillMaxWidth().then(if (large) Modifier.verticalScroll(rememberScrollState()) else Modifier).padding(horizontal = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Heading(title, step, note); Column(if (large) Modifier.padding(vertical = 16.dp) else Modifier.weight(1f), Arrangement.spacedBy(16.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) { PinDots(pin.length); if (message != null) Box(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) { if (good) Tag(message, Tone.GOOD) else Txt(message, Wl.type.body, Wl.color.bad, align = TextAlign.Center) } }
         PinPad({ if (pin.length < 4) onPin(pin + it) }, { onPin("") }, { onPin(pin.dropLast(1)) }); Spacer(Modifier.height(16.dp))
     }
 }
@@ -198,7 +202,7 @@ private fun FirstWedding() { val go = LocalGo.current; val d = LocalWeddingDraft
     Page(Scr.S017, state = null, bottom = { MainButton(t(R.string.set_wedding_dates), { if (d["one"].isBlank() && d["two"].isBlank()) d.issues = listOf(Issue(Problem.REQUIRED, "one")) else go(Scr.S018) }) }) {
         block { Heading(t(if (n == 1) R.string.create_your_first_wedding else R.string.create_new_wedding), t(R.string.project_basics, "%02d".format(n)), t(R.string.name_the_celebration_and_choose_your_planning_perspective)) }
         block { Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { d.Text("one", t(R.string.partner_1), Modifier.weight(1f), caps = androidx.compose.ui.text.input.KeyboardCapitalization.Words); d.Text("two", t(R.string.partner_2), Modifier.weight(1f), caps = androidx.compose.ui.text.input.KeyboardCapitalization.Words) }; d.Text("city", t(R.string.primary_city_state), caps = androidx.compose.ui.text.input.KeyboardCapitalization.Words); Caps(t(R.string.planning_side))
+            Beside(align = Alignment.Top) { d.Text("one", t(R.string.partner_1), Modifier.weight(1f), caps = androidx.compose.ui.text.input.KeyboardCapitalization.Words); d.Text("two", t(R.string.partner_2), Modifier.weight(1f), caps = androidx.compose.ui.text.input.KeyboardCapitalization.Words) }; d.Text("city", t(R.string.primary_city_state), caps = androidx.compose.ui.text.input.KeyboardCapitalization.Words); Caps(t(R.string.planning_side))
             Row(Modifier.height(IntrinsicSize.Min), Arrangement.spacedBy(8.dp)) { for ((x, name) in listOf(Mode.BOTH to R.string.joint, Mode.BRIDE to R.string.bride_side, Mode.GROOM to R.string.groom_side)) Tile(t(name), d["mode"] == x.name, Modifier.weight(1f)) { d["mode"] = x.name } }; Row(Modifier.height(IntrinsicSize.Min)) { Tile(t(R.string.independent_custom), d["mode"] == Mode.INDEPENDENT.name, Modifier.weight(1f)) { d["mode"] = Mode.INDEPENDENT.name } }
             Txt(t(when (d.enum("mode", Mode.BOTH)) { Mode.BOTH -> R.string.mode_both_note; Mode.BRIDE -> R.string.mode_bride_note; Mode.GROOM -> R.string.mode_groom_note; Mode.INDEPENDENT -> R.string.mode_independent_note }), Wl.type.label, Wl.color.soft); d.NumberBox("guests", t(R.string.estimated_guests), last = true)
         } }
@@ -210,7 +214,7 @@ private fun Dates() { val go = LocalGo.current; val d = LocalWeddingDraft.curren
     LaunchedEffect(Unit) { if (d["span"].isBlank()) d["span"] = "1" }
     Page(Scr.S018, state = null, bottom = { MainButton(t(R.string.set_initial_budget), { go(Scr.S019) }, enabled = main != null); LinkText(t(R.string.date_not_fixed_yet), { d["main"] = ""; go(Scr.S019) }, Modifier.fillMaxWidth(), Tone.SOFT) }) {
         block { Heading(t(R.string.wedding_date_setup), t(R.string.timeline_anchor), t(R.string.select_your_main_ceremony_date_multi_day_schedules_and)) }
-        block { Panel(padding = PaddingValues(4.dp, 12.dp)) { Row(verticalAlignment = Alignment.CenterVertically) { RoundButton(Sym.ChevronLeft, t(R.string.previous_month), { month = ym.minusMonths(1).atDay(1).toString() }, edge = false); Txt(Format.monthLong(ym.monthValue, LocalLang.current) + " " + ym.year, Wl.type.titleL, modifier = Modifier.weight(1f), align = TextAlign.Center); RoundButton(Sym.ChevronRight, t(R.string.next_month), { month = ym.plusMonths(1).atDay(1).toString() }, edge = false) }; if (main != null) Tag(range(from, main)); MonthGrid(ym, from, main) { d["main"] = it.toString() } } }
+        block { Panel(padding = PaddingValues(4.dp, 12.dp)) { Beside(gap = 0.dp) { RoundButton(Sym.ChevronLeft, t(R.string.previous_month), { month = ym.minusMonths(1).atDay(1).toString() }, edge = false); Txt(Format.monthLong(ym.monthValue, LocalLang.current) + " " + ym.year, Wl.type.titleL, modifier = Modifier.weight(1f), align = TextAlign.Center); RoundButton(Sym.ChevronRight, t(R.string.next_month), { month = ym.plusMonths(1).atDay(1).toString() }, edge = false) }; if (main != null) Tag(range(from, main)); MonthGrid(ym, from, main) { d["main"] = it.toString() } } }
         block { Rows({ SwitchLine(t(R.string.n3_day_celebration_window), span, { d["span"] = it }, t(R.string.includes_the_two_days_before)) }) }
     }
 }

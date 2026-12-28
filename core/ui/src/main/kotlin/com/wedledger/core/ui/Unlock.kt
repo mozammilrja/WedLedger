@@ -55,16 +55,16 @@ val LocalWeddingDraft = staticCompositionLocalOf<Form> { error("no draft") }
 fun PinDots(count: Int, of: Int = 4, wrong: Boolean = false) { val say = t(R.string.pin_digits_entered, count, of); Row(Modifier.clearAndSetSemantics { contentDescription = say; liveRegion = LiveRegionMode.Polite }, Arrangement.spacedBy(16.dp)) { repeat(of) { i -> Box(Modifier.size(16.dp).then(if (i < count) Modifier.background(if (wrong) Wl.color.accent else Wl.color.primary, CircleShape) else Modifier.border(2.dp, Wl.color.hairline, CircleShape))) } } }
 
 @Composable
-fun PinPad(onDigit: (Char) -> Unit, onClear: () -> Unit, onBack: () -> Unit, enabled: Boolean = true, corner: (@Composable (Modifier) -> Unit)? = null) = Column(Modifier.widthIn(max = 300.dp), Arrangement.spacedBy(8.dp)) {
+fun PinPad(onDigit: (Char) -> Unit, onClear: () -> Unit, onBack: () -> Unit, enabled: Boolean = true, corner: (@Composable (Modifier) -> Unit)? = null) = LimitedLetters(1.3f) { Column(Modifier.widthIn(max = 300.dp), Arrangement.spacedBy(8.dp)) {
     @Composable fun RowScope.Key(say: String, tone: Boolean, onClick: () -> Unit, content: @Composable () -> Unit) = Box(Modifier.weight(1f).heightIn(min = 56.dp).clip(Radius.card).background(if (tone) Wl.color.tone else Wl.color.card).then(if (tone) Modifier else Modifier.border(1.dp, Wl.color.hairline, Radius.card)).clickable(enabled, role = Role.Button, onClick = onClick).semantics { contentDescription = say }, Alignment.Center) { content() }
     for (r in listOf("123", "456", "789")) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { for (d in r) Key(d.toString(), false, { onDigit(d) }) { Txt(d.toString(), Wl.type.key) } }
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { if (corner != null) corner(Modifier.weight(1f)) else Key(t(R.string.clear), true, onClear) { Txt(t(R.string.clear), Wl.type.label) }; Key("0", false, { onDigit('0') }) { Txt("0", Wl.type.key) }; val back = t(R.string.delete_last_digit); Key(back, true, onBack) { Icon(Sym.Backspace, 18.dp) } }
-}
+    Beside(align = Alignment.Top) { if (corner != null) corner(Modifier.weight(1f)) else Key(t(R.string.clear), true, onClear) { Txt(t(R.string.clear), Wl.type.label) }; Key("0", false, { onDigit('0') }) { Txt("0", Wl.type.key) }; val back = t(R.string.delete_last_digit); Key(back, true, onBack) { Icon(Sym.Backspace, 18.dp) } }
+} }
 
 /** Shown instead of the app while it is locked. */
 @Composable
 fun LockScreen(lock: AppLock) {
-    val unlock = LocalUnlock.current; val prefs = prefs(); val scope = rememberCoroutineScope(); var pin by rememberSaveable { mutableStateOf("") }; var message by remember { mutableStateOf<Int?>(null) }; var left by remember { mutableIntStateOf(0) }; var wait by remember { mutableLongStateOf(0L) }; var busy by remember { mutableStateOf(false) }
+    val unlock = LocalUnlock.current; val prefs = prefs(); val scope = rememberCoroutineScope(); var pin by remember { mutableStateOf("") }; var message by remember { mutableStateOf<Int?>(null) }; var left by remember { mutableIntStateOf(0) }; var wait by remember { mutableLongStateOf(0L) }; var busy by remember { mutableStateOf(false) }
     val title = t(R.string.unlock_wedledger); val usePin = t(R.string.use_pin_only)
     val biometric = { unlock.biometric(title, usePin) { lock.unlocked() } }
     LaunchedEffect(Unit) { wait = withContext(Dispatchers.IO) { lock.pin.waitLeft() }; if (prefs.biometric && unlock.hasBiometrics) biometric() }

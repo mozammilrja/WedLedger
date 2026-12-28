@@ -51,7 +51,7 @@ android {
 
 tasks.withType<Test>().configureEach {
     // Drawing screens is split over processes; -Pshots=S021,S041 draws only those, -Pfull draws both languages and themes.
-    maxParallelForks = 3; maxHeapSize = "1g"; systemProperty("shots", providers.gradleProperty("shots").getOrElse("")); systemProperty("full", providers.gradleProperty("full").isPresent.toString()); systemProperty("shotsDir", rootProject.file("verification/native").path)
+    maxParallelForks = 3; maxHeapSize = "1g"; systemProperty("shots", providers.gradleProperty("shots").getOrElse("")); systemProperty("full", providers.gradleProperty("full").isPresent.toString()); systemProperty("size", providers.gradleProperty("size").getOrElse("")); systemProperty("letters", providers.gradleProperty("letters").getOrElse("")); systemProperty("keep", providers.gradleProperty("keep").isPresent.toString()); systemProperty("shotsDir", rootProject.file("verification/native").path)
 }
 
 dependencies {

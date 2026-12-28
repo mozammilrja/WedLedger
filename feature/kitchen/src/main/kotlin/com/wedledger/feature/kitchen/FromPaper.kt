@@ -3,6 +3,7 @@ package com.wedledger.feature.kitchen
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.wedledger.core.common.Issue
@@ -36,7 +37,7 @@ internal fun ListReview(arg: String?) = kitchen2(Scr.G07) { b, k -> val go = Loc
 /** Which item a written line means, how much of it, and in which unit. */
 @Composable
 private fun ItemFix(k: Kitchen, s: Scan, r: Reading, i: Int, m: ScreenModel, onClose: () -> Unit) { val go = LocalGo.current; val x = r.items[i]; val f = rememberForm("fix${s.id}$i") { mapOf("item" to (k.itemOf(r, i)?.first?.id ?: ""), "q" to x.qty, "u" to x.unit) }; val item = k.item(f.or("item")); fun put(y: Item, id: String?) { m.send(onDone = { onClose() }) { w, op -> m.registry.save(w, op, s.copy(fields = r.copy(items = r.items.mapIndexed { n, z -> if (n == i) y else z }, chosen = if (id != null) r.chosen + ("g$i" to id) else r.chosen - "g$i").text())) } }
-    Sheet(x.name, onClose) { Txt(t(R.string.written_as, x.raw.ifBlank { x.name }), Wl.type.body, Wl.color.soft); f.Pick("item", t(R.string.item), itemOptions(k), none = t(R.string.not_in_the_catalogue), addText = t(R.string.add_grocery_item), onAdd = { go(Scr.G04, "n:${x.name}") }); Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { f.NumberBox("q", t(R.string.quantity), Modifier.weight(1f), "?", decimal = true); f.Pick("u", t(R.string.unit), unitOptions(item?.dimension ?: Dimension.WEIGHT), Modifier.weight(1f)) }; f.OtherIssues("item", "q", "u")
+    Sheet(x.name, onClose) { Txt(t(R.string.written_as, x.raw.ifBlank { x.name }), Wl.type.body, Wl.color.soft); f.Pick("item", t(R.string.item), itemOptions(k), none = t(R.string.not_in_the_catalogue), addText = t(R.string.add_grocery_item), onAdd = { go(Scr.G04, "n:${x.name}") }); Beside(align = Alignment.Top) { f.NumberBox("q", t(R.string.quantity), Modifier.weight(1f), "?", decimal = true); f.Pick("u", t(R.string.unit), unitOptions(item?.dimension ?: Dimension.WEIGHT), Modifier.weight(1f)) }; f.OtherIssues("item", "q", "u")
         MainButton(t(R.string.take_over), { val q = f.number("q"); if (q == null || q.signum() <= 0) f.issues = listOf(Issue(Problem.NOT_A_NUMBER, "q")) else if (f["u"].isBlank()) f.issues = listOf(Issue(Problem.REQUIRED, "u")) else put(x.copy(qty = q.stripTrailingZeros().toPlainString(), unit = f["u"], fixed = true, sure = 100), f.or("item")) }, icon = Sym.Check, kind = Kind.DARK, busy = m.busy); LinkText(t(R.string.not_on_the_list_), { put(x.copy(gone = true), null) }, Modifier.fillMaxWidth(), Tone.SOFT) } }
 
 private val SIZE = Regex("""(\d+(?:[.,]\d+)?)\s*(kg|kgs|g|gm|gms|l|ltr|litre|ml|pcs)\b""", RegexOption.IGNORE_CASE)

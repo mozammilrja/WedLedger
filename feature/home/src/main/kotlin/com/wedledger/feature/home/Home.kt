@@ -4,6 +4,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -38,13 +40,15 @@ private fun Dashboard() {
     val b = books() ?: return Loading(Scr.S021); val go = LocalGo.current; val w = b.wedding; val p = parts(prefs().homeSections); val days = w.startDate?.let { ChronoUnit.DAYS.between(b.today, it) }
     if (b.expenses.isEmpty() && b.payments.isEmpty() && b.contracts.isEmpty() && b.ceremonies.isEmpty()) return EmptyDashboard()
     Page(Scr.S021, back = null, brand = true) {
-        block { Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        block { Beside {
             Column(Modifier.weight(1f)) { Row(Modifier.heightIn(min = 48.dp).clip(Radius.small).clickable(role = Role.Button) { go(Scr.S022) }, Arrangement.spacedBy(4.dp), Alignment.CenterVertically) { Txt(w.title, Wl.type.headline, modifier = Modifier.weight(1f, false), maxLines = 2); Icon(Sym.ExpandMore, 18.dp, Wl.color.soft) }; Small(listOf(range(w.startDate, w.endDate).takeIf { w.startDate != null } ?: t(R.string.date_open), w.city).filter { it.isNotBlank() }.joinToString(" · "), Wl.color.soft) }
             if (Part.COUNTDOWN in p && days != null) Box(Modifier.heightIn(min = 48.dp).clip(Radius.pill).background(Wl.color.card).border(1.dp, Wl.color.hairline, Radius.pill).clickable(role = Role.Button) { go(Scr.S026) }.padding(horizontal = 12.dp), Alignment.Center) { Txt(if (days >= 0) t(R.string.days_n, days) else t(R.string.days_ago_n, -days), Wl.type.caps) }
         } }
         if (w.status != WeddingStatus.ACTIVE) block { ClosedNote() }
         if (Part.BUDGET in p) block { MoneyCard(b) { go(Scr.S023) } }
-        block { Row(Modifier.height(IntrinsicSize.Min), Arrangement.spacedBy(4.dp)) { Quick(Sym.Add, t(R.string.expense), true) { go(Scr.S024) }; Quick(Sym.DocumentScanner, t(R.string.scan), false) { go(Scr.S301) }; Quick(Sym.Schedule, t(R.string.dues), false) { go(Scr.S025) }; Quick(Sym.Tune, t(R.string.tradition), false) { go(Scr.S341) } } }
+        block { val tiles = listOf(Triple(Sym.Add, R.string.expense, Scr.S024), Triple(Sym.DocumentScanner, R.string.scan, Scr.S301), Triple(Sym.Schedule, R.string.dues, Scr.S025), Triple(Sym.Tune, R.string.tradition, Scr.S341))
+            // Four in a row; two by two when the letters are large, so no word is broken.
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) { for (row in tiles.chunked(if (largeLetters()) 2 else 4)) Row(Modifier.height(IntrinsicSize.Min), Arrangement.spacedBy(4.dp)) { for ((icon, name, to) in row) Quick(icon, t(name), to == Scr.S024) { go(to) } } } }
         if (Part.CATEGORIES in p) { val c = b.byCategory.filter { it.sum.entries > 0 }.sortedByDescending { it.sum.actual }; block(gap = 8) { SectionTitle(t(R.string.category_breakdown), t(R.string.customize), { go(Scr.S029) }, tone = Tone.SOFT) }; if (c.isEmpty()) block { Note(t(R.string.no_expenses_yet)) } else rows(c, { "c" + it.category.id }) { x -> Line(x.category.label(), value = rs(x.sum.actual), valueTone = if (x.isOver) Tone.BAD else Tone.PLAIN, onClick = { go(Scr.S062, x.category.id) }) } }
         if (Part.DUES in p) { val d = b.dues.filter { it.on != null }.take(3); if (d.isNotEmpty()) { block(gap = 8) { SectionTitle(t(R.string.upcoming_vendor_dues), t(R.string.all), { go(Scr.S101) }, tone = Tone.SOFT) }; rows(d, { "d" + (it.milestone?.id ?: it.expense!!.id) }) { x -> DueLine(x, b.today) { go(Scr.S092, x.link()) } } } }
         if (Part.GIFTS in p) { block { Rows({ Line(t(R.string.gifts_received), value = rs(b.giftMoney), valueTone = Tone.GOOD, arrow = true, onClick = { go(Scr.S221) }) }) } }
@@ -55,7 +59,7 @@ private fun Dashboard() {
 @Composable
 internal fun MoneyCard(b: Books, onOpen: () -> Unit) = Panel {
     val s = b.total; val whole = maxOf(b.budget?.paise ?: 0, s.actual.paise).coerceAtLeast(1).toFloat()
-    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { Caps(t(R.string.actual_expenses), Modifier.weight(1f)); Tag(if (b.budget == null) t(R.string.no_budget_yet) else t(R.string.share_of, share(b.usedBp), rs(b.budget)), if (b.remaining?.isNegative == true) Tone.BAD else Tone.PLAIN) }
+    val large = largeLetters(); if (large) Caps(t(R.string.actual_expenses)); Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { if (!large) Caps(t(R.string.actual_expenses), Modifier.weight(1f)); Tag(if (b.budget == null) t(R.string.no_budget_yet) else t(R.string.share_of, share(b.usedBp), rs(b.budget)), if (b.remaining?.isNegative == true) Tone.BAD else Tone.PLAIN) }
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) { BigValue(rs(s.actual), modifier = Modifier.weight(1f)); LinkText(t(R.string.overview), onOpen) }
     Meter(s.paid.paise / whole to Tone.DARK, s.due.paise / whole to Tone.ACCENT, height = 8.dp, label = t(R.string.meter_paid_due, rs(s.paid), rs(s.due)))
     Stats(Triple(t(R.string.paid), rs(s.paid), Tone.PLAIN), Triple(t(R.string.dues), rs(s.due), if (s.due.isPositive) Tone.BAD else Tone.PLAIN), Triple(t(if (b.remaining?.isNegative == true) R.string.over_budget else R.string.remaining), rs(b.remaining), if (b.remaining?.isNegative == true) Tone.BAD else Tone.GOOD))
@@ -78,7 +82,7 @@ private fun Switcher() { val go = LocalGo.current; val m = model(); val all = we
 }
 @Composable
 private fun WeddingCard(w: Wedding, on: Boolean, onOpen: () -> Unit) = Panel(onClick = onOpen, selected = on) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) { Txt(w.title, Wl.type.titleL, modifier = Modifier.weight(1f)); Tag(t(when { on -> R.string.open_now; w.status == WeddingStatus.CLOSED -> R.string.settled; w.status == WeddingStatus.ARCHIVED -> R.string.archived; else -> R.string.planning }), if (on || w.status == WeddingStatus.CLOSED) Tone.GOOD else Tone.SOFT) }
+    Beside { Txt(w.title, Wl.type.titleL, modifier = Modifier.weight(1f)); Tag(t(when { on -> R.string.open_now; w.status == WeddingStatus.CLOSED -> R.string.settled; w.status == WeddingStatus.ARCHIVED -> R.string.archived; else -> R.string.planning }), if (on || w.status == WeddingStatus.CLOSED) Tone.GOOD else Tone.SOFT) }
     Txt(listOf(if (w.startDate == null) t(R.string.date_open) else range(w.startDate, w.endDate), w.city).filter { it.isNotBlank() }.joinToString(" · "), Wl.type.label, Wl.color.soft); Txt(t(R.string.budget_of, rs(w.budget)), Wl.type.label)
 }
 
@@ -95,7 +99,7 @@ private fun Overview() { val go = LocalGo.current; val b = books() ?: return Loa
 
 @Composable
 private fun QuickActions() { val go = LocalGo.current
-    Frame(Scr.S024, back = go::back, close = true) { m -> Column(m.fillMaxWidth().padding(16.dp), Arrangement.Bottom) {
+    Frame(Scr.S024, back = go::back, close = true) { m -> Column(m.fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp), Arrangement.Bottom) {
         Heading(t(R.string.quick_actions), t(R.string.instant_capture)); Spacer(Modifier.height(12.dp))
         Rows({ Act(Sym.Add, true, t(R.string.log_expense), t(R.string.cash_upi_bank_transfer_or_card)) { go.instead(Scr.S081) } }, { Act(Sym.DocumentScanner, false, t(R.string.smart_scan_receipt), t(R.string.on_device_english_and_hindi_ocr)) { go.instead(Scr.S301) } }, { Act(Sym.Mic, false, t(R.string.voice_entry), t(R.string.speak_amount_vendor_and_ceremony)) { go.instead(Scr.S335) } }, { Act(Sym.Payments, false, t(R.string.record_payment), t(R.string.for_a_bill_or_as_advance)) { go.instead(Scr.S092) } }, { Act(Sym.Redeem, false, t(R.string.record_gift_shagun), t(R.string.voluntary_blessing_or_envelope_log)) { go.instead(Scr.S224) } }, { Act(Sym.ShoppingBasket, false, t(R.string.grocery_purchase), t(R.string.bill_from_a_supplier)) { go.instead(Scr.G14) } })
     } }
@@ -112,7 +116,7 @@ fun Due.tone(today: LocalDate) = daysLeft(today).let { d -> when { d == null -> 
 private fun UpcomingDues() { val go = LocalGo.current; val b = books() ?: return Loading(Scr.S025); val d = b.dues
     Page(Scr.S025, state = null) {
         block { Column(verticalArrangement = Arrangement.spacedBy(4.dp)) { Caps(t(R.string.installments_due_n, d.size), color = Wl.color.primary); Heading(t(R.string.upcoming_vendor_dues)); Txt(rs(d.sumMoney { it.amount }), Wl.type.headline) } }
-        if (d.isEmpty()) block { Empty(Sym.CheckCircle, t(R.string.nothing_due), t(R.string.nothing_due_note), actionIcon = null) } else cards(d, { it.link() }) { x -> Panel { Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Txt(x.title, Wl.type.labelL); x.vendor?.name?.takeIf { it != x.title }?.let { Txt(it, Wl.type.label, Wl.color.soft) } }; Tag(x.whenText(b.today), x.tone(b.today)) }; Txt(rs(x.amount), Wl.type.headline); SmallButton(t(R.string.record_payment), { go(Scr.S092, x.link()) }, kind = if (x == d.first()) Kind.PRIMARY else Kind.QUIET) } }
+        if (d.isEmpty()) block { Empty(Sym.CheckCircle, t(R.string.nothing_due), t(R.string.nothing_due_note), actionIcon = null) } else cards(d, { it.link() }) { x -> Panel { Beside { Column(Modifier.weight(1f)) { Txt(x.title, Wl.type.labelL); x.vendor?.name?.takeIf { it != x.title }?.let { Txt(it, Wl.type.label, Wl.color.soft) } }; Tag(x.whenText(b.today), x.tone(b.today)) }; Txt(rs(x.amount), Wl.type.headline); SmallButton(t(R.string.record_payment), { go(Scr.S092, x.link()) }, kind = if (x == d.first()) Kind.PRIMARY else Kind.QUIET) } }
     }
 }
 
@@ -146,7 +150,7 @@ private fun AllWeddings() { val go = LocalGo.current; val m = model(); val all =
     Page(Scr.S027, state = null, back = null, tabs = true) {
         block { Heading(t(R.string.all_weddings), t(R.string.projects_on_device_n, all.size)) }
         cards(all.filter { it.status == WeddingStatus.ACTIVE }, { it.id }) { w -> val on = w.id == b?.wedding?.id
-            Panel(onClick = { m.run { m.hub.choose(w.id) }; if (on) go(Scr.S030) else go.home() }, selected = on) { Row(verticalAlignment = Alignment.CenterVertically) { Txt(w.title, Wl.type.titleL, modifier = Modifier.weight(1f)); Tag(t(if (on) R.string.open_now else R.string.planning), if (on) Tone.GOOD else Tone.SOFT) }; if (on && b != null) { Meter((b.usedBp ?: 0) / 10_000f to Tone.BAD); Row(verticalAlignment = Alignment.CenterVertically) { Txt("${rs(b.total.actual)} / ${rs(b.budget)}", Wl.type.mono, modifier = Modifier.weight(1f)); LinkText(t(R.string.edit), { go(Scr.S028) }) } } else Txt(t(R.string.budget_of, rs(w.budget)), Wl.type.label, Wl.color.soft) } }
+            Panel(onClick = { m.run { m.hub.choose(w.id) }; if (on) go(Scr.S030) else go.home() }, selected = on) { Beside(gap = 0.dp) { Txt(w.title, Wl.type.titleL, modifier = Modifier.weight(1f)); Tag(t(if (on) R.string.open_now else R.string.planning), if (on) Tone.GOOD else Tone.SOFT) }; if (on && b != null) { Meter((b.usedBp ?: 0) / 10_000f to Tone.BAD); Beside(gap = 0.dp) { Txt("${rs(b.total.actual)} / ${rs(b.budget)}", Wl.type.mono, modifier = Modifier.weight(1f)); LinkText(t(R.string.edit), { go(Scr.S028) }) } } else Txt(t(R.string.budget_of, rs(w.budget)), Wl.type.label, Wl.color.soft) } }
         block { ButtonPair({ MainButton(t(R.string.archive_n, all.count { w -> w.status != WeddingStatus.ACTIVE }), { go(Scr.S040) }, it, Sym.Archive, Kind.OUTLINE) }, { MainButton(t(R.string.add_wedding_project), { go(Scr.S017) }, it, Sym.Add) }) }
         if (b != null) { block(gap = 8) { SectionTitle(t(R.string.everything_in_this_wedding)) }; rows(PLACES, { it.to }) { x -> Line(t(x.name), t(x.note), icon = x.icon, plainSub = true, arrow = true, onClick = { go(x.to) }) } }
     }
@@ -162,6 +166,6 @@ private val PLACES = listOf(
 private fun Archive() { val go = LocalGo.current; val m = model(); val all = weddings() ?: return Loading(Scr.S040); val old = all.filter { it.status != WeddingStatus.ACTIVE }
     Page(Scr.S040, state = null, bottom = { MainButton(t(R.string.back_to_active_weddings), { go.tab(Tab.MORE) }, kind = Kind.OUTLINE) }) {
         block { Heading(t(R.string.wedding_archive), t(R.string.completed_projects)) }
-        if (old.isEmpty()) block { Empty(Sym.Archive, t(R.string.archive_is_empty), t(R.string.archive_is_empty_note), actionIcon = null) } else cards(old, { it.id }) { w -> Panel { Row(verticalAlignment = Alignment.CenterVertically) { Txt(w.title, Wl.type.labelL, modifier = Modifier.weight(1f)); Tag(t(if (w.closedAt != null) R.string.settled else R.string.archived), Tone.GOOD) }; Small(listOf(range(w.startDate, w.endDate), w.city).filter { it.isNotBlank() }.joinToString(" · "), Wl.color.soft); Row(verticalAlignment = Alignment.CenterVertically) { Txt(t(R.string.read_only_encrypted_vault), Wl.type.label, Wl.color.soft, Modifier.weight(1f)); LinkText(t(R.string.open), { m.run { m.hub.choose(w.id) }; go(Scr.S400) }) } } }
+        if (old.isEmpty()) block { Empty(Sym.Archive, t(R.string.archive_is_empty), t(R.string.archive_is_empty_note), actionIcon = null) } else cards(old, { it.id }) { w -> Panel { Beside(gap = 0.dp) { Txt(w.title, Wl.type.labelL, modifier = Modifier.weight(1f)); Tag(t(if (w.closedAt != null) R.string.settled else R.string.archived), Tone.GOOD) }; Small(listOf(range(w.startDate, w.endDate), w.city).filter { it.isNotBlank() }.joinToString(" · "), Wl.color.soft); Beside(gap = 0.dp) { Txt(t(R.string.read_only_encrypted_vault), Wl.type.label, Wl.color.soft, Modifier.weight(1f)); LinkText(t(R.string.open), { m.run { m.hub.choose(w.id) }; go(Scr.S400) }) } } }
     }
 }

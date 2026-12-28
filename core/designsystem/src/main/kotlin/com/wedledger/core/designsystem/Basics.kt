@@ -66,8 +66,21 @@ enum class Tone { PLAIN, SOFT, GOOD, WARN, BAD, INFO, DARK, ACCENT }
 fun Tone.ink(): Color = with(Wl.color) { when (this@ink) { Tone.PLAIN, Tone.DARK -> text; Tone.SOFT -> soft; Tone.GOOD -> good; Tone.WARN -> warn; Tone.BAD -> bad; Tone.INFO -> info; Tone.ACCENT -> if (dark) primary else accent } }
 
 @Composable
-fun Txt(text: String, style: TextStyle = Wl.type.body, color: Color = Wl.color.text, modifier: Modifier = Modifier, maxLines: Int = Int.MAX_VALUE, align: TextAlign? = null) =
-    androidx.compose.material3.Text(LocalAmounts.current.of(text), modifier, color, style = style, maxLines = maxLines, overflow = TextOverflow.Ellipsis, textAlign = align)
+fun Txt(text: String, style: TextStyle = Wl.type.body, color: Color = Wl.color.text, modifier: Modifier = Modifier, /** Only for letters of the usual size. Whoever sets them large gets the whole text. */ maxLines: Int = Int.MAX_VALUE, align: TextAlign? = null) =
+    androidx.compose.material3.Text(LocalAmounts.current.of(text), modifier, color, style = style, maxLines = if (largeLetters()) Int.MAX_VALUE else maxLines, overflow = TextOverflow.Ellipsis, textAlign = align)
+
+/** Whether the user set the phone's letters clearly larger than usual. Things that stand side by side then go below each other. */
+@Composable
+fun largeLetters() = LocalDensity.current.fontScale >= 1.25f
+
+/** Letters inside grow with the user's setting only up to [most]: for places where every word needs its own line, like the five tabs or the keys of the PIN. */
+@Composable
+fun LimitedLetters(most: Float, content: @Composable () -> Unit) { val d = LocalDensity.current; if (d.fontScale <= most) content() else androidx.compose.runtime.CompositionLocalProvider(LocalDensity provides androidx.compose.ui.unit.Density(d.density, most), content = content) }
+
+/** Things side by side. When the letters are so large that a word would break, whatever doesn't fit goes to the next line. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun Beside(modifier: Modifier = Modifier, gap: Dp = 8.dp, align: Alignment.Vertical = Alignment.CenterVertically, content: @Composable RowScope.() -> Unit) = if (largeLetters()) FlowRow(modifier.fillMaxWidth(), Arrangement.spacedBy(gap), Arrangement.spacedBy(6.dp), itemVerticalAlignment = align) { content() } else Row(modifier.fillMaxWidth(), Arrangement.spacedBy(gap), align, content)
 
 /** Small capitals above a card or a field. Hindi has no capitals and is easier to read in the text font. */
 @Composable
@@ -75,11 +88,11 @@ fun Caps(text: String, modifier: Modifier = Modifier, color: Color = Wl.color.so
 
 /** The small monospaced line under a title: dates, places, numbers. */
 @Composable
-fun Small(text: String, color: Color = Wl.color.soft, modifier: Modifier = Modifier, maxLines: Int = 4, align: TextAlign? = null) = Txt(if (Wl.lang == Lang.EN) text.uppercase(java.util.Locale.ROOT) else text, if (Wl.lang == Lang.EN) Wl.type.caps else Wl.type.label, color, modifier, maxLines, align)
+fun Small(text: String, color: Color = Wl.color.soft, modifier: Modifier = Modifier, maxLines: Int = 6, align: TextAlign? = null) = Txt(if (Wl.lang == Lang.EN) text.uppercase(java.util.Locale.ROOT) else text, if (Wl.lang == Lang.EN) Wl.type.caps else Wl.type.label, color, modifier, maxLines, align)
 
 /** A named value: the name in grey, the value on the right. */
 @Composable
-fun Fact(name: String, value: String?, tone: Tone = Tone.PLAIN, mono: Boolean = true, onClick: (() -> Unit)? = null) = Row(Modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick).heightIn(min = 48.dp) else Modifier).padding(12.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Txt(name, Wl.type.labelL, Wl.color.soft, Modifier.weight(1f)); Txt(value?.ifBlank { null } ?: "—", if (mono) Wl.type.mono else Wl.type.body, tone.ink(), Modifier.weight(1.2f), align = TextAlign.End); if (onClick != null) Icon(Sym.ChevronRight, 16.dp, Wl.color.soft) }
+fun Fact(name: String, value: String?, tone: Tone = Tone.PLAIN, mono: Boolean = true, onClick: (() -> Unit)? = null) = Row(Modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick).heightIn(min = 48.dp) else Modifier).padding(12.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { val shown = value?.ifBlank { null } ?: "—"; val style = if (mono) Wl.type.mono else Wl.type.body; if (largeLetters()) Column(Modifier.weight(1f)) { Txt(name, Wl.type.labelL, Wl.color.soft); Txt(shown, style, tone.ink()) } else { Txt(name, Wl.type.labelL, Wl.color.soft, Modifier.weight(1f)); Txt(shown, style, tone.ink(), Modifier.weight(1.2f), align = TextAlign.End) }; if (onClick != null) Icon(Sym.ChevronRight, 16.dp, Wl.color.soft) }
 
 @Composable
 fun Icon(symbol: String, size: Dp = 18.dp, color: Color = Wl.color.text, filled: Boolean = false, label: String? = null, modifier: Modifier = Modifier) {
@@ -128,25 +141,29 @@ fun Modifier.cardSlice(index: Int, count: Int): Modifier {
 fun Rows(vararg rows: (@Composable () -> Unit)?, modifier: Modifier = Modifier) { val r = rows.filterNotNull(); if (r.isNotEmpty()) Column(modifier.fillMaxWidth()) { r.forEachIndexed { i, x -> Box(Modifier.cardSlice(i, r.size)) { x() } } } }
 
 /** One row of a list: what it is, a line below, and on the right an amount, a tag or an arrow. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun Line(
     title: String, sub: String? = null, value: String? = null, valueTone: Tone = Tone.PLAIN, tag: String? = null, tagTone: Tone = Tone.SOFT, icon: String? = null, iconTone: Tone = Tone.PLAIN, arrow: Boolean = false, onClick: (() -> Unit)? = null, modifier: Modifier = Modifier, /** A sentence instead of the small capitals. */ plainSub: Boolean = false,
     struck: Boolean = false, soft: Boolean = false, /** The state as coloured letters instead of a pill, as in the ledger. */ plainTag: Boolean = false, leading: (@Composable () -> Unit)? = null, below: (@Composable ColumnScope.() -> Unit)? = null, trailing: (@Composable RowScope.() -> Unit)? = null,
 ) {
     Column(modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier).defaultMinSize(minHeight = if (onClick != null) 48.dp else 44.dp).padding(12.dp), Arrangement.spacedBy(4.dp, Alignment.CenterVertically)) {
-        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+        if (largeLetters() && (value != null || tag != null || trailing != null)) FlowRow(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp, Alignment.End), Arrangement.spacedBy(6.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+            // With large letters the value goes below the name before it would squeeze it.
+            Row(Modifier.weight(1f).defaultMinSize(minWidth = 168.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { leading?.invoke(); if (icon != null) Icon(icon, 16.dp, if (iconTone == Tone.PLAIN) Wl.color.primary else iconTone.ink()); Names(title, sub, struck, soft, plainSub, Modifier.weight(1f)) }
+            if (value != null || tag != null) Values(value, valueTone, tag, tagTone, plainTag); if (trailing != null || arrow) Row(verticalAlignment = Alignment.CenterVertically) { trailing?.invoke(this); if (arrow) Icon(Sym.ChevronRight, 16.dp, Wl.color.soft) }
+        } else Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
             leading?.invoke(); if (icon != null) Icon(icon, 16.dp, if (iconTone == Tone.PLAIN) Wl.color.primary else iconTone.ink())
-            Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) {
-                Txt(title, if (struck) Wl.type.labelL.copy(textDecoration = androidx.compose.ui.text.style.TextDecoration.LineThrough) else Wl.type.labelL, if (soft) Wl.color.soft else Wl.color.text)
-                if (!sub.isNullOrBlank()) { if (plainSub || Wl.lang == Lang.HI) Txt(sub, Wl.type.label, Wl.color.soft) else Small(sub) }
-            }
-            if (value != null || tag != null) Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) { if (value != null) Txt(value, Wl.type.mono, valueTone.ink(), align = TextAlign.End); if (tag != null) { if (plainTag) Small(tag, tagTone.ink(), align = TextAlign.End) else Tag(tag, tagTone) } }
+            Names(title, sub, struck, soft, plainSub, Modifier.weight(1f)); if (value != null || tag != null) Values(value, valueTone, tag, tagTone, plainTag)
             trailing?.invoke(this); if (arrow) Icon(Sym.ChevronRight, 16.dp, Wl.color.soft)
         }
         // What belongs to the line as a whole, such as its vendors or a meter, gets the full width.
         below?.invoke(this)
     }
 }
+
+@Composable private fun Names(title: String, sub: String?, struck: Boolean, soft: Boolean, plainSub: Boolean, modifier: Modifier) = Column(modifier, Arrangement.spacedBy(2.dp)) { Txt(title, if (struck) Wl.type.labelL.copy(textDecoration = androidx.compose.ui.text.style.TextDecoration.LineThrough) else Wl.type.labelL, if (soft) Wl.color.soft else Wl.color.text); if (!sub.isNullOrBlank()) { if (plainSub || Wl.lang == Lang.HI) Txt(sub, Wl.type.label, Wl.color.soft) else Small(sub) } }
+@Composable private fun Values(value: String?, valueTone: Tone, tag: String?, tagTone: Tone, plainTag: Boolean) = Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) { if (value != null) Txt(value, Wl.type.mono, valueTone.ink(), align = TextAlign.End); if (tag != null) { if (plainTag) Small(tag, tagTone.ink(), align = TextAlign.End) else Tag(tag, tagTone) } }
 
 enum class Kind { PRIMARY, DARK, OUTLINE, QUIET, DANGER }
 
@@ -161,7 +178,7 @@ fun MainButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier,
 
 /** Two buttons side by side, the important one on the right. */
 @Composable
-fun ButtonPair(left: @Composable (Modifier) -> Unit, right: @Composable (Modifier) -> Unit) = Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), Arrangement.spacedBy(8.dp)) { left(Modifier.weight(1f).fillMaxHeight()); right(Modifier.weight(1f).fillMaxHeight()) }
+fun ButtonPair(left: @Composable (Modifier) -> Unit, right: @Composable (Modifier) -> Unit) = if (largeLetters()) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { left(Modifier); right(Modifier) } else Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), Arrangement.spacedBy(8.dp)) { left(Modifier.weight(1f).fillMaxHeight()); right(Modifier.weight(1f).fillMaxHeight()) }
 
 /** A round button of 48 dp with a hairline, as in every header. */
 @Composable
@@ -205,17 +222,18 @@ fun SectionTitle(text: String, action: String? = null, onAction: () -> Unit = {}
 /** The big card on top of most screens: one figure, what it is, and a sentence about it. */
 @Composable
 fun Figure(label: String, value: String, note: String? = null, unit: String? = null, tag: String? = null, tagTone: Tone = Tone.SOFT, tone: Tone = Tone.PLAIN, onClick: (() -> Unit)? = null, modifier: Modifier = Modifier, more: (@Composable ColumnScope.() -> Unit)? = null) = Panel(modifier, onClick) {
-    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { Caps(label, Modifier.weight(1f)); if (tag != null) Tag(tag, tagTone) }
+    if (tag != null && largeLetters()) { Caps(label); Tag(tag, tagTone) } else Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { Caps(label, Modifier.weight(1f)); if (tag != null) Tag(tag, tagTone) }
     BigValue(value, unit, tone); if (note != null) Txt(note, Wl.type.body, Wl.color.soft); more?.invoke(this)
 }
 
 /** Large figures get smaller before they would be cut off: ten crore on a narrow phone still fits. */
 @Composable
-fun BigValue(value: String, unit: String? = null, tone: Tone = Tone.PLAIN, modifier: Modifier = Modifier) = Row(modifier, Arrangement.spacedBy(8.dp), Alignment.Bottom) {
-    val style = Wl.type.display
-    androidx.compose.foundation.text.BasicText(LocalAmounts.current.of(value), Modifier.weight(1f, fill = false).alignByBaseline(), style.copy(color = tone.ink()), maxLines = if (value.any(Char::isDigit) && ' ' !in value) 1 else 2, softWrap = ' ' in value, autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 20.sp(), maxFontSize = style.fontSize, stepSize = 1.sp()))
-    if (unit != null) Txt(unit, Wl.type.titleL, Wl.color.soft, Modifier.alignByBaseline())
+fun BigValue(value: String, unit: String? = null, tone: Tone = Tone.PLAIN, modifier: Modifier = Modifier) {
+    if (unit != null && largeLetters()) Column(modifier) { BigText(value, tone, Modifier); Txt(unit, Wl.type.titleL, Wl.color.soft) }
+    else Row(modifier, Arrangement.spacedBy(8.dp), Alignment.Bottom) { BigText(value, tone, Modifier.weight(1f, fill = false).alignByBaseline()); if (unit != null) Txt(unit, Wl.type.titleL, Wl.color.soft, Modifier.alignByBaseline()) }
 }
+@Composable private fun BigText(value: String, tone: Tone, modifier: Modifier) { val style = Wl.type.display
+    androidx.compose.foundation.text.BasicText(LocalAmounts.current.of(value), modifier, style.copy(color = tone.ink()), maxLines = if (value.any(Char::isDigit) && ' ' !in value) 1 else 2, softWrap = ' ' in value, autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 20.sp(), maxFontSize = style.fontSize, stepSize = 1.sp())) }
 private fun Int.sp() = androidx.compose.ui.unit.TextUnit(toFloat(), androidx.compose.ui.unit.TextUnitType.Sp)
 
 @Composable

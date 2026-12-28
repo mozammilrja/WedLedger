@@ -138,7 +138,7 @@ fun Form.Text(
 @Composable
 fun Form.Amount(key: String, label: String, quick: List<Int> = emptyList(), note: String? = null) = Panel {
     Caps(label); val issue = issue(key); val message = issue?.sentence()
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+    Beside(gap = 4.dp) {
         Txt("₹", Wl.type.display)
         BasicTextField(this@Amount[key], { v -> if (v.length <= 15) this@Amount[key] = v.latinDigits().filter { it.isDigit() || it == '.' } }, Modifier.weight(1f).semantics { contentDescription = label; if (message != null) error(message) }, textStyle = Wl.type.display.copy(color = Wl.color.text), singleLine = true, visualTransformation = IndianGrouping, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Next), cursorBrush = SolidColor(Wl.color.primary)) { inner -> Box { if (this@Amount[key].isEmpty()) Txt("0", Wl.type.display, Wl.color.outline); inner() } }
     }
@@ -204,7 +204,7 @@ fun CheckLine(title: String, on: Boolean, onChange: (Boolean) -> Unit, sub: Stri
     // Without anything to open, the whole row ticks. Otherwise only the circle does.
     Box((if (onOpen == null) Modifier else Modifier.toggleable(on, enabled, Role.Checkbox, onValueChange = onChange).semantics { contentDescription = title }).padding(14.dp), Alignment.Center) { Icon(if (on) Sym.CheckCircle else Sym.RadioButtonUnchecked, 20.dp, if (on) { if (choice) Wl.color.primary else Wl.color.good } else Wl.color.outline, on) }
     val done = on && strike
-    Row(Modifier.weight(1f).then(if (onOpen != null) Modifier.clickable(role = Role.Button, onClick = onOpen) else Modifier).heightIn(min = 48.dp).padding(vertical = 12.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) { Txt(title, if (done) Wl.type.labelL.copy(textDecoration = androidx.compose.ui.text.style.TextDecoration.LineThrough) else Wl.type.labelL, if (done) Wl.color.soft else Wl.color.text); if (!sub.isNullOrBlank()) Txt(sub, Wl.type.label, Wl.color.soft) }; if (tag != null) Tag(tag, tagTone) }
+    Row(Modifier.weight(1f).then(if (onOpen != null) Modifier.clickable(role = Role.Button, onClick = onOpen) else Modifier).heightIn(min = 48.dp).padding(vertical = 12.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) { Txt(title, if (done) Wl.type.labelL.copy(textDecoration = androidx.compose.ui.text.style.TextDecoration.LineThrough) else Wl.type.labelL, if (done) Wl.color.soft else Wl.color.text); if (!sub.isNullOrBlank()) Txt(sub, Wl.type.label, Wl.color.soft); if (tag != null && largeLetters()) Tag(tag, tagTone) }; if (tag != null && !largeLetters()) Tag(tag, tagTone) }
 }
 
 /** One of a few, all visible. */

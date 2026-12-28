@@ -3,6 +3,7 @@ package com.wedledger.core.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.wedledger.core.data.newId
@@ -35,8 +36,8 @@ fun Books.payStart(paid: Boolean) = mapOf("pay" to if (paid) "1" else "0", "meth
 fun Form.PayNow(b: Books, total: Money?, title: String = t(R.string.paid_now), note: String = t(R.string.paid_now_note)) {
     SwitchLine(title, flag("pay"), { this["pay"] = it }, note)
     if (flag("pay")) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Pick("method", t(R.string.payment_mode), Method.entries.map { Option(it.name, it.label()) }, Modifier.weight(1f)); Pick("payer", t(R.string.paid_by), payerOptions(b), Modifier.weight(1f)) }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { MoneyBox("paid", t(R.string.of_which_paid), Modifier.weight(1f), hint = total?.let { Format.group(it.paise / 100) } ?: "0"); Text("ref", t(R.string.reference), Modifier.weight(1f), hint = "UTR") }
+        Beside(align = Alignment.Top) { Pick("method", t(R.string.payment_mode), Method.entries.map { Option(it.name, it.label()) }, Modifier.weight(1f)); Pick("payer", t(R.string.paid_by), payerOptions(b), Modifier.weight(1f)) }
+        Beside(align = Alignment.Top) { MoneyBox("paid", t(R.string.of_which_paid), Modifier.weight(1f), hint = total?.let { Format.group(it.paise / 100) } ?: "0"); Text("ref", t(R.string.reference), Modifier.weight(1f), hint = "UTR") }
         (issue("payment") ?: issue("reference") ?: issue("account"))?.let { Note(it.sentence(), Sym.Error, Tone.BAD) }
     }
 }

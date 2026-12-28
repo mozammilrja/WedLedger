@@ -93,7 +93,7 @@ fun Frame(scr: Scr, title: String? = null, state: String? = null, back: (() -> U
     val name = scr.title
     Column(Modifier.fillMaxSize().background(Wl.color.surface).semantics { paneTitle = title ?: name; testTagsAsResourceId = true; testTag = "screen-${scr.id}" }.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.widthIn(max = 560.dp).weight(1f)) {
-            Header(scr, title, state, back, close, brand); if (tabs) Rule(); state?.let(STEP::matchEntire)?.destructured?.let { (at, of) -> val part = at.toFloat() / of.toInt(); Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) { Meter(part to if (part >= 1f) Tone.GOOD else Tone.BAD) } }
+            LimitedLetters(1.3f) { Header(scr, title, state, back, close, brand) }; if (tabs) Rule(); state?.let(STEP::matchEntire)?.destructured?.let { (at, of) -> val part = at.toFloat() / of.toInt(); Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) { Meter(part to if (part >= 1f) Tone.GOOD else Tone.BAD) } }
             content(Modifier.weight(1f))
             if (bottom != null) Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).then(if (tabs) Modifier.imePadding() else Modifier.windowInsetsPadding(WindowInsets.ime.union(WindowInsets.navigationBars).only(WindowInsetsSides.Bottom)))) { Rule(); Column(Modifier.padding(vertical = 12.dp), Arrangement.spacedBy(8.dp), content = bottom) }
         }
@@ -108,7 +108,7 @@ private fun Header(scr: Scr, title: String?, state: String?, back: (() -> Unit)?
     if (back != null) RoundButton(if (close) Sym.Close else Sym.ArrowBack, t(if (close) R.string.close else R.string.back), back)
     if (brand) Box(Modifier.size(10.dp).background(Wl.color.accent, Radius.pill))
     if (title != null) Column(Modifier.weight(1f)) { Txt(title, Wl.type.title, maxLines = 2); Txt(listOfNotNull(scr.label, state?.uppercase(java.util.Locale.ROOT)).joinToString(" · "), Wl.type.caps, Wl.color.soft, maxLines = 1) }
-    else Box(Modifier.weight(1f)) { Txt(listOfNotNull(scr.label, state?.uppercase(java.util.Locale.ROOT)).joinToString(" · "), Wl.type.caps, modifier = Modifier.background(Wl.color.tone, Radius.pill).padding(horizontal = 8.dp, vertical = 2.dp), maxLines = 2) }
+    else Box(Modifier.weight(1f)) { Txt(listOfNotNull(scr.label, state?.uppercase(java.util.Locale.ROOT)).joinToString(if (largeLetters()) "\n" else " · "), Wl.type.caps, modifier = Modifier.background(Wl.color.tone, Radius.pill).padding(horizontal = 8.dp, vertical = 2.dp), maxLines = 2) }
     HeaderButtons()
 }
 
@@ -124,10 +124,11 @@ fun HeaderButtons() = Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
 private fun TabBar(now: Tab) {
     val go = LocalGo.current; val names = listOf(R.string.home, R.string.events, R.string.ledger, R.string.scan, R.string.more)
     Column(Modifier.fillMaxWidth().background(Wl.color.card).windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal)), horizontalAlignment = Alignment.CenterHorizontally) {
-        Rule(); Row(Modifier.widthIn(max = 560.dp).fillMaxWidth()) {
+        // Five names share the width of the phone, so their letters grow only so far. Icon and place help to find them.
+        Rule(); LimitedLetters(1.2f) { Row(Modifier.widthIn(max = 560.dp).fillMaxWidth()) {
             Tab.entries.forEachIndexed { i, x -> val on = x == now; val ink = if (on) Wl.color.primary else Wl.color.soft
                 Column(Modifier.weight(1f).heightIn(min = 56.dp).clickable(role = Role.Tab) { go.tab(x) }.semantics(true) { this[androidx.compose.ui.semantics.SemanticsProperties.Selected] = on }.padding(vertical = 8.dp), Arrangement.spacedBy(2.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) { Icon(x.icon, 16.dp, ink, on); Txt(t(names[i]), Wl.type.tab, ink, maxLines = 1) } }
-        }
+        } }
     }
 }
 
