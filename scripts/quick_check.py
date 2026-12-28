@@ -3,7 +3,7 @@
 unbalanced brackets, and texts written into screens instead of the string files. Usage: python3 -I scripts/quick_check.py <repo root>"""
 import glob, re, sys
 root = sys.argv[1]; bad = 0
-def strip(s): return re.sub(r'"""(?:.|\n)*?"""', '""', re.sub(r"//[^\n]*", "", s)) if '"""' in s else re.sub(r"(?<!:)//[^\n]*", "", s)
+def strip(s): return re.sub(r'"""(?:.|\n)*?"""', '""', re.sub(r"(?<!:)//[^\n]*", "", s)) if '"""' in s else re.sub(r"(?<!:)//[^\n]*", "", s)
 LOCAL = re.compile(r"(?:^ *|; |\{ )(?:@Composable )?(?:suspend )?(fun (?:<\.*>? ?)?[\w.]+\.*(?:: [\w?.<>]+)? = [^;]*)(; )(?=\S)")
 def found(q, a, b, local):
     """Such functions between a and b, and in every pair of braces that opens and closes there, except the bodies of classes, where they are allowed."""

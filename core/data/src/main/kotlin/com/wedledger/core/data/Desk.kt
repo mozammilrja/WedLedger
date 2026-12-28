@@ -13,10 +13,13 @@ import com.wedledger.core.database.WedLedgerDatabase
 import com.wedledger.core.finance.Books
 import com.wedledger.core.inventory.Kitchen
 import com.wedledger.core.model.*
+import java.time.LocalDate
 import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
 
+/** The setting that holds the last day of the period that was signed off. */
+const val LOCKED_UNTIL = "locked.until"
 fun newId(): String = UUID.randomUUID().toString()
 
 /** One user action being written. Everything in it happens together or not at all. */
@@ -56,7 +59,9 @@ class Desk @Inject constructor(private val db: WedLedgerDatabase, private val ti
                 val entry = Entry(dao, wedding, Books(dao.money(wedding), time.today()), time.nowMillis(), time)
                 val id = entry.action()
                 dao.add(Operation(op, weddingId, what, id, entry.now))
-                if (entry.books.isSound) entry.fresh().let { if (!it.isSound) refuse(Problem.FAILED, detail = it.proofs.firstOrNull { p -> !p.holds }?.name.orEmpty()) }
+                val after = entry.fresh(); if (entry.books.isSound && !after.isSound) refuse(Problem.FAILED, detail = after.proofs.firstOrNull { p -> !p.holds }?.name.orEmpty())
+                // A period that was signed off can't change any more, whatever the action was meant to do. This is the only place that has to know about it.
+                dao.listSetting(weddingId).find { it.name == LOCKED_UNTIL }?.value?.let { runCatching { LocalDate.parse(it) }.getOrNull() }?.let { d -> if (entry.books.upTo(d) != after.upTo(d)) refuse(Problem.PERIOD_LOCKED, detail = Format.date(d)) }
                 id
             },
         )

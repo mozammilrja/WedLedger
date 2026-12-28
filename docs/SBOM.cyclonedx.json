@@ -1,7 +1,7 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.6",
- "serialNumber": "urn:uuid:3866b520-c74d-550d-9cf1-2d14d652382a",
+ "serialNumber": "urn:uuid:8a891e97-acf1-51f7-90a8-83201b4108ee",
  "version": 1,
  "metadata": {
   "component": {
@@ -2353,6 +2353,206 @@
   },
   {
    "type": "library",
+   "group": "com.google.android.datatransport",
+   "name": "transport-api",
+   "version": "2.2.1",
+   "purl": "pkg:maven/com.google.android.datatransport/transport-api@2.2.1",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "e62f73ba1c7f5d15f5d86d8e9a298c42ccd0648e7ce60b9e312f2ecd123b5ed0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "group": "com.google.android.datatransport",
+   "name": "transport-backend-cct",
+   "version": "2.3.3",
+   "purl": "pkg:maven/com.google.android.datatransport/transport-backend-cct@2.3.3",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b22a14d560a590dc875e902424b29a13a02d1faf297b7c39a9007967ffadccbd"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "group": "com.google.android.datatransport",
+   "name": "transport-runtime",
+   "version": "2.2.6",
+   "purl": "pkg:maven/com.google.android.datatransport/transport-runtime@2.2.6",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "d83ad23c134429691161c92476a3c83df236cd1f8badbfd4f00723b4eccd741c"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "group": "com.google.android.gms",
+   "name": "play-services-base",
+   "version": "18.5.0",
+   "purl": "pkg:maven/com.google.android.gms/play-services-base@18.5.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "Android SDK License"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "59a5c0c2da12311d75d965ce1f419498536b1a167fb28ff7dfc2dfd9cefa4157"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "group": "com.google.android.gms",
+   "name": "play-services-basement",
+   "version": "18.4.0",
+   "purl": "pkg:maven/com.google.android.gms/play-services-basement@18.4.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "Android SDK License"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "ce5c936fd66814b3602f5c6a5e929911ff973d4b05f6de9996da596bef97cad2"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "group": "com.google.android.gms",
+   "name": "play-services-mlkit-text-recognition",
+   "version": "19.0.1",
+   "purl": "pkg:maven/com.google.android.gms/play-services-mlkit-text-recognition@19.0.1",
+   "licenses": [
+    {
+     "license": {
+      "name": "ML Kit Terms of Service"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "6b504dc053758407a507883fa9495bcb4c1c2bae8069012ff3a8f70f93bc89d4"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "group": "com.google.android.gms",
+   "name": "play-services-mlkit-text-recognition-common",
+   "version": "19.1.0",
+   "purl": "pkg:maven/com.google.android.gms/play-services-mlkit-text-recognition-common@19.1.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "ML Kit Terms of Service"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "3be02b3c3c829476100f01d0ab79f0b4a923da23909d3ac63e486d1a63381c58"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "group": "com.google.android.gms",
+   "name": "play-services-mlkit-text-recognition-devanagari",
+   "version": "16.0.1",
+   "purl": "pkg:maven/com.google.android.gms/play-services-mlkit-text-recognition-devanagari@16.0.1",
+   "licenses": [
+    {
+     "license": {
+      "name": "ML Kit Terms of Service"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "fc498dd48572b448cfdd5974150c2c8fb286e83e0319ddbe246068c06ce8d895"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "group": "com.google.android.gms",
+   "name": "play-services-tasks",
+   "version": "18.2.0",
+   "purl": "pkg:maven/com.google.android.gms/play-services-tasks@18.2.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "Android SDK License"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "7f2aaa8f502068eaf54356ca92aec04271d6e7c416c52c45c0d23440fcbd1654"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "group": "com.google.android.odml",
+   "name": "image",
+   "version": "1.0.0-beta1",
+   "purl": "pkg:maven/com.google.android.odml/image@1.0.0-beta1",
+   "licenses": [
+    {
+     "license": {
+      "name": "Android SDK License"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "2e71aa31f83a9415277f119de67195726f07d1760e9542c111778c320e3aa1f2"
+    }
+   ]
+  },
+  {
+   "type": "library",
    "group": "com.google.auto.value",
    "name": "auto-value-annotations",
    "version": "1.6.3",
@@ -2533,6 +2733,86 @@
   },
   {
    "type": "library",
+   "group": "com.google.firebase",
+   "name": "firebase-annotations",
+   "version": "16.0.0",
+   "purl": "pkg:maven/com.google.firebase/firebase-annotations@16.0.0",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "8830f2e8a5e434cbc5e4bd18133073b6e8518a8ce8ec2ce6f3b273c91d9664c2"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "group": "com.google.firebase",
+   "name": "firebase-components",
+   "version": "16.1.0",
+   "purl": "pkg:maven/com.google.firebase/firebase-components@16.1.0",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "82e91aa5ed186eedaf1f2210f5d241ba6e4456cf0c32949d5cdbe152b0e2e88b"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "group": "com.google.firebase",
+   "name": "firebase-encoders",
+   "version": "16.1.0",
+   "purl": "pkg:maven/com.google.firebase/firebase-encoders@16.1.0",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "8f89a74298bbccc2c543385208a2f0c67f603ce67e6ec21cc772e98e688f7cf5"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "group": "com.google.firebase",
+   "name": "firebase-encoders-json",
+   "version": "17.1.0",
+   "purl": "pkg:maven/com.google.firebase/firebase-encoders-json@17.1.0",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "8295c755bcadc87a2aaee5b9e568f27fd138fd45ff1159a8ee747cf4c3a38d85"
+    }
+   ]
+  },
+  {
+   "type": "library",
    "group": "com.google.guava",
    "name": "failureaccess",
    "version": "1.0.2",
@@ -2608,6 +2888,126 @@
     {
      "alg": "SHA-256",
      "content": "88241573467ddca44ffd4d74aa04c2bbfd11bf7c17e0c342c94c9de7a70a7c64"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "group": "com.google.mlkit",
+   "name": "common",
+   "version": "18.11.0",
+   "purl": "pkg:maven/com.google.mlkit/common@18.11.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "ML Kit Terms of Service"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "66408a08dbb2465687ff5dd0c8f6410b56549ce3ecf449d9096f3712282131d0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "group": "com.google.mlkit",
+   "name": "text-recognition",
+   "version": "16.0.1",
+   "purl": "pkg:maven/com.google.mlkit/text-recognition@16.0.1",
+   "licenses": [
+    {
+     "license": {
+      "name": "ML Kit Terms of Service"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "da753265d02479a8cfe4dbf891ba7d189248e7c8430b6f72bd4d532c757a69b3"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "group": "com.google.mlkit",
+   "name": "text-recognition-bundled-common",
+   "version": "17.0.0",
+   "purl": "pkg:maven/com.google.mlkit/text-recognition-bundled-common@17.0.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "ML Kit Terms of Service"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "fb1d4e26d69125659b6f5a94f03cce145544b0116807d04333335a9775636e05"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "group": "com.google.mlkit",
+   "name": "text-recognition-devanagari",
+   "version": "16.0.1",
+   "purl": "pkg:maven/com.google.mlkit/text-recognition-devanagari@16.0.1",
+   "licenses": [
+    {
+     "license": {
+      "name": "ML Kit Terms of Service"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b9542d0896b72c43eb2a62c4a7b07bdd33f260c56ce7addf32fbc6ac3e763fc5"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "group": "com.google.mlkit",
+   "name": "vision-common",
+   "version": "17.3.0",
+   "purl": "pkg:maven/com.google.mlkit/vision-common@17.3.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "ML Kit Terms of Service"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "c0085ca5fba00f11529c0a83b12851ea6c599bbcc8affd927e914b29a743459f"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "group": "com.google.mlkit",
+   "name": "vision-interfaces",
+   "version": "16.3.0",
+   "purl": "pkg:maven/com.google.mlkit/vision-interfaces@16.3.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "ML Kit Terms of Service"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "8f0192a26d01b728a01a15a620d829fff7095822822694438a93127c04cb16fb"
     }
    ]
   },

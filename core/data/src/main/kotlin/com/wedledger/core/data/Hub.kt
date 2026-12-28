@@ -71,6 +71,8 @@ class Hub @Inject constructor(private val db: WedLedgerDatabase, val preferences
     val weddingId: Flow<String?> = combine(preferences.flow.map { it.weddingId }.distinctUntilChanged(), weddings) { chosen, all -> all?.let { l -> (l.find { it.id == chosen } ?: l.firstOrNull { it.status == WeddingStatus.ACTIVE } ?: l.firstOrNull())?.id } }.distinctUntilChanged()
     /** Every wedding that is still being planned, loaded once. For reminders, which run while no screen is open. */
     suspend fun everything(): List<Pair<Books, Plans>> = withContext(io) { val all = dao.watchWedding().first().filter { it.status == WeddingStatus.ACTIVE }; all.mapNotNull { w -> db.withTransaction { dao.getWedding(w.id)?.let { x -> Books(dao.money(x), time.today()) to Plans(dao.listTask(x.id), dao.listRegisterLine(x.id), x.mode, time.today()) } } } }
+    /** The books and papers of one wedding, for work that goes on while no screen shows it. */
+    suspend fun of(id: String): Pair<Books, Papers>? = withContext(io) { db.withTransaction { dao.getWedding(id)?.let { w -> Books(dao.money(w), time.today()) to dao.papersOf(w) } } }
     companion object {
         /** Whether a whole database adds up: every wedding's money and stock, each worked out in two ways. The last test of a restored backup. */
         suspend fun sound(db: WedLedgerDatabase, today: LocalDate): Boolean = db.records().let { dao -> dao.watchWedding().first().all { w -> db.withTransaction { Books(dao.money(w), today).isSound && Kitchen(dao.kitchen(w.id), w.mode, today).isSound } } }
@@ -88,5 +90,7 @@ class Hub @Inject constructor(private val db: WedLedgerDatabase, val preferences
     val things: StateFlow<Things?> = watch("weddings", "shopping", "jewellery", "metal_rates", "hotels", "rooms", "stays", "vehicles", "trips") { w -> fun s(x: Side) = w.mode.shows(x)
         Things(listShoppingItem(w.id).filter { s(it.side) }, listJewellery(w.id).filter { s(it.side) }, listMetalRate(w.id), listHotel(w.id).filter { s(it.side) }, listRoom(w.id), listStay(w.id), listVehicle(w.id).filter { s(it.side) }, listTrip(w.id).filter { s(it.side) }.sortedWith(compareBy({ it.date ?: LocalDate.MAX }, { it.time })))
     }.keep(null)
-    val papers: StateFlow<Papers?> = watch("weddings", "documents", "scans", "scan_rules", "mahr", "mahr_payments", "sign_offs", "settings", "audit") { w -> Papers(listDocument(w.id).filter { w.mode.shows(it.side) && !it.archived }.sortedByDescending { it.at }, listScan(w.id).sortedByDescending { it.at }, listScanRule(w.id), listMahr(w.id).firstOrNull()?.let { MahrBook(it, listMahrPayment(w.id)) }, listSignOff(w.id), listSetting(w.id), listAuditEntry(w.id).sortedByDescending { it.id }) }.keep(null)
+    val papers: StateFlow<Papers?> = watch("weddings", "documents", "scans", "scan_rules", "mahr", "mahr_payments", "sign_offs", "settings", "audit") { w -> papersOf(w) }.keep(null)
 }
+
+internal suspend fun RecordsDao.papersOf(w: Wedding) = Papers(listDocument(w.id).filter { w.mode.shows(it.side) && !it.archived }.sortedByDescending { it.at }, listScan(w.id).sortedByDescending { it.at }, listScanRule(w.id), listMahr(w.id).firstOrNull()?.let { MahrBook(it, listMahrPayment(w.id)) }, listSignOff(w.id), listSetting(w.id), listAuditEntry(w.id).sortedByDescending { it.id })

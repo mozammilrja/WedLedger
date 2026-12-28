@@ -703,6 +703,66 @@
 "licence": "Apache-2.0"
 },
 {
+"group": "com.google.android.datatransport",
+"name": "transport-api",
+"version": "2.2.1",
+"licence": "Apache-2.0"
+},
+{
+"group": "com.google.android.datatransport",
+"name": "transport-backend-cct",
+"version": "2.3.3",
+"licence": "Apache-2.0"
+},
+{
+"group": "com.google.android.datatransport",
+"name": "transport-runtime",
+"version": "2.2.6",
+"licence": "Apache-2.0"
+},
+{
+"group": "com.google.android.gms",
+"name": "play-services-base",
+"version": "18.5.0",
+"licence": "Android SDK License"
+},
+{
+"group": "com.google.android.gms",
+"name": "play-services-basement",
+"version": "18.4.0",
+"licence": "Android SDK License"
+},
+{
+"group": "com.google.android.gms",
+"name": "play-services-mlkit-text-recognition",
+"version": "19.0.1",
+"licence": "ML Kit Terms of Service"
+},
+{
+"group": "com.google.android.gms",
+"name": "play-services-mlkit-text-recognition-common",
+"version": "19.1.0",
+"licence": "ML Kit Terms of Service"
+},
+{
+"group": "com.google.android.gms",
+"name": "play-services-mlkit-text-recognition-devanagari",
+"version": "16.0.1",
+"licence": "ML Kit Terms of Service"
+},
+{
+"group": "com.google.android.gms",
+"name": "play-services-tasks",
+"version": "18.2.0",
+"licence": "Android SDK License"
+},
+{
+"group": "com.google.android.odml",
+"name": "image",
+"version": "1.0.0-beta1",
+"licence": "Android SDK License"
+},
+{
 "group": "com.google.auto.value",
 "name": "auto-value-annotations",
 "version": "1.6.3",
@@ -757,6 +817,30 @@
 "licence": "Apache-2.0"
 },
 {
+"group": "com.google.firebase",
+"name": "firebase-annotations",
+"version": "16.0.0",
+"licence": "Apache-2.0"
+},
+{
+"group": "com.google.firebase",
+"name": "firebase-components",
+"version": "16.1.0",
+"licence": "Apache-2.0"
+},
+{
+"group": "com.google.firebase",
+"name": "firebase-encoders",
+"version": "16.1.0",
+"licence": "Apache-2.0"
+},
+{
+"group": "com.google.firebase",
+"name": "firebase-encoders-json",
+"version": "17.1.0",
+"licence": "Apache-2.0"
+},
+{
 "group": "com.google.guava",
 "name": "failureaccess",
 "version": "1.0.2",
@@ -779,6 +863,42 @@
 "name": "j2objc-annotations",
 "version": "3.0.0",
 "licence": "Apache-2.0"
+},
+{
+"group": "com.google.mlkit",
+"name": "common",
+"version": "18.11.0",
+"licence": "ML Kit Terms of Service"
+},
+{
+"group": "com.google.mlkit",
+"name": "text-recognition",
+"version": "16.0.1",
+"licence": "ML Kit Terms of Service"
+},
+{
+"group": "com.google.mlkit",
+"name": "text-recognition-bundled-common",
+"version": "17.0.0",
+"licence": "ML Kit Terms of Service"
+},
+{
+"group": "com.google.mlkit",
+"name": "text-recognition-devanagari",
+"version": "16.0.1",
+"licence": "ML Kit Terms of Service"
+},
+{
+"group": "com.google.mlkit",
+"name": "vision-common",
+"version": "17.3.0",
+"licence": "ML Kit Terms of Service"
+},
+{
+"group": "com.google.mlkit",
+"name": "vision-interfaces",
+"version": "16.3.0",
+"licence": "ML Kit Terms of Service"
 },
 {
 "group": "com.google.zxing",

@@ -34,7 +34,7 @@ data class InvoiceLine(val itemId: String, val name: String, val amount: BigDeci
 /** A grocery invoice. [printedTotal] is what stands on the bill: if the lines don't come to it, the app says so and saves nothing. */
 data class NewPurchase(
     val purchase: Purchase, val lines: List<InvoiceLine>, val categoryId: String, val printedTotal: Money? = null, val payNow: Payment? = null, /** Where everything goes at once; null when the goods are still to come. */ val receiveInto: String? = null, val dueOn: LocalDate? = null,
-    val evenIfDouble: Boolean = false,
+    val evenIfDouble: Boolean = false, /** The photo it was read from. */ val scanId: String? = null,
 )
 
 /** Everything that can be done with groceries, stock, helpers and kitchen equipment. Where money is involved, the expense is written in the same step. */
@@ -53,8 +53,8 @@ class Pantry @Inject constructor(private val desk: Desk) {
     suspend fun saveRate(w: String, op: String, r: SupplierRate) = desk.write(w, op, "rate") { check(Rules.amount(r.rate, "rate")); if (r.unitMilli <= 0) refuse(Problem.PACK_SIZE_UNKNOWN, "unit"); dao.add(r.copy(weddingId = w)); r.id }
 
     // ---- what is needed: a plan, never an expense
-    suspend fun addNeeds(w: String, op: String, needs: List<Need>) = desk.write(w, op, "needs") {
-        if (needs.isEmpty()) refuse(Problem.REQUIRED, "items"); for (n in needs) { check(Rules.text(n.name, "name")); if (n.quantity?.isNegative == true) refuse(Problem.NOT_POSITIVE, "quantity"); dao.add(n.copy(weddingId = w, at = now)) }; needs.first().id
+    suspend fun addNeeds(w: String, op: String, needs: List<Need>, /** The list they were read from. */ scanId: String? = null) = desk.write(w, op, "needs") {
+        if (needs.isEmpty()) refuse(Problem.REQUIRED, "items"); for (n in needs) { check(Rules.text(n.name, "name")); if (n.quantity?.isNegative == true) refuse(Problem.NOT_POSITIVE, "quantity"); dao.add(n.copy(weddingId = w, at = now)); n.itemId?.let { learnName(it, n.name) } }; scanId?.let { scanDone(it, "needs", needs.first().id) }; needs.first().id
     }
     suspend fun changeNeed(w: String, op: String, n: Need) = desk.write(w, op, "need.change") { val old = dao.getNeed(w, n.id) ?: refuse(Problem.NOT_FOUND); if (n.quantity?.isPositive == false) refuse(Problem.NOT_POSITIVE, "quantity"); dao.change(n.copy(weddingId = w, at = old.at)); n.id }
     /** Replaces the lines a menu made before, so changing the number of guests doesn't add everything a second time. */
@@ -81,7 +81,7 @@ class Pantry @Inject constructor(private val desk: Desk) {
         // What a tin or sack holds is remembered, so it has to be asked only once.
         for ((l, _, size) in sized) if (l.unit.isPackage && dao.listPackSize(w).none { it.itemId == l.itemId && it.unit == l.unit && it.milli == size }) dao.add(PackSize(newId(), w, l.itemId, l.unit, size))
         if (n.receiveInto != null) { store(k, n.receiveInto); for (l in lines) dao.add(StockMove(newId(), w, l.itemId, n.receiveInto, MoveKind.RECEIVED, l.quantity, l.cost, p.date, l.id, at = now)) }
-        if (v.stage != VendorStage.BOOKED && v.stage != VendorStage.COMPLETED) dao.change(v.copy(stage = VendorStage.BOOKED, updatedAt = now)); p.id
+        if (v.stage != VendorStage.BOOKED && v.stage != VendorStage.COMPLETED) dao.change(v.copy(stage = VendorStage.BOOKED, updatedAt = now)); n.scanId?.let { s -> scanDone(s, "purchase", p.id); for (l in n.lines) learnName(l.itemId, l.name) }; p.id
     }
 
     suspend fun receive(w: String, op: String, lineId: String, storeId: String, quantity: Qty, on: LocalDate, batch: String = "", expiry: LocalDate? = null, person: String = "") = desk.write(w, op, "receive") {

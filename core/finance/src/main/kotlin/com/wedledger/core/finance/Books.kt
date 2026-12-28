@@ -13,6 +13,16 @@ data class MoneyRecords(
     val receipts: List<ContributionReceipt> = emptyList(), val gifts: List<Gift> = emptyList(), val budgetChanges: List<BudgetChange> = emptyList(),
 )
 
+/**
+ * Every movement of money up to a day, for a period that was signed off. What may still be added to an old entry without changing it — a note, a label, a paper, a
+ * receipt's signature — is left out.
+ */
+internal fun MoneyRecords.upTo(d: LocalDate): Set<Any> = buildSet {
+    expenses.forEach { if (it.date <= d) add(it.copy(updatedAt = 0, documentId = null, note = "", tags = "", held = Money.ZERO, holdReason = "", dueOn = null)) }; payments.forEach { if (it.date <= d) add(it.copy(updatedAt = 0, documentId = null, note = "", ackBy = "", ackOn = null)) }
+    credits.forEach { if (it.date <= d) add(it) }; refunds.forEach { r -> r.receivedOn?.let { if (it <= d) add(r) } }; deposits.forEach { if (it.paidOn <= d) add(it.copy(refundDue = null, note = "")) }; depositCloses.forEach { if (it.date <= d) add(it) }; transfers.forEach { if (it.date <= d) add(it) }
+    loans.forEach { if (it.receivedOn <= d) add(it.copy(note = "")) }; repayments.forEach { if (it.date <= d) add(it) }; reimbursements.forEach { if (it.date <= d) add(it) }; receipts.forEach { if (it.date <= d) add(it) }; gifts.forEach { if (it.date <= d && it.kind.isMoney) add(it.copy(thankedOn = null, returnGift = "", returnGivenOn = null, note = "", documentId = null, at = 0)) }
+}
+
 /** What one group of expenses (a category, a ceremony, a side) comes to. */
 data class Sum(val actual: Money = Money.ZERO, val paid: Money = Money.ZERO, val entries: Int = 0) {
     val due get() = actual - paid
@@ -85,6 +95,9 @@ sealed interface Finding {
  * Records that belong only to the other family are left out, depending on the wedding's [Mode]. What the other family paid on a *shared* bill still lowers what is due on it.
  */
 class Books(private val all: MoneyRecords, val today: LocalDate) {
+    /** For comparing a period that was signed off with what it was before. */
+    fun upTo(d: LocalDate): Set<Any> = all.upTo(d)
+
     val wedding get() = all.wedding
     private fun shows(s: Side) = wedding.mode.shows(s)
 
@@ -331,7 +344,7 @@ class Books(private val all: MoneyRecords, val today: LocalDate) {
             val invoices = expenses.filter { it.invoiceNo.isNotBlank() && it.vendorId != null }.groupBy { it.vendorId to it.invoiceNo.trim().uppercase() }.values.filter { it.size > 1 }
             invoices.forEach { add(Finding.SameInvoice(it)) }
             val known = invoices.flatten().mapTo(HashSet()) { it.id }
-            expenses.filter { it.id !in known }.groupBy { Triple(it.vendorId ?: it.title.trim().lowercase(), it.amount, it.date) }.values.filter { l -> l.size > 1 && l.mapTo(HashSet()) { it.invoiceNo.trim() }.size < l.size }.forEach { add(Finding.LooksDouble(it)) }
+            expenses.filter { it.id !in known }.groupBy { Triple(it.vendorId ?: it.title.trim().lowercase(), it.amount, it.date) }.values.filter { l -> l.size > 1 && l.mapNotNullTo(HashSet()) { it.invoiceNo.trim().ifBlank { null } }.size < l.size }.forEach { add(Finding.LooksDouble(it)) }
             counted.filter { it.status == PaymentStatus.UNVERIFIED }.takeIf { it.isNotEmpty() }?.let { add(Finding.Unverified(it)) }
             advances.forEach { (p, m) -> add(Finding.Advance(p, m)) }
             if (wedding.mode == Mode.BOTH) expenses.filter { it.side == Side.SHARED && splits(it).isEmpty() }.takeIf { it.isNotEmpty() }?.let { add(Finding.Undivided(it)) }

@@ -8,9 +8,9 @@ dependencyResolutionManagement {
 rootProject.name = "WedLedger"
 
 // Pure Kotlin modules: no Android, fast tests on the JVM.
-listOf("common", "model", "finance", "inventory", "testing").forEach { include(":core:$it") }
+listOf("common", "model", "finance", "inventory", "reading", "testing").forEach { include(":core:$it") }
 // Android libraries.
-listOf("database", "security", "data", "designsystem", "localization", "ui", "camera", "notifications", "reporting", "backup").forEach { include(":core:$it") }
+listOf("database", "security", "data", "designsystem", "localization", "ui", "camera", "notifications", "reporting", "backup", "scan").forEach { include(":core:$it") }
 
 include(":app")
-listOf("start", "home", "events", "money", "vendors", "guests", "kitchen", "shopping", "stay", "gifts", "calculators", "planning", "documents", "settings").forEach { include(":feature:$it") }
+listOf("start", "home", "events", "money", "vendors", "guests", "kitchen", "shopping", "stay", "gifts", "calculators", "planning", "documents", "settings", "scan").forEach { include(":feature:$it") }

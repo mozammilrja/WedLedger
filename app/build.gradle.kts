@@ -55,7 +55,7 @@ tasks.withType<Test>().configureEach {
 }
 
 dependencies {
-    listOf("ui", "camera", "notifications", "backup", "data", "database", "security", "designsystem", "localization").forEach { implementation(project(":core:$it")) }
+    listOf("ui", "camera", "notifications", "backup", "scan", "data", "database", "security", "designsystem", "localization").forEach { implementation(project(":core:$it")) }
     rootProject.childProjects.getValue("feature").childProjects.keys.forEach { implementation(project(":feature:$it")) }
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.splashscreen)

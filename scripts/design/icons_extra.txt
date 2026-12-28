@@ -192,3 +192,11 @@ flag
 key
 pin
 wifi_off
+arrow_upward
+create_new_folder
+crop_free
+link_off
+merge
+play_arrow
+rotate_left
+stop

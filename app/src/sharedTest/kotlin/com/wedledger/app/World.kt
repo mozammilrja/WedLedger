@@ -16,6 +16,9 @@ import com.wedledger.core.common.issues
 import com.wedledger.core.data.*
 import com.wedledger.core.database.WedLedgerDatabase
 import com.wedledger.core.model.*
+import com.wedledger.core.reading.PageText
+import com.wedledger.core.scan.ScanDesk
+import com.wedledger.core.scan.TextReader
 import com.wedledger.core.security.DatabaseKey
 import com.wedledger.core.security.SecretFile
 import com.wedledger.core.security.SecureFiles
@@ -43,6 +46,9 @@ class World(private val context: Context, val clock: FixedClock = FixedClock()) 
     val documents = DocumentStore(context, secure, registry, db, Dispatchers.IO)
     val lock = AppLock(context, wrapper, preferences, scope)
     val backups by lazy { val b = Backups(context, db, DatabaseKey(SecretFile(File(context.filesDir, "demo/${newId()}"), wrapper)), documents, secure, preferences, clock, Dispatchers.IO); BackupDesk(context, b, AutoBackup(context, b, wrapper, clock, Dispatchers.IO), Portable(context, db, documents, clock, Dispatchers.IO), scope, Dispatchers.IO) }
+    /** Reads what the test lays in front of it instead of looking at the picture: ML Kit only runs on a phone. */
+    class SampleReader : TextReader() { val next = ArrayDeque<PageText>(); override suspend fun readTurned(b: Bitmap) = Turned(next.removeFirstOrNull() ?: PageText(), 0) }
+    val reader = SampleReader(); val scans = ScanDesk(context, documents, registry, ledger, db, hub, reader, clock, scope, Dispatchers.IO, Dispatchers.Default)
     fun exports() = ExportModel(context, hub, documents, Dispatchers.IO)
     fun model() = ScreenModel(hub, ledger, pantry, registry, setup)
     val w = "demo"; private val day get() = clock.day; private val both = Side.SHARED
@@ -159,16 +165,27 @@ class World(private val context: Context, val clock: FixedClock = FixedClock()) 
         bill = add("Catering invoice", DocKind.BILL, "expense", "e1", false, "Royal Marquee Catering", "INV-2027-418", "500 plates    3,00,000"); add("Advance receipt", DocKind.RECEIPT, "expense", "e2", false, "Gomti Banquet Lawn", "Received 1,25,000"); add("Lawn agreement", DocKind.CONTRACT, "vendor", "lawn", false, "Agreement for two days"); add("Hallmark card", DocKind.BILL, "jewellery", "j1", false, "HUID 9A4K21", "916   84.200 g"); add("Invitation card", DocKind.INVITATION, "ceremony", "reception"); add("Family portrait", DocKind.PHOTO); add("Identity card", DocKind.IDENTITY, "household", "h2"); secret = add("Agreement about Mahr", DocKind.NIKAHNAMA, private = true)
         registry.saveAll(w, op(), listOf("Proof of age, both" to "ok", "Proof of identity, both" to "ok", "Proof of address, both" to "open", "IDs of the witnesses" to "open", "Certificate of the ceremony" to "after").mapIndexed { i, (n, s) -> RegisterLine("rp$i", w, both, "regpack", n, state = s, position = i) }).ok(); add("Birth certificates", DocKind.REGISTRATION, "regpack", "rp0")
     }
+    /** Papers that were scanned: some to be checked, one that couldn't be read, one that was entered. */
+    suspend fun scanned() { val k = 1.2f
+        fun picture(s: com.wedledger.core.testing.Sample): ByteArray { val b = Bitmap.createBitmap((1_000 * k).toInt(), (s.height * k).toInt(), Bitmap.Config.ARGB_8888); val c = Canvas(b); c.drawColor(Color.WHITE); val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.BLACK }; for (x in s.prints) { p.textSize = x.size * k; p.isFakeBoldText = x.bold; p.textAlign = if (x.end) Paint.Align.RIGHT else Paint.Align.LEFT; c.drawText(x.text, x.x * k, (x.y + x.size) * k, p) }; return ByteArrayOutputStream().also { b.compress(Bitmap.CompressFormat.PNG, 100, it) }.toByteArray() }
+        suspend fun scan(id: String, title: String, batch: String = "", empty: Boolean = false, spoil: (PageText) -> PageText = { it }) { val s = com.wedledger.core.testing.Samples.ALL.first { it.title == title }; reader.next += if (empty) PageText() else spoil(s.page()); scans.begin(w, both, null, listOf(com.wedledger.core.scan.Incoming("$title.png", "image/png") { picture(s).inputStream() }), batch, id = id).ok(); scans.work() }
+        fun unsure(vararg w: String): (PageText) -> PageText = { p -> p.copy(words = p.words.map { x -> if (w.any { it in x.t }) x.copy(t = x.t.replace("6", "8"), c = 58) else x }) }
+        scan("s-posted", "tailor's slip", "b1"); ledger.postScan(w, op(), "s-posted", NewExpense(Expense("scan-s-posted", w, both, "Perfect Tailors", 17_000.rupees, day.minusDays(6), cat("attire"), invoiceNo = "676", billed = true))).ok()
+        scan("s-clothes", "wedding clothes", "b1", spoil = unsure("ZA-341", "4,500.00")); scan("s-gold", "diamond ring invoice", "b1"); scan("s-tent", "tent house estimate"); scan("s-dark", "small receipt", "b1", empty = true); scan("s-note", "note of small expenses"); scan("s-upi", "payment to the florist"); scan("s-env", "envelope in English"); scan("s-list", "सामान की सूची"); scan("s-grocery", "grocery tax invoice"); scan("s-bank", "bank statement with debit and credit")
+        registry.save(w, op(), ScanRule("r1", w, "noorfloral", "flowers", cat("decor"), uses = 3)).ok(); registry.save(w, op(), ScanRule("r2", w, "ROYAL", "caterer", cat("caterer"), uses = 1, enabled = false)).ok()
+        ledger.addExpense(w, op(), NewExpense(Expense("twin", w, both, "Bridal and groom outfits", 100_000.rupees, day.minusDays(24), cat("attire"), vendorId = "atelier"))).ok()
+    }
     /** Further ways to open a screen that shows different things: one paper instead of all of them. */
-    fun more(s: String): Map<String, String?> = when (s) { "S279" -> mapOf("paper" to bill, "private" to secret, "drawer" to "g:LEGAL"); "S284" -> mapOf("one" to "k:VARIANCE"); "S299" -> mapOf("guide" to "SIDE"); "S300" -> mapOf("privacy" to "privacy", "licences" to "licences", "text" to "t:ofl"); else -> emptyMap() }
+    fun more(s: String): Map<String, String?> = when (s) { "S279" -> mapOf("paper" to bill, "private" to secret, "drawer" to "g:LEGAL"); "S284" -> mapOf("one" to "k:VARIANCE"); "S299" -> mapOf("guide" to "SIDE"); "S322" -> mapOf("posted" to "s-posted", "paper" to "s-tent"); "S307" -> mapOf("code" to "upi://pay?pa=noorfloral@ybl&pn=Noor%20Floral&am=12500"); "S308" -> mapOf("start" to null); "S330" -> mapOf("scan" to "s-upi:payment:p-uncle"); "S335" -> mapOf("mute" to "mute"); "S300" -> mapOf("privacy" to "privacy", "licences" to "licences", "text" to "t:ofl"); else -> emptyMap() }
     private data class Q(val id: String, val name: String, val amount: Int, val side: Side)
     private fun hubName(v: String) = mapOf("caterer" to "Royal Marquee Catering", "lawn" to "Gomti Banquet Lawn", "jewels" to "Zaveri Heritage Jewels", "atelier" to "Zardozi Atelier", "flowers" to "Noor Floral & Mandap").getValue(v)
     /** What a screen that shows one record is opened with. */
-    fun argument(s: String): String? = when (s) { "S014" -> "1284"; "S062" -> cat("catering"); "S044", "S045", "S046", "S047", "S048", "S049", "S050", "S051", "S052", "S053", "S054", "S055", "S056", "S057", "S058", "S060" -> "mehndi"; "S082", "S083" -> "e5"; "S092" -> "m:i2"; "S093", "S094", "S114" -> "p-e1-14"; "S107" -> "e2"; "S144", "S145", "S155" -> "h1"; "S108", "S233" -> "c3"; "S119", "S120", "S123", "S125", "S139" -> "caterer"; "S122" -> "Audio & lighting"; "G05" -> "$w:i:refinedoil"; "G15" -> "p:b1"; "G27", "G28" -> "agarwal"; "S225" -> "g2"; "S231", "S232" -> "c3"; "S259", "S265" -> "t4"; "S258" -> "t:t4"; else -> null }
+    fun argument(s: String): String? = when (s) { "S014" -> "1284"; "S062" -> cat("catering"); "S044", "S045", "S046", "S047", "S048", "S049", "S050", "S051", "S052", "S053", "S054", "S055", "S056", "S057", "S058", "S060" -> "mehndi"; "S082", "S083" -> "e5"; "S092" -> "m:i2"; "S093", "S094", "S114" -> "p-e1-14"; "S107" -> "e2"; "S144", "S145", "S155" -> "h1"; "S108", "S233" -> "c3"; "S119", "S120", "S123", "S125", "S139" -> "caterer"; "S122" -> "Audio & lighting"; "G05" -> "$w:i:refinedoil"; "G15" -> "p:b1"; "G27", "G28" -> "agarwal"; "S225" -> "g2"; "S231", "S232" -> "c3"; "S259", "S265" -> "t4"; "S258" -> "t:t4"; "S303", "S304", "S305", "S310", "S313", "S314", "S315", "S317", "S318", "S319", "S320", "S321", "S322" -> "s-clothes"; "S307" -> "s-upi"; "S308" -> "s-env"; "S311" -> "s-note"; "S312" -> null; "S323", "S326", "S328" -> "b1"; "S331", "S332" -> "s-bank"; "S330" -> "e:e4:twin"; "S336", "S337" -> "Halwai ko 15 hazar cash diya"; "G07" -> "s-list"; "G17" -> "s-grocery"; else -> null }
     /** Whether a screen is about food. */
     fun isPlanning(s: String) = s[0] == 'S' && s.drop(1).toInt() in 256..270
     fun isTravel(s: String) = s[0] == 'S' && s.drop(1).toInt() in 206..235
     fun isShopping(s: String) = s[0] == 'S' && s.drop(1).toInt() in 166..185
+    fun isScan(s: String) = s[0] == 'S' && s.drop(1).toInt() in 301..340 || s == "G07" || s == "G17"
     fun isPapers(s: String) = s[0] == 'S' && s.drop(1).toInt() in 279..285
     fun isKitchen(s: String) = s[0] == 'G' || s[0] == 'C' || s.drop(1).toInt() in 186..205 && s[0] == 'S'
     fun close() = db.close()

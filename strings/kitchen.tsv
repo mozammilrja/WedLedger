@@ -583,3 +583,13 @@ zones_note	Own utensils, own oil and clear signs for each	हर एक के �
 base_contract	Guaranteed plates	गारंटी प्लेटें
 net_groceries	Groceries, less returns	किराना, वापसी घटाकर
 supplier_rates_note	What each supplier asks, compared per kilo, litre or piece. The cheapest comes first.	हर सप्लायर का भाव, प्रति किलो, लीटर या नग मिलाकर। सबसे सस्ता पहले।
+take_over_the_list	Take over the list	सूची ले लें
+list_review_note	Check names, amounts and units. The list says what is needed; it isn't an expense.	नाम, मात्रा और इकाई जाँचें। सूची ज़रूरत बताती है, यह ख़र्च नहीं है।
+no_list_lines_note	No item with an amount was read. Improve the picture or type the list.	मात्रा वाला कोई सामान नहीं पढ़ा गया। चित्र सुधारें या सूची लिखें।
+no_expense_	no expense	ख़र्च नहीं
+not_in_the_catalogue	Not in the catalogue	सूची में नहीं
+name_of_the_list	Name of the list	सूची का नाम
+show_the_paper	Show the paper	काग़ज़ दिखाएँ
+not_on_the_list_	This line isn't an item	यह पंक्ति सामान नहीं है
+bill_review_note	One entry: the expense, what is owed, and the goods in the store	एक प्रविष्टि: ख़र्च, बाक़ी, और भंडार का सामान
+still_open_n	%1$d open|%1$d open	%1$d बाक़ी

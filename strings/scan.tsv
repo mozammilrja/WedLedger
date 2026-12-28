@@ -1,0 +1,494 @@
+add_folder	Add a folder	फ़ोल्डर जोड़ें
+add_from_files	Add pages from files	फ़ाइलों से पेज जोड़ें
+add_more	Add more	और जोड़ें
+advance_open_	Advance not used yet	अग्रिम जो अभी लगा नहीं
+all_clear	All clear	सब साफ़
+all_on_this_phone	All on this phone	सब इसी फ़ोन पर
+all_one_paper	All of these are one paper	ये सब एक ही काग़ज़ हैं
+all_one_paper_note	The photos become its pages, in this order	फ़ोटो इसी क्रम में उसके पेज बनेंगे
+all_read	Everything was read	सब पढ़ लिया गया
+all_read_note	No paper is stuck.	कोई काग़ज़ अटका नहीं है।
+all_solved	All explained	सब साफ़ हो गया
+all_solved_note	Every line of the statement has found its place.	विवरण की हर पंक्ति को जगह मिल गई।
+already_paid_	Already paid	पहले चुकाया
+already_there	Already there	पहले से है
+always_checked_note	Nothing from a folder is entered before you look at it	फ़ोल्डर से कुछ भी आपके देखे बिना दर्ज नहीं होता
+among_the_scans	Among the scans	स्कैन में
+amount_asked	Amount asked for	माँगी गई रक़म
+amount_named	Amount named in it	उसमें लिखी रक़म
+androids_own_ear	Android's own recognizer on this phone	इस फ़ोन पर Android की अपनी पहचान
+another_code	Read another code	दूसरा कोड पढ़ें
+another_statement	Take another statement	दूसरा विवरण लें
+approve_note	Bills whose sums prove themselves, from vendors you know	आपके जाने वेंडरों के वे बिल जिनके जोड़ ख़ुद सही निकलते हैं
+as_photographed	As photographed	जैसी फ़ोटो
+ask_android_to_load	Ask Android to load it	Android से मँगाएँ
+askew	askew	तिरछा
+attach_note	The photo goes to the entry that is there. Nothing is added to the sums.	फ़ोटो मौजूदा प्रविष्टि से जुड़ेगी। जोड़ में कुछ नहीं बढ़ेगा।
+attach_photo	Attach the photo	फ़ोटो जोड़ें
+back_to_statement	Back to the statement	विवरण पर वापस
+bank_statement	Bank statement	बैंक विवरण
+batch_named	Batch %1$s	गड्डी %1$s
+batch_note	Read one after the other, on this phone	इसी फ़ोन पर एक-एक करके पढ़े जाते हैं
+being_loaded	Being loaded	आ रहा है
+belongs_to_above	Belongs to the one above	ऊपर वाले का हिस्सा
+better_photo_note	A steadier, brighter photo helps most. Or let the picture be improved.	स्थिर और उजली फ़ोटो से सबसे ज़्यादा मदद मिलती है। या चित्र सुधरवाएँ।
+bills_with_paper	Bills with a paper	काग़ज़ वाले बिल
+black_on_white	Black on white	सफ़ेद पर काला
+blurred_note	The photo is blurred. Hold the phone still or take it again.	फ़ोटो धुंधली है। फ़ोन स्थिर रखें या फिर से खींचें।
+bottom_left	Bottom left	नीचे बाएँ
+bottom_right	Bottom right	नीचे दाएँ
+brightness	Brightness	उजाला
+by_hand	By hand	हाथ से
+by_itself	By itself	अपने आप
+by_number_of_guests	By number of guests	मेहमानों के अनुसार
+came_in	Came in	आया
+can_be_loaded	Can be loaded	मँगाया जा सकता है
+cap	Cap	सीमा
+cash_drawn	Cash drawn	नक़द निकाला
+cash_with_proof	Cash with a receipt or signature	रसीद या हस्ताक्षर वाला नक़द
+category_and_ceremony	Category & ceremony	श्रेणी व रस्म
+changed_	Changed	बदला
+check_and_enter	Check & enter	जाँचें व दर्ज करें
+checked_before_entering	Looked at before entering	दर्ज करने से पहले देखा जाता है
+checked_by_you	checked by you	आपने जाँचा
+checksum_wrong_note	The last character of a GST number is a check digit, and here it doesn't fit. Compare it with the paper.	GST नंबर का आख़िरी अक्षर जाँच अंक होता है, और यहाँ वह नहीं मिलता। काग़ज़ से मिलाएँ।
+choose_category_first	Choose a category first.	पहले श्रेणी चुनें।
+choose_files_first	Choose files first	पहले फ़ाइलें चुनें
+choose_statement	Choose a statement	विवरण चुनें
+chosen_by_you	Chosen by you	आपने चुना
+chosen_n	%1$d chosen|%1$d chosen	%1$d चुना|%1$d चुने
+clear_	clear	साफ़
+clothing_bill	Clothing bill	कपड़ों का बिल
+code_pays_nothing	Reading a code pays nothing. Pay with your UPI app and enter it here.	कोड पढ़ने से भुगतान नहीं होता। अपने UPI ऐप से चुकाएँ और यहाँ दर्ज करें।
+compare	Compare	मिलाएँ
+compare_quotes	Compare quotes	कोटेशन मिलाएँ
+compare_with_the_bank	Compare with the bank	बैंक से मिलाएँ
+confirm_n_payments	Confirm %1$d payment|Confirm %1$d payments	%1$d भुगतान पक्का करें
+contract_or_legal_paper	Contract or legal paper	अनुबंध या क़ानूनी काग़ज़
+copy_in_the_vault	Copy in the vault	तिजोरी में प्रति
+copy_it	Copy it	कॉपी करें
+corners_cross	The corners cross. Pull each one to its own corner of the sheet.	कोने आपस में कट रहे हैं। हर एक को काग़ज़ के अपने कोने पर लाएँ।
+corrected_by_you	corrected by you	आपने सुधारा
+could_also_be	It could be	यह हो सकता है
+couldnt_be_read	Couldn't be read	पढ़ा नहीं जा सका
+crop_and_turn	Crop & turn	काटें व घुमाएँ
+crop_note	Pull the corners to the edges of the sheet. It is then laid flat.	कोनों को काग़ज़ के किनारों तक खींचें। फिर वह सीधा कर दिया जाता है।
+date_amount_and_tax	Date, amount & tax	तारीख़, रक़म व कर
+devanagari_letters	Devanagari letters	देवनागरी अक्षर
+devanagari_letters_note	Hindi print; clear handwriting partly	छपी हिन्दी; साफ़ लिखावट कुछ हद तक
+difference_	Difference	अंतर
+different_	different	अलग
+divide_it	Divide it	बाँटें
+done_n	Done · %1$d	हो गया · %1$d
+doubles_checked_note	Compared: %1$d expenses, %2$d payments	मिलाए गए: %1$d ख़र्च, %2$d भुगतान
+doubles_note	Same number, same amount and day, or the same payment reference	वही नंबर, वही रक़म व दिन, या वही भुगतान संदर्भ
+doubts_note	Only these places need your eye. Everything else was read clearly.	सिर्फ़ इन जगहों पर आपकी नज़र चाहिए। बाक़ी सब साफ़ पढ़ा गया।
+down	down	नीचे
+drop_	Drop	हटाएँ
+drop_last	Drop the last	आख़िरी हटाएँ
+drop_this_photo	Drop this photo	यह फ़ोटो हटाएँ
+drop_this_scan	Drop this scan	यह स्कैन हटाएँ
+drop_this_scan_note	The photo and what was read from it are deleted. The books don't change.	फ़ोटो और उससे पढ़ा हुआ हट जाएगा। हिसाब नहीं बदलता।
+dropped	Dropped	हटाया
+duplicate_expense_detector	Double entries	दोहरी प्रविष्टियाँ
+each_line_by_itself	Each line is an expense of its own	हर पंक्ति अलग ख़र्च
+each_line_note	Switched off, all lines become one expense	बंद रखने पर सब मिलकर एक ख़र्च
+earlier_batches	Earlier batches	पहले की गड्डियाँ
+edges_found	Edges found	किनारे मिल गए
+engine_broken	The recognition didn't answer. Restart the app; if that doesn't help, the installation is incomplete.	पहचान ने जवाब नहीं दिया। ऐप फिर खोलें; फिर भी न हो तो इंस्टॉल अधूरा है।
+engine_limits	Print is read well. Clear handwriting is read partly, joined handwriting mostly not. Everything can be typed instead.	छपा हुआ अच्छा पढ़ा जाता है। साफ़ लिखावट कुछ हद तक, जुड़ी लिखावट ज़्यादातर नहीं। सब कुछ हाथ से भी लिखा जा सकता है।
+engine_note	Average on this phone so far	इस फ़ोन पर अब तक का औसत
+engine_note_new	Both models are part of the app. Nothing is sent anywhere.	दोनों मॉडल ऐप में ही हैं। कहीं कुछ नहीं भेजा जाता।
+enhance_note	Changes only how the paper is read. The photo stays as you took it.	सिर्फ़ पढ़ने का तरीक़ा बदलता है। फ़ोटो वैसी ही रहती है।
+enter_a_payment	Enter a payment	भुगतान दर्ज करें
+enter_as_gift	Enter as a gift	उपहार में दर्ज करें
+enter_in_ledger	Enter in the ledger	खाते में दर्ज करें
+enter_n_bills	Enter %1$d bill|Enter %1$d bills	%1$d बिल दर्ज करें
+enter_n_expenses	Enter %1$d expense|Enter %1$d expenses	%1$d ख़र्च दर्ज करें
+enter_one_expense	Enter as one expense	एक ख़र्च में दर्ज करें
+enter_payment	Enter payment	भुगतान दर्ज करें
+enter_ready_ones	Enter ready ones	तैयार वाले दर्ज करें
+enter_sure_bills_alone	Enter sure bills by itself	पक्के बिल अपने आप दर्ज करें
+enter_sure_note	Off to begin with. Only bills that prove themselves, and always as unpaid	शुरू में बंद। सिर्फ़ ख़ुद साबित होने वाले बिल, और हमेशा बाक़ी के रूप में
+entered	Entered	दर्ज
+entered_n	%1$d entered|%1$d entered	%1$d दर्ज
+entered_twice	Entered twice	दो बार दर्ज हुआ
+entered_unpaid_note	All bills are entered as unpaid. Whether you have paid is for you to say.	सब बिल बाक़ी के रूप में दर्ज होते हैं। चुकाया या नहीं, यह आप बताते हैं।
+entry_was_taken_back	This entry was taken back later.	यह प्रविष्टि बाद में वापस ली गई।
+failed_slip_note	The slip says that the payment failed. It isn't entered.	पर्ची कहती है कि भुगतान नहीं हुआ। इसे दर्ज नहीं किया जाता।
+families_read	%1$d family was read|%1$d families were read	%1$d परिवार पढ़ा गया|%1$d परिवार पढ़े गए
+files_and_pdf	Files & PDF	फ़ाइलें व PDF
+find_double_entries	Find double entries	दोहरी प्रविष्टि खोजें
+find_edges	Find the edges	किनारे खोजें
+find_out_yourself	Let the app find out	ऐप ख़ुद पता करे
+first_entry	First entry	पहली प्रविष्टि
+fits_by_amount	amount & day fit	रक़म व दिन मिलते हैं
+fits_by_reference	reference fits	संदर्भ मिलता है
+fits_percent	%1$d%% alike	%1$d%% मिलता है
+flags_n	%1$d to check|%1$d to check	%1$d जाँचें
+folder_only_reads	The app may only read these folders. It deletes and changes nothing there.	ऐप इन फ़ोल्डरों को सिर्फ़ पढ़ सकता है। वहाँ कुछ हटाता या बदलता नहीं।
+folders_n	%1$d folder|%1$d folders	%1$d फ़ोल्डर
+folders_note	New photos and PDFs in them join the queue	उनमें आई नई फ़ोटो और PDF क़तार में आती हैं
+for_faint_print	For faint print	फीकी छपाई के लिए
+for_which_bill	For which bill	किस बिल के लिए
+forget_	Forget	भुला दें
+forget_rules	Forget all learned rules	सीखे हुए सब नियम भुला दें
+forget_rules_note	The next bills are matched from scratch. Entries stay as they are.	अगले बिल नए सिरे से मिलाए जाएँगे। प्रविष्टियाँ वैसी ही रहेंगी।
+forget_texts	Forget the texts of finished scans	पूरे हुए स्कैन का पाठ भुला दें
+forget_texts_note	What was read is deleted. The papers and the entries stay.	पढ़ा हुआ पाठ हट जाएगा। काग़ज़ और प्रविष्टियाँ रहेंगी।
+found_	found	मिले
+found_there_n	%1$d paper found there so far|%1$d papers found there so far	अब तक वहाँ %1$d काग़ज़ मिले
+four_corner_geometry_correction	Four corners	चार कोने
+from_to	%1$s → %2$s	%1$s → %2$s
+go_on	Go on	आगे
+goes_into	Goes into	कहाँ जाएगा
+goes_on_in_background	Reading goes on when you leave the app, and after a restart.	ऐप छोड़ने पर और फ़ोन फिर चालू होने पर भी पढ़ना चलता रहता है।
+good_	good	ठीक
+grocery_bill	Grocery bill	किराना बिल
+grocery_or_halwai_list	Grocery or halwai's list	किराना या हलवाई की सूची
+gst_not_asked_note	The app checks how the number is built. Whether the business exists only the GST portal can tell.	ऐप नंबर की बनावट जाँचता है। कारोबार है या नहीं, यह सिर्फ़ GST पोर्टल बता सकता है।
+gst_number_fits	Number fits	नंबर ठीक है
+gst_number_wrong	Check the number	नंबर जाँचें
+gst_rate	GST rate	GST दर
+handwriting_limits	Handwriting is often read wrongly. Compare every line with the photo.	लिखावट अक्सर ग़लत पढ़ी जाती है। हर पंक्ति फ़ोटो से मिलाएँ।
+handwritten_hindi_note	Handwritten note	हाथ की लिखी पर्ची
+handwritten_note	Handwritten or loose note	हाथ की लिखी या कच्ची पर्ची
+hard_to_read	hard to read	पढ़ना मुश्किल
+heard	Heard	सुना
+heard_nothing	Nothing was heard. Speak a little louder, close to the phone.	कुछ सुनाई नहीं दिया। फ़ोन के पास थोड़ा ज़ोर से बोलें।
+held_double	May be there already	शायद पहले से है
+held_groceries	Goods still have to be matched	सामान मिलाना बाक़ी
+held_no_amount	No total found	कुल नहीं मिला
+held_no_category	No category yet	श्रेणी नहीं
+held_no_date	No date found	तारीख़ नहीं मिली
+held_no_vendor	Vendor not known yet	वेंडर अभी अनजान
+held_not_checked	Its sums can't be checked	जोड़ जाँचे नहीं जा सकते
+held_other_kind	No bill: is entered in its own place	बिल नहीं: अपनी जगह दर्ज होता है
+held_unsure	Something was hard to read	कुछ पढ़ना मुश्किल था
+hold_still	Hold still…	स्थिर रखें…
+how_sure_on_average	How sure on average	औसत भरोसा
+impossible_	Impossible	असंभव
+improve_the_picture	Improve picture	चित्र सुधारें
+in_equal_parts	In equal parts	बराबर हिस्सों में
+in_the_books	In the books	हिसाब में
+installed	Installed	मौजूद
+intelligence_note	What reads, listens and suggests runs here and learns only from you	पढ़ना, सुनना और सुझाव यहीं चलता है और सिर्फ़ आपसे सीखता है
+into_the_gift_register	Into the gift register	उपहार रजिस्टर में
+into_the_ledger	Into the ledger	खाते में
+it_is_blurred	The photo is blurred	फ़ोटो धुंधली है
+it_is_too_dark	The photo is too dark	फ़ोटो बहुत अँधेरी है
+its_really_a	It is really a	यह असल में है
+its_right_as_it_is	It's right as it is	यह सही है
+jewellery_bill	Jewellery bill	आभूषण बिल
+joined_to_above	page of the one above	ऊपर वाले का पेज
+keep_in_the_vault	Keep in the vault	तिजोरी में रखें
+keep_one	Keep one	एक रखें
+keep_one_entry	One of them stays	इनमें से एक रहेगी
+keeps_no_money_note	This paper is kept. It changes no sum.	यह काग़ज़ रखा जाता है। कोई जोड़ नहीं बदलता।
+language_packs	Languages	भाषाएँ
+latin_letters	English letters	अंग्रेज़ी अक्षर
+latin_letters_note	Printed and thermal bills, screenshots	छपे व थर्मल बिल, स्क्रीनशॉट
+lay_it_on_something_darker	Lay it on something darker	किसी गहरे रंग पर रखें
+learn_from_my_corrections	Learn from my corrections	मेरे सुधारों से सीखें
+learn_note	Remembers vendor and category of a bill you confirmed	आपके पक्के किए बिल का वेंडर और श्रेणी याद रखता है
+left_of_cap	%1$s left	%1$s बाक़ी
+light	Light	रोशनी
+like_entry	Like “%1$s” of %2$s	“%1$s”, %2$s जैसा
+lines_	Lines	पंक्तियाँ
+lines_match_total	All lines together give %1$s, as printed.	सब पंक्तियाँ मिलकर %1$s, जैसा छपा है।
+lines_miss_total	The lines give %1$s, printed is %2$s. Difference: %3$s	पंक्तियों का जोड़ %1$s, छपा %2$s। अंतर: %3$s
+lines_read	%1$d line|%1$d lines	%1$d पंक्ति|%1$d पंक्तियाँ
+lines_seen_twice	%1$d line repeated from the page before, counted once|%1$d lines repeated from the page before, counted once	पिछले पेज की %1$d पंक्ति दोबारा, एक बार गिनी|पिछले पेज की %1$d पंक्तियाँ दोबारा, एक बार गिनी
+link_to_payment	Link to a payment	भुगतान से जोड़ें
+listening	Listening…	सुन रहा है…
+listening_	Listening	सुनना
+loading_is_androids	Language packs for speaking belong to Android. If you ask for one, Android loads it, not this app.	बोलने की भाषाएँ Android की हैं। माँगने पर Android उन्हें लाता है, यह ऐप नहीं।
+lock_period_note	A finished period can be locked, so nothing in it changes by accident.	पूरी हुई अवधि बंद की जा सकती है, ताकि उसमें भूल से कुछ न बदले।
+lock_still_allows	In a locked period you can still add notes and papers, and pay old bills with today's date.	बंद अवधि में भी टिप्पणी और काग़ज़ जोड़ सकते हैं, और पुराने बिल आज की तारीख़ से चुका सकते हैं।
+lock_this_period	Lock this period	यह अवधि बंद करें
+lock_up_to	Up to and including	इस दिन तक
+locked_	Locked	बंद
+locked_until	Locked up to %1$s	%1$s तक बंद
+look_at_n	Look at %1$d place|Look at %1$d places	%1$d जगह देखें|%1$d जगहें देखें
+look_now	Look now	अभी देखें
+look_there	Better look there	वहाँ देख लें
+looks_like_cash	Looks like cash from a machine	मशीन से निकाला नक़द लगता है
+mahr	Mahr	महर
+mahr_agreement	Agreement about Mahr	महर का इक़रारनामा
+mahr_never_filled	Nothing about Mahr is taken over from a photo. Enter it yourself on its private page.	फ़ोटो से महर के बारे में कुछ नहीं लिया जाता। उसके निजी पेज पर ख़ुद लिखें।
+make_a_vendor_of_it	Make a vendor of it	इससे वेंडर बनाएँ
+many_note	Every PDF and every photo is a paper of its own, unless you join them	हर PDF और हर फ़ोटो अलग काग़ज़ है, जब तक आप न जोड़ें
+many_papers_at_once	Many papers at once	कई काग़ज़ एक साथ
+maybe_ceremony	Perhaps for %1$s: %2$s	शायद %1$s के लिए: %2$s
+maybe_entered_already	Maybe entered already: %1$s, %2$s, %3$s	शायद पहले से दर्ज: %1$s, %2$s, %3$s
+merge_note	One entry stays with both papers. The other is reversed and stays visible as such.	एक प्रविष्टि दोनों काग़ज़ों के साथ रहती है। दूसरी उलटी जाती है और वैसी ही दिखती है।
+merged_	Merged	मिलाया
+microphone_busy	Another app is using the microphone.	कोई और ऐप माइक इस्तेमाल कर रहा है।
+microphone_refused	The microphone isn't allowed. You can type the same sentence.	माइक की अनुमति नहीं है। वही वाक्य लिख सकते हैं।
+more_than_agreed	%1$s more than was agreed	तय से %1$s ज़्यादा
+more_ways	More ways	और तरीक़े
+mostly	Mostly	ज़्यादातर
+ms_per_page	%1$d ms a page	%1$d ms प्रति पेज
+names_by_hand_note	Names on envelopes are handwritten, so please compare them with the photo.	लिफ़ाफ़ों पर नाम हाथ से लिखे होते हैं, इसलिए फ़ोटो से मिला लें।
+needs_a_look	Needs a look first	पहले देखना होगा
+never_by_name_note	Suggestions come from words on the bill and from what you confirmed. Nobody's name, religion or community is used.	सुझाव बिल के शब्दों और आपकी पुष्टि से आते हैं। किसी का नाम, धर्म या समुदाय इस्तेमाल नहीं होता।
+new_	new	नया
+new_expense	New expense	नया ख़र्च
+new_papers_n	%1$d new paper|%1$d new papers	%1$d नया काग़ज़|%1$d नए काग़ज़
+new_photo	New photo	नई फ़ोटो
+new_vendor	New vendor	नया वेंडर
+next_paper	Next paper	अगला काग़ज़
+next_photo	Next page	अगला पेज
+no_amount_heard	No amount was said. Please type it.	रक़म नहीं बोली गई। लिख दें।
+no_amounts_found	No amounts found	कोई रक़म नहीं मिली
+no_amounts_note	Improve the picture, or type the expense.	चित्र सुधारें, या ख़र्च लिखें।
+no_batch_yet	No batch yet	अभी कोई गड्डी नहीं
+no_camera	No camera	कैमरा नहीं
+no_camera_note	Choose a photo or a PDF instead.	इसकी जगह फ़ोटो या PDF चुनें।
+no_edges_found	No edges were found. Pull the corners yourself, or take the whole picture.	किनारे नहीं मिले। कोने ख़ुद खींचें, या पूरा चित्र लें।
+no_edges_note	The whole picture is read.	पूरा चित्र पढ़ा जाता है।
+no_files_chosen	Nothing chosen yet	अभी कुछ नहीं चुना
+no_files_chosen_note	The app sees only the files you pick.	ऐप सिर्फ़ आपकी चुनी फ़ाइलें देखता है।
+no_folder_note	Point out a folder in which bills arrive, for example from a messenger.	वह फ़ोल्डर बताएँ जिसमें बिल आते हैं, जैसे मैसेंजर से।
+no_folder_yet	No folder yet	अभी कोई फ़ोल्डर नहीं
+no_gst_number	No GST number	GST नंबर नहीं
+no_lines_in_file	No lines of a statement were found in it.	इसमें विवरण की कोई पंक्ति नहीं मिली।
+no_lines_read_note	Only the total was read. You can add lines yourself.	सिर्फ़ कुल पढ़ा गया। पंक्तियाँ ख़ुद जोड़ सकते हैं।
+no_match	No match	कोई मेल नहीं
+no_name_read	Name not readable	नाम पढ़ा नहीं गया
+no_paper	no paper	काग़ज़ नहीं
+no_papers_waiting	No papers waiting	कोई काग़ज़ नहीं रुका
+no_rules_note	When you confirm a bill, the app remembers its vendor and category.	बिल पक्का करने पर ऐप उसका वेंडर और श्रेणी याद रखता है।
+no_speech_language	The phone's recognizer doesn't know this language yet.	फ़ोन की पहचान यह भाषा अभी नहीं जानती।
+no_speech_on_phone	This phone has no speech recognition that works without internet, so speaking isn't offered. Typing works everywhere.	इस फ़ोन में बिना इंटरनेट की बोली पहचान नहीं है, इसलिए बोलना नहीं दिया गया। लिखना हर जगह चलता है।
+no_statement_note	Take the CSV file or PDF your bank offers, or photograph the page.	बैंक की CSV फ़ाइल या PDF लें, या पेज की फ़ोटो लें।
+no_statement_yet	No statement yet	अभी कोई विवरण नहीं
+no_text_found	No text was found	कोई पाठ नहीं मिला
+no_text_note	Perhaps the paper is empty, upside down or in a script the app can't read.	शायद काग़ज़ ख़ाली है, उल्टा है, या ऐसी लिपि में है जो ऐप नहीं पढ़ता।
+not_a_upi_code	This isn't a UPI payment code.	यह UPI भुगतान का कोड नहीं है।
+not_billed_yet	Not billed yet	बिल बाक़ी
+not_entered	not entered	दर्ज नहीं
+not_found_on_paper	Not found on the paper	काग़ज़ पर नहीं मिला
+not_on_this_phone	Not on this phone	इस फ़ोन पर नहीं
+not_part_of_the_bill	Not part of the bill	बिल का हिस्सा नहीं
+not_read_today_is_taken	Not read; today is taken	पढ़ी नहीं गई; आज मानी जाएगी
+not_read_yet	Not read yet	अभी पढ़ा नहीं
+not_readable	not readable	पढ़ा नहीं गया
+not_said	not said	नहीं कहा
+not_the_wedding	Not about the wedding	शादी का नहीं
+note_lines_note	Every amount on the note, with what it was for	पर्ची की हर रक़म और किसके लिए
+nothing_double	Nothing double	कुछ दोहरा नहीं
+nothing_new	Nothing new there	वहाँ कुछ नया नहीं
+nothing_to_check	Nothing to check	जाँचने को कुछ नहीं
+nothing_to_check_note	Photograph a bill or choose a file.	बिल की फ़ोटो लें या फ़ाइल चुनें।
+number_	Number	नंबर
+one_paper	One paper	एक काग़ज़
+open_bill_fits	An open bill has this amount: %1$s	इतनी ही रक़म का बिल बाक़ी है: %1$s
+open_camera	Open the camera	कैमरा खोलें
+open_entry	Open the entry	प्रविष्टि खोलें
+open_lines_n	%1$d open|%1$d open	%1$d बाक़ी
+open_period_again	Open the period again	अवधि फिर खोलें
+or_another	Or another one	या कोई और
+orphans_note	Payments in the bank that nobody has entered	बैंक के वे भुगतान जो दर्ज नहीं हैं
+other_paper	Other paper	दूसरा काग़ज़
+over_by	%1$s over	%1$s ज़्यादा
+overlap_note	Let a long bill overlap by a few lines from photo to photo. Repeated lines are noticed and counted once.	लंबे बिल की फ़ोटो में कुछ पंक्तियाँ दोहराएँ। दोहराई पंक्तियाँ पहचान कर एक बार गिनी जाती हैं।
+overlay_note	Tap a word to see what was read there	शब्द छूकर देखें कि वहाँ क्या पढ़ा गया
+packs_note	Nothing has to be downloaded for reading	पढ़ने के लिए कुछ डाउनलोड नहीं करना
+page_of	Page %1$d of %2$d	पेज %1$d / %2$d
+pages_note	All pages together are one paper	सब पेज मिलकर एक काग़ज़
+pages_read_so_far	Pages read so far	अब तक पढ़े पेज
+paid_to	Paid to	किसे दिया
+paper_	Paper	काग़ज़
+paper_attached	Paper attached	काग़ज़ जोड़ा
+papers_behind_it	%1$d more is waiting|%1$d more are waiting	%1$d और रुका है|%1$d और रुके हैं
+papers_n	%1$d paper|%1$d papers	%1$d काग़ज़
+papers_stay_note	Papers and entries are not touched by this.	इससे काग़ज़ और प्रविष्टियाँ नहीं बदलतीं।
+parser_note	Say or type it as you would tell somebody	जैसे किसी को बताते हैं वैसे बोलें या लिखें
+part_of_the_app	Part of the app, works without internet	ऐप का हिस्सा, बिना इंटरनेट चलता है
+paste	Paste	चिपकाएँ
+paste_a_text	Paste or type a text	पाठ चिपकाएँ या लिखें
+paste_note	Each line with an amount becomes a proposal	रक़म वाली हर पंक्ति एक सुझाव बनती है
+pasted_unpaid_note	Entered as expenses of today that are still to be paid.	आज के ख़र्च के रूप में दर्ज होते हैं, जिन्हें चुकाना बाक़ी है।
+payment_failed	Failed	असफल
+payment_fits	A payment has this amount: %1$s, %2$s	इतनी ही रक़म का भुगतान है: %1$s, %2$s
+payment_receipt	Payment receipt	भुगतान रसीद
+payment_waiting	Still pending	अभी लंबित
+pays_this_bill	It pays this bill	यह बिल चुकाता है
+period_locked	The period is locked	अवधि बंद है
+period_open	The period is open again	अवधि फिर खुली है
+photo_failed	The photo couldn't be taken.	फ़ोटो नहीं ली जा सकी।
+photograph_again	Photograph again	फिर फ़ोटो लें
+photograph_slip	Photograph a slip	पर्ची की फ़ोटो लें
+photos_of_papers	Photos of papers	काग़ज़ों की फ़ोटो
+photos_of_papers_note	Never lie readable in the gallery or on the disk	गैलरी या डिस्क पर कभी पढ़ने योग्य नहीं रहतीं
+picture_as_it_is_read	The picture as it is read	चित्र जैसा पढ़ा जाता है
+picture_is_missing	The picture is missing	चित्र नहीं मिला
+picture_too_large	The picture is too large for this phone	चित्र इस फ़ोन के लिए बहुत बड़ा है
+places_n	%1$d place|%1$d places	%1$d जगह|%1$d जगहें
+please_choose	please choose	कृपया चुनें
+possible_n	%1$d possible|%1$d possible	%1$d संभव
+printed_as	Printed: %1$s	छपा: %1$s
+privacy_and_reset	Privacy & reset	निजता व रीसेट
+progress_is_kept	Nothing gets lost	कुछ खोता नहीं
+progress_is_kept_note	If the app closes, reading goes on where it stopped	ऐप बंद हो तो पढ़ना वहीं से आगे चलता है
+pull_the_corners	Photo with four corners to pull	फ़ोटो, खींचने के चार कोनों के साथ
+qr_note	Hold the camera on a payment code, or photograph a slip.	भुगतान कोड पर कैमरा रखें, या पर्ची की फ़ोटो लें।
+queue_note	Nothing here has changed the books yet	इनमें से किसी ने अभी हिसाब नहीं बदला
+read_	Read	पढ़े गए
+read_all_again	Read all again	सब फिर पढ़ें
+read_clearly	read clearly	साफ़ पढ़ा
+read_here	Read here	यहाँ पढ़ा गया
+read_it	Read it	पढ़ें
+read_n_papers	Read %1$d paper|Read %1$d papers	%1$d काग़ज़ पढ़ें
+read_right	read right	सही पढ़ा
+read_wrong	read wrong	ग़लत पढ़ा
+reading	Reading	पढ़ना
+reading_failed	Reading didn't work	पढ़ना नहीं हो पाया
+reading_page	Reading page %1$d of %2$d…	पेज %1$d / %2$d पढ़ा जा रहा है…
+ready_to_enter	Ready to enter	दर्ज करने को तैयार
+received_from	Received from	किससे मिला
+recognition_and_privacy	Recognition & privacy	पहचान व निजता
+recordings_note	Speech is turned into text and not recorded	बोली पाठ बनती है, रिकॉर्ड नहीं होती
+recordings_of_your_voice	Recordings of your voice	आपकी आवाज़ की रिकॉर्डिंग
+reflections	Reflections	चमक
+refused_n	%1$d was refused; open it to see why.|%1$d were refused; open them to see why.	%1$d नहीं हुआ; खोलकर कारण देखें।|%1$d नहीं हुए; खोलकर कारण देखें।
+remove	Remove	हटाएँ
+remove_page	Remove this page	यह पेज हटाएँ
+rest_note	What isn't divided belongs to the whole wedding	जो नहीं बँटा वह पूरी शादी का है
+retake_note	A new photo would be read better.	नई फ़ोटो बेहतर पढ़ी जाएगी।
+rules_n	%1$d rule|%1$d rules	%1$d नियम
+rules_note	Learned from bills you confirmed	आपके पक्के किए बिलों से सीखे
+rules_that_were_learned	Learned rules	सीखे हुए नियम
+same_number_same_vendor	Same number and vendor	वही नंबर और वेंडर
+same_payment_reference	Same payment reference	वही भुगतान संदर्भ
+same_vendor_amount_day	Same vendor, amount and day	वही वेंडर, रक़म और दिन
+saved_	saved	सुरक्षित
+say_for_example	Say, for example	जैसे बोलें
+say_it_again	Say it again	फिर बोलें
+says_paid	Says “paid”	“चुकाया” लिखा है
+scan_a_paper	Scan a paper	काग़ज़ स्कैन करें
+scan_hub_note	Bills, notes, slips and envelopes are read on this phone. You check before anything is entered.	बिल, पर्चियाँ और लिफ़ाफ़े इसी फ़ोन पर पढ़े जाते हैं। दर्ज होने से पहले आप जाँचते हैं।
+scan_unpaid_note	A bill alone doesn't say that it was paid.	सिर्फ़ बिल से यह नहीं पता चलता कि चुकाया गया।
+second_entry	Second entry	दूसरी प्रविष्टि
+seen_in_the_bank	I have seen it in the bank	मैंने बैंक में देख लिया
+seen_in_the_bank_note	Otherwise it is marked as not verified	नहीं तो “जाँचा नहीं” लिखा रहेगा
+sending_anything	Sending anything out	कुछ बाहर भेजना
+separate_paper	A paper of its own	अलग काग़ज़
+several_papers	Several papers	कई काग़ज़
+sharpness	Sharpness	स्पष्टता
+shopping_list_	Shopping list	ख़रीद सूची
+slip_proves_nothing	A slip or screenshot shows what an app displayed, not what the bank booked.	पर्ची या स्क्रीनशॉट ऐप का दिखाया बताता है, बैंक में हुआ नहीं।
+solve_n	Explain %1$d open line|Explain %1$d open lines	%1$d बाक़ी पंक्ति सुलझाएँ|%1$d बाक़ी पंक्तियाँ सुलझाएँ
+solved	explained	सुलझा
+speak	Speak	बोलें
+speak_an_expense	Speak an expense	ख़र्च बोलकर लिखें
+speech_can_load	Android can load this language	Android यह भाषा ला सकता है
+speech_loading	Android is loading this language	Android यह भाषा ला रहा है
+speech_ready	Ready without internet	बिना इंटरनेट तैयार
+speech_unknown	The phone doesn't say beforehand; just try	फ़ोन पहले से नहीं बताता; आज़मा कर देखें
+start_over	Start over	फिर से शुरू
+start_reading	Start reading	पढ़ना शुरू करें
+state_code_	State code %1$s	राज्य कोड %1$s
+statement_note	The statement is laid beside the payments you entered.	विवरण आपके दर्ज भुगतानों के साथ रखा जाता है।
+statement_stays_here	The statement stays on this phone, encrypted like all papers.	विवरण इसी फ़ोन पर रहता है, सब काग़ज़ों की तरह एन्क्रिप्टेड।
+still_to_check	Still to check	जाँचना बाक़ी
+still_unsure_note	%1$d place wasn't read clearly.|%1$d places weren't read clearly.	%1$d जगह साफ़ नहीं पढ़ी गई।|%1$d जगहें साफ़ नहीं पढ़ी गईं।
+stop	Stop	रोकें
+sum_before_tax	Sum before tax	कर से पहले जोड़
+sum_stays_at	All expenses then	तब कुल ख़र्च
+summary_and_lock	Summary & lock	सारांश व बंद करना
+summary_of_this_batch	Summary of this batch	इस गड्डी का सारांश
+sums_cant_be_checked	There is nothing to compare the total with.	कुल को मिलाने के लिए कुछ नहीं है।
+sums_dont_fit	The sums don't fit each other.	जोड़ आपस में नहीं मिलते।
+sums_dont_fit_note	One of these values was read wrongly, or a line is missing.	इनमें से कोई रक़म ग़लत पढ़ी गई, या कोई पंक्ति छूट गई।
+sums_fit	Lines, tax and total fit each other.	पंक्तियाँ, कर और कुल आपस में मिलते हैं।
+sure_conditions	Only if: the sums fit, everything was read clearly, the vendor is known by GST number or rule, the category comes from a rule, and nothing similar is there.	तभी जब: जोड़ मिलें, सब साफ़ पढ़ा गया हो, वेंडर GST नंबर या नियम से पहचाना हो, श्रेणी नियम से आए, और वैसा कुछ पहले से न हो।
+sure_ones_enter_note	Bills that prove themselves are entered as unpaid by themselves	ख़ुद साबित होने वाले बिल अपने आप बाक़ी के रूप में दर्ज होते हैं
+sure_percent	%1$d%% sure	%1$d%% पक्का
+take_	Take it	ले लें
+take_into_vendor_card	Take into the vendor's card	वेंडर कार्ड में लिखें
+take_it_back_in	Take it back in	वापस शामिल करें
+take_over_the_guests	Take over the guests	मेहमान ले लें
+take_the_photo	Take the photo	फ़ोटो लें
+taking_the_photo	Taking the photo…	फ़ोटो ली जा रही है…
+tap_twice_note	The first tap shows the place on the paper, the second one opens it for correcting.	पहली बार छूने पर काग़ज़ की जगह दिखती है, दूसरी बार सुधारने के लिए खुलता है।
+test_it_now	Test it now	अभी जाँचें
+test_reading	Test the reading	पढ़ना जाँचें
+texts_of_n	of %1$d finished scan|of %1$d finished scans	%1$d पूरे स्कैन के
+texts_that_were_read	Texts that were read	पढ़े हुए पाठ
+the_same	the same	एक जैसा
+there_already	there already	पहले से है
+this_is_the	This is the	यह है
+this_place_on_the_paper	This place on the paper	काग़ज़ की यह जगह
+this_reference	This reference	यह संदर्भ
+this_test_took	This test took	इस जाँच में लगा
+to_the_left	to the left	बाएँ
+to_the_right	to the right	दाएँ
+too_dark	Too dark: switch on the light	बहुत अँधेरा: रोशनी जलाएँ
+too_dark_	too dark	बहुत अँधेरा
+too_much_divided	%1$s more was given out than the bill has.	बिल से %1$s ज़्यादा बाँट दिया।
+top_left	Top left	ऊपर बाएँ
+top_right	Top right	ऊपर दाएँ
+trail_empty	What becomes of each scan is written down here.	हर स्कैन का क्या हुआ, यहाँ लिखा जाता है।
+trail_note	Can be read but not changed	पढ़ा जा सकता है, बदला नहीं
+trouble_note	The others were read all the same.	बाक़ी फिर भी पढ़ लिए गए।
+try_again_note	Read it again. If that doesn't help, type the entry; the photo stays.	फिर पढ़ें। न हो तो प्रविष्टि लिखें; फ़ोटो रहेगी।
+try_it	Try it	आज़माएँ
+turn_left	Turn left	बाएँ घुमाएँ
+turn_right	Turn right	दाएँ घुमाएँ
+turned	Turned	घुमाया
+two_different	Two different	दो अलग हैं
+type_it	Type it	लिखें
+typed_and_scanned	typed & scanned	लिखा व स्कैन
+up	up	ऊपर
+up_to_this_amount	Up to this amount	इस रक़म तक
+upi_address	UPI address	UPI पता
+upi_payment	UPI payment	UPI भुगतान
+upi_slip_or_receipt	UPI slip, code or receipt	UPI पर्ची, कोड या रसीद
+urdu_and_arabic	Urdu & Arabic	उर्दू व अरबी
+urdu_and_arabic_note	Can't be read by the app; the paper is kept and you type	ऐप नहीं पढ़ सकता; काग़ज़ रखा जाता है और आप लिखते हैं
+urdu_note	Urdu and Arabic can't be read by the app. The paper is kept all the same, and you type what matters.	उर्दू और अरबी ऐप नहीं पढ़ सकता। काग़ज़ फिर भी रखा जाता है, ज़रूरी बातें आप लिखें।
+use_this_rule	Use this rule	यह नियम इस्तेमाल करें
+used_n	used %1$d time|used %1$d times	%1$d बार काम आया
+vendor_and_gst_number	Vendor & GST number	वेंडर व GST नंबर
+visible_	visible	दिखती है
+voice_failed	That didn't work. Try again or type it.	नहीं हो पाया। फिर कोशिश करें या लिखें।
+voice_note	Say what was paid to whom, how much and how. You check it before it is saved.	बोलें किसे, कितना और कैसे दिया। सहेजने से पहले आप जाँचते हैं।
+voice_stays_here	Only the recognizer on this phone is used, never one on the internet.	सिर्फ़ इसी फ़ोन की पहचान इस्तेमाल होती है, इंटरनेट वाली कभी नहीं।
+waiting_	waiting	रुका
+waiting_for_a_look	Waiting for a look	देखना बाक़ी
+waiting_to_be_read	Waiting to be read	पढ़ना बाक़ी
+watch_a_folder	Watch a folder	फ़ोल्डर पर नज़र
+watching	watching	नज़र है
+what_changes	What this changes	इससे क्या बदलेगा
+what_is_it_	What is it?	यह क्या है?
+what_lies_before_you	What do you have?	आपके पास क्या है?
+what_was_scanned	What became of the scans	स्कैन का क्या हुआ
+whole_app	whole app	पूरा ऐप
+whole_picture	Whole picture	पूरा चित्र
+why_before	As with earlier bills of this vendor	इस वेंडर के पहले बिलों जैसा
+why_contract	From the contract	अनुबंध से
+why_day	Same day	वही दिन
+why_gstin	Same GST number	वही GST नंबर
+why_kind	From the kind of bill	बिल के प्रकार से
+why_name	Similar name	मिलता नाम
+why_phone	Same telephone number	वही फ़ोन नंबर
+why_rule	Confirmed by you before	आपने पहले पक्का किया
+why_upi	Same UPI address	वही UPI पता
+why_words	From words on the bill	बिल के शब्दों से
+will_be_remembered	Vendor and category are remembered for the next bill.	वेंडर और श्रेणी अगले बिल के लिए याद रहेगी।
+without_shadows	Without shadows	बिना छाया
+words_for_numbers	Words for numbers	संख्या के शब्द
+words_on_page	Page with %1$d word that was read|Page with %1$d words that were read	पेज, पढ़े गए %1$d शब्द
+words_read	%1$d word read|%1$d words read	%1$d शब्द पढ़े
+worked_out	Worked out	गणना से
+worth_n	Worth %1$s	%1$s के
+write_the_contract	Write the contract	अनुबंध लिखें
+you_didnt_say_paid	You didn't say that it was paid.	आपने यह नहीं कहा कि चुकाया।
+you_said_paid	You said it was paid.	आपने कहा कि चुकाया।
+your_vendor	Your vendor	आपका वेंडर
+gift_envelope	Gift envelope	उपहार लिफ़ाफ़ा
+pick_note	The app sees only what you pick. The original file stays where it is.	ऐप सिर्फ़ आपका चुना हुआ देखता है। मूल फ़ाइल अपनी जगह रहती है।
+divide_by_ceremony_note	Each part becomes an expense of its ceremony. Together they are exactly this bill.	हर हिस्सा अपनी रस्म का ख़र्च बनता है। मिलकर वे ठीक यही बिल हैं।
+nothing_learned_yet	Nothing learned yet	अभी कुछ नहीं सीखा

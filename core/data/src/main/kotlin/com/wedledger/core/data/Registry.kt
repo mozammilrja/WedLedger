@@ -81,6 +81,8 @@ class Registry @Inject constructor(private val desk: Desk) {
     // ---- everything without rules of its own
     suspend fun save(w: String, op: String, record: Any) = desk.write(w, op, "save." + record.javaClass.simpleName) { put(record) }
     suspend fun saveAll(w: String, op: String, records: List<Any>) = desk.write(w, op, "save.all") { records.forEach { put(it) }; w }
+    /** Forgets everything that was learnt from scans. */
+    suspend fun forgetRules(w: String, op: String) = desk.write(w, op, "rules.forget") { dao.listScanRule(w).forEach { dao.deleteScanRule(w, it.id) }; w }
     suspend fun remove(w: String, op: String, record: Any) = desk.write(w, op, "remove." + record.javaClass.simpleName) {
         when (record) {
             is Task -> { dao.listTask(w).filter { it.parentId == record.id }.forEach { dao.deleteTask(w, it.id) }; dao.deleteTask(w, record.id) }

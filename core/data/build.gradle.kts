@@ -8,6 +8,7 @@ android { testOptions { unitTests.isIncludeAndroidResources = true } }
 dependencies {
     api(project(":core:finance"))
     api(project(":core:inventory"))
+    api(project(":core:reading"))
     api(project(":core:database"))
     api(project(":core:security"))
     api(libs.androidx.datastore.preferences)

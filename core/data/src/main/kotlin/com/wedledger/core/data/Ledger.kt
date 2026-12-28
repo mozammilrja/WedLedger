@@ -128,12 +128,31 @@ class Ledger @Inject constructor(private val desk: Desk) {
     }
     /** More than was promised is welcome; the promise then counts as kept. */
     suspend fun receiveContribution(w: String, op: String, r: ContributionReceipt) = desk.write(w, op, "contribution.receive") { val c = books.contributions.find { it.contribution.id == r.contributionId } ?: refuse(Problem.NOT_FOUND); check(Rules.amount(r.amount)); account(r.accountId); dao.add(r.copy(weddingId = w, at = now)); log("contribution", c.contribution.id, "received", c.contribution.name, after = mapOf("amount" to Format.money(r.amount))); r.id }
-    suspend fun saveGift(w: String, op: String, g: Gift) = desk.write(w, op, "gift") {
+    suspend fun saveGift(w: String, op: String, g: Gift, /** The envelope it was read from. */ scanId: String? = null) = desk.write(w, op, "gift") {
         check(Rules.text(g.person, "person"), if (g.kind.isMoney) Rules.amount(g.value) else g.value?.let { Rules.amount(it) }); if (g.kind.isMoney) g.accountId?.let { account(it) }; if (g.expenseId != null) active(g.expenseId)
         val new = g.copy(weddingId = w, accountId = g.accountId.takeIf { g.kind.isMoney }); val old = books.gifts.find { it.id == g.id }; if (old == null) dao.add(new.copy(at = now)) else dao.change(new.copy(at = old.at))
-        log("gift", g.id, if (old == null) "added" else "changed", g.person, old?.let(::facts).orEmpty(), facts(new)); g.id
+        log("gift", g.id, if (old == null) "added" else "changed", g.person, old?.let(::facts).orEmpty(), facts(new)); scanId?.let { scanDone(it, "gift", g.id) }; g.id
     }
     suspend fun reverseGift(w: String, op: String, id: String, reason: String) = desk.write(w, op, "gift.reverse") { val g = books.gifts.find { it.id == id } ?: refuse(Problem.NOT_FOUND); check(Rules.text(reason, "reason")); dao.change(g.copy(status = EntryStatus.REVERSED)); log("gift", id, "reversed", g.person, reason = reason); id }
+
+    // ---- from scans: the entry, its papers and the scan change together or not at all
+    /** A checked bill becomes one expense. What it teaches is kept as a rule, if the user allows that. */
+    suspend fun postScan(w: String, op: String, scanId: String, n: NewExpense, learn: ScanRule? = null) = desk.write(w, op, "scan.expense") {
+        val pages = openScan(scanId); val e = insertExpense(n.copy(expense = n.expense.copy(source = Source.SCAN, sourceId = scanId, documentId = pages.firstOrNull())));  scanDone(scanId, "expense", e.id); learn?.let { learn(it) }; e.id }
+    /** One paper, several expenses: a bill that is divided among ceremonies, or a note with one thing on each line. [total] makes sure that nothing gets lost or doubled. */
+    suspend fun postScanParts(w: String, op: String, scanId: String, parts: List<NewExpense>, total: Money? = null, learn: ScanRule? = null) = desk.write(w, op, "scan.parts") {
+        val pages = openScan(scanId); if (parts.isEmpty()) refuse(Problem.REQUIRED, "lines"); val sum = parts.sumMoney { it.expense.amount }; if (total != null && sum != total) refuse(Problem.SPLIT_MISMATCH, "lines", Format.money(total - sum, plus = true))
+        val made = parts.mapIndexed { i, n -> insertExpense(n.copy(expense = n.expense.copy(source = Source.SCAN, sourceId = if (i == 0) scanId else "$scanId:$i", documentId = pages.firstOrNull()), evenIfDouble = n.evenIfDouble || i > 0)) }; scanDone(scanId, "expense", made.first().id); learn?.let { learn(it) }; made.first().id }
+    /** The same bill was entered twice. One entry stays and gets the other's paper; the other is reversed and stays visible as such. A payment on it has to be sorted out first. */
+    suspend fun mergeDouble(w: String, op: String, keepId: String, dropId: String, reason: String) = desk.write(w, op, "merge") {
+        val keep = active(keepId); val drop = active(dropId); if (keepId == dropId) refuse(Problem.FAILED); if (drop.sourceId != null && drop.source.isLinked) refuse(Problem.STILL_IN_USE); if (books.paid(drop).isPositive) refuse(Problem.STILL_IN_USE, "payment", Format.money(books.paid(drop)))
+        if (keep.documentId == null && drop.documentId != null) dao.change(keep.copy(documentId = drop.documentId, updatedAt = now)); for (d in dao.listDocument(w)) if (d.linkKind == "expense" && d.linkId == dropId) dao.change(d.copy(linkId = keepId)); reverseNow(drop, reason); log("expense", keepId, "merged", keep.title, reason = reason); keepId }
+    /** A checked slip becomes one payment. It stays "not verified" until somebody has seen it in the bank. */
+    suspend fun postScanPayment(w: String, op: String, scanId: String, n: NewPayment) = desk.write(w, op, "scan.payment") { val pages = openScan(scanId); val p = insertPayment(n.copy(payment = n.payment.copy(documentId = pages.firstOrNull()))); scanDone(scanId, "payment", p.id); p.id }
+    /** The paper belongs to an entry that is there already. No sum changes. */
+    suspend fun attachScan(w: String, op: String, scanId: String, kind: String, id: String) = desk.write(w, op, "scan.attach") {
+        val pages = openScan(scanId); when (kind) { "expense" -> { val e = active(id); if (e.documentId == null) dao.change(e.copy(documentId = pages.firstOrNull(), updatedAt = now)); log("expense", id, "paper attached", e.title) }; "payment" -> { val p = books.payment(id) ?: refuse(Problem.NOT_FOUND); if (p.documentId == null) dao.change(p.copy(documentId = pages.firstOrNull(), updatedAt = now)); log("payment", id, "paper attached", p.payee) }; "vendor" -> books.vendor(id) ?: refuse(Problem.NOT_FOUND); "contract" -> { val c = books.contract(id) ?: refuse(Problem.NOT_FOUND); if (c.documentId == null) dao.change(c.copy(documentId = pages.firstOrNull())); log("contract", id, "paper attached", c.title) } }
+        scanDone(scanId, kind, id); id }
 
     // ---- accounts and people
     suspend fun saveAccount(w: String, op: String, a: Account) = desk.write(w, op, "account") {

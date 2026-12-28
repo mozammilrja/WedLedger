@@ -73,3 +73,4 @@ try_again_in_seconds	Too many wrong tries. Try again in %1$d s.	बहुत अ
 forgot_pin	Forgot the PIN? Use the phone's screen lock	पिन भूल गए? फ़ोन का स्क्रीन लॉक इस्तेमाल करें
 no_wedding_title	No wedding yet	अभी कोई शादी नहीं
 no_wedding_note	Create a wedding to keep its budget, bills, payments and guests here. Everything stays on this phone.	बजट, बिल, भुगतान और मेहमानों का हिसाब रखने के लिए एक शादी बनाएँ। सब कुछ इसी फ़ोन पर रहता है।
+err_period_locked	This period was signed off. Unlock it under Smart scan › Summary first.	यह अवधि बंद कर दी गई है। पहले स्मार्ट स्कैन › सारांश में खोलें।
