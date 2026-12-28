@@ -1,0 +1,145 @@
+add_hotel	Add hotel	होटल जोड़ें
+add_rooms	Add rooms	कमरे जोड़ें
+add_trip	Add a trip	सफ़र जोड़ें
+add_vehicle	Add vehicle	गाड़ी जोड़ें
+agreed_but_not_billed	%1$s is agreed but not billed yet.	%1$s तय है पर बिल अभी नहीं आया।
+airport_hint	Airport, station…	हवाई अड्डा, स्टेशन…
+arrives_at	Arrives at	कब आएँगे
+arrives_today	Arrives today	आज आ रहे हैं
+assign_a_room	Assign a room	कमरा दें
+assign_rooms	Assign rooms	कमरे दें
+assigned	Assigned	दे दिए गए
+assignments_note	Rooms given out: %1$d · families still without one: %2$d	%1$d कमरे दिए · %2$d परिवार अभी बाक़ी
+baraat_or_procession_vehicles	Procession & baraat vehicles	बारात व जुलूस की गाड़ियाँ
+beds	Beds	बिस्तर
+beds_free_n	%1$d bed free|%1$d beds free	%1$d बिस्तर ख़ाली|%1$d बिस्तर ख़ाली
+beds_n_of	%1$d of %2$d beds	%2$d में से %1$d बिस्तर
+belongs_to	Belongs to	किसका है
+bills_come_from	Bills come from	बिल किससे आएगा
+borrowed	Borrowed	माँगी हुई
+call_the_driver	Call the driver	ड्राइवर को फ़ोन करें
+check_in_from	Check-in from	चेक-इन कब से
+check_out_until	Check-out until	चेक-आउट कब तक
+checked_out	Checked out	चले गए
+claims_empty	Add tickets that you pay back to guests or officiants.	मेहमानों या रस्म कराने वालों के टिकट जोड़ें जिनका पैसा आप लौटाएँगे।
+claims_note	%1$d claim. Post it once it is approved.|%1$d claims. Post them once they are approved.	%1$d दावे। मंज़ूरी के बाद खाते में लिखें।|%1$d दावे। मंज़ूरी के बाद खाते में लिखें।
+driver	Driver	ड्राइवर
+drop	Drop	छोड़ना
+elders	Elders	बुज़ुर्ग
+enter_the_hotels_bill	Enter the hotel's bill	होटल का बिल लिखें
+every_minutes	Every	हर कितनी देर
+expected	Expected	आने वाले हैं
+extra_charge	Extra charge	अतिरिक्त शुल्क
+extra_hours	Extra hours	अतिरिक्त घंटे
+families_without_room_n	%1$d family without a room|%1$d families without a room	%1$d परिवार बिना कमरे|%1$d परिवार बिना कमरे
+family	Family	परिवार
+first_ride	First ride	पहली सवारी
+fleet_note	%1$d vehicle · %2$d out today|%1$d vehicles · %2$d out today	%1$d गाड़ियाँ · %2$d आज बाहर|%1$d गाड़ियाँ · %2$d आज बाहर
+found_item	Found item	मिली चीज़
+free	Free	ख़ाली
+from_	From	कब से
+from_place	From	कहाँ से
+from_the_venue	From the venue	वेन्यू की ओर से
+fuel_empty	Add diesel, tolls, parking and what drivers get for the night.	डीज़ल, टोल, पार्किंग और ड्राइवर का रात भत्ता जोड़ें।
+fuel_note	Small costs of the trips. Post them to count them in the ledger.	सफ़र के छोटे ख़र्च। गिनने के लिए खाते में लिखें।
+fuel_toll_and_driver_allowance	Fuel, tolls & driver allowance	ईंधन, टोल व ड्राइवर भत्ता
+hotel_deposits_note	What the hotels hold and give back after the check	होटल के पास रखा पैसा जो जाँच के बाद लौटेगा
+hotel_hint	Hotel, guest house, relatives' home	होटल, गेस्ट हाउस, रिश्तेदार का घर
+hotel_rules_hint	Tea and coffee paid by us, minibar by the guest…	चाय-कॉफ़ी हमारी ओर से, मिनीबार मेहमान का…
+hotel_security_deposit_and_checkout	Hotel deposits & check-out	होटल ज़मानत व चेक-आउट
+hotels_and_rooms	Hotels & rooms	होटल व कमरे
+hotels_note	%1$d room · %2$d still free|%1$d rooms · %2$d still free	%1$d कमरे · %2$d अभी ख़ाली|%1$d कमरे · %2$d अभी ख़ाली
+in_at	in %1$s	आना %1$s
+in_from	in from %1$s	चेक-इन %1$s से
+kept_here	Kept here	यहाँ रखा है
+kit_in_the_room	Kit in the room	कमरे में किट रखी
+kits_empty	Add what guests find in their room: sweets, water, the programme.	मेहमानों को कमरे में क्या मिलेगा: मिठाई, पानी, कार्यक्रम।
+kits_note	Kits placed in %1$d of %2$d rooms	%2$d में से %1$d कमरों में किट रखी
+last_ride	Last ride	आख़िरी सवारी
+leaves_at	Leaves at	कब जाएँगे
+leaving_now	Leaving today or tomorrow	आज या कल जाने वाले
+left_	Left	चले गए
+local_trip	Local trip	शहर में
+loops_empty	Add a shuttle between hotel and venue with its first and last ride.	होटल और वेन्यू के बीच शटल, पहली और आख़िरी सवारी के साथ जोड़ें।
+loops_note	%1$d loop · %2$d running|%1$d loops · %2$d running	%1$d चक्कर · %2$d चल रहे|%1$d चक्कर · %2$d चल रहे
+lost_empty	Note what was found, where, and whose it may be.	लिखें क्या मिला, कहाँ और किसका हो सकता है।
+lost_note	%1$d item · %2$d returned|%1$d items · %2$d returned	%1$d चीज़ें · %2$d लौटाई गईं|%1$d चीज़ें · %2$d लौटाई गईं
+needs_a_room	Needs a room	कमरा चाहिए
+next_trip	next: %1$s	अगला: %1$s
+no_hotel_deposits_note	Deposits to the hotels' vendors appear here.	होटल वेंडरों को दी ज़मानत यहाँ दिखेगी।
+no_hotels	No hotel yet	अभी कोई होटल नहीं
+no_hotels_note	Add a hotel, guest house or a relative's home with its rooms.	होटल, गेस्ट हाउस या रिश्तेदार का घर और उसके कमरे जोड़ें।
+no_pickup_yet	Coming from outside, no pickup yet	बाहर से आ रहे हैं, पिकअप तय नहीं
+no_rooms_note	Add many at once: 101-112, 204.	एक साथ कई जोड़ें: 101-112, 204।
+no_rooms_yet	No rooms yet	अभी कोई कमरा नहीं
+no_rules_yet	Nothing noted yet. Tap to write it down.	अभी कुछ नहीं लिखा। लिखने के लिए टैप करें।
+no_trips	No trips yet	अभी कोई सफ़र नहीं
+no_trips_note	Add arrivals with their flight or train and choose a car.	आने वालों की उड़ान या ट्रेन जोड़ें और गाड़ी चुनें।
+no_vehicles	No vehicles yet	अभी कोई गाड़ी नहीं
+no_vehicles_note	Add cars and buses with driver and phone number.	कारें और बसें, ड्राइवर व फ़ोन नंबर के साथ जोड़ें।
+nobody_leaving	Nobody leaves today or tomorrow.	आज या कल कोई नहीं जा रहा।
+nobody_special	Nobody in particular	कोई ख़ास नहीं
+not_in_ledger	%1$s not in the ledger	%1$s खाते में नहीं
+not_yet	Not yet	अभी नहीं
+number	Number	नंबर
+number_plate	Number plate	गाड़ी नंबर
+on_the_way	On the way	रास्ते में
+on_the_way_back	On its way back	वापस भेजी
+open_deposits	Open the deposits	ज़मानत खोलें
+out_at	out %1$s	जाना %1$s
+out_by	out by %1$s	चेक-आउट %1$s तक
+out_then	out at that time	उस समय बाहर
+out_today	Out today	आज बाहर
+outside_hotel_hours	Outside the hotel's hours	होटल के समय से बाहर
+outstation_travel_reimbursements	Tickets paid back to guests	मेहमानों के टिकट का पैसा
+own_	Own	अपनी
+parking	Parking	पार्किंग
+parking_empty	Add parking areas with their passes.	पार्किंग की जगहें और पास जोड़ें।
+parking_note	%1$d pass · families who said yes: %2$d|%1$d passes · families who said yes: %2$d	%1$d पास · %2$d परिवारों ने हाँ कही है|%1$d पास · %2$d परिवारों ने हाँ कही है
+parking_zone	Parking area	पार्किंग क्षेत्र
+passes	Passes	पास
+per_night	%1$s per night	%1$s प्रति रात
+pickups_roster_note	Arrivals: %1$d · trips without a car: %2$d	%1$d आगमन · %2$d सफ़र बिना गाड़ी
+place_and_route	Place & route	जगह व रास्ता
+placed	Placed	रखी गई
+price_per_day	Price per day	भाव प्रति दिन
+price_per_night	Price per night	भाव प्रति रात
+procession	Procession	जुलूस
+procession_empty	Add the decorated car, the carriage or carts for elders.	सजी हुई गाड़ी, बग्घी या बुज़ुर्गों की गाड़ियाँ जोड़ें।
+procession_note	Decorated cars, carriages and carts, and where they line up	सजी गाड़ियाँ, बग्घी और कार्ट, और वे कहाँ लगेंगी
+procession_vehicle	Procession vehicle	जुलूस की गाड़ी
+rate_times_nights	Price × nights of every room	हर कमरे का भाव × रातें
+ready_at	Ready at	कब तैयार
+rented	Rented	किराये की
+room_and_reason	Room & reason	कमरा व कारण
+room_kind_hint	Deluxe, suite, twin…	डीलक्स, सुइट, ट्विन…
+room_not_needed	Room no longer needed	कमरा अब नहीं चाहिए
+room_numbers	Room numbers	कमरा नंबर
+rooms	Rooms	कमरे
+rooms_new_n	%1$d new room|%1$d new rooms	%1$d नया कमरा|%1$d नए कमरे
+rooms_should_cost	The rooms should cost	कमरों का अनुमान
+route	Route	रास्ता
+route_and_ticket	Route & ticket	सफ़र व टिकट
+shuttle	Shuttle	शटल
+slots_empty	Add rooms needed before check-in or after check-out time.	चेक-इन से पहले या चेक-आउट के बाद चाहिए वे कमरे जोड़ें।
+slots_note	%1$d family comes early or leaves late|%1$d families come early or leave late	%1$d परिवार जल्दी आएँगे या देर से जाएँगे|%1$d परिवार जल्दी आएँगे या देर से जाएँगे
+stay_and_fleet_summary_and_export	Stay & travel summary	ठहरने व सफ़र का सार
+stay_board_note	Rooms: %1$d · places: %2$d · vehicles: %3$d	%2$d जगहों पर %1$d कमरे · %3$d गाड़ियाँ
+stay_summary_note	Rooms: %1$d · vehicles: %2$d · finished pickups: %3$d	%1$d कमरे, %2$d गाड़ियाँ और %3$d पूरे पिकअप
+still_without_a_room	Still without a room	अभी बिना कमरे
+taken_of	%1$d of %2$d taken	%2$d में से %1$d भरे
+to_place	To	कहाँ तक
+travel	Travel	सफ़र
+travel_claim	Travel claim	यात्रा दावा
+trip_cost	Trip cost	सफ़र का ख़र्च
+trips_without_car_n	%1$d trip without a car|%1$d trips without a car	%1$d सफ़र बिना गाड़ी|%1$d सफ़र बिना गाड़ी
+until	Until	कब तक
+vehicle_busy	This vehicle has another trip within 90 minutes.	इस गाड़ी का 90 मिनट के भीतर दूसरा सफ़र है।
+vehicles_and_trips	Vehicles & trips	गाड़ियाँ व सफ़र
+waived	Waived	माफ़
+welcome_kit	Welcome kit	स्वागत किट
+welcome_kits	Welcome kits	स्वागत किट
+what_was_found	What was found	क्या मिला
+where_found	Where	कहाँ मिला
+who_pays_what	Who pays what	कौन क्या देगा
+whose_ticket	Whose ticket	किसका टिकट

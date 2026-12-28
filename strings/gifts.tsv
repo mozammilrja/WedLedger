@@ -1,0 +1,112 @@
+add_a_photo	Add a photo	फ़ोटो जोड़ें
+add_gift_note	Money, jewellery or things, also without a name or a known value	पैसा, आभूषण या चीज़ें, बिना नाम या क़ीमत के भी
+add_promise	Add a promise	वादा जोड़ें
+already_an_expense	in the ledger already	पहले से खाते में
+anonymous_guest	Anonymous guest	बिना नाम के मेहमान
+blessing_or_message	Blessing or message	आशीर्वाद या संदेश
+both_sides_together	Both sides	दोनों पक्ष
+bought_with_a_bill	Bought with a bill	बिल से ख़रीदे
+bought_with_which_bill	Bought with which bill	किस बिल से ख़रीदा
+brides_side_only	Bride's side only	सिर्फ़ दुल्हन पक्ष
+cash_gift_recording	Count shagun envelopes	शगुन लिफ़ाफ़े गिनें
+coins_in_rupees	Coins, in rupees	सिक्के, रुपये में
+confirm	Confirm	पक्का करें
+contribution_is_voluntary	Contributions are voluntary. The app never asks for more than someone offered.	योगदान स्वेच्छा से है। ऐप किसी से उसके कहे से ज़्यादा नहीं माँगता।
+contribution_no_income	A contribution fills the wedding account. It doesn't lower any expense.	योगदान शादी के खाते में जाता है। इससे कोई ख़र्च नहीं घटता।
+contributor	Contributor	योगदान देने वाले
+contributor_hint	Parents, uncle, sister…	माता-पिता, चाचा, बहन…
+count_less	%1$s less than written down	लिखे से %1$s कम
+count_matches	The notes match what was written down.	नोट लिखे हुए से मेल खाते हैं।
+count_more	%1$s more than written down	लिखे से %1$s ज़्यादा
+count_the_notes	Count the notes	नोट गिनें
+counted_in_the_bill	Counted once, in the bill	एक ही बार गिने, बिल में
+divide	divide	बाँटें
+envelope_number	Envelope number	लिफ़ाफ़ा नंबर
+envelope_saved	Envelope saved	लिफ़ाफ़ा सहेजा
+envelope_scan_note	Photograph an envelope. Name, place and amount are filled in where they can be read; you check them.	लिफ़ाफ़े की फ़ोटो लें। नाम, जगह और रक़म जहाँ पढ़ी जा सके भर दी जाती है; आप जाँचें।
+envelopes_note	%1$d envelope written down|%1$d envelopes written down	%1$d लिफ़ाफ़े लिखे गए|%1$d लिफ़ाफ़े लिखे गए
+expenses_n	%1$d expense|%1$d expenses	%1$d ख़र्च|%1$d ख़र्च
+families_are_even	Neither family owes the other anything.	किसी परिवार को दूसरे का कुछ नहीं देना।
+favours_empty	Plan what guests take home and tick off what was handed out.	मेहमान क्या साथ ले जाएँगे, तय करें और बाँटा हुआ गिनें।
+favours_note	Planned: %1$d · handed out: %2$d · guests who said yes: %3$d	%1$d तय · %2$d बाँटे · %3$d मेहमानों ने हाँ कही
+from_which_family	From which family	किस परिवार से
+from_which_side	From which side	किस पक्ष से
+gallery_note	%1$d thing · %2$d with a photo|%1$d things · %2$d with a photo	%1$d चीज़ें · %2$d की फ़ोटो है|%1$d चीज़ें · %2$d की फ़ोटो है
+gift_given	Gift given	दिया उपहार
+gift_hint	Silver tea set, saree…	चाँदी का टी-सेट, साड़ी…
+gift_received	Gift received	मिला उपहार
+gifts_board_note	Gifts of money: %1$d · things: %2$d. They are no income and lower no expense.	पैसे के %1$d उपहार और %2$d चीज़ें। ये न आमदनी हैं, न ख़र्च घटाते हैं।
+gifts_register_note	%1$d gift · %2$s in money|%1$d gifts · %2$s in money	%1$d उपहार · %2$s पैसे|%1$d उपहार · %2$s पैसे
+given_as_money	Given as money	पैसे के रूप में दिए
+given_note	A gift bought with a bill points to that bill, so it is never counted twice.	बिल से ख़रीदा उपहार उसी बिल से जुड़ा है, इसलिए दो बार नहीं गिना जाता।
+grooms_side_only	Groom's side only	सिर्फ़ दूल्हा पक्ष
+hand_out	Hand out	बाँटें
+handed_out_of	%1$d of %2$d handed out	%2$d में से %1$d बाँटे
+independent_wedding	Our own wedding	अपनी शादी
+kept_apart	Not in an account	किसी खाते में नहीं
+kept_apart_note	Gifts, contributions and expenses are three different things and are never set off against each other.	उपहार, योगदान और ख़र्च तीन अलग चीज़ें हैं और एक-दूसरे से कभी नहीं काटे जाते।
+last_envelopes	Last envelopes	पिछले लिफ़ाफ़े
+left_n	%1$d left	%1$d बाक़ी
+linked_never_twice	If a bill is chosen, the gift adds nothing to the expenses.	बिल चुनने पर उपहार ख़र्च में कुछ नहीं जोड़ता।
+linked_to_bill	with bill %1$s	बिल %1$s से
+meant_for	Meant for	किसके लिए
+money_received	Money received	पैसा मिला
+name_not_readable	Name not readable	नाम पढ़ा नहीं गया
+no_bill	No bill	कोई बिल नहीं
+no_envelopes	No envelopes scanned	कोई लिफ़ाफ़ा स्कैन नहीं
+no_envelopes_note	Handwriting is often hard to read, so typing can be faster.	हाथ की लिखावट अक्सर मुश्किल से पढ़ी जाती है, इसलिए लिखना तेज़ हो सकता है।
+no_gifts	No gifts yet	अभी कोई उपहार नहीं
+no_gifts_note	Add envelopes, transfers and things as they come.	लिफ़ाफ़े, ट्रांसफ़र और चीज़ें आते ही जोड़ें।
+no_things	No things yet	अभी कोई चीज़ नहीं
+no_things_note	Gifts that aren't money appear here with their photo.	जो उपहार पैसे नहीं हैं वे फ़ोटो के साथ यहाँ दिखते हैं।
+not_divided	Not divided	बाँटा नहीं
+not_in_expenses	not part of the expenses	ख़र्च में शामिल नहीं
+not_on_the_list	Not on the list	सूची में नहीं
+not_thanked_n	%1$d gift without a thank-you yet|%1$d gifts without a thank-you yet	%1$d उपहार का धन्यवाद बाक़ी|%1$d उपहारों का धन्यवाद बाक़ी
+not_thanked_yet	Not thanked yet	धन्यवाद बाक़ी
+nothing_given_note	Add shawls, sweets, envelopes and other gifts your family gives.	शॉल, मिठाई, लिफ़ाफ़े और परिवार के दिए दूसरे उपहार जोड़ें।
+nothing_given_yet	Nothing given yet	अभी कुछ नहीं दिया
+nothing_received_note	Record money here when it has really arrived.	पैसा सचमुच आने पर यहाँ लिखें।
+nothing_received_yet	Nothing received yet	अभी कुछ नहीं मिला
+nothing_shared	Nothing shared	कुछ साझा नहीं
+nothing_shared_note	Expenses marked for both sides appear here.	दोनों पक्षों के लिए लिखे ख़र्च यहाँ दिखते हैं।
+paid_for_the_wedding	Paid out of their own pocket	अपनी जेब से दिया
+pay_back	Pay back	लौटाएँ
+pool_less_payments	Contributions received, less all payments made	मिला योगदान, घटा सब भुगतान
+promise_falls_away	The rest won't come	बाक़ी नहीं आएगा
+promise_falls_away_note	What %1$s has given stays. Only the open promise is dropped.	%1$s ने जो दिया वह रहेगा। सिर्फ़ बाक़ी वादा हटेगा।
+promised_amount	%1$s promised	%1$s का वादा
+promised_and_received	%1$s promised, %2$s received	%1$s का वादा, %2$s मिले
+put_into	Put into	कहाँ रखा
+quick_envelopes	Envelopes	लिफ़ाफ़े
+read_from_envelope	Read from the envelope. Please check every field.	लिफ़ाफ़े से पढ़ा गया। कृपया हर जगह जाँचें।
+received_cash	Received money	मिला पैसा
+record_receipt	Record receipt	प्राप्ति लिखें
+return_gift	Return gift	रिटर्न गिफ़्ट
+return_gifts	Return gifts	रिटर्न गिफ़्ट
+save_and_next	Save & next envelope	सहेजें व अगला लिफ़ाफ़ा
+say_thanks	Say thanks	धन्यवाद कहें
+search_gifts	Search name, thing or envelope	नाम, चीज़ या लिफ़ाफ़ा खोजें
+shared_expenses	Shared expenses	साझा ख़र्च
+shared_note	Only what you divide yourselves is settled between the families. Nothing is split by itself.	परिवारों के बीच वही हिसाब होता है जो आप ख़ुद बाँटते हैं। अपने आप कुछ नहीं बँटता।
+single_side_note	This wedding is kept for one side, so every expense counts in full.	यह हिसाब एक पक्ष का है, इसलिए हर ख़र्च पूरा गिना जाता है।
+spent_and_back	%1$s spent, %2$s paid back	%1$s ख़र्च, %2$s लौटाए
+still_open_after	Still open after this	इसके बाद बाक़ी
+still_promised	Still promised	वादा बाक़ी
+take_entry_back	Take this entry back	यह प्रविष्टि वापस लें
+take_entry_back_note	For an entry made by mistake. It stays visible in the history.	ग़लती से की गई प्रविष्टि के लिए। इतिहास में दिखती रहेगी।
+taken_from	Taken from	कहाँ से दिया
+thanked	Thanked	धन्यवाद दिया
+thing	Thing	चीज़
+things	Things	चीज़ें
+this_envelope	This envelope	यह लिफ़ाफ़ा
+type_instead	Type instead	लिखें
+undivided_amount	%1$s is marked for both sides but not divided. That's fine if you don't want to.	%1$s दोनों पक्षों के नाम है पर बँटा नहीं। न बाँटना चाहें तो भी ठीक है।
+upi_or_bank	UPI or bank	UPI या बैंक
+value_if_known	Value, if known	क़ीमत, अगर पता हो
+value_unknown	Value unknown	क़ीमत पता नहीं
+voucher	Voucher	वाउचर
+weight	Weight	वज़न
+whole_on_our_ledger	All of it in our ledger	पूरा हमारे खाते में
+whose_guest	Whose guest	किसके मेहमान
+share_amount	Share: %1$s	हिस्सा: %1$s

@@ -24,7 +24,7 @@ all_stores	All stores	सभी भंडार
 already_in_the_bill	It was already paid for with the bill	इसका पैसा बिल में पहले ही गिना जा चुका है
 asked	Asked	पूछा गया
 average_amount	%1$s on average	औसत %1$s
-average_per_plate	%1$s per plate on average · %2$d meals	औसत %1$s प्रति प्लेट · %2$d भोजन
+average_per_plate	%1$s per plate on average · meals: %2$d	औसत %1$s प्रति प्लेट · %2$d भोजन
 back_by	back by %1$s	%1$s तक वापस
 back_n_of	%1$d of %2$d back	%2$d में से %1$d वापस
 balance_is	balance %1$s	शेष %1$s
@@ -73,7 +73,7 @@ care_and_food	Care & food	देखभाल व भोजन
 carried_by	Carried by	किसने पहुँचाया
 catalogue_note	Names in English and Hindi. Prices are yours: none are filled in.	नाम अंग्रेज़ी और हिन्दी में। भाव आपके अपने: पहले से कोई नहीं भरा।
 catering_board_note	Food, cooks, equipment and service in one place	भोजन, रसोइये, बर्तन और सेवा एक जगह
-catering_summary_note	%1$d plates served · %2$d crew meals · %3$d sweet boxes	%1$d प्लेट परोसी · %2$d स्टाफ़ भोजन · %3$d मिठाई डिब्बे
+catering_summary_note	Plates served: %1$d · crew meals: %2$d · sweet boxes: %3$d	%1$d प्लेट परोसी · %2$d स्टाफ़ भोजन · %3$d मिठाई डिब्बे
 catering_vendors	Catering vendors	कैटरिंग वेंडर
 change	Change	बदलें
 change_guests	Number of guests	मेहमानों की संख्या
@@ -138,7 +138,7 @@ dishes	Dishes	व्यंजन
 doesnt_add	Doesn't add up	जोड़ नहीं मिलता
 donated	Given away	दान किया
 drinks_empty	Add welcome drinks, tea, coffee and juice bars.	स्वागत पेय, चाय, कॉफ़ी और जूस बार जोड़ें।
-drinks_note	%1$d servings planned	%1$d गिलास की योजना
+drinks_note	%1$d serving planned|%1$d servings planned	%1$d गिलास की योजना|%1$d गिलास की योजना
 earned_amount	%1$s earned	%1$s कमाए
 edit_group	Change group	समूह बदलें
 edit_line	Change line	पंक्ति बदलें
@@ -374,8 +374,8 @@ place_and_width	Place & width of the aisle	जगह व रास्ते क�
 places	Places	जगहें
 plan	Planning	योजना
 plate	plate	प्लेट
-plates_and_rate	%1$d plates × %2$s	%1$d प्लेट × %2$s
-plates_locked	%1$d plates locked	%1$d प्लेटें पक्की
+plates_and_rate	%1$d plate × %2$s|%1$d plates × %2$s	%1$d प्लेट × %2$s|%1$d प्लेट × %2$s
+plates_locked	%1$d plate locked|%1$d plates locked	%1$d प्लेटें पक्की|%1$d प्लेटें पक्की
 plates_n	%1$d plate|%1$d plates	%1$d प्लेट|%1$d प्लेटें
 plates_served	Plates served	परोसी गई प्लेटें
 plates_wasted	plates thrown away	प्लेटें फेंकी गईं
@@ -500,7 +500,7 @@ task	Task	काम
 tasted_by	Tasted by	किसने चखा
 tasted_dish	Tasted dish	चखा व्यंजन
 tasting_empty	Give each dish a score at the tasting and note what should change.	चखते समय हर व्यंजन को अंक दें और क्या बदलना है लिखें।
-tasting_note	%1$d dishes tasted · %2$d to change	%1$d व्यंजन चखे · %2$d बदलने हैं
+tasting_note	%1$d dish tasted · %2$d to change|%1$d dishes tasted · %2$d to change	%1$d व्यंजन चखे · %2$d बदलने हैं|%1$d व्यंजन चखे · %2$d बदलने हैं
 team	Team	टीम
 teams_empty	Add each kitchen team with its zone and FSSAI number.	हर रसोई टीम उसके क्षेत्र और FSSAI नंबर के साथ जोड़ें।
 teams_note	%1$d people in the kitchens	रसोइयों में %1$d लोग
@@ -536,7 +536,7 @@ usual_rate_is	usually %1$s per %2$s	आम तौर पर %1$s प्रति
 variance_note	Differences found when counting	गिनती में मिले फ़र्क़
 vessels_and_equipment	Vessels & equipment	बर्तन व उपकरण
 vip_empty	Add tables where elders and officiants are served at their seats.	वे मेज़ें जोड़ें जहाँ बुज़ुर्गों और रस्म कराने वालों को बैठे-बैठे परोसा जाएगा।
-vip_note	%1$d seats served at the table, %2$d elders and VIPs invited	मेज़ पर सेवा की %1$d सीटें, %2$d बुज़ुर्ग व VIP आमंत्रित
+vip_note	Seats served at the table: %1$d · elders and VIPs invited: %2$d	मेज़ पर सेवा की %1$d सीटें, %2$d बुज़ुर्ग व VIP आमंत्रित
 vip_table	VIP table	VIP मेज़
 vips_and_elders	VIPs & elders	VIP व बुज़ुर्ग
 wage_per_person	Wage per person	प्रति व्यक्ति मज़दूरी

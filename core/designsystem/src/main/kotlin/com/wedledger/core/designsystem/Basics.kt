@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -181,7 +182,7 @@ fun Chips(modifier: Modifier = Modifier, content: @Composable () -> Unit) = Flow
 @Composable
 fun SmallButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, kind: Kind = Kind.QUIET, icon: String? = null, enabled: Boolean = true) {
     val c = Wl.color; val box = when (kind) { Kind.PRIMARY -> c.primary; Kind.DARK -> c.inverse; Kind.OUTLINE, Kind.DANGER -> c.card; Kind.QUIET -> c.tone }; val ink = when (kind) { Kind.PRIMARY -> c.onPrimary; Kind.DARK -> c.onInverse; Kind.DANGER -> Tone.ACCENT.ink(); else -> c.text }
-    Box(modifier.heightIn(min = 48.dp).clip(Radius.pill).clickable(enabled, role = Role.Button, onClick = onClick).alpha(if (enabled) 1f else 0.45f), Alignment.Center) {
+    Box(modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).clip(Radius.pill).clickable(enabled, role = Role.Button, onClick = onClick).alpha(if (enabled) 1f else 0.45f), Alignment.Center) {
         Row(Modifier.clip(Radius.pill).background(box).then(if (kind == Kind.OUTLINE || kind == Kind.DANGER) Modifier.border(1.dp, c.hairline, Radius.pill) else Modifier).padding(horizontal = 12.dp, vertical = 8.dp), Arrangement.spacedBy(4.dp), Alignment.CenterVertically) { if (icon != null) Icon(icon, 16.dp, ink); Txt(text, Wl.type.label, ink) }
     }
 }
@@ -191,8 +192,8 @@ fun LinkText(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, t
 
 /** The title of a page: small capitals and a large line, with room for a button on the right. */
 @Composable
-fun Heading(title: String, caps: String? = null, note: String? = null, trailing: (@Composable () -> Unit)? = null) = Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
-    Column(Modifier.weight(1f), Arrangement.spacedBy(4.dp)) { if (caps != null) Caps(caps); Txt(title, Wl.type.displayM, modifier = Modifier.semantics { heading() }); if (note != null) Txt(note, Wl.type.body, Wl.color.soft) }
+fun Heading(title: String, caps: String? = null, note: String? = null, /** The quieter line that lists with several cards have. */ small: Boolean = false, trailing: (@Composable () -> Unit)? = null) = Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+    Column(Modifier.weight(1f), Arrangement.spacedBy(4.dp)) { if (caps != null) Caps(caps); Txt(title, if (small) Wl.type.titleL else Wl.type.displayM, modifier = Modifier.semantics { heading() }); if (note != null) Txt(note, Wl.type.body, Wl.color.soft) }
     trailing?.invoke()
 }
 

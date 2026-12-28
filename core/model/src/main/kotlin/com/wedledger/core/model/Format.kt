@@ -76,8 +76,8 @@ object Format {
     /** 28 Dec 2026 · 28 दिसंबर 2026 */
     fun date(d: LocalDate?, lang: Lang = Lang.EN): String = if (d == null) UNKNOWN else "${d.dayOfMonth} ${month(d.monthValue, lang)} ${d.year}"
 
-    /** 18 NOV, for the small capitals under a row. */
-    fun dayMonth(d: LocalDate?, lang: Lang = Lang.EN): String = if (d == null) UNKNOWN else "%02d %s".format(java.util.Locale.ROOT, d.dayOfMonth, month(d.monthValue, lang).uppercase(java.util.Locale.ROOT))
+    /** 18 Nov. Where a row is set in small capitals it becomes 18 NOV by itself. */
+    fun dayMonth(d: LocalDate?, lang: Lang = Lang.EN): String = if (d == null) UNKNOWN else "%02d %s".format(java.util.Locale.ROOT, d.dayOfMonth, month(d.monthValue, lang))
 
     /** 12–14 DEC 2027, or both months when they differ. */
     fun range(from: LocalDate?, to: LocalDate?, lang: Lang = Lang.EN): String {

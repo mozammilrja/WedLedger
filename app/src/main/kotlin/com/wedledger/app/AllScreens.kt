@@ -2,12 +2,14 @@ package com.wedledger.app
 
 import com.wedledger.core.ui.Screens
 import com.wedledger.feature.events.events
+import com.wedledger.feature.gifts.gifts
 import com.wedledger.feature.guests.guests
 import com.wedledger.feature.home.home
 import com.wedledger.feature.kitchen.kitchen
 import com.wedledger.feature.money.money
 import com.wedledger.feature.shopping.shopping
 import com.wedledger.feature.start.start
+import com.wedledger.feature.stay.stay
 import com.wedledger.feature.vendors.vendors
 
-fun allScreens() = Screens().apply { start(); home(); events(); money(); vendors(); guests(); kitchen(); shopping() }
+fun allScreens() = Screens().apply { start(); home(); events(); money(); vendors(); guests(); kitchen(); shopping(); stay(); gifts() }

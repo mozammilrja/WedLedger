@@ -94,7 +94,7 @@ inside_n	%1$d inside	%1$d अंदर
 invitation_hub_note	Your words in two languages, a card, and a list of who has been invited.	दो भाषाओं में आपके शब्द, एक कार्ड और किसे बुलाया गया इसकी सूची।
 invitations	Invitations	निमंत्रण
 invitations_sent	invitations sent	निमंत्रण भेजे
-invited_note	%1$d invited in %2$d households · %3$d seats without an answer	%2$d परिवारों में %1$d आमंत्रित · %3$d सीटों का जवाब बाकी
+invited_note	%1$d invited in %2$d households · seats without an answer: %3$d	%2$d परिवारों में %1$d आमंत्रित · %3$d सीटों का जवाब बाकी
 invited_to	Invited to	किस समारोह में
 kitchen_needs_numbers_by	the kitchen needs numbers by %1$s	रसोई को %1$s तक संख्या चाहिए
 let_in	Let in	प्रवेश दें
@@ -130,7 +130,7 @@ not_reminded	Not reminded yet	अभी याद नहीं दिलाय�
 open_app_settings	Open settings	सेटिंग खोलें
 open_seats	%1$d open	%1$d ख़ाली
 outstation_families	Families from out of town	बाहर से आने वाले परिवार
-outstation_note	%1$d guests · %2$d pickups with a car	%1$d मेहमान · %2$d पिकअप के लिए गाड़ी तय
+outstation_note	%1$d guest · pickups with a car: %2$d|%1$d guests · pickups with a car: %2$d	%1$d मेहमान · %2$d पिकअप के लिए गाड़ी तय|%1$d मेहमान · %2$d पिकअप के लिए गाड़ी तय
 pass_note	The code holds no name and no number. Only this wedding's app can read it.	कोड में न नाम है न नंबर। केवल इस शादी का ऐप इसे पढ़ सकता है।
 pass_text	Entry pass for %1$s, wedding of %2$s. Show this code at the gate: %3$s	%1$s के लिए प्रवेश पास, %2$s की शादी। गेट पर यह कोड दिखाएँ: %3$s
 pass_unknown	This pass isn't from this wedding.	यह पास इस शादी का नहीं है।

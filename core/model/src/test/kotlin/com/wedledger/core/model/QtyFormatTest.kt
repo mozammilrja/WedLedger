@@ -52,7 +52,7 @@ class QtyFormatTest {
         assertEquals("58 kg", Format.qty(q("58", MeasureUnit.KILOGRAM), Dimension.WEIGHT)); assertEquals("450 g", Format.qty(q("450", MeasureUnit.GRAM), Dimension.WEIGHT)); assertEquals("1,250.5 kg", Format.qty(q("1250.5", MeasureUnit.KILOGRAM), Dimension.WEIGHT))
         assertEquals("960 नग", Format.qty(q("960", MeasureUnit.PIECE), Dimension.COUNT, Lang.HI)); assertEquals("0 kg", Format.qty(Qty.ZERO, Dimension.WEIGHT)); assertEquals("—", Format.qty(null, Dimension.WEIGHT))
         val d = LocalDate.of(2026, 12, 28)
-        assertEquals("28 Dec 2026", Format.date(d)); assertEquals("28 दिसंबर 2026", Format.date(d, Lang.HI)); assertEquals("08 NOV", Format.dayMonth(LocalDate.of(2026, 11, 8)))
+        assertEquals("28 Dec 2026", Format.date(d)); assertEquals("28 दिसंबर 2026", Format.date(d, Lang.HI)); assertEquals("08 Nov", Format.dayMonth(LocalDate.of(2026, 11, 8)))
         assertEquals("12–14 DEC 2027", Format.range(LocalDate.of(2027, 12, 12), LocalDate.of(2027, 12, 14))); assertEquals("30 NOV – 2 DEC 2027", Format.range(LocalDate.of(2027, 11, 30), LocalDate.of(2027, 12, 2)))
         assertEquals("7:30 PM", Format.time(LocalTime.of(19, 30))); assertEquals("शाम 7:30", Format.time(LocalTime.of(19, 30), Lang.HI)); assertEquals("12:05 AM", Format.time(LocalTime.of(0, 5)))
     }

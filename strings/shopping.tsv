@@ -10,7 +10,7 @@ all_covered	All covered	सबका बीमा
 at_home	At home	घर आ गया
 attach	attach	जोड़ें
 being_made	Being made	बन रहा है
-bill_vault_note	Bills are kept encrypted on this phone. %1$d purchases have none yet.	बिल इसी फ़ोन पर एन्क्रिप्ट होकर रहते हैं। %1$d ख़रीद के बिल अभी नहीं हैं।
+bill_vault_note	Bills are kept encrypted on this phone. Purchases without one: %1$d.	बिल इसी फ़ोन पर एन्क्रिप्ट होकर रहते हैं। %1$d ख़रीद के बिल अभी नहीं हैं।
 bills_kept	Bills kept	रखे गए बिल
 both_families	Both families	दोनों परिवार
 bought_share	%1$s bought	%1$s ख़रीदा
@@ -73,7 +73,7 @@ is_rented	Rented, not bought	किराये पर, ख़रीदा न�
 item_hint	Lehenga, sherwani, shoes…	लहंगा, शेरवानी, जूते…
 jewel_hint	Necklace, bangles, ring…	हार, कंगन, अँगूठी…
 jeweller	Jeweller	ज्वेलर
-jewels_note	%1$d pieces · %2$s	%1$d आभूषण · %2$s
+jewels_note	%1$d piece · %2$s|%1$d pieces · %2$s	%1$d आभूषण · %2$s|%1$d आभूषण · %2$s
 making	Making	बनवाई
 making_and_wastage	Making & wastage	बनवाई व घटौती
 making_charge	Making charge	बनवाई शुल्क
@@ -106,9 +106,9 @@ nothing_rented	Nothing rented	कुछ किराये पर नहीं
 nothing_rented_note	Add what is rented, with the price in the shop, to see what you save.	किराये की चीज़ और उसकी दुकान की क़ीमत लिखें, बचत दिखेगी।
 nowhere_yet	Nowhere yet	अभी कहीं नहीं
 order	Order	ऑर्डर
-orders_note	%1$d orders open · %2$s still due	%1$d ऑर्डर बाक़ी · %2$s देना है
+orders_note	%1$d order open · %2$s still due|%1$d orders open · %2$s still due	%1$d ऑर्डर बाक़ी · %2$s देना है|%1$d ऑर्डर बाक़ी · %2$s देना है
 outfit_map_note	Tap a ceremony and choose what is worn there.	रस्म पर टैप करें और चुनें वहाँ क्या पहनेंगे।
-outfits_and_due	%1$d outfits · %2$s still due	%1$d पोशाकें · %2$s देना है
+outfits_and_due	%1$d outfit · %2$s still due|%1$d outfits · %2$s still due	%1$d पोशाकें · %2$s देना है|%1$d पोशाकें · %2$s देना है
 outfits_total_and_due	%1$s in all · %2$s still due	कुल %1$s · %2$s देना है
 over_cap	Over the cap	सीमा से ज़्यादा
 packed	Packed	पैक
@@ -148,7 +148,7 @@ shop_gives_back	Taken off the bill	बिल से घटेगा
 shop_or_tailor	Shop or tailor	दुकान या दर्ज़ी
 shopping_bills_empty	Bills for clothes, jewellery and gifts are collected here.	कपड़े, आभूषण और उपहार के बिल यहाँ इकट्ठे होते हैं।
 shopping_board_note	%1$s bought, %2$s paid. The rest is planned.	%1$s ख़रीदा, %2$s चुकाया। बाक़ी योजना में है।
-shopping_summary_note	%1$d outfits, %2$s of gold and %3$d family gifts	%1$d पोशाकें, %2$s सोना और %3$d पारिवारिक उपहार
+shopping_summary_note	Outfits: %1$d · gold: %2$s · family gifts: %3$d	%1$d पोशाकें, %2$s सोना और %3$d पारिवारिक उपहार
 silver	Silver	चाँदी
 size_colour_details	Size, colour, details	नाप, रंग, विवरण
 stones	Stones	रत्न

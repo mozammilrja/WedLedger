@@ -102,7 +102,7 @@ fun RegisterPage(scr: Scr, spec: ListSpec, label: String, emptyNote: String, ico
     before: PageScope.(List<RegisterLine>) -> Unit = {}, after: PageScope.(List<RegisterLine>) -> Unit = {}) {
     val m = model(); val p = plans() ?: return Loading(scr); val edit = rememberRegister(spec, m, preset); val all = p.list(spec.name).filter(mine).let { l -> if (sort != null) l.sortedWith(sort) else l }
     Page(scr, bottom = { MainButton(t(spec.add), edit::add, icon = Sym.Add) }) {
-        block { val h = head(all); if (title != null) Heading(title, label.takeIf { it != title }, h.note) else Figure(label, h.value, h.note, h.unit, h.tag, h.tagTone, h.tone) }
+        block { val h = head(all); if (title != null) Heading(title, note = h.note, small = true) else Figure(label, h.value, h.note, h.unit, h.tag, h.tagTone, h.tone) }
         before(all)
         if (all.isEmpty()) block { Empty(icon, t(R.string.nothing_here_yet), emptyNote, actionIcon = null) }
         else rows(all, { it.id }) { x -> if (spec.ticks) RegisterRow(spec, x, m) { edit.open(x) } else { val s = spec.state(x); Line(x.title, spec.about(x, without), value = value?.invoke(x) ?: x.amount?.let { rs(it) }, tag = s?.let { t(it.label) }, tagTone = s?.tone ?: Tone.SOFT, onClick = { edit.open(x) }) } }

@@ -42,7 +42,7 @@ allocate	Allocate	आवंटित करें
 alert90_note	A clear warning before the cap is reached	सीमा पूरी होने से पहले साफ़ चेतावनी
 gifts_and_stay	Gifts & stay	उपहार व ठहरना
 fixed_costs	Costs that don't depend on guests	मेहमानों पर निर्भर न होने वाले खर्च
-per_guest_note	Food, gifts and rooms grow with the guests; hall and decoration don't. Based on %1$d guests and what is recorded or agreed.	खाना, उपहार और कमरे मेहमानों के साथ बढ़ते हैं; हॉल और सजावट नहीं। %1$d मेहमानों और दर्ज या तय राशि पर आधारित।
+per_guest_note	Food, gifts and rooms grow with the guests; hall and decoration don't. Guests: %1$d, costs as recorded or agreed.	खाना, उपहार और कमरे मेहमानों के साथ बढ़ते हैं; हॉल और सजावट नहीं। %1$d मेहमानों और दर्ज या तय राशि पर आधारित।
 days_left	%1$d day left|%1$d days left	%1$d दिन बाकी
 avg_burn	%1$s a day in the last 30 days	पिछले 30 दिनों में रोज़ %1$s
 projected_over	%1$s over budget	बजट से %1$s ऊपर
@@ -102,7 +102,7 @@ no_savings_yet	No savings to show yet	अभी कोई बचत नहीं
 no_savings_note	Record a quote first and the contract afterwards: the difference appears here.	पहले कोटेशन और फिर अनुबंध दर्ज करें: अंतर यहाँ दिखेगा।
 finished_below_cap	Finished below the cap	सीमा से कम में पूरा
 templates_budget_note	Shares of your own budget as a starting point. The amounts are examples.	शुरुआत के लिए आपके बजट के हिस्से। राशियाँ केवल उदाहरण हैं।
-guests_and_amount	%1$d guests · %2$s	%1$d मेहमान · %2$s
+guests_and_amount	%1$d guest · %2$s|%1$d guests · %2$s	%1$d मेहमान · %2$s|%1$d मेहमान · %2$s
 set_total_first	Set your total budget first. The shares are worked out from it.	पहले अपना कुल बजट तय करें। हिस्से उसी से निकलते हैं।
 apply	Apply	लागू करें
 total_stays	The total budget stays %1$s	कुल बजट %1$s ही रहता है
@@ -374,7 +374,7 @@ amount_deducted	Amount deducted	काटी गई राशि
 rate_and_section	Rate and section	दर और धारा
 to_be_deposited	To be deposited	जमा करना है
 deposited	Deposited	जमा किया
-gst_note	%1$d bills with GST · rates %2$s	जीएसटी वाले %1$d बिल · दरें %2$s
+gst_note	%1$d bill with GST · rates %2$s|%1$d bills with GST · rates %2$s	जीएसटी वाले %1$d बिल · दरें %2$s|जीएसटी वाले %1$d बिल · दरें %2$s
 tds_deducted	TDS deducted	काटा गया टीडीएस
 close_note	Nothing can be changed after this until you open the books again. Everything can still be read and exported.	इसके बाद दोबारा खोलने तक कुछ बदला नहीं जा सकेगा। सब कुछ पढ़ा और निर्यात किया जा सकेगा।
 close_books	Close the books	हिसाब बंद करें
