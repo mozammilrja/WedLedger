@@ -4,6 +4,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
@@ -155,9 +157,12 @@ fun ClosedNote() { if (books()?.wedding?.status.let { it != null && it != Weddin
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Sheet(title: String, onClose: () -> Unit, content: @Composable ColumnScope.() -> Unit) = ModalBottomSheet(onClose, sheetState = rememberModalBottomSheetState(true), containerColor = Wl.color.card, contentColor = Wl.color.text, shape = androidx.compose.foundation.shape.RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp), scrimColor = androidx.compose.ui.graphics.Color(0x99000000)) {
-    Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 16.dp).imePadding(), Arrangement.spacedBy(12.dp)) { Txt(title, Wl.type.titleL); content() }
+fun Sheet(title: String, onClose: () -> Unit, /** Off when a [SheetForm] or a list inside scrolls by itself. */ scroll: Boolean = true, content: @Composable ColumnScope.() -> Unit) = ModalBottomSheet(onClose, sheetState = rememberModalBottomSheetState(true), containerColor = Wl.color.card, contentColor = Wl.color.text, shape = androidx.compose.foundation.shape.RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp), scrimColor = androidx.compose.ui.graphics.Color(0x99000000)) {
+    Column(Modifier.fillMaxWidth().imePadding().padding(start = 16.dp, end = 16.dp, bottom = 16.dp), Arrangement.spacedBy(12.dp)) { Txt(title, Wl.type.titleL); if (scroll) Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()), Arrangement.spacedBy(12.dp), content = content) else content() }
 }
+/** The fields of a longer sheet. They get the room that title, buttons and keyboard leave, and scroll within it, so the button below stays in sight. */
+@Composable
+fun ColumnScope.SheetForm(content: @Composable ColumnScope.() -> Unit) = Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()), Arrangement.spacedBy(12.dp), content = content)
 
 @Composable
 fun Ask(title: String, note: String, yes: String, onYes: () -> Unit, onClose: () -> Unit, danger: Boolean = false, more: (@Composable ColumnScope.() -> Unit)? = null) = AlertDialog(onClose, { SmallButton(yes, { onClose(); onYes() }, kind = if (danger) Kind.PRIMARY else Kind.DARK) }, dismissButton = { SmallButton(t(R.string.cancel), onClose, kind = Kind.OUTLINE) }, title = { Txt(title, Wl.type.titleL) }, text = { Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { Txt(note, Wl.type.body, Wl.color.soft); more?.invoke(this) } }, containerColor = Wl.color.card, shape = Radius.card)

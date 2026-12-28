@@ -17,7 +17,7 @@ internal val MONEY_TABLES = arrayOf(
     "reimbursements", "contributions", "contribution_receipts", "gifts", "budget_changes",
 )
 
-internal suspend fun RecordsDao.kitchen(id: String): KitchenRecords = KitchenRecords(
+suspend fun RecordsDao.kitchen(id: String): KitchenRecords = KitchenRecords(
     listGroceryItem(id), listGroceryGroup(id), listPackSize(id), listStore(id), listNeed(id), listPurchase(id), listPurchaseLine(id), listStockMove(id), listReservation(id), listSupplierRate(id), listWorker(id), listAttendance(id), listWageBill(id), listRental(id), listDish(id), listRecipeLine(id), listContract(id),
 )
 internal val KITCHEN_TABLES = arrayOf(

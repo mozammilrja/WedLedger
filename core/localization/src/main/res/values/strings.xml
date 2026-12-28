@@ -2594,6 +2594,7 @@
     <string name="no_amounts_note">Improve the picture, or type the expense.</string>
     <string name="no_answer">No answer</string>
     <string name="no_background_gallery_scan">No background gallery scan</string>
+    <string name="no_backup_file">This file is no WedLedger backup. Nothing was changed.</string>
     <string name="no_backups">No backups named</string>
     <string name="no_backups_note">For the vendors you can\'t do without, know whom to call if they drop out.</string>
     <string name="no_batch">Without batch</string>

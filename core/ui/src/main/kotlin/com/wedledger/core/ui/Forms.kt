@@ -114,6 +114,8 @@ object IndianGrouping : VisualTransformation {
 @Composable
 private fun Boxed(label: String?, issue: Issue?, modifier: Modifier = Modifier, content: @Composable () -> Unit) = Column(modifier, Arrangement.spacedBy(4.dp)) { if (label != null) { if (LocalOnCard.current) Caps(label) else Txt(label, Wl.type.label, Wl.color.soft) }; content(); if (issue != null) Txt(issue.sentence(), Wl.type.label, Wl.color.bad) }
 
+/** A screen reader says what a field is for together with what is in it. */
+private fun Modifier.named(label: String?, value: String) = if (label == null) this else semantics { contentDescription = "$label: $value" }
 @Composable
 private fun Modifier.field(bad: Boolean) = fillMaxWidth().heightIn(min = 48.dp).clip(Radius.field).background(if (LocalOnCard.current) Wl.color.low else Wl.color.card).border(1.dp, if (bad) Wl.color.bad else Wl.color.hairline, Radius.field)
 
@@ -153,16 +155,16 @@ data class Option(val id: String, val text: String, val sub: String? = null, val
 fun Form.Pick(key: String, label: String?, options: List<Option>, modifier: Modifier = Modifier, hint: String = t(R.string.choose), none: String? = null, addText: String? = null, onAdd: (() -> Unit)? = null, onPicked: (String) -> Unit = {}) {
     var open by rememberSaveable { mutableStateOf(false) }; val now = options.find { it.id == this[key] }; val issue = issue(key)
     Boxed(label, issue, modifier) {
-        Row(Modifier.field(issue != null).clickable(role = Role.DropdownList) { open = true }.padding(horizontal = 12.dp, vertical = 10.dp), Arrangement.spacedBy(6.dp), Alignment.CenterVertically) { Txt(now?.text ?: none.takeIf { this@Pick[key].isBlank() } ?: hint, Wl.type.bodyL, if (now == null) Wl.color.soft else Wl.color.text, Modifier.weight(1f), 3); Icon(Sym.ExpandMore, 18.dp, Wl.color.soft) }
+        val shown = now?.text ?: none.takeIf { this@Pick[key].isBlank() } ?: hint; Row(Modifier.field(issue != null).clickable(role = Role.DropdownList) { open = true }.named(label, shown).padding(horizontal = 12.dp, vertical = 10.dp), Arrangement.spacedBy(6.dp), Alignment.CenterVertically) { Txt(shown, Wl.type.bodyL, if (now == null) Wl.color.soft else Wl.color.text, Modifier.weight(1f), 3); Icon(Sym.ExpandMore, 18.dp, Wl.color.soft) }
     }
     if (open) ChooseSheet(label ?: hint, (if (none != null) listOf(Option("", none)) else emptyList()) + options, this[key], { open = false }, addText, onAdd) { this[key] = it; onPicked(it); open = false }
 }
 
 @Composable
-fun ChooseSheet(title: String, options: List<Option>, chosen: String?, onClose: () -> Unit, addText: String? = null, onAdd: (() -> Unit)? = null, onChoose: (String) -> Unit) = Sheet(title, onClose) {
+fun ChooseSheet(title: String, options: List<Option>, chosen: String?, onClose: () -> Unit, addText: String? = null, onAdd: (() -> Unit)? = null, onChoose: (String) -> Unit) = Sheet(title, onClose, scroll = false) {
     val f = rememberForm("search") { emptyMap() }; if (options.size > 8) f.Text("q", null, hint = t(R.string.search), caps = KeyboardCapitalization.None, last = true)
     val q = f["q"].trim(); val shown = if (q.isEmpty()) options else options.filter { it.text.contains(q, true) || it.sub?.contains(q, true) == true }
-    LazyColumn(Modifier.fillMaxWidth().heightIn(max = 460.dp)) {
+    LazyColumn(Modifier.fillMaxWidth().weight(1f, fill = false)) {
         items(shown, { "o" + it.id }) { o -> Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).clickable(role = Role.RadioButton) { onChoose(o.id) }.padding(horizontal = 4.dp, vertical = 8.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { if (o.icon != null) Icon(o.icon, 18.dp, Wl.color.soft); Column(Modifier.weight(1f)) { Txt(o.text, Wl.type.labelL); if (!o.sub.isNullOrBlank()) Txt(o.sub, Wl.type.label, Wl.color.soft) }; if (o.id == chosen) Icon(Sym.Check, 18.dp, Wl.color.primary) } }
         if (onAdd != null) item { DashedAction(addText.orEmpty(), { onClose(); onAdd() }, Modifier.padding(top = 8.dp)) }
     }
@@ -172,7 +174,7 @@ fun ChooseSheet(title: String, options: List<Option>, chosen: String?, onClose: 
 @Composable
 fun Form.Date(key: String, label: String?, modifier: Modifier = Modifier, optional: Boolean = false) {
     var open by rememberSaveable { mutableStateOf(false) }; val issue = issue(key); val d = date(key)
-    Boxed(label, issue, modifier) { Row(Modifier.field(issue != null).clickable(role = Role.Button) { open = true }.padding(start = 12.dp, end = if (optional && d != null) 0.dp else 12.dp), Arrangement.spacedBy(6.dp), Alignment.CenterVertically) { Txt(if (d == null) t(R.string.not_chosen) else day(d), Wl.type.bodyL, if (d == null) Wl.color.soft else Wl.color.text, Modifier.weight(1f).padding(vertical = 10.dp), 2); if (optional && d != null) RoundButton(Sym.Close, t(R.string.clear), { this@Date[key] = "" }, box = androidx.compose.ui.graphics.Color.Transparent, edge = false) else Icon(Sym.CalendarMonth, 18.dp, Wl.color.soft) } }
+    Boxed(label, issue, modifier) { val shown = if (d == null) t(R.string.not_chosen) else day(d); Row(Modifier.field(issue != null).clickable(role = Role.Button) { open = true }.named(label, shown).padding(start = 12.dp, end = if (optional && d != null) 0.dp else 12.dp), Arrangement.spacedBy(6.dp), Alignment.CenterVertically) { Txt(shown, Wl.type.bodyL, if (d == null) Wl.color.soft else Wl.color.text, Modifier.weight(1f).padding(vertical = 10.dp), 2); if (optional && d != null) RoundButton(Sym.Close, t(R.string.clear), { this@Date[key] = "" }, box = androidx.compose.ui.graphics.Color.Transparent, edge = false) else Icon(Sym.CalendarMonth, 18.dp, Wl.color.soft) } }
     if (open) {
         val s = rememberDatePickerState((d ?: LocalDate.now()).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli())
         DatePickerDialog({ open = false }, { TextButton({ s.selectedDateMillis?.let { this[key] = Instant.ofEpochMilli(it).atZone(ZoneOffset.UTC).toLocalDate().toString() }; open = false }) { Txt(t(R.string.ok), Wl.type.labelL, Wl.color.primary) } }, dismissButton = { TextButton({ open = false }) { Txt(t(R.string.cancel), Wl.type.labelL) } }) { DatePicker(s) }
@@ -183,7 +185,7 @@ fun Form.Date(key: String, label: String?, modifier: Modifier = Modifier, option
 @Composable
 fun Form.Time(key: String, label: String?, modifier: Modifier = Modifier, optional: Boolean = true) {
     var open by rememberSaveable { mutableStateOf(false) }; val issue = issue(key); val v = time(key)
-    Boxed(label, issue, modifier) { Row(Modifier.field(issue != null).clickable(role = Role.Button) { open = true }.padding(start = 12.dp, end = if (optional && v != null) 0.dp else 12.dp), Arrangement.spacedBy(6.dp), Alignment.CenterVertically) { Txt(if (v == null) t(R.string.not_chosen) else clock(v), Wl.type.bodyL, if (v == null) Wl.color.soft else Wl.color.text, Modifier.weight(1f).padding(vertical = 10.dp), 2); if (optional && v != null) RoundButton(Sym.Close, t(R.string.clear), { this@Time[key] = "" }, box = androidx.compose.ui.graphics.Color.Transparent, edge = false) else Icon(Sym.Schedule, 18.dp, Wl.color.soft) } }
+    Boxed(label, issue, modifier) { val shown = if (v == null) t(R.string.not_chosen) else clock(v); Row(Modifier.field(issue != null).clickable(role = Role.Button) { open = true }.named(label, shown).padding(start = 12.dp, end = if (optional && v != null) 0.dp else 12.dp), Arrangement.spacedBy(6.dp), Alignment.CenterVertically) { Txt(shown, Wl.type.bodyL, if (v == null) Wl.color.soft else Wl.color.text, Modifier.weight(1f).padding(vertical = 10.dp), 2); if (optional && v != null) RoundButton(Sym.Close, t(R.string.clear), { this@Time[key] = "" }, box = androidx.compose.ui.graphics.Color.Transparent, edge = false) else Icon(Sym.Schedule, 18.dp, Wl.color.soft) } }
     if (open) {
         val s = rememberTimePickerState(v?.hour ?: 10, v?.minute ?: 0, false)
         androidx.compose.material3.AlertDialog({ open = false }, { TextButton({ this[key] = LocalTime.of(s.hour, s.minute).toString(); open = false }) { Txt(t(R.string.ok), Wl.type.labelL, Wl.color.primary) } }, dismissButton = { TextButton({ open = false }) { Txt(t(R.string.cancel), Wl.type.labelL) } }, text = { TimePicker(s) })

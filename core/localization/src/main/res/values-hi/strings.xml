@@ -2594,6 +2594,7 @@
     <string name="no_amounts_note">चित्र सुधारें, या ख़र्च लिखें।</string>
     <string name="no_answer">जवाब नहीं</string>
     <string name="no_background_gallery_scan">कोई बैकग्राउंड गैलरी स्कैन नहीं</string>
+    <string name="no_backup_file">यह फ़ाइल वेडलेजर का बैकअप नहीं है। कुछ नहीं बदला।</string>
     <string name="no_backups">कोई विकल्प नहीं चुना</string>
     <string name="no_backups_note">जिन वेंडरों के बिना काम नहीं चलेगा, उनके हटने पर किसे बुलाना है यह तय रखें।</string>
     <string name="no_batch">बिना बैच</string>

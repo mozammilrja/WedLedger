@@ -28,7 +28,9 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import net.zetetic.database.sqlcipher.SQLiteConnection
 import net.zetetic.database.sqlcipher.SQLiteDatabase
+import net.zetetic.database.sqlcipher.SQLiteDatabaseHook
 
 /** A restore that was read, checked and prepared. Nothing of the app's own data has been touched so far. */
 class Staged internal constructor(val manifest: Manifest)
@@ -97,9 +99,17 @@ class Backups @Inject constructor(@ApplicationContext private val context: Conte
     private fun restart(): Nothing { val i = context.packageManager.getLaunchIntentForPackage(context.packageName)!!; context.startActivity(android.content.Intent.makeRestartActivityTask(i.component)); Runtime.getRuntime().exit(0); throw IllegalStateException() }
 
     private fun open(f: File, k: ByteArray): SQLiteDatabase { System.loadLibrary("sqlcipher"); return SQLiteDatabase.openDatabase(f.path, DatabaseKey.raw(k), null, SQLiteDatabase.OPEN_READWRITE, null, null) }
-    /** An encrypted copy under another key, made by SQLCipher itself. [raw]: both keys are given in the form SQLCipher takes. */
-    private fun copy(from: File, fromKey: ByteArray, to: File, toKey: ByteArray, raw: Boolean = false) { System.loadLibrary("sqlcipher"); to.delete(); to.parentFile?.mkdirs(); val k = (if (raw) toKey else DatabaseKey.raw(toKey)).toString(Charsets.US_ASCII)
-        SQLiteDatabase.openDatabase(from.path, fromKey, null, SQLiteDatabase.OPEN_READWRITE, null, null).use { d -> val v = d.number("PRAGMA user_version"); d.rawExecSQL("ATTACH DATABASE '${to.path.replace("'", "''")}' AS copy KEY \"$k\""); d.rawQuery("SELECT sqlcipher_export('copy')", null).use { it.moveToFirst() }; d.rawExecSQL("PRAGMA copy.user_version = $v"); d.rawExecSQL("DETACH DATABASE copy") } }
+    /**
+     * An encrypted copy under another key, made by SQLCipher itself. [raw]: both keys are given in the form SQLCipher takes. All of it runs on the one connection that is just
+     * being opened. Asked through the database object, the steps would be spread over several connections, and the others know nothing of the attached copy.
+     */
+    private fun copy(from: File, fromKey: ByteArray, to: File, toKey: ByteArray, raw: Boolean = false) { System.loadLibrary("sqlcipher"); to.delete(); to.parentFile?.mkdirs(); val k = (if (raw) toKey else DatabaseKey.raw(toKey)).toString(Charsets.US_ASCII); var done = false
+        val work = object : SQLiteDatabaseHook {
+            override fun preKey(c: SQLiteConnection) {}
+            override fun postKey(c: SQLiteConnection) { if (done) return; val v = c.executeForLong("PRAGMA user_version", null, null); c.execute("ATTACH DATABASE '${to.path.replace("'", "''")}' AS copy KEY \"$k\"", null, null); c.executeRaw("SELECT sqlcipher_export('copy')", null, null); c.execute("PRAGMA copy.user_version = $v", null, null); c.execute("DETACH DATABASE copy", null, null); done = true }
+        }
+        // The attached copy is opened with the same rights as this file, so it may only be created if this one could be. That it is there is checked first.
+        if (!from.exists()) throw java.io.FileNotFoundException(from.name); SQLiteDatabase.openDatabase(from.path, fromKey, null, SQLiteDatabase.OPEN_READWRITE or SQLiteDatabase.CREATE_IF_NECESSARY, null, work).use { it.number("PRAGMA user_version") }; if (!done) throw java.io.IOException("copy") }
     private fun SQLiteDatabase.number(q: String) = rawQuery(q, null).use { it.moveToFirst(); it.getLong(0) }; private fun SQLiteDatabase.word(q: String) = rawQuery(q, null).use { it.moveToFirst(); it.getString(0).orEmpty() }
     private fun SQLiteDatabase.names() = rawQuery("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE 'android_%' AND name NOT LIKE 'room_%' ORDER BY name", null).use { c -> buildList { while (c.moveToNext()) add(c.getString(0)) } }; private fun Cursor.text(i: Int) = if (isNull(i)) null else getString(i)
     companion object { private const val MOST_NOTED = 30; private const val SPARE = 50L shl 20; const val MIME = "application/octet-stream"; const val EXTENSION = "wlbackup" }

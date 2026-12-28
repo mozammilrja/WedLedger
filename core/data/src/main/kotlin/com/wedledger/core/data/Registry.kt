@@ -83,7 +83,8 @@ class Registry @Inject constructor(private val desk: Desk) {
     }
 
     // ---- everything without rules of its own
-    suspend fun save(w: String, op: String, record: Any) = desk.write(w, op, "save." + record.javaClass.simpleName) { put(record) }
+    /** A new paper, such as the final account book, can still be filed when the wedding is closed. It changes no figure. Everything else has to wait until the books are opened again. */
+    suspend fun save(w: String, op: String, record: Any) = desk.write(w, op, "save." + record.javaClass.simpleName, record is Document && desk.isNew(w, record)) { put(record) }
     suspend fun saveAll(w: String, op: String, records: List<Any>) = desk.write(w, op, "save.all") { records.forEach { put(it) }; w }
     /** Forgets everything that was learnt from scans. */
     suspend fun forgetRules(w: String, op: String) = desk.write(w, op, "rules.forget") { dao.listScanRule(w).forEach { dao.deleteScanRule(w, it.id) }; w }

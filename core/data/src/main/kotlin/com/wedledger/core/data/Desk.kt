@@ -50,6 +50,8 @@ class Entry internal constructor(val dao: RecordsDao, val wedding: Wedding, /** 
 class Desk @Inject constructor(private val db: WedLedgerDatabase, private val time: TimeSource) {
     private val dao = db.records()
 
+    suspend fun isNew(w: String, d: Document) = db.records().getDocument(w, d.id) == null
+
     suspend fun write(weddingId: String, op: String, what: String, evenIfClosed: Boolean = false, action: suspend Entry.() -> String): Outcome<String> = try {
         Outcome.Done(
             db.withTransaction {

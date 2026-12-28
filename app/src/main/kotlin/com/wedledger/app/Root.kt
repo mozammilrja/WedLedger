@@ -8,11 +8,8 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -26,8 +23,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.FragmentActivity
 import androidx.navigation.compose.NavHost
@@ -62,8 +61,14 @@ fun Root(hub: Hub, lock: AppLock, documents: com.wedledger.core.data.DocumentSto
                         NavHost(nav, At(first), enterTransition = { slideInHorizontally(tween(200, easing = ease)) { it / 12 } + fadeIn(tween(200)) }, exitTransition = { fadeOut(tween(100)) }, popEnterTransition = { fadeIn(tween(200)) }, popExitTransition = { fadeOut(tween(100)) }) { composable<At> { e -> val at = e.toRoute<At>(); Scr.of(at.screen)?.let { s -> screens[s]?.invoke(at.arg) } } }
                     }
                 }
-                SnackbarHost(messages, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().imePadding().padding(bottom = 64.dp)) { d -> androidx.compose.material3.Snackbar(d, shape = Radius.field, containerColor = Wl.color.inverse, contentColor = Wl.color.onInverse, actionColor = Wl.color.onInverse) }
+                // Below the header and not over the buttons at the bottom, so the next thing can be saved at once. Only its own button takes touches.
+                SnackbarHost(messages, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(start = 16.dp, top = 68.dp, end = 16.dp)) { d -> Message(d.visuals.message, d.visuals.actionLabel, d::performAction) }
             }
         }
     }
+}
+
+@Composable
+private fun Message(text: String, action: String?, onAction: () -> Unit) = Row(Modifier.widthIn(max = 480.dp).background(Wl.color.inverse, Radius.field).padding(start = 16.dp, end = if (action == null) 16.dp else 4.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+    Txt(text, Wl.type.labelL, Wl.color.onInverse, Modifier.weight(1f, fill = false).padding(vertical = 12.dp)); if (action != null) Box(Modifier.heightIn(min = 48.dp).clip(Radius.pill).clickable(role = Role.Button, onClick = onAction).padding(horizontal = 12.dp), Alignment.Center) { Txt(action, Wl.type.labelL, Wl.color.onInverse) }
 }

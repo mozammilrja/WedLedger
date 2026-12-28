@@ -33,7 +33,7 @@ val LocalBackupDesk = staticCompositionLocalOf<BackupDesk?> { null }
 @Composable internal fun backupDesk(): BackupDesk = LocalBackupDesk.current ?: hiltViewModel<BackupModel>().desk
 
 internal fun AutoBackup.Every.label() = when (this) { AutoBackup.Every.OFF -> R.string.off; AutoBackup.Every.DAY -> R.string.every_day; AutoBackup.Every.WEEK -> R.string.every_week }
-private fun Trouble.text() = when (this) { Trouble.CANT_OPEN -> R.string.backup_cant_open; Trouble.INCOMPLETE -> R.string.backup_incomplete; Trouble.DAMAGED -> R.string.backup_damaged; Trouble.NEWER_VERSION -> R.string.backup_newer; Trouble.TOO_LARGE -> R.string.backup_too_large; Trouble.DOES_NOT_ADD_UP -> R.string.backup_wrong_sums; Trouble.NO_SPACE -> R.string.backup_no_space; Trouble.FILE -> R.string.backup_file_trouble; Trouble.OTHER -> R.string.backup_other_trouble }
+private fun Trouble.text() = when (this) { Trouble.CANT_OPEN -> R.string.backup_cant_open; Trouble.NOT_A_BACKUP -> R.string.no_backup_file; Trouble.INCOMPLETE -> R.string.backup_incomplete; Trouble.DAMAGED -> R.string.backup_damaged; Trouble.NEWER_VERSION -> R.string.backup_newer; Trouble.TOO_LARGE -> R.string.backup_too_large; Trouble.DOES_NOT_ADD_UP -> R.string.backup_wrong_sums; Trouble.NO_SPACE -> R.string.backup_no_space; Trouble.FILE -> R.string.backup_file_trouble; Trouble.OTHER -> R.string.backup_other_trouble }
 @Composable internal fun moment(at: Long): String { val z = Instant.ofEpochMilli(at).atZone(ZoneId.systemDefault()); return day(z.toLocalDate()) + ", " + clock(z.toLocalTime()) }
 
 /** What is going on right now, or how it ended. Read out by a screen reader when it changes. */

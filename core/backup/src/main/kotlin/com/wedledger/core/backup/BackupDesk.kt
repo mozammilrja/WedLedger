@@ -19,8 +19,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Why something around a backup didn't work, in the words the user gets to read. */
-enum class Trouble { CANT_OPEN, INCOMPLETE, DAMAGED, NEWER_VERSION, TOO_LARGE, DOES_NOT_ADD_UP, NO_SPACE, FILE, OTHER;
-    companion object { fun of(e: Throwable): Trouble = when (e) { is BackupCrypto.CantOpen -> CANT_OPEN; is BadBackup -> valueOf(e.why.name); is IOException -> if (generateSequence<Throwable>(e) { it.cause }.any { "ENOSPC" in it.message.orEmpty() || "No space left" in it.message.orEmpty() }) NO_SPACE else FILE; is SecurityException, is IllegalArgumentException, is UnsupportedOperationException -> FILE; else -> OTHER } } }
+enum class Trouble { CANT_OPEN, NOT_A_BACKUP, INCOMPLETE, DAMAGED, NEWER_VERSION, TOO_LARGE, DOES_NOT_ADD_UP, NO_SPACE, FILE, OTHER;
+    companion object { fun of(e: Throwable): Trouble = when (e) { is BackupCrypto.CantOpen -> CANT_OPEN; is BackupCrypto.NotABackup -> NOT_A_BACKUP; is BadBackup -> valueOf(e.why.name); is IOException -> if (generateSequence<Throwable>(e) { it.cause }.any { "ENOSPC" in it.message.orEmpty() || "No space left" in it.message.orEmpty() }) NO_SPACE else FILE; is SecurityException, is IllegalArgumentException, is UnsupportedOperationException -> FILE; else -> OTHER } } }
 enum class Job { SAVE, READ, EXPORT, CHECK }
 sealed interface Step {
     data object Idle : Step

@@ -118,3 +118,4 @@ delete_one_wedding	Delete one wedding	एक शादी हटाएँ
 delete_one_note	“%1$s” is deleted with all its bills, guests and papers. This can't be taken back. Make a backup first if you might need it.	“%1$s” अपने सब बिल, मेहमान और काग़ज़ों के साथ हट जाएगी। यह वापस नहीं हो सकता। ज़रूरत पड़ सकती है तो पहले बैकअप लें।
 type_its_name	Type its name: %1$s	इसका नाम लिखें: %1$s
 delete_for_good	Delete for good	हमेशा के लिए हटाएँ
+no_backup_file	This file is no WedLedger backup. Nothing was changed.	यह फ़ाइल वेडलेजर का बैकअप नहीं है। कुछ नहीं बदला।

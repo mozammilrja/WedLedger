@@ -68,8 +68,8 @@ private fun EditSheet(spec: ListSpec, l: RegisterLine, isNew: Boolean, m: Screen
     val f = rememberForm(l.id) { mapOf("title" to l.title, "detail" to l.detail, "extra" to l.extra, "person" to l.person, "phone" to l.phone, "ceremony" to l.ceremonyId.orEmpty(), "vendor" to l.vendorId.orEmpty(), "household" to l.householdId.orEmpty(), "date" to (l.date?.toString() ?: ""), "time" to (l.time?.toString() ?: ""), "count" to (l.count?.toString() ?: ""), "target" to (l.target?.toString() ?: ""), "measure" to l.measure, "amount" to Form.text(l.amount), "state" to l.state.ifBlank { spec.states.firstOrNull()?.key.orEmpty() }) }
     fun line() = l.copy(title = f["title"].trim(), detail = f["detail"].trim(), extra = f["extra"].trim(), person = f["person"].trim(), phone = f["phone"].trim(), ceremonyId = f.or("ceremony"), vendorId = f.or("vendor"), householdId = f.or("household"), date = f.date("date"), time = f.time("time"), count = f.int("count"), target = f.int("target"), measure = f["measure"].trim(), amount = f.or("amount")?.let { f.money("amount") }, state = f["state"], done = if (spec.states.isEmpty()) l.done else spec.states.find { it.key == f["state"] }?.ends == true)
     fun ok(): Boolean { val bad = spec.fields.filter { it.needed && f[it.what.name.lowercase()].isBlank() }.map { com.wedledger.core.common.Issue(com.wedledger.core.common.Problem.REQUIRED, it.what.name.lowercase()) } + listOfNotNull(if (f["amount"].isNotBlank() && f.money("amount") == null) com.wedledger.core.common.Issue(com.wedledger.core.common.Problem.NOT_A_NUMBER, "amount") else null); f.issues = bad; return bad.isEmpty() }
-    Sheet(t(spec.add), onClose) {
-        Column(Modifier.heightIn(max = 520.dp).verticalScroll(rememberScrollState()), Arrangement.spacedBy(12.dp)) {
+    Sheet(t(spec.add), onClose, scroll = false) {
+        SheetForm {
             ClosedNote()
             for (x in spec.fields) { val k = x.what.name.lowercase(); val label = t(x.label)
                 when (x.what) {
