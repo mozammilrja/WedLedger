@@ -39,9 +39,9 @@ class Registry @Inject constructor(private val desk: Desk) {
         return h.id
     }
     /** Brings in a list. Rows whose phone number or name is there already are left out and counted. */
-    suspend fun importHouseholds(w: String, op: String, rows: List<Household>, ceremonies: Set<String>) = desk.write(w, op, "household.import") {
+    suspend fun importHouseholds(w: String, op: String, rows: List<Household>, ceremonies: Set<String>, /** The scanned list they come from. It counts as done afterwards. */ scanId: String? = null) = desk.write(w, op, "household.import") {
         val known = dao.listHousehold(w); val phones = known.mapNotNullTo(HashSet()) { it.phone.digits() }; val names = known.mapTo(HashSet()) { it.name.trim().lowercase() to it.city.trim().lowercase() }; var added = 0
-        for (r in rows) { val p = r.phone.digits(); if ((p != null && !phones.add(p)) or !names.add(r.name.trim().lowercase() to r.city.trim().lowercase())) continue; putHousehold(r, null, ceremonies); added++ }; added.toString()
+        for (r in rows) { val p = r.phone.digits(); if ((p != null && !phones.add(p)) or !names.add(r.name.trim().lowercase() to r.city.trim().lowercase())) continue; putHousehold(r, null, ceremonies); added++ }; scanId?.let { scanDone(it, "guests", "") }; added.toString()
     }
     suspend fun mergeHouseholds(w: String, op: String, keep: String, drop: String) = desk.write(w, op, "household.merge") {
         val a = dao.getHousehold(w, keep) ?: refuse(Problem.NOT_FOUND); val b = dao.getHousehold(w, drop) ?: refuse(Problem.NOT_FOUND); if (a.id == b.id) refuse(Problem.DUPLICATE); val have = dao.listInvite(w).filter { it.householdId == keep }.mapTo(HashSet()) { it.ceremonyId }

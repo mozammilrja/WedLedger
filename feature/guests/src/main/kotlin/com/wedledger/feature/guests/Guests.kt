@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.dp
 import com.wedledger.core.common.Issue
 import com.wedledger.core.common.Problem
 import com.wedledger.core.data.newId
+import com.wedledger.core.data.reading
 import com.wedledger.core.designsystem.*
 import com.wedledger.core.finance.Books
 import com.wedledger.core.localization.R
@@ -26,7 +27,7 @@ import kotlinx.coroutines.withContext
 
 fun Screens.guests() {
     screen(Scr.S141) { Dashboard() }; screen(Scr.S142) { Directory(it) }; screen(Scr.S143) { HouseholdForm(Scr.S143, null, it) }; screen(Scr.S144) { Profile(it) }; screen(Scr.S145) { HouseholdForm(Scr.S145, it, null) }; screen(Scr.S146) { Circles() }; screen(Scr.S147) { Priority() }; screen(Scr.S148) { ByCeremony() }; screen(Scr.S149) { Answers(it) }; screen(Scr.S150) { FollowUps() }
-    screen(Scr.S157) { Diets() }; screen(Scr.S161) { Heads() }; screen(Scr.S164) { ImportList() }; screen(Scr.S165) { Summary() }
+    screen(Scr.S157) { Diets() }; screen(Scr.S161) { Heads() }; screen(Scr.S164) { ImportList(it) }; screen(Scr.S165) { Summary() }
     invitations(); arrivals()
 }
 
@@ -142,11 +143,11 @@ internal fun plates(a: Map<AgeGroup, Int>) = (a[AgeGroup.ADULT] ?: 0) + ((a[AgeG
 
 /** Reads a guest list from a CSV file. Which column means what is guessed from the headings and can be changed before anything is taken over. */
 @Composable
-private fun ImportList() { val go = LocalGo.current; val m = model(); val c = LocalContext.current; val a = LocalActions.current; val b = books() ?: return Loading(Scr.S164); val g = guests() ?: return Loading(Scr.S164); val shell = LocalShell.current; var text by rememberSaveable { mutableStateOf("") }; val table = remember(text) { Csv.read(text) }; var done by rememberSaveable { mutableStateOf<Int?>(null) }
+private fun ImportList(arg: String?) { val go = LocalGo.current; val scan = papers()?.scan(arg?.removePrefix("s:")); val m = model(); val c = LocalContext.current; val a = LocalActions.current; val b = books() ?: return Loading(Scr.S164); val g = guests() ?: return Loading(Scr.S164); val shell = LocalShell.current; var text by rememberSaveable { mutableStateOf("") }; LaunchedEffect(scan?.id) { if (scan != null && text.isEmpty() && scan.status != ScanStatus.POSTED) text = Csv.of(scan.reading.items.map { listOf(it.name, it.qty, it.rate) }) }; val table = remember(text) { Csv.read(text) }; var done by rememberSaveable { mutableStateOf<Int?>(null) }
     val f = rememberForm(text.hashCode()) { Csv.guess(table.firstOrNull().orEmpty()).mapValues { it.value.toString() } + mapOf("head" to if (Csv.hasHeading(table)) "1" else "0", "side" to b.wedding.mode.defaultSide.name) }; val rows = remember(table, f["head"], f["name"], f["phone"], f["seats"], f["city"], f["circle"]) { Csv.households(table.drop(if (f.flag("head")) 1 else 0), f::int, b.wedding.id, f.enum("side", b.wedding.mode.defaultSide)) }
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u -> if (u != null) m.run { text = withContext(Dispatchers.IO) { runCatching { c.contentResolver.openInputStream(u)!!.use { i -> i.readNBytesUpTo(4_000_000).toString(Charsets.UTF_8).removePrefix("\uFEFF") } }.getOrDefault("") } } }; val columns = table.firstOrNull().orEmpty().mapIndexed { i, h -> Option(i.toString(), if (f.flag("head")) h.ifBlank { t(R.string.column_n, i + 1) } else t(R.string.column_n, i + 1), table.getOrNull(1)?.getOrNull(i)) }
-    Page(Scr.S164, bottom = { if (rows.isEmpty()) MainButton(t(R.string.choose_csv_file), { a.leavingForPicker(); pick.launch(arrayOf("text/*", "application/csv", "application/vnd.ms-excel")) }, icon = Sym.UploadFile) else MainButton(t(R.string.import_n_households, rows.size), { m.send(null, { n -> done = n.toIntOrNull(); shell.say(n); text = "" }) { w, op -> m.registry.importHouseholds(w, op, rows, g.ceremonies.map { it.id }.toSet()) } }, icon = Sym.Check, busy = m.busy) }) {
-        block { Panel { Caps(t(R.string.bulk_spreadsheet_import)); Txt(t(if (table.isEmpty()) R.string.import_title else R.string.map_csv_columns), Wl.type.titleL); Txt(t(R.string.import_note), Wl.type.body, Wl.color.soft) } }; done?.let { n -> block { Note(t(R.string.imported_n, n), Sym.CheckCircle, Tone.GOOD) } }; block { m.Refusal() }
+    Page(Scr.S164, bottom = { if (rows.isEmpty()) MainButton(t(R.string.choose_csv_file), { a.leavingForPicker(); pick.launch(arrayOf("text/*", "application/csv", "application/vnd.ms-excel")) }, icon = Sym.UploadFile) else MainButton(t(R.string.import_n_households, rows.size), { m.send(null, { n -> done = n.toIntOrNull(); text = "" }) { w, op -> m.registry.importHouseholds(w, op, rows, g.ceremonies.map { it.id }.toSet(), scan?.id) } }, icon = Sym.Check, busy = m.busy) }) {
+        block { Panel { Caps(t(R.string.bulk_spreadsheet_import)); Txt(t(if (table.isEmpty()) R.string.import_title else R.string.map_csv_columns), Wl.type.titleL); Txt(t(R.string.import_note), Wl.type.body, Wl.color.soft) } }; done?.let { n -> block { Note(t(R.string.imported_n, n), Sym.CheckCircle, Tone.GOOD) } }; block { m.Refusal() }; if (scan != null && table.isNotEmpty()) block { Note(t(R.string.from_the_scanned_list), Sym.DocumentScanner, Tone.WARN) }
         if (table.isNotEmpty()) { block { Panel(gap = 12.dp) { f.Toggle("head", t(R.string.first_row_is_heading)); for ((k, n) in listOf("name" to R.string.family_name, "phone" to R.string.phone, "seats" to R.string.seats, "city" to R.string.city, "circle" to R.string.circle)) f.Pick(k, t(n), columns, none = t(R.string.not_in_the_file)); if (b.wedding.mode == Mode.BOTH) f.Pick("side", t(R.string.family_side), listOf(Side.GROOM, Side.BRIDE, Side.SHARED).map { Option(it.name, it.label()) }) } }; block(gap = 8) { SectionTitle(t(R.string.preview)) }; rows(rows.take(20), { it.id }) { h -> Line("${h.name} (${h.seats})", listOf(h.phone, h.city, h.circle).filter { it.isNotBlank() }.joinToString(" · ")) } }
         if (g.doubles.isNotEmpty()) { block(gap = 8) { SectionTitle(t(R.string.maybe_the_same_family)) }; rows(g.doubles, { x -> x.joinToString { it.id } }) { l -> Line(l.joinToString(" / ") { it.name }, listOf(l.first().phone, l.first().city).filter { it.isNotBlank() }.joinToString(" · "), trailing = { SmallButton(t(R.string.merge), { m.send { w, op -> m.registry.mergeHouseholds(w, op, l[0].id, l[1].id) } }) }) } }
     }

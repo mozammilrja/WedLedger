@@ -31,6 +31,7 @@ import javax.inject.Singleton
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
@@ -68,13 +69,16 @@ class ScanDesk @Inject constructor(@ApplicationContext private val context: Cont
     fun incoming(u: Uri): Incoming { val r = context.contentResolver; var name = "Document"; runCatching { r.query(u, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { if (it.moveToFirst()) it.getString(0)?.let { n -> name = n } } }; return Incoming(name, r.getType(u) ?: "image/jpeg") { r.openInputStream(u) ?: throw java.io.IOException("no stream") } }
 
     /** Starts reading whatever waits. It goes on while the app is in the background, and after a restart. */
-    fun read() { scope.launch { if (!one.isLocked) runCatching { work() } }; WorkManager.getInstance(context).enqueueUniqueWork(WORK, ExistingWorkPolicy.KEEP, OneTimeWorkRequestBuilder<ScanWorker>().build()) }
+    @Volatile private var job: Job? = null
+    fun read() { if (!one.isLocked) job = scope.launch { runCatching { work() } }; WorkManager.getInstance(context).enqueueUniqueWork(WORK, ExistingWorkPolicy.KEEP, OneTimeWorkRequestBuilder<ScanWorker>().build()) }
+    /** Stops when the user asks for it. What was read stays, and the rest waits until [read] is called again. */
+    fun stop() { job?.cancel(); WorkManager.getInstance(context).cancelUniqueWork(WORK) }
     /** Reads one again, after it was cropped or turned, or as another kind of paper. */
     suspend fun again(scan: Scan, kind: ScanKind? = null, prep: List<Prep>? = null) { val s = dao.getScan(scan.weddingId, scan.id) ?: return; if (s.status == ScanStatus.POSTED) return; val r = s.reading; registry.save(s.weddingId, newId(), s.copy(status = ScanStatus.NEW, error = "", kind = kind ?: s.kind, fields = r.copy(prep = prep ?: r.prep, kindSure = if (kind != null) 100 else r.kindSure).text())); read() }
 
-    /** Everything that waits, one after the other: two at once would only need twice the memory. */
     /** Goes on with papers that were still waiting when the app was closed. */
     suspend fun resume() { if (withContext(io) { dao.listWedding().any { w -> dao.listScan(w.id).any { it.status == ScanStatus.NEW } } }) read() }
+    /** Everything that waits, one after the other: two at once would only need twice the memory. */
     suspend fun work() = one.withLock { withContext(cpu) { try { while (true) { val all = dao.listWedding().flatMap { w -> dao.listScan(w.id) }.filter { it.status == ScanStatus.NEW }; val s = all.minByOrNull { it.at } ?: break; readOne(s, all.size - 1) } } finally { state.value = null } } }
 
     private suspend fun readOne(s: Scan, waiting: Int) { val from = System.nanoTime(); val old = s.reading; val given = s.kind.takeIf { old.kindSure == 100 }

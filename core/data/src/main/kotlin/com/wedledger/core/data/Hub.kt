@@ -56,6 +56,9 @@ class Papers(val documents: List<Document>, val scans: List<Scan>, val rules: Li
     fun of(kind: String, id: String?) = documents.filter { it.linkKind == kind && it.linkId == id && !it.archived }; fun document(id: String?) = documents.find { it.id == id }; fun scan(id: String?) = scans.find { it.id == id }
 }
 
+/** One part of a wedding: how many records it has and how many microseconds reading them took. */
+data class Timing(val part: Part, val records: Int, val micros: Long) { enum class Part { MONEY, KITCHEN, GUESTS, PLANS, PAPERS } }
+
 /** What the screens show, kept up to date by the database. Everything is loaded in one transaction, so a screen never sees half of a change. */
 @OptIn(ExperimentalCoroutinesApi::class)
 @Singleton
@@ -68,11 +71,18 @@ class Hub @Inject constructor(private val db: WedLedgerDatabase, val preferences
     val prefs: StateFlow<Prefs?> = preferences.flow.map<Prefs, Prefs?> { it }.stateIn(scope, SharingStarted.Eagerly, null)
     /** Null while loading; an empty list means there is no wedding yet. */
     val weddings: StateFlow<List<Wedding>?> = dao.watchWedding().map<List<Wedding>, List<Wedding>?> { l -> l.sortedWith(compareBy({ it.status }, { it.startDate ?: LocalDate.MAX }, { it.createdAt })) }.flowOn(io).keep(null)
+    /** The user's own sets of ceremonies, and the backups made from this phone. Neither belongs to one wedding. */
+    val templates: StateFlow<List<SavedTemplate>> = dao.watchSavedTemplate().map { l -> l.sortedBy { it.name.lowercase() } }.flowOn(io).keep(emptyList())
+    val backups: StateFlow<List<BackupRecord>> = dao.watchBackupRecord().map { l -> l.sortedByDescending { it.at } }.flowOn(io).keep(emptyList())
     val weddingId: Flow<String?> = combine(preferences.flow.map { it.weddingId }.distinctUntilChanged(), weddings) { chosen, all -> all?.let { l -> (l.find { it.id == chosen } ?: l.firstOrNull { it.status == WeddingStatus.ACTIVE } ?: l.firstOrNull())?.id } }.distinctUntilChanged()
     /** Every wedding that is still being planned, loaded once. For reminders, which run while no screen is open. */
     suspend fun everything(): List<Pair<Books, Plans>> = withContext(io) { val all = dao.watchWedding().first().filter { it.status == WeddingStatus.ACTIVE }; all.mapNotNull { w -> db.withTransaction { dao.getWedding(w.id)?.let { x -> Books(dao.money(x), time.today()) to Plans(dao.listTask(x.id), dao.listRegisterLine(x.id), x.mode, time.today()) } } } }
     /** The books and papers of one wedding, for work that goes on while no screen shows it. */
     suspend fun of(id: String): Pair<Books, Papers>? = withContext(io) { db.withTransaction { dao.getWedding(id)?.let { w -> Books(dao.money(w), time.today()) to dao.papersOf(w) } } }
+    /** How long the phone needs right now to read one wedding, part by part, straight from the encrypted database and with all its sums. */
+    suspend fun measure(id: String): List<Timing> = withContext(io) { val w = dao.getWedding(id) ?: return@withContext emptyList(); val d = time.today()
+        suspend fun part(p: Timing.Part, load: suspend () -> Int): Timing { val from = System.nanoTime(); val n = db.withTransaction { load() }; return Timing(p, n, (System.nanoTime() - from) / 1_000) }
+        listOf(part(Timing.Part.MONEY) { val r = dao.money(w); Books(r, d).total; r.expenses.size + r.payments.size }, part(Timing.Part.KITCHEN) { val r = dao.kitchen(id); Kitchen(r, w.mode, d).byItem.size + r.moves.size }, part(Timing.Part.GUESTS) { dao.listHousehold(id).size + dao.listGuest(id).size + dao.listInvite(id).size }, part(Timing.Part.PLANS) { dao.listTask(id).size + dao.listRegisterLine(id).size }, part(Timing.Part.PAPERS) { dao.papersOf(w).let { it.documents.size + it.scans.size } }) }
     companion object {
         /** Whether a whole database adds up: every wedding's money and stock, each worked out in two ways. The last test of a restored backup. */
         suspend fun sound(db: WedLedgerDatabase, today: LocalDate): Boolean = db.records().let { dao -> dao.watchWedding().first().all { w -> db.withTransaction { Books(dao.money(w), today).isSound && Kitchen(dao.kitchen(w.id), w.mode, today).isSound } } }

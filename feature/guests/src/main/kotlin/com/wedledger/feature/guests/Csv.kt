@@ -19,6 +19,9 @@ internal object Csv {
         end(); if (row.any { it.isNotEmpty() }) rows.add(row); return rows
     }
 
+    /** A scanned list in the form this reader understands: name, people, phone. */
+    fun of(rows: List<List<String>>): String = "Name,Seats,Phone\n" + rows.joinToString("\n") { r -> r.joinToString(",") { "\"" + it.replace("\"", "\"\"") + "\"" } }
+
     private val WORDS = mapOf("name" to listOf("name", "family", "guest", "household", "नाम", "परिवार"), "phone" to listOf("phone", "mobile", "whatsapp", "contact", "number", "फ़ोन", "फोन", "मोबाइल"), "seats" to listOf("seat", "count", "people", "persons", "pax", "members", "guests", "संख्या", "लोग"), "city" to listOf("city", "town", "place", "address", "शहर"), "circle" to listOf("group", "circle", "category", "relation", "समूह", "रिश्ता"))
     fun guess(heading: List<String>): Map<String, Int> { val used = HashSet<Int>(); val out = LinkedHashMap<String, Int>(); for ((k, w) in WORDS) heading.indices.firstOrNull { it !in used && w.any { x -> heading[it].contains(x, true) } }?.let { out[k] = it; used += it }; if ("name" !in out) out["name"] = heading.indices.firstOrNull { it !in used } ?: 0; return out }
     /** A first row without a phone number and without a single plain number is a heading. */

@@ -13,4 +13,4 @@ listOf("common", "model", "finance", "inventory", "reading", "testing").forEach 
 listOf("database", "security", "data", "designsystem", "localization", "ui", "camera", "notifications", "reporting", "backup", "scan").forEach { include(":core:$it") }
 
 include(":app")
-listOf("start", "home", "events", "money", "vendors", "guests", "kitchen", "shopping", "stay", "gifts", "calculators", "planning", "documents", "settings", "scan", "traditions").forEach { include(":feature:$it") }
+listOf("start", "home", "events", "money", "vendors", "guests", "kitchen", "shopping", "stay", "gifts", "calculators", "planning", "documents", "settings", "scan", "traditions", "checks").forEach { include(":feature:$it") }

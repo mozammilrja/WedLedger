@@ -39,5 +39,7 @@ class Portable @Inject constructor(@ApplicationContext private val context: Cont
     suspend fun space(): Space = withContext(io) { val base = context.getDatabasePath(WedLedgerDatabase.NAME); val l = documents.folder.listFiles().orEmpty().filter { it.isFile }; Space(listOf("", "-wal", "-shm").sumOf { File(base.path + it).length() }, l.sumOf { it.length() }, l.size, Swap(context).before.walkBottomUp().filter { it.isFile }.sumOf { it.length() }, loose(l).sumOf { it.length() }, File(context.applicationInfo.sourceDir).length() + context.applicationInfo.splitSourceDirs.orEmpty().sumOf { File(it).length() }) }
     /** Files no record knows: left behind when something was interrupted. Only what is older than a day, so nothing that is just being saved. */
     private suspend fun loose(l: List<File>): List<File> { val known = db.records().allDocumentFiles().toSet(); return l.filter { it.name !in known && it.lastModified() < time.nowMillis() - 86_400_000L } }
+    /** Deletes the papers of a wedding that was just erased. */
+    suspend fun forget(names: List<String>) = withContext(io) { val known = db.records().allDocumentFiles().toSet(); for (n in names) if (n !in known) File(documents.folder, n).delete() }
     suspend fun clean(): Int = withContext(io) { val l = loose(documents.folder.listFiles().orEmpty().filter { it.isFile }); context.cacheDir.deleteRecursively(); l.count { it.delete() } }
 }

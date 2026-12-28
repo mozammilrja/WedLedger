@@ -140,7 +140,7 @@ fun Loading(scr: Scr, title: String? = null) {
         else { block { Bones(0.35f, 12); }; block { Panel { Bones(0.4f, 12); Bones(0.7f, 40); Bones(0.9f, 14) } }; block { Rows(*Array(4) { { Row(Modifier.padding(12.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) { Column(Modifier.weight(1f), Arrangement.spacedBy(6.dp)) { Bones(0.6f, 14); Bones(0.4f, 10) }; Box(Modifier.width(64.dp)) { Bones(1f, 14) } } } }) } }
     }
 }
-@Composable private fun Bones(width: Float, height: Int) = Box(Modifier.fillMaxWidth(width).height(height.dp).background(Wl.color.tone, Radius.small))
+@Composable fun Bones(width: Float, height: Int) = Box(Modifier.fillMaxWidth(width).height(height.dp).background(Wl.color.tone, Radius.small))
 
 @Composable
 fun Empty(icon: String, title: String, note: String, action: String? = null, actionIcon: String? = Sym.Add, onAction: () -> Unit = {}) = Panel(padding = PaddingValues(24.dp), gap = 12.dp) {

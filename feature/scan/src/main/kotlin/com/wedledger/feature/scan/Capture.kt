@@ -48,7 +48,7 @@ import kotlin.math.abs
 
 fun Screens.scan() {
     screen(Scr.S301) { Hub() }; screen(Scr.S302) { Camera(it) }; screen(Scr.S303) { Crop(it) }; screen(Scr.S304) { Enhance(it) }; screen(Scr.S305) { Pages(it) }; screen(Scr.S306) { Import(it) }; screen(Scr.S307) { Slip(it) }; screen(Scr.S308) { Envelope(it) }
-    checking(); batches(); doubles(); voice(); rules()
+    checking(); batches(); doubles(); voice(); rules(); fallbacks()
 }
 
 @Composable

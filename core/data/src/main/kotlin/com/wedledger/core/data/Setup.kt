@@ -31,6 +31,10 @@ class Setup @Inject constructor(private val db: WedLedgerDatabase, private val t
         }
     }
 
+    /** A set of ceremonies to use again in another wedding. The same name replaces the older one. */
+    suspend fun keepTemplate(f: TemplateFile): Outcome<String> { val name = f.name.trim(); if (name.isEmpty()) return Outcome.Refused(Problem.REQUIRED, "name"); if (f.rites.isEmpty()) return Outcome.Refused(Problem.REQUIRED); return db.withTransaction { dao.listSavedTemplate().filter { it.name.equals(name, true) }.forEach { dao.deleteSavedTemplate(it.id) }; val t = SavedTemplate(newId(), name, "", f.copy(name = name).text(), time.nowMillis()); dao.add(t); Outcome.Done(t.id) } }
+    suspend fun dropTemplate(id: String): Outcome<String> = if (dao.deleteSavedTemplate(id) > 0) Outcome.Done(id) else Outcome.Refused(Problem.NOT_FOUND)
+
     /** Removes a wedding and everything in it for good. Only the settings screen calls this, after the user typed the wedding's name. Returns the files that belonged to it. */
     suspend fun erase(weddingId: String): List<String> = db.withTransaction { val files = dao.listDocument(weddingId).map { it.fileName }; dao.forgetOperations(weddingId); dao.deleteWedding(weddingId); files }
 }

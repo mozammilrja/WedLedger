@@ -27,6 +27,7 @@ class Phone(val clock: TestClock = TestClock()) {
     suspend fun wedding(mode: Mode = Mode.BOTH, budget: Money? = null, id: String = "w") = id.also { setup.create(Wedding(id, "Aarav & Meera", mode = mode, budget = budget, startDate = clock.day.plusDays(42))).ok() }
     suspend fun books(w: String = "w") = Books(dao.money(dao.getWedding(w)!!), clock.day)
     suspend fun kitchen(w: String = "w") = Kitchen(dao.kitchen(w), dao.getWedding(w)!!.mode, clock.day)
+    suspend fun papers(w: String = "w") = dao.papersOf(dao.getWedding(w)!!)
     fun cat(key: String, w: String = "w") = Catalogue.categoryId(w, key)
     suspend fun bank(opening: Money = 1_000_000.rupees, w: String = "w", id: String = "bank", side: Side? = null) = id.also { ledger.saveAccount(w, newId(), Account(id, w, side ?: dao.getWedding(w)!!.mode.defaultSide, "Bank", AccountKind.BANK, opening = opening)).ok() }
     suspend fun vendor(name: String, kind: VendorKind = VendorKind.VENDOR, w: String = "w", id: String = name) = id.also { ledger.saveVendor(w, newId(), Vendor(id, w, dao.getWedding(w)!!.mode.defaultSide, kind, name)).ok() }

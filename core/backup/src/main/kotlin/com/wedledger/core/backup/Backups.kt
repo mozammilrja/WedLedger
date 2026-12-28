@@ -4,6 +4,7 @@ import android.content.Context
 import android.database.Cursor
 import android.net.Uri
 import android.provider.DocumentsContract
+import android.provider.OpenableColumns
 import androidx.room.withTransaction
 import com.wedledger.core.common.IoDispatcher
 import com.wedledger.core.common.TimeSource
@@ -11,7 +12,9 @@ import com.wedledger.core.data.DocumentStore
 import com.wedledger.core.data.Hub
 import com.wedledger.core.data.PreferenceStore
 import com.wedledger.core.data.Vault
+import com.wedledger.core.data.newId
 import com.wedledger.core.database.WedLedgerDatabase
+import com.wedledger.core.model.BackupRecord
 import com.wedledger.core.security.BackupCrypto
 import com.wedledger.core.security.DatabaseKey
 import com.wedledger.core.security.SecureFiles
@@ -44,6 +47,8 @@ class Backups @Inject constructor(@ApplicationContext private val context: Conte
     fun failureSeen() = swap.failureSeen()
     /** How many records there are now, by table: to be laid beside those of a backup. */
     suspend fun counts(tables: List<String>): Map<String, Long> = withContext(io) { val d = db.openHelper.readableDatabase; tables.associateWith { t -> require(t.all { it.isLowerCase() || it == '_' }); d.query("SELECT COUNT(*) FROM `$t`").use { it.moveToFirst(); it.getLong(0) } } }
+    /** Whether the database in use is undamaged and its sums agree. */
+    suspend fun intact(): Boolean = withContext(io) { db.openHelper.readableDatabase.query("PRAGMA quick_check").use { it.moveToFirst() && it.getString(0).equals("ok", true) } && com.wedledger.core.data.Hub.sound(db, time.today()) }
     private val version: String get() = context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
 
     /** Writes a backup of all weddings to [out]. The caller owns the stream. */
@@ -59,9 +64,13 @@ class Backups @Inject constructor(@ApplicationContext private val context: Conte
         } finally { room.deleteRecursively() } } }
 
     /** Saves to a file the user chose. A backup that couldn't be finished isn't left lying there looking like a good one. */
-    suspend fun writeTo(uri: Uri, password: CharArray, withDocuments: Boolean = true, progress: (Int, Int) -> Unit = { _, _ -> }): Manifest { var begun = false
-        try { val m = withContext(io) { (context.contentResolver.openOutputStream(uri, "wt") ?: throw java.io.IOException("no stream")) }.use { out -> begun = true; write(out, password, withDocuments, progress) }; val read = check(uri, password); if (read != m) throw BadBackup(BadBackup.Why.DAMAGED, "read back differently"); val at = m.createdAt; preferences.change { it.copy(lastBackupAt = at) }; return m }
+    suspend fun writeTo(uri: Uri, password: CharArray, withDocuments: Boolean = true, byItself: Boolean = false, progress: (Int, Int) -> Unit = { _, _ -> }): Manifest { var begun = false
+        try { val m = withContext(io) { (context.contentResolver.openOutputStream(uri, "wt") ?: throw java.io.IOException("no stream")) }.use { out -> begun = true; write(out, password, withDocuments, progress) }; val read = check(uri, password); if (read != m) throw BadBackup(BadBackup.Why.DAMAGED, "read back differently"); val at = m.createdAt; preferences.change { it.copy(lastBackupAt = at) }; remember(uri, m, byItself); return m }
         catch (e: Throwable) { if (begun) withContext(kotlinx.coroutines.NonCancellable + io) { runCatching { DocumentsContract.deleteDocument(context.contentResolver, uri) } }; throw e } }
+
+    /** Notes when and where a backup went. If only this fails, the backup is still a good one. */
+    private suspend fun remember(uri: Uri, m: Manifest, byItself: Boolean) = withContext(io) { runCatching { var name = uri.lastPathSegment.orEmpty().substringAfterLast('/'); var size = 0L; context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE), null, null, null)?.use { c -> if (c.moveToFirst()) { name = c.getString(0) ?: name; size = c.getLong(1) } }
+        val dao = db.records(); db.withTransaction { dao.add(BackupRecord(newId(), m.createdAt, name, size, m.database.sha256, m.rows.values.sum().toInt(), m.documents.size, if (byItself) "auto" else "hand", true)); dao.listBackupRecord().sortedByDescending { it.at }.drop(MOST_NOTED).forEach { dao.deleteBackupRecord(it.id) } } } }
 
     /** Reads a backup from beginning to end and compares every fingerprint. Writes nothing. */
     suspend fun check(uri: Uri, password: CharArray): Manifest = withContext(io) { input(uri).use { BackupCrypto.decrypt(password, it) { s -> Package.read(s) } } }
@@ -93,5 +102,5 @@ class Backups @Inject constructor(@ApplicationContext private val context: Conte
         SQLiteDatabase.openDatabase(from.path, fromKey, null, SQLiteDatabase.OPEN_READWRITE, null, null).use { d -> val v = d.number("PRAGMA user_version"); d.rawExecSQL("ATTACH DATABASE '${to.path.replace("'", "''")}' AS copy KEY \"$k\""); d.rawQuery("SELECT sqlcipher_export('copy')", null).use { it.moveToFirst() }; d.rawExecSQL("PRAGMA copy.user_version = $v"); d.rawExecSQL("DETACH DATABASE copy") } }
     private fun SQLiteDatabase.number(q: String) = rawQuery(q, null).use { it.moveToFirst(); it.getLong(0) }; private fun SQLiteDatabase.word(q: String) = rawQuery(q, null).use { it.moveToFirst(); it.getString(0).orEmpty() }
     private fun SQLiteDatabase.names() = rawQuery("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE 'android_%' AND name NOT LIKE 'room_%' ORDER BY name", null).use { c -> buildList { while (c.moveToNext()) add(c.getString(0)) } }; private fun Cursor.text(i: Int) = if (isNull(i)) null else getString(i)
-    companion object { private const val SPARE = 50L shl 20; const val MIME = "application/octet-stream"; const val EXTENSION = "wlbackup" }
+    companion object { private const val MOST_NOTED = 30; private const val SPARE = 50L shl 20; const val MIME = "application/octet-stream"; const val EXTENSION = "wlbackup" }
 }

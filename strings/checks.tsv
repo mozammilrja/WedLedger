@@ -1,0 +1,120 @@
+add_first	Add first	पहला जोड़ें
+add_first_of	Start with: %1$s	शुरू करें: %1$s
+all_allowed	All allowed	सब अनुमत
+allow_	Allow	अनुमति दें
+allowed_	Allowed	अनुमत
+amounts_rule	With or without commas, in English or Hindi digits. It has to be more than ₹0.	कॉमा के साथ या बिना, हिंदी या अंग्रेज़ी अंकों में। ₹0 से अधिक होना चाहिए।
+backup_is_good	This backup is complete	यह बैकअप पूरा है
+backup_is_good_note	Made on %1$s · %2$s. Nothing on this phone was changed.	%1$s को बना · %2$s। इस फ़ोन पर कुछ नहीं बदला।
+before_it_is_saved	Before it is saved	सहेजने से पहले
+broken_off	The backup broke off half way	बैकअप बीच में रुक गया
+by_amount_	By amount	रक़म से
+by_amount_note	18,500 or 18500 finds bills and payments of that amount.	18,500 या 18500 से उसी रक़म के बिल और भुगतान मिलते हैं।
+by_name_	By name or word	नाम या शब्द से
+by_name_note	People, vendors, ceremonies, notes, in English or Hindi	लोग, वेंडर, समारोह, टिप्पणियाँ, हिंदी या अंग्रेज़ी में
+by_number_	By number	नंबर से
+by_number_note	Bill number, UTR or a part of a phone number	बिल नंबर, UTR या फ़ोन नंबर का हिस्सा
+camera_	Camera	कैमरा
+checking_	Checking…	जाँच रहे हैं…
+clear_the_search	Clear the search	खोज साफ़ करें
+damaged_	Damaged	ख़राब
+damaged_files	Damaged files	ख़राब फ़ाइलें
+damaged_files_note	are refused when you pick them. Nothing is entered from them.	चुनते समय ही नहीं ली जातीं। उनसे कुछ दर्ज नहीं होता।
+damaged_note	The database on this phone is damaged or its sums don't agree. Restore your last backup, and keep this phone's data until that worked.	इस फ़ोन का डेटाबेस ख़राब है या जोड़ मेल नहीं खाते। पिछला बैकअप वापस लाएँ और उसके सफल होने तक यहाँ का डेटा न मिटाएँ।
+doubles_to_compare	Compare possible doubles	संभावित दोहराव मिलाएँ
+due_since	Due since %1$s	%1$s से बाकी
+enter_purchase	Purchase	ख़रीद
+entries_to_look_at	Entries worth a look	देखने लायक प्रविष्टियाँ
+fallback_note	The picture is kept. Type the few values that matter and go on as usual.	फ़ोटो सुरक्षित है। ज़रूरी मान हाथ से लिखें और आगे बढ़ें।
+file_is_damaged	The file is damaged	फ़ाइल ख़राब है
+first_steps	First steps	पहले क़दम
+first_steps_done	Every part of the plan has begun. A backup keeps it safe.	योजना का हर हिस्सा शुरू हो गया है। बैकअप इसे सुरक्षित रखता है।
+first_steps_note	Begin wherever you like. Nothing here has to be filled in.	जहाँ से चाहें शुरू करें। कुछ भी भरना ज़रूरी नहीं।
+groceries	Groceries	किराना
+guards_note	Before saving, the app compares every bill and payment with what is already there.	सहेजने से पहले ऐप हर बिल और भुगतान को पहले की प्रविष्टियों से मिलाता है।
+have_of_need	%1$s there, %2$s needed	%1$s है, %2$s चाहिए
+hints_n	%1$d hint|%1$d hints	%1$d संकेत
+how_amounts_are_read	How amounts are understood	रक़म कैसे पढ़ी जाती है
+if_something_went_wrong	If something went wrong	कुछ गड़बड़ हो तो
+intact_	Intact	सही-सलामत
+is_read_as	Understood as %1$s	%1$s समझा गया
+kept_	Kept	सुरक्षित
+kept_as_a_picture	Kept as a picture. You type the values.	फ़ोटो के रूप में रखा जाता है। मान आप लिखते हैं।
+kind_of_paper	Kind of paper	काग़ज़ का प्रकार
+latin_and_devanagari	English & Hindi	अंग्रेज़ी व हिंदी
+live_check_note	File and sums, checked just now. Tap to check again.	फ़ाइल और जोड़ अभी जाँचे गए। फिर जाँचने के लिए छुएँ।
+loading_	Loading…	लोड हो रहा है…
+local_database	Database on this phone	इस फ़ोन का डेटाबेस
+made_by_newer	It comes from a newer app	नए ऐप से बना है
+maybe_twice	Maybe there twice	शायद दो बार
+measure_again	Measure again	फिर मापें
+microphone_	Microphone	माइक्रोफ़ोन
+mistakes_stop_saving	Mistakes are shown at the field	ग़लती उसी ख़ाने पर दिखती है
+mistakes_stop_saving_note	Nothing is saved until it is right, and nothing you typed is lost.	सही होने तक कुछ सहेजा नहीं जाता और लिखा हुआ मिटता नहीं।
+more_than_zero	It has to be more than ₹0.	₹0 से अधिक होना चाहिए।
+nearly_used_up	Nearly used up	लगभग ख़त्म
+needs_internet	Needs the internet	इंटरनेट चाहिए
+never_blocks_note	Reading and saving go on in the background. You can use every other page meanwhile.	पढ़ना और सहेजना पीछे चलता रहता है। तब तक बाकी सब पृष्ठ चलते हैं।
+never_touched_note	A backup is checked completely before anything here is replaced. If a step fails, your data stays as it was.	यहाँ कुछ बदलने से पहले बैकअप पूरा जाँचा जाता है। कोई चरण असफल हो तो आपका डेटा वैसा ही रहता है।
+not_allowed_n	%1$d not allowed|%1$d not allowed	%1$d की अनुमति नहीं
+not_an_amount	This isn't an amount.	यह रक़म नहीं है।
+not_enough_in_store	Not enough in the store	भंडार में कम है
+nothing_found_for	Nothing was found for “%1$s”. Try fewer letters or another spelling.	“%1$s” के लिए कुछ नहीं मिला। कम अक्षर या दूसरी वर्तनी आज़माएँ।
+nothing_is_running	Nothing is running	अभी कुछ नहीं चल रहा
+nothing_is_running_note	New scans are read one after the other.	नए स्कैन एक के बाद एक पढ़े जाते हैं।
+nothing_missing	Nothing is missing	कुछ कम नहीं
+nothing_missing_note	The store covers what is planned, and nobody is waiting for money.	भंडार योजना के लिए काफ़ी है और किसी का पैसा बाकी नहीं।
+open_and_compare	Open and compare a file	फ़ाइल खोलकर मिलाएँ
+original_picture	Original picture	मूल फ़ोटो
+over_the_limit	Over the limit	सीमा से ऊपर
+over_the_limits_note	This much is above the limits of your categories, all together.	आपकी श्रेणियों की सीमा से कुल इतना ऊपर है।
+payments_overdue	Payments overdue	समय निकले भुगतान
+permissions_and_input	Permissions & input	अनुमतियाँ व प्रविष्टि
+permissions_note	The app works without any of them. Each one only saves you some typing.	ऐप इनमें से किसी के बिना भी चलता है। हर अनुमति बस थोड़ा लिखना बचाती है।
+phone_is_full	The phone is full	फ़ोन में जगह नहीं
+protected_	Protected	सुरक्षित
+read_again	Crop & read again	क्रॉप कर फिर पढ़ें
+read_on_this_phone	Read on this phone, without internet	इसी फ़ोन पर, बिना इंटरनेट पढ़ा जाता है
+reading_papers	Reading of papers	काग़ज़ पढ़ना
+records_n	%1$d record|%1$d records	%1$d प्रविष्टि|%1$d प्रविष्टियाँ
+recovery_note	Data, backups and the way back, checked now	डेटा, बैकअप और वापसी का रास्ता, अभी जाँचा गया
+same_bill_or_utr	Same bill number or UTR	वही बिल नंबर या UTR
+same_bill_or_utr_note	You are asked before it is saved a second time.	दूसरी बार सहेजने से पहले पूछा जाता है।
+search_hint	Name, amount, phone, bill number	नाम, रक़म, फ़ोन, बिल नंबर
+search_leaves_out	Mahr and papers marked as private are never found here.	महर और निजी चिह्नित काग़ज़ यहाँ कभी नहीं मिलते।
+search_note	One search for everything in this wedding	इस शादी की हर चीज़ के लिए एक खोज
+shopping_	Shopping	ख़रीदारी
+shopping_list	Shopping list	ख़रीद सूची
+shortages_note	What the store lacks for your dishes, and who is waiting for money	आपके व्यंजनों के लिए भंडार में क्या कम है और किसका पैसा बाकी है
+speed_note	Measured just now: everything of this wedding read and added up	अभी मापा गया: इस शादी का सब कुछ पढ़ा और जोड़ा गया
+stock_never_below_zero	Stock never falls below zero	स्टॉक शून्य से नीचे नहीं जाता
+stock_never_below_zero_note	More than is there can't be taken out.	जितना है उससे अधिक नहीं निकाला जा सकता।
+stop_reading	Stop reading	पढ़ना रोकें
+store_and_vendors	Store & vendors	भंडार व वेंडर
+tasks_and_lists	Tasks & lists	काम व सूचियाँ
+test_a_backup	Test a backup	बैकअप जाँचें
+test_note	It is unlocked and compared with its own list. Nothing is put on this phone.	इसे खोलकर इसकी अपनी सूची से मिलाया जाता है। फ़ोन पर कुछ नहीं आता।
+type_an_amount	Try an amount	कोई रक़म लिखकर देखें
+unknown_is_a_dash	What isn't known stays a dash	जो पता नहीं वह डैश रहता है
+unknown_is_a_dash_note	A missing price is never counted as ₹0.	न लिखी क़ीमत कभी ₹0 नहीं मानी जाती।
+wages_to_settle	Wages to settle	मज़दूरी बाकी
+what_is_checked	What is checked	क्या जाँचा जाता है
+within_limits	Within limits	सीमा में
+without_camera	Without it you pick photos and PDFs from the phone, or type the bill.	इसके बिना फ़ोन से फ़ोटो और PDF चुनें या बिल लिखें।
+without_microphone	Without it you type what you would have said.	इसके बिना जो बोलना था वह लिखें।
+without_notifications	Without it the app only tells you about due payments when you open it.	इसके बिना बाकी भुगतान ऐप खोलने पर ही दिखते हैं।
+wrong_password_	The password doesn't fit	पासवर्ड सही नहीं
+offline_first	Offline first	पहले ऑफ़लाइन
+latest_backup	Last backup	पिछला बैकअप
+checks_	Checks	जाँच
+doubles_and_limits	Possible doubles & limits	संभावित दोहराव व सीमाएँ
+shortages_and_dues	Shortages & overdue payments	कमी व समय निकले भुगतान
+data_and_recovery	Safety of your data	डेटा की सुरक्षा
+speed_and_background	Speed & background work	गति व पीछे चल रहे काम
+backups_made	Backups made so far	अब तक के बैकअप
+backup_by_itself	by itself	अपने आप
+backup_checked	Checked	जाँचा
+delete_one_wedding	Delete one wedding	एक शादी हटाएँ
+delete_one_note	“%1$s” is deleted with all its bills, guests and papers. This can't be taken back. Make a backup first if you might need it.	“%1$s” अपने सब बिल, मेहमान और काग़ज़ों के साथ हट जाएगी। यह वापस नहीं हो सकता। ज़रूरत पड़ सकती है तो पहले बैकअप लें।
+type_its_name	Type its name: %1$s	इसका नाम लिखें: %1$s
+delete_for_good	Delete for good	हमेशा के लिए हटाएँ

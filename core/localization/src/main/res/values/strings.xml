@@ -59,6 +59,8 @@
     <string name="add_document">Add document</string>
     <string name="add_equipment">Add fuel or equipment</string>
     <string name="add_expense">Add expense</string>
+    <string name="add_first">Add first</string>
+    <string name="add_first_of">Start with: %1$s</string>
     <string name="add_folder">Add a folder</string>
     <string name="add_from_files">Add pages from files</string>
     <string name="add_gift">Add Gift</string>
@@ -153,6 +155,7 @@
     <string name="albums">Albums</string>
     <string name="alert90_note">A clear warning before the cap is reached</string>
     <string name="all">All</string>
+    <string name="all_allowed">All allowed</string>
     <string name="all_bills">All bills</string>
     <string name="all_calculators">All calculators</string>
     <string name="all_ceremonies">All ceremonies</string>
@@ -191,9 +194,11 @@
     <string name="allocated_cap_inr">Allocated Cap (INR)</string>
     <string name="allocated_of">Allocated: %1$s / %2$s</string>
     <string name="allocation_vs_committed">Allocation vs Committed</string>
+    <string name="allow_">Allow</string>
     <string name="allow_camera_access">Allow camera access</string>
     <string name="allow_microphone_access">Allow microphone access</string>
     <string name="allow_notifications">Allow notifications</string>
+    <string name="allowed_">Allowed</string>
     <string name="already_an_expense">in the ledger already</string>
     <string name="already_in_the_bill">It was already paid for with the bill</string>
     <string name="already_paid_">Already paid</string>
@@ -211,6 +216,7 @@
     <string name="amount_in_rupees">Amount in rupees</string>
     <string name="amount_named">Amount named in it</string>
     <string name="amount_on_hold">Amount On Hold</string>
+    <string name="amounts_rule">With or without commas, in English or Hindi digits. It has to be more than ₹0.</string>
     <string name="and_off">And off, fixed</string>
     <string name="android_no_account">ANDROID 12+ · NO ACCOUNT REQUIRED</string>
     <string name="android_notification_channels">Android Notification Channels</string>
@@ -322,10 +328,14 @@
     <string name="back_to_statement">Back to the statement</string>
     <string name="back_up_now">Back up now</string>
     <string name="backup_and_phone">In the backup / on this phone</string>
+    <string name="backup_by_itself">by itself</string>
     <string name="backup_cant_open">The password is wrong, or the file is damaged. Nothing was changed.</string>
+    <string name="backup_checked">Checked</string>
     <string name="backup_damaged">This backup is damaged and can\'t be used. Nothing was changed.</string>
     <string name="backup_file_trouble">The file couldn\'t be read or written. Choose another place and try again.</string>
     <string name="backup_incomplete">Parts of this backup are missing. Nothing was changed.</string>
+    <string name="backup_is_good">This backup is complete</string>
+    <string name="backup_is_good_note">Made on %1$s · %2$s. Nothing on this phone was changed.</string>
     <string name="backup_newer">This backup comes from a newer version of WedLedger. Update the app first.</string>
     <string name="backup_no_space">There isn\'t enough room on the phone. Nothing was changed.</string>
     <string name="backup_note">One .wlbackup file with all weddings, saved where you want. Only its password opens it, on this phone or another.</string>
@@ -341,6 +351,7 @@
     <string name="backup_without_papers">Photos and papers were left out of this backup. After restoring they are missing.</string>
     <string name="backup_wrong_sums">The sums in this backup don\'t add up, so it isn\'t taken. Nothing was changed.</string>
     <string name="backups_in_it">Backups in it</string>
+    <string name="backups_made">Backups made so far</string>
     <string name="backups_n">%1$d backup|%1$d backups</string>
     <string name="backups_note">Who could step in at short notice, and how fast.</string>
     <string name="bad_template">This file isn\'t a complete WedLedger template, or it was changed on the way. Nothing was taken over.</string>
@@ -371,6 +382,7 @@
     <string name="beds">Beds</string>
     <string name="beds_free_n">%1$d bed free|%1$d beds free</string>
     <string name="beds_n_of">%1$d of %2$d beds</string>
+    <string name="before_it_is_saved">Before it is saved</string>
     <string name="before_the_last_restore">How it was before the last restore</string>
     <string name="before_the_last_restore_note">Kept since %1$s. You can still go back to it.</string>
     <string name="before_the_nikah">Before the Nikah</string>
@@ -480,6 +492,7 @@
     <string name="brightness">Brightness</string>
     <string name="bring_back">Bring back</string>
     <string name="bring_ceremony_footwear_and_drape_pins_to_every_final_fitting">Bring ceremony footwear &amp; drape pins to every final fitting</string>
+    <string name="broken_off">The backup broke off half way</string>
     <string name="brought_back">Brought back</string>
     <string name="buddhist">Buddhist</string>
     <string name="buddhist_dash_note">Vihara blessing, vows, Dana and the shared meal, each with its own costs</string>
@@ -531,6 +544,8 @@
     <string name="business_vendor_name">Business / Vendor Name</string>
     <string name="buy">Buying</string>
     <string name="by_account">By account</string>
+    <string name="by_amount_">By amount</string>
+    <string name="by_amount_note">18,500 or 18500 finds bills and payments of that amount.</string>
     <string name="by_category">By category</string>
     <string name="by_category_">By category</string>
     <string name="by_ceremony">By ceremony</string>
@@ -541,6 +556,10 @@
     <string name="by_hand">By hand</string>
     <string name="by_itself">By itself</string>
     <string name="by_kind">By kind</string>
+    <string name="by_name_">By name or word</string>
+    <string name="by_name_note">People, vendors, ceremonies, notes, in English or Hindi</string>
+    <string name="by_number_">By number</string>
+    <string name="by_number_note">Bill number, UTR or a part of a phone number</string>
     <string name="by_number_of_guests">By number of guests</string>
     <string name="by_person">By person</string>
     <string name="by_rate">By rate</string>
@@ -559,6 +578,7 @@
     <string name="call_the_driver">Call the driver</string>
     <string name="came_back">Came back</string>
     <string name="came_in">Came in</string>
+    <string name="camera_">Camera</string>
     <string name="camera_access_for_smart_scan">Camera access for Smart Scan</string>
     <string name="camera_needed">The camera is used to photograph bills and to scan passes. The pictures stay on this phone.</string>
     <string name="camera_note">Photograph GST bills, jewellery invoices and Nikahnama documents. The pictures never leave your phone.</string>
@@ -710,6 +730,7 @@
     <string name="checked_by_you">checked by you</string>
     <string name="checked_in">Checked In</string>
     <string name="checked_out">Checked out</string>
+    <string name="checking_">Checking…</string>
     <string name="checking_backup">Reading and checking the backup…</string>
     <string name="checklist">Checklist</string>
     <string name="checklist_completed">Checklist Completed</string>
@@ -719,7 +740,9 @@
     <string name="checklist_readiness">Checklist Readiness</string>
     <string name="checklist_summary">Checklist summary</string>
     <string name="checklists_note">Tasks and checklists of every ceremony together</string>
+    <string name="checks_">Checks</string>
     <string name="checks_the_sum">Checks the sum</string>
+    <string name="checksum_and_rollback">Checksum &amp; Rollback</string>
     <string name="checksum_wrong_note">The last character of a GST number is a check digit, and here it doesn\'t fit. Compare it with the paper.</string>
     <string name="cheque">Cheque</string>
     <string name="cheque_number">Cheque number</string>
@@ -781,6 +804,7 @@
     <string name="clear">Clear</string>
     <string name="clear_">clear</string>
     <string name="clear_filters">Clear filters</string>
+    <string name="clear_the_search">Clear the search</string>
     <string name="cleared">CLEARED</string>
     <string name="close">Close</string>
     <string name="close_account">Close this account</string>
@@ -1017,6 +1041,10 @@
     <string name="dal_and_gravy">Dal &amp; curries</string>
     <string name="damage_and_penalties">Damage &amp; penalties</string>
     <string name="damaged">Damaged</string>
+    <string name="damaged_">Damaged</string>
+    <string name="damaged_files">Damaged files</string>
+    <string name="damaged_files_note">are refused when you pick them. Nothing is entered from them.</string>
+    <string name="damaged_note">The database on this phone is damaged or its sums don\'t agree. Restore your last backup, and keep this phone\'s data until that worked.</string>
     <string name="dana_">Dana</string>
     <string name="dana_note">Robes, books, meals and gifts to the vihara, never mixed with what the wedding costs</string>
     <string name="darbar_and_langar">Darbar Hall &amp; Langar</string>
@@ -1024,6 +1052,7 @@
     <string name="dashboard_empty">No ceremony of this tradition is in your plan yet.</string>
     <string name="dastur">Dastur</string>
     <string name="dasturji">Dasturji</string>
+    <string name="data_and_recovery">Safety of your data</string>
     <string name="data_on_this_phone">Data on this phone</string>
     <string name="date">Date</string>
     <string name="date_amount_and_tax">Date, amount &amp; tax</string>
@@ -1065,13 +1094,17 @@
     <string name="delete_all_note">All weddings, photos, papers, settings and the PIN go from this phone. Backups you saved elsewhere stay.</string>
     <string name="delete_everything">Delete everything</string>
     <string name="delete_everything_note">This can\'t be undone. Without a backup nobody can bring these records back.</string>
+    <string name="delete_for_good">Delete for good</string>
     <string name="delete_ids_by_itself">Delete IDs a week after check-out</string>
     <string name="delete_ids_by_itself_note">Guests\' IDs aren\'t yours to keep. Switch this off if you need them longer.</string>
     <string name="delete_it">Delete it</string>
     <string name="delete_last_digit">Delete last digit</string>
+    <string name="delete_one_note">“%1$s” is deleted with all its bills, guests and papers. This can\'t be taken back. Make a backup first if you might need it.</string>
+    <string name="delete_one_wedding">Delete one wedding</string>
     <string name="delete_paper">Delete this paper</string>
     <string name="delete_paper_note">The file is deleted for good. The expense or vendor it belongs to stays as it is.</string>
     <string name="delete_task">Delete task</string>
+    <string name="delete_template">Delete this template?</string>
     <string name="delete_the_old_copy">Delete the copy from before the restore</string>
     <string name="delete_the_old_copy_note">After this you can\'t go back to how it was before the restore.</string>
     <string name="deliverable">Deliverable</string>
@@ -1154,9 +1187,11 @@
     <string name="done_n">Done · %1$d</string>
     <string name="done_of">%1$d of %2$d done</string>
     <string name="donor_or_recipient">DONOR OR RECIPIENT</string>
+    <string name="doubles_and_limits">Possible doubles &amp; limits</string>
     <string name="doubles_checked_note">Compared: %1$d expenses, %2$d payments</string>
     <string name="doubles_found">%1$d family may be there twice|%1$d families may be there twice</string>
     <string name="doubles_note">Same number, same amount and day, or the same payment reference</string>
+    <string name="doubles_to_compare">Compare possible doubles</string>
     <string name="doubts_note">Only these places need your eye. Everything else was read clearly.</string>
     <string name="down">down</string>
     <string name="draft">Draft</string>
@@ -1191,6 +1226,7 @@
     <string name="due_date">Due date</string>
     <string name="due_in_n_days">Due within %1$d days</string>
     <string name="due_on">Due %1$s</string>
+    <string name="due_since">Due since %1$s</string>
     <string name="due_today">Due today</string>
     <string name="dues">Dues</string>
     <string name="dues_n">%1$d due|%1$d dues</string>
@@ -1271,6 +1307,7 @@
     <string name="enter_n_expenses">Enter %1$d expense|Enter %1$d expenses</string>
     <string name="enter_one_expense">Enter as one expense</string>
     <string name="enter_payment">Enter payment</string>
+    <string name="enter_purchase">Purchase</string>
     <string name="enter_ready_ones">Enter ready ones</string>
     <string name="enter_salami">Enter Salami</string>
     <string name="enter_shagun">Enter Shagun</string>
@@ -1291,6 +1328,7 @@
     <string name="entrance_and_path">Entrance &amp; path</string>
     <string name="entries_matched">%1$d of %2$d payments compared with the bank or cash book</string>
     <string name="entries_n">%1$d entry|%1$d entries</string>
+    <string name="entries_to_look_at">Entries worth a look</string>
     <string name="entry_pass">Entry pass</string>
     <string name="entry_pass_of">Entry pass of %1$s</string>
     <string name="entry_passes">Entry passes</string>
@@ -1410,6 +1448,7 @@
     <string name="faded_thermal_and_carbon_slips">Faded Thermal &amp; Carbon Slips</string>
     <string name="failed_slip_note">The slip says that the payment failed. It isn\'t entered.</string>
     <string name="fair">Fair</string>
+    <string name="fallback_note">The picture is kept. Type the few values that matter and go on as usual.</string>
     <string name="families">Families</string>
     <string name="families_are_even">Neither family owes the other anything.</string>
     <string name="families_even">Nobody owes the other</string>
@@ -1443,6 +1482,7 @@
     <string name="fee_percent" formatted="false">Fee in % of the advance</string>
     <string name="fetched">Fetched</string>
     <string name="file_failed">The file couldn\'t be made. Nothing was changed.</string>
+    <string name="file_is_damaged">The file is damaged</string>
     <string name="files_and_pdf">Files &amp; PDF</string>
     <string name="files_n">%1$d file|%1$d files</string>
     <string name="files_stay_encrypted">The file is kept encrypted in the app. A readable copy exists only where you save or send it.</string>
@@ -1473,6 +1513,9 @@
     <string name="first_entry">First entry</string>
     <string name="first_ride">First ride</string>
     <string name="first_row_is_heading">The first row is a heading</string>
+    <string name="first_steps">First steps</string>
+    <string name="first_steps_done">Every part of the plan has begun. A backup keeps it safe.</string>
+    <string name="first_steps_note">Begin wherever you like. Nothing here has to be filled in.</string>
     <string name="fits">Fits</string>
     <string name="fits_">Fits</string>
     <string name="fits_by_amount">amount &amp; day fit</string>
@@ -1570,6 +1613,7 @@
     <string name="from_the_grooms_side">From the groom\'s side</string>
     <string name="from_the_guest_list">From the guest list</string>
     <string name="from_the_menu">From the menu</string>
+    <string name="from_the_scanned_list">Read from your scanned list. Please compare names and numbers with the paper.</string>
     <string name="from_the_venue">From the venue</string>
     <string name="from_time">From</string>
     <string name="from_to">%1$s → %2$s</string>
@@ -1683,6 +1727,7 @@
     <string name="grain_and_pulses">Grain &amp; pulses</string>
     <string name="granthi">Granthi</string>
     <string name="granthi_and_ragi">Granthi &amp; Ragi Jatha</string>
+    <string name="groceries">Groceries</string>
     <string name="groceries_and_stock">Groceries &amp; stock</string>
     <string name="groceries_included_no">Groceries Included? No</string>
     <string name="grocery_bill">Grocery bill</string>
@@ -1741,6 +1786,7 @@
     <string name="guaranteed_headcount">Guaranteed Headcount</string>
     <string name="guaranteed_plates">Guaranteed plates</string>
     <string name="guardrails">Guardrails</string>
+    <string name="guards_note">Before saving, the app compares every bill and payment with what is already there.</string>
     <string name="guest_directory_and_search">Guest Directory &amp; Search</string>
     <string name="guest_groups">Guest Groups</string>
     <string name="guest_id_and_permit_folder">Guest IDs &amp; permits</string>
@@ -1813,6 +1859,7 @@
     <string name="hardware_keystore_backed">Hardware Keystore backed</string>
     <string name="havan_kund">Havan kund</string>
     <string name="havan_samagri">Havan samagri</string>
+    <string name="have_of_need">%1$s there, %2$s needed</string>
     <string name="head_cook">Head cook</string>
     <string name="headcount_dietary_split_and_green_room_meal_passes_for">Headcount, dietary split &amp; green-room meal passes for vendors</string>
     <string name="headcount_note">What the caterer is paid for at least, even if fewer guests come</string>
@@ -1858,6 +1905,7 @@
     <string name="hindu">Hindu</string>
     <string name="hindu_dash_note">Your own rites, from Roka to Griha Pravesh, each with its own costs</string>
     <string name="hindu_settle_note">What the ceremonies cost against their budgets. Shagun stands beside it.</string>
+    <string name="hints_n">%1$d hint|%1$d hints</string>
     <string name="hire_a_cook">Hire a cook</string>
     <string name="history">History</string>
     <string name="hma_note">For registering under the Hindu Marriage Act</string>
@@ -1891,6 +1939,7 @@
     <string name="households_guests">%1$d household · %2$d guests|%1$d households · %2$d guests</string>
     <string name="households_invited">Households Invited</string>
     <string name="households_n">%1$d household|%1$d households</string>
+    <string name="how_amounts_are_read">How amounts are understood</string>
     <string name="how_given">How it is given</string>
     <string name="how_many">How many</string>
     <string name="how_many_came">How many of %1$d came</string>
@@ -1915,6 +1964,7 @@
     <string name="identity_paper">Identity paper</string>
     <string name="ids">IDs</string>
     <string name="if_cancelled_today">If cancelled today</string>
+    <string name="if_something_went_wrong">If something went wrong</string>
     <string name="immediate">Immediate</string>
     <string name="immutable_scan_log">Immutable Scan Log</string>
     <string name="impact_on_cash_outflow">Impact on Cash Outflow</string>
@@ -1975,6 +2025,7 @@
     <string name="insurance">Insurance</string>
     <string name="insured_for">insured for %1$s</string>
     <string name="insurer">Insurer</string>
+    <string name="intact_">Intact</string>
     <string name="intelligence_note">What reads, listens and suggests runs here and learns only from you</string>
     <string name="interest">Interest</string>
     <string name="interest_and_rest">interest %1$s · left %2$s</string>
@@ -2012,6 +2063,7 @@
     <string name="is_agreed_note">Until then it\'s only a draft and counts nowhere</string>
     <string name="is_heirloom">Family heirloom</string>
     <string name="is_heirloom_note">It belongs to the family already and costs nothing</string>
+    <string name="is_read_as">Understood as %1$s</string>
     <string name="is_rented">Rented, not bought</string>
     <string name="islands">Islands</string>
     <string name="islands_empty">Add the buffet lines with their place, width and queue.</string>
@@ -2059,7 +2111,10 @@
     <string name="joint_invoice_total">Joint Invoice Total</string>
     <string name="joint_sign_off">Joint Sign-Off</string>
     <string name="kalash">Kalash</string>
+    <string name="keep_">Keep</string>
     <string name="keep_as_draft">Keep as draft</string>
+    <string name="keep_for_other_weddings">Keep for other weddings</string>
+    <string name="keep_for_other_weddings_note">Stays in the library on this phone</string>
     <string name="keep_in_the_vault">Keep in the vault</string>
     <string name="keep_one">Keep one</string>
     <string name="keep_one_entry">One of them stays</string>
@@ -2067,11 +2122,13 @@
     <string name="keeps_no_money_note">This paper is kept. It changes no sum.</string>
     <string name="keepsake_each">Keepsake, each</string>
     <string name="keepsakes">Keepsakes</string>
+    <string name="kept_">Kept</string>
     <string name="kept_amount">%1$s kept</string>
     <string name="kept_apart">Not in an account</string>
     <string name="kept_apart_from_expenses">Kept apart from the expenses</string>
     <string name="kept_apart_ledgers_note">Mahr, deposits that come back and gifts each have a book of their own. They are never part of the wedding\'s expenses.</string>
     <string name="kept_apart_note">Gifts, contributions and expenses are three different things and are never set off against each other.</string>
+    <string name="kept_as_a_picture">Kept as a picture. You type the values.</string>
     <string name="kept_by_vendor">Kept by the vendor</string>
     <string name="kept_calculations">Kept calculations</string>
     <string name="kept_for">Kept for: %1$s</string>
@@ -2082,6 +2139,7 @@
     <string name="key_contract_clauses">Key Contract Clauses</string>
     <string name="kilometres">Distance</string>
     <string name="kind">Kind</string>
+    <string name="kind_of_paper">Kind of paper</string>
     <string name="kirana_mandi_and_dairy">Kirana, Mandi &amp; Dairy</string>
     <string name="kit_in_the_room">Kit in the room</string>
     <string name="kitchen_and_hygiene_hub">Kitchen &amp; Hygiene Hub</string>
@@ -2125,6 +2183,8 @@
     <string name="later_or_without_date">Later or without a date</string>
     <string name="later_today">Later today</string>
     <string name="latest">Latest</string>
+    <string name="latest_backup">Last backup</string>
+    <string name="latin_and_devanagari">English &amp; Hindi</string>
     <string name="latin_letters">English letters</string>
     <string name="latin_letters_note">Printed and thermal bills, screenshots</string>
     <string name="launch_wedledger_dashboard">Launch WedLedger Dashboard</string>
@@ -2184,18 +2244,21 @@
     <string name="lists_taken_over">Lists taken over</string>
     <string name="litres_n">%1$s litres</string>
     <string name="litres_of_diesel">With %1$s litres of diesel</string>
+    <string name="live_check_note">File and sums, checked just now. Tap to check again.</string>
     <string name="live_counters_per_plate">Live counters, per plate</string>
     <string name="live_food_counters_and_stalls">Live Food Counters &amp; Stalls</string>
     <string name="live_stations">Live Stations</string>
     <string name="live_store_inventory">Live Store Inventory</string>
     <string name="load_in_and_soundcheck">Load-In &amp; Soundcheck</string>
     <string name="load_kva">Load in kVA</string>
+    <string name="loading_">Loading…</string>
     <string name="loading_is_androids">Language packs for speaking belong to Android. If you ask for one, Android loads it, not this app.</string>
     <string name="loan">Loan</string>
     <string name="loan_amount">Loan amount</string>
     <string name="loan_hint">On a reducing balance. Banks add fees; ask for the whole cost.</string>
     <string name="loan_note">%1$s over %2$d months</string>
     <string name="loan_repayment">Loan repayment</string>
+    <string name="local_database">Database on this phone</string>
     <string name="local_directory_automation">Local Directory Automation</string>
     <string name="local_document_vault">Papers on this phone</string>
     <string name="local_first">On this phone</string>
@@ -2250,6 +2313,7 @@
     <string name="lowest">lowest</string>
     <string name="luggage_manifest">Luggage Manifest</string>
     <string name="lunch">Lunch</string>
+    <string name="made_by_newer">It comes from a newer app</string>
     <string name="made_on">Made on %1$s</string>
     <string name="made_with_version">Made with version %1$s</string>
     <string name="mahr">Mahr</string>
@@ -2309,6 +2373,7 @@
     <string name="maybe_ceremony">Perhaps for %1$s: %2$s</string>
     <string name="maybe_entered_already">Maybe entered already: %1$s, %2$s, %3$s</string>
     <string name="maybe_the_same_family">Maybe the same family</string>
+    <string name="maybe_twice">Maybe there twice</string>
     <string name="me">Me</string>
     <string name="meal">Meal</string>
     <string name="meal_and_diet">Meal and diet</string>
@@ -2322,6 +2387,7 @@
     <string name="meals_and_plates">Meals &amp; plates</string>
     <string name="meals_for_the_needy">Meals for the needy</string>
     <string name="meant_for">Meant for</string>
+    <string name="measure_again">Measure again</string>
     <string name="measured_by">Measured by</string>
     <string name="mehendi_and_mayun">Mehndi &amp; Mayun</string>
     <string name="menu_and_service">Menu &amp; service</string>
@@ -2339,6 +2405,7 @@
     <string name="metal_rates_note">The app can\'t go online. Enter what your jeweller or the newspaper says.</string>
     <string name="metal_value">Value of the metal</string>
     <string name="meter_paid_due">Paid %1$s, due %2$s</string>
+    <string name="microphone_">Microphone</string>
     <string name="microphone_busy">Another app is using the microphone.</string>
     <string name="microphone_for_voice_entry">Microphone for voice entry</string>
     <string name="microphone_note">Say an expense in English or Hindi, for example: \"Paid ₹25,000 to the caterer through UPI today.\" Only used where the phone can understand speech without the internet.</string>
@@ -2358,6 +2425,8 @@
     <string name="missing_">Missing</string>
     <string name="missing_n">%1$s is missing. The difference stays visible in the report.</string>
     <string name="missing_pieces">%1$d missing</string>
+    <string name="mistakes_stop_saving">Mistakes are shown at the field</string>
+    <string name="mistakes_stop_saving_note">Nothing is saved until it is right, and nothing you typed is lost.</string>
     <string name="mithai_and_sweet_box_orders">Mithai &amp; Sweet Box Orders</string>
     <string name="mode_both_note">Both families keep one ledger. Nothing is divided between them unless you say so.</string>
     <string name="mode_bride_note">Only the bride\'s side. Nothing about the other family is needed.</string>
@@ -2390,6 +2459,7 @@
     <string name="more_n">%1$s more than in the books. The difference stays visible in the report.</string>
     <string name="more_than_agreed">%1$s more than was agreed</string>
     <string name="more_than_budget">%1$s more than the budget</string>
+    <string name="more_than_zero">It has to be more than ₹0.</string>
     <string name="more_ways">More ways</string>
     <string name="morning_briefing_and_task_deadlines">Morning briefing &amp; task deadlines</string>
     <string name="morning_overview">Tasks &amp; morning overview</string>
@@ -2442,16 +2512,19 @@
     <string name="name_not_readable">Name not readable</string>
     <string name="name_of_the_cook">Name of the cook</string>
     <string name="name_of_the_list">Name of the list</string>
+    <string name="name_of_the_template">Name of the template</string>
     <string name="name_or_number">Name or number</string>
     <string name="name_or_role">Name or task</string>
     <string name="name_the_celebration_and_choose_your_planning_perspective">Name the celebration and choose your planning perspective. Traditions are selected separately—never guessed.</string>
     <string name="names_by_hand_note">Names on envelopes are handwritten, so please compare them with the photo.</string>
     <string name="nearly_used">Nearly used up</string>
+    <string name="nearly_used_up">Nearly used up</string>
     <string name="needed">Needed</string>
     <string name="needed_at_once">No time left to save: this is missing now.</string>
     <string name="needs_a_car">Needs a car</string>
     <string name="needs_a_look">Needs a look first</string>
     <string name="needs_a_room">Needs a room</string>
+    <string name="needs_internet">Needs the internet</string>
     <string name="needs_note">An estimate from the usual rates. A plan is no expense.</string>
     <string name="negotiated_savings">Negotiated Savings</string>
     <string name="net_above_gross">The metal can\'t weigh more than the whole piece.</string>
@@ -2470,6 +2543,7 @@
     <string name="never">Never</string>
     <string name="never_an_expense">Never set off against expenses</string>
     <string name="never_asked">Never asked for</string>
+    <string name="never_blocks_note">Reading and saving go on in the background. You can use every other page meanwhile.</string>
     <string name="never_by_name_note">Suggestions come from words on the bill and from what you confirmed. Nobody\'s name, religion or community is used.</string>
     <string name="never_in_shared">In no shared report</string>
     <string name="never_in_the_file">Never in the file</string>
@@ -2477,6 +2551,7 @@
     <string name="never_paid_by_itself">A bill is never marked as paid on its own</string>
     <string name="never_split_by_itself_note">A shared expense stays as entered until you say how it is split.</string>
     <string name="never_split_note">They are never split in half by themselves</string>
+    <string name="never_touched_note">A backup is checked completely before anything here is replaced. If a step fails, your data stays as it was.</string>
     <string name="never_used">This app can\'t go online</string>
     <string name="new_">new</string>
     <string name="new_expense">New expense</string>
@@ -2749,6 +2824,8 @@
     <string name="not_a_upi_code">This isn\'t a UPI payment code.</string>
     <string name="not_acknowledged_yet">Not confirmed yet</string>
     <string name="not_advice_note">Tax limits, religious plans and calculators are aids to planning. They are no legal, religious or financial advice.</string>
+    <string name="not_allowed_n">%1$d not allowed|%1$d not allowed</string>
+    <string name="not_an_amount">This isn\'t an amount.</string>
     <string name="not_arranged_yet">Not arranged yet</string>
     <string name="not_asked_yet">Not asked yet</string>
     <string name="not_billed">not billed</string>
@@ -2758,6 +2835,7 @@
     <string name="not_coming">Not coming</string>
     <string name="not_covered">Not covered</string>
     <string name="not_divided">Not divided</string>
+    <string name="not_enough_in_store">Not enough in the store</string>
     <string name="not_entered">not entered</string>
     <string name="not_filled_in">Not filled in yet</string>
     <string name="not_for_one_ceremony">Not for one ceremony</string>
@@ -2812,12 +2890,17 @@
     <string name="nothing_double">Nothing double</string>
     <string name="nothing_due">Nothing is due</string>
     <string name="nothing_due_note">Bills that aren\'t fully paid and planned instalments appear here.</string>
+    <string name="nothing_found_for">Nothing was found for “%1$s”. Try fewer letters or another spelling.</string>
     <string name="nothing_given_note">Add shawls, sweets, envelopes and other gifts your family gives.</string>
     <string name="nothing_given_so_far">Nothing given so far</string>
     <string name="nothing_given_yet">Nothing given yet</string>
     <string name="nothing_here_yet">Nothing here yet</string>
+    <string name="nothing_is_running">Nothing is running</string>
+    <string name="nothing_is_running_note">New scans are read one after the other.</string>
     <string name="nothing_learned_yet">Nothing learned yet</string>
     <string name="nothing_left_over">Everything was used, given away or sent back.</string>
+    <string name="nothing_missing">Nothing is missing</string>
+    <string name="nothing_missing_note">The store covers what is planned, and nobody is waiting for money.</string>
     <string name="nothing_moved">Nothing moved yet</string>
     <string name="nothing_moved_note">When goods go to the venue, note it here. The value goes with them.</string>
     <string name="nothing_new">Nothing new there</string>
@@ -2885,6 +2968,7 @@
     <string name="offline">Offline</string>
     <string name="offline_document_capture">Offline Document Capture</string>
     <string name="offline_english_and_hindi_ocr_extracts_line_items">Offline English &amp; Hindi OCR extracts line items</string>
+    <string name="offline_first">Offline first</string>
     <string name="offline_ledger_ready">OFFLINE LEDGER ENGINE READY</string>
     <string name="offline_mode_note">The ledgers, Smart Scan and the calculators all run on this phone.</string>
     <string name="offline_mode_setup">Offline mode setup</string>
@@ -2926,6 +3010,7 @@
     <string name="open_">Open</string>
     <string name="open_again_note">Everything can be changed again. This is written into the history.</string>
     <string name="open_amount">Still open: %1$s</string>
+    <string name="open_and_compare">Open and compare a file</string>
     <string name="open_app_settings">Open settings</string>
     <string name="open_backup">Open the backup</string>
     <string name="open_bill_fits">An open bill has this amount: %1$s</string>
@@ -2982,6 +3067,7 @@
     <string name="organize_staples_masala_dry_fruits_dairy_vegetables">Organize staples, masala, dry fruits, dairy, vegetables, disposables, and beverages</string>
     <string name="original_amount">Originally %1$s</string>
     <string name="original_image_preserved">Original Image Preserved</string>
+    <string name="original_picture">Original picture</string>
     <string name="orphanage">Orphanage</string>
     <string name="orphans_note">Payments in the bank that nobody has entered</string>
     <string name="other">Other</string>
@@ -3018,6 +3104,8 @@
     <string name="over_by">%1$s over</string>
     <string name="over_cap">Over the cap</string>
     <string name="over_capacity">%1$d more invited than the %2$d the place holds</string>
+    <string name="over_the_limit">Over the limit</string>
+    <string name="over_the_limits_note">This much is above the limits of your categories, all together.</string>
     <string name="over_their_cap">Over their cap</string>
     <string name="overdue">Overdue</string>
     <string name="overdue_by_days">Overdue by %1$d day|Overdue by %1$d days</string>
@@ -3177,6 +3265,7 @@
     <string name="payments_n">%1$d payment|%1$d payments</string>
     <string name="payments_not_verified">%1$d payment isn\'t verified|%1$d payments aren\'t verified</string>
     <string name="payments_open_n">%1$d payment|%1$d payments</string>
+    <string name="payments_overdue">Payments overdue</string>
     <string name="payments_today_n">%1$d payment due today|%1$d payments due today</string>
     <string name="payments_verified">Payments compared with the bank</string>
     <string name="pays_this_bill">It pays this bill</string>
@@ -3221,6 +3310,8 @@
     <string name="period_locked">The period is locked</string>
     <string name="period_open">The period is open again</string>
     <string name="period_sign_off">Period Sign-Off</string>
+    <string name="permissions_and_input">Permissions &amp; input</string>
+    <string name="permissions_note">The app works without any of them. Each one only saves you some typing.</string>
     <string name="permits_and_contracts">Permits &amp; Contracts</string>
     <string name="permits_empty">Note what has to be handed in, where and until when. Rules differ from place to place.</string>
     <string name="permits_legal_and_venue_kyc">Permits, Legal &amp; Venue KYC</string>
@@ -3230,6 +3321,7 @@
     <string name="personal_vows_">Personal vows</string>
     <string name="personalized_thank_you_messages_linked_with_gift_and">Personalized thank-you messages linked with gift &amp; shagun log</string>
     <string name="phone">Phone</string>
+    <string name="phone_is_full">The phone is full</string>
     <string name="phone_offline_contact">Phone (Offline Contact)</string>
     <string name="phone_without_lock_mahr">This phone has no screen lock, so anybody holding it can read this page.</string>
     <string name="phone_without_lock_note">This phone has no screen lock. With one, a forgotten PIN isn\'t a problem and private papers can ask again.</string>
@@ -3319,6 +3411,7 @@
     <string name="plates_and_bowls">Plates, bowls &amp; spoons for the puja</string>
     <string name="plates_and_menu">Plates &amp; menu</string>
     <string name="plates_and_rate">%1$d plate × %2$s|%1$d plates × %2$s</string>
+    <string name="plates_by_ceremony">Plates for each ceremony by what people eat</string>
     <string name="plates_come_to">%1$d plate: %2$s|%1$d plates: %2$s</string>
     <string name="plates_locked">%1$d plate locked|%1$d plates locked</string>
     <string name="plates_missing">%1$d plate isn\'t at any counter yet.|%1$d plates aren\'t at any counter yet.</string>
@@ -3490,6 +3583,7 @@
     <string name="proof_transfers">Transfers cancel out</string>
     <string name="proof_vendors">Vendors add up to the total</string>
     <string name="proposed_">Proposed</string>
+    <string name="protected_">Protected</string>
     <string name="protection">Protection</string>
     <string name="protects_wedding_budgets_vendor_dues_and_private_family">Protects wedding budgets, vendor dues, and private family documents on this device.</string>
     <string name="psalm">Psalm</string>
@@ -3547,6 +3641,7 @@
     <string name="raw_goods_spoiled">Raw goods spoiled</string>
     <string name="raw_ingredients">Raw ingredients</string>
     <string name="read_">Read</string>
+    <string name="read_again">Crop &amp; read again</string>
     <string name="read_all_again">Read all again</string>
     <string name="read_and_check">Read and check</string>
     <string name="read_clearly">read clearly</string>
@@ -3554,6 +3649,7 @@
     <string name="read_here">Read here</string>
     <string name="read_it">Read it</string>
     <string name="read_n_papers">Read %1$d paper|Read %1$d papers</string>
+    <string name="read_on_this_phone">Read on this phone, without internet</string>
     <string name="read_only_encrypted_vault">Read-only encrypted vault</string>
     <string name="read_right">read right</string>
     <string name="read_wrong">read wrong</string>
@@ -3564,11 +3660,13 @@
     <string name="reading_failed">Reading didn\'t work</string>
     <string name="reading_n">Announcement %1$d</string>
     <string name="reading_page">Reading page %1$d of %2$d…</string>
+    <string name="reading_papers">Reading of papers</string>
     <string name="ready">Ready</string>
     <string name="ready_after_hours">Can be ready after (hours)</string>
     <string name="ready_at">Ready at</string>
     <string name="ready_by">ready by %1$s</string>
     <string name="ready_for_catering_lock_rooming_list_and_gate_check">Ready for catering lock, rooming list &amp; gate check-in</string>
+    <string name="ready_made">Ready-made</string>
     <string name="ready_of">%1$d of %2$d ready</string>
     <string name="ready_on">Ready on</string>
     <string name="ready_to_close">Ready</string>
@@ -3617,8 +3715,10 @@
     <string name="recordings_of_your_voice">Recordings of your voice</string>
     <string name="records_and_papers">Records &amp; papers</string>
     <string name="records_encrypted_note">Kept in an encrypted database and encrypted files</string>
+    <string name="records_n">%1$d record|%1$d records</string>
     <string name="recoverable">RECOVERABLE</string>
     <string name="recoverable_note">%1$s is available to offset it.</string>
+    <string name="recovery_note">Data, backups and the way back, checked now</string>
     <string name="recovery_plan">Recovery plan</string>
     <string name="recurring_note">They come back by themselves until the wedding is over.</string>
     <string name="recurring_weekly_prep_tasks">Weekly routines</string>
@@ -3833,6 +3933,7 @@
     <string name="sadaqah_and_charity">Sadaqah &amp; charity</string>
     <string name="sadaqah_note">Given freely, and apart from vendor bills and Mahr</string>
     <string name="safas_tied">Safas are tied</string>
+    <string name="safe_fallback">Safe Fallback</string>
     <string name="safety_buffer">Safety buffer</string>
     <string name="safety_check">Safety check</string>
     <string name="salami_and_gifts">Salami &amp; gifts (separate)</string>
@@ -3841,6 +3942,8 @@
     <string name="samagri_empty">Start with what is usually needed and let your Pandit check the list.</string>
     <string name="samagri_note">What lies ready for the Vedi and the Havan</string>
     <string name="same_amount_same_day">%1$s on the same day, %2$d times</string>
+    <string name="same_bill_or_utr">Same bill number or UTR</string>
+    <string name="same_bill_or_utr_note">You are asked before it is saved a second time.</string>
     <string name="same_invoice">Same invoice twice: %1$s</string>
     <string name="same_number_same_vendor">Same number and vendor</string>
     <string name="same_payment_reference">Same payment reference</string>
@@ -3916,8 +4019,11 @@
     <string name="search_everything">Search everything</string>
     <string name="search_gifts">Search name, thing or envelope</string>
     <string name="search_guides">Search the guides</string>
+    <string name="search_hint">Name, amount, phone, bill number</string>
     <string name="search_household_city_or_side">Search family, city or number</string>
     <string name="search_item_any_language">Search: rice, chawal, चावल…</string>
+    <string name="search_leaves_out">Mahr and papers marked as private are never found here.</string>
+    <string name="search_note">One search for everything in this wedding</string>
     <string name="search_region">Search state or custom</string>
     <string name="search_vendor_category_or_city">Search vendor, category or city</string>
     <string name="search_vendor_receipt_or_ceremony">Search vendor, receipt or ceremony</string>
@@ -4033,11 +4139,13 @@
     <string name="shop_credit_note">%1$s was paid already. Switch this off for a credit note: it then stays as an advance with the shop.</string>
     <string name="shop_gives_back">Taken off the bill</string>
     <string name="shop_or_tailor">Shop or tailor</string>
+    <string name="shopping_">Shopping</string>
     <string name="shopping_and_jewellery">Shopping &amp; jewellery</string>
     <string name="shopping_bills_empty">Bills for clothes, jewellery and gifts are collected here.</string>
     <string name="shopping_board_note">%1$s bought, %2$s paid. The rest is planned.</string>
     <string name="shopping_budget_vs_actual">Shopping Budget vs. Actual</string>
     <string name="shopping_checklist">Shopping checklist</string>
+    <string name="shopping_list">Shopping list</string>
     <string name="shopping_list_">Shopping list</string>
     <string name="shopping_pending_pickups">Shopping Pending Pickups</string>
     <string name="shopping_receipt_and_bill_vault">Shopping Receipt &amp; Bill Vault</string>
@@ -4047,6 +4155,8 @@
     <string name="short_and_complete">Short and complete</string>
     <string name="short_note">%1$s of %2$s was billed but won\'t come. The bill gets %3$s lower.</string>
     <string name="shortage">Shortage</string>
+    <string name="shortages_and_dues">Shortages &amp; overdue payments</string>
+    <string name="shortages_note">What the store lacks for your dishes, and who is waiting for money</string>
     <string name="shortlisted">Shortlisted</string>
     <string name="should_cost">It should cost</string>
     <string name="show">Show</string>
@@ -4125,6 +4235,8 @@
     <string name="speech_loading">Android is loading this language</string>
     <string name="speech_ready">Ready without internet</string>
     <string name="speech_unknown">The phone doesn\'t say beforehand; just try</string>
+    <string name="speed_and_background">Speed &amp; background work</string>
+    <string name="speed_note">Measured just now: everything of this wedding read and added up</string>
     <string name="spend_across_custom_ceremonies">Spend Across Custom Ceremonies</string>
     <string name="spend_guardrails">Spend Guardrails</string>
     <string name="spent">Spent</string>
@@ -4205,13 +4317,17 @@
     <string name="stock">Stock</string>
     <string name="stock_adds_up">Stock adds up</string>
     <string name="stock_is_no_expense">These figures show where the goods went. The money was spent when they were bought.</string>
+    <string name="stock_never_below_zero">Stock never falls below zero</string>
+    <string name="stock_never_below_zero_note">More than is there can\'t be taken out.</string>
     <string name="stock_note">What is really in the store, at what it cost</string>
     <string name="stones">Stones</string>
     <string name="stop">Stop</string>
+    <string name="stop_reading">Stop reading</string>
     <string name="stop_scanning">Stop scanning</string>
     <string name="storage_and_deleting">Storage &amp; deleting</string>
     <string name="storage_note">Everything the app keeps, on this phone only</string>
     <string name="store">Store</string>
+    <string name="store_and_vendors">Store &amp; vendors</string>
     <string name="store_is_empty">The store is empty</string>
     <string name="store_is_empty_note">Goods appear here when a bill is saved or a delivery is confirmed.</string>
     <string name="store_to_venue_shift">Store to Venue Shift</string>
@@ -4307,6 +4423,7 @@
     <string name="task">Task</string>
     <string name="task_notification_preferences">Task Notification Preferences</string>
     <string name="tasks">Tasks</string>
+    <string name="tasks_and_lists">Tasks &amp; lists</string>
     <string name="tasks_and_reminders">Tasks &amp; reminders</string>
     <string name="tasks_board_note">Today: %1$d · overdue: %2$d · finished: %3$d</string>
     <string name="tasks_count">Tasks (%1$d)</string>
@@ -4343,7 +4460,9 @@
     <string name="tent_lighting_and_generator_calculator">Tent, lights &amp; generator</string>
     <string name="terms_on_the_web">Terms on the web</string>
     <string name="terms_on_the_web_note">These two are published only by Google itself. A tap opens your browser; WedLedger has no internet access of its own.</string>
+    <string name="test_a_backup">Test a backup</string>
     <string name="test_it_now">Test it now</string>
+    <string name="test_note">It is unlocked and compared with its own list. Nothing is put on this phone.</string>
     <string name="test_reading">Test the reading</string>
     <string name="test_sent">Test sent</string>
     <string name="text">Text</string>
@@ -4496,8 +4615,10 @@
     <string name="two_different">Two different</string>
     <string name="two_lakh_in_cash">Two lakh or more in cash</string>
     <string name="two_names_note">Ceremonies, categories and groceries can have a name in each language.</string>
+    <string name="type_an_amount">Try an amount</string>
     <string name="type_instead">Type instead</string>
     <string name="type_it">Type it</string>
+    <string name="type_its_name">Type its name: %1$s</string>
     <string name="type_the_list">Type the list</string>
     <string name="typed_and_scanned">typed &amp; scanned</string>
     <string name="udhaar">Udhaar</string>
@@ -4515,6 +4636,8 @@
     <string name="universal_library">Universal Library</string>
     <string name="universal_settlement">Universal Settlement</string>
     <string name="universal_wedding_os">Universal Wedding OS</string>
+    <string name="unknown_is_a_dash">What isn\'t known stays a dash</string>
+    <string name="unknown_is_a_dash_note">A missing price is never counted as ₹0.</string>
     <string name="unknown_is_dash">— means the quote doesn\'t mention it. Ask before you decide.</string>
     <string name="unlock">Unlock</string>
     <string name="unlock_wedledger">Unlock WedLedger</string>
@@ -4683,6 +4806,7 @@
     <string name="wage_per_person">Wage per person</string>
     <string name="wages_not_billed">%1$s of wages isn\'t in the books yet.</string>
     <string name="wages_note">What was earned or agreed, less what was paid</string>
+    <string name="wages_to_settle">Wages to settle</string>
     <string name="waiting">Waiting</string>
     <string name="waiting_">waiting</string>
     <string name="waiting_for_a_look">Waiting for a look</string>
@@ -4753,6 +4877,7 @@
     <string name="what_has_to_be_arranged">What has to be arranged</string>
     <string name="what_has_to_be_done">What has to be done</string>
     <string name="what_is_agreed">What is agreed</string>
+    <string name="what_is_checked">What is checked</string>
     <string name="what_is_cooked">What is cooked or served</string>
     <string name="what_is_delivered">What is delivered</string>
     <string name="what_is_in_it">What is in it</string>
@@ -4859,14 +4984,18 @@
     <string name="with_totals">With totals</string>
     <string name="withdrawn_amount">Withdrawn: %1$s</string>
     <string name="within_capacity">Within the capacity of %1$d</string>
+    <string name="within_limits">Within limits</string>
     <string name="without_a_date">Without a date</string>
     <string name="without_a_pin">Continue without a PIN</string>
     <string name="without_a_table">Without a table</string>
     <string name="without_a_tradition">Without a tradition, with your own ceremonies</string>
     <string name="without_alcohol">Without alcohol</string>
     <string name="without_bill">Without a bill</string>
+    <string name="without_camera">Without it you pick photos and PDFs from the phone, or type the bill.</string>
     <string name="without_gifts_and_mahr">Without gifts, contributions and Mahr</string>
     <string name="without_gst">without GST</string>
+    <string name="without_microphone">Without it you type what you would have said.</string>
+    <string name="without_notifications">Without it the app only tells you about due payments when you open it.</string>
     <string name="without_person">Without a person</string>
     <string name="without_price_n">%1$d without a price</string>
     <string name="without_shadows">Without shadows</string>
@@ -4905,6 +5034,7 @@
     <string name="written_covered">Written, and covered until it is opened</string>
     <string name="written_to_list">Kitchen list written</string>
     <string name="wrong_amount">does not add up: %1$s and %2$s</string>
+    <string name="wrong_password_">The password doesn\'t fit</string>
     <string name="wrong_pin">Wrong PIN</string>
     <string name="wrong_pin_tries_left">Wrong PIN. Tries left: %1$d</string>
     <string name="yes">Yes</string>
@@ -4918,6 +5048,7 @@
     <string name="your_day">Your day</string>
     <string name="your_figures">Your figures</string>
     <string name="your_own">your own</string>
+    <string name="your_own_templates">Your own</string>
     <string name="your_percentages">Your percentages</string>
     <string name="your_vendor">Your vendor</string>
     <string name="your_wedding_ledger_is_empty">Your wedding ledger is empty</string>
