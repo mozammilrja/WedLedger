@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+"""Adds up JUnit results of all modules and lists failures. Usage: python3 -I scripts/test_report.py [repo root]"""
+import glob, os, sys, xml.etree.ElementTree as E
+root = sys.argv[1] if len(sys.argv) > 1 else os.getcwd(); total = bad = skip = 0
+for mod in sorted({p.split("/build/")[0] for p in glob.glob(root + "/**/build/test-results/*/*.xml", recursive=True)}):
+    t = f = k = 0; s = 0.0
+    for p in glob.glob(mod + "/build/test-results/*/*.xml"):
+        r = E.parse(p).getroot(); t += int(r.get("tests")); f += int(r.get("failures")) + int(r.get("errors")); k += int(r.get("skipped")); s += float(r.get("time"))
+        for c in r.iter("testcase"):
+            for x in list(c.findall("failure")) + list(c.findall("error")):
+                at = next((l.strip() for l in (x.text or "").split("\n") if "com.wedledger" in l and "Test" in l), "")
+                print("FAILED", c.get("classname").split(".")[-1], "|", c.get("name"), "|", (x.get("message") or "")[:220], "|", at)
+        for l in ((r.findtext("system-out") or "").split("\n")):
+            if l.startswith("MEASURED"): print(l)
+    print("%-28s tests %4d  failed %d  skipped %d  %.1f s" % (os.path.relpath(mod, root), t, f, k, s)); total += t; bad += f; skip += k
+print("TOTAL %d, failed %d, skipped %d" % (total, bad, skip)); sys.exit(bad > 0)
