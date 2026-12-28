@@ -10,7 +10,7 @@ rootProject.name = "WedLedger"
 // Pure Kotlin modules: no Android, fast tests on the JVM.
 listOf("common", "model", "finance", "inventory", "testing").forEach { include(":core:$it") }
 // Android libraries.
-listOf("database", "security", "data", "designsystem", "localization", "ui", "camera", "notifications").forEach { include(":core:$it") }
+listOf("database", "security", "data", "designsystem", "localization", "ui", "camera", "notifications", "reporting").forEach { include(":core:$it") }
 
 include(":app")
 listOf("start", "home", "events", "money", "vendors", "guests", "kitchen", "shopping", "stay", "gifts", "calculators", "planning").forEach { include(":feature:$it") }

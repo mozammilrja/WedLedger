@@ -46,6 +46,8 @@ import org.robolectric.annotation.Config
 @Config(qualifiers = "w390dp-h844dp-xhdpi", application = android.app.Application::class)
 class DrawScreens(private val part: Int) {
     companion object { private const val PARTS = 6; @JvmStatic @ParameterizedRobolectricTestRunner.Parameters(name = "part {0}") fun parts() = (0 until PARTS).toList() }
+    /** A text whose value was forgotten, or both of its forms at once. */
+    private val GAP = Regex("""%\d\$[sd]|%%""")
     @get:Rule val rule = createAndroidComposeRule<ComponentActivity>()
 
     @Test fun draw() {
@@ -79,6 +81,7 @@ class DrawScreens(private val part: Int) {
     private fun look(n: SemanticsNode, where: String, out: MutableList<String>) {
         val c = n.config; val b = n.boundsInRoot
         c.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.let { a -> val r = ArrayList<TextLayoutResult>(); a(r); r.firstOrNull()?.let { if (b.width > 0 && ((0 until it.lineCount).any(it::isLineEllipsized) || it.multiParagraph.height - it.size.height > 2 * n.layoutInfo.density.density || (0 until it.lineCount).any { l -> it.getLineRight(l) - it.getLineLeft(l) > it.size.width + 2 * n.layoutInfo.density.density })) out += "$where: cut off '${it.layoutInput.text.text.take(70)}'" } }
+        c.getOrNull(SemanticsProperties.Text)?.forEach { x -> if (GAP.containsMatchIn(x.text)) out += "$where: raw text '${x.text.take(70)}'" }
         // Rows that are scrolled half out of view are smaller only to the eye.
         if (c.getOrNull(SemanticsActions.OnClick) != null && c.getOrNull(SemanticsProperties.Disabled) == null) { val d = n.layoutInfo.density.density; val s = n.size; if (s.height > 0 && (s.height / d < 47.5f || s.width / d < 47.5f)) out += "$where: small ${"%.0f×%.0f".format(s.width / d, s.height / d)} '${(c.getOrNull(SemanticsProperties.ContentDescription)?.joinToString() ?: c.getOrNull(SemanticsProperties.Text)?.joinToString { it.text })?.take(50)}'" }
         n.children.forEach { look(it, where, out) }

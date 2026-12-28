@@ -9,6 +9,7 @@
     <string name="access_window">Access window</string>
     <string name="accessories">Accessories</string>
     <string name="accessories_empty">Add shoes, juttis, clutches, cufflinks and pins. Tick them when they are packed.</string>
+    <string name="account">Account</string>
     <string name="account_below_zero">%1$s is below zero</string>
     <string name="account_below_zero_note">A deposit, transfer or opening balance may be missing</string>
     <string name="account_name_hint">e.g. HDFC joint account</string>
@@ -98,6 +99,7 @@
     <string name="advances_and_open_wages">Advances &amp; open wages</string>
     <string name="advances_and_tokens">Advances &amp; tokens</string>
     <string name="advances_matched">Advances matched with bills</string>
+    <string name="advances_no_bill">Advances without a bill</string>
     <string name="advances_note">Paid, but no bill explains it yet. It isn\'t an expense until the bill is there.</string>
     <string name="advances_without_bill">Advances without a bill yet: %1$s</string>
     <string name="advances_without_bill_">Advances without a bill</string>
@@ -132,6 +134,7 @@
     <string name="all_count">All (%1$d)</string>
     <string name="all_covered">All covered</string>
     <string name="all_done">All done</string>
+    <string name="all_expenses">All expenses</string>
     <string name="all_good">All good</string>
     <string name="all_in">All-in</string>
     <string name="all_in_cost_per_guest">ALL-IN COST PER GUEST</string>
@@ -168,6 +171,7 @@
     <string name="anonymous_guest">Anonymous guest</string>
     <string name="another_day">Another day</string>
     <string name="another_family">Another family</string>
+    <string name="answer">Answer</string>
     <string name="answered_share">%1$s answered</string>
     <string name="answers_note">%1$d coming · %2$d not coming · %3$d still to answer</string>
     <string name="appearance_note">High-contrast monochrome clarity in both light and dark modes.</string>
@@ -284,6 +288,7 @@
     <string name="bill_missing">Bill missing</string>
     <string name="bill_of">Bill of %1$s</string>
     <string name="bill_scan_note">Photograph a shop\'s bill. The app reads printed text, checks the sum and asks you before anything is saved.</string>
+    <string name="bill_total">Bill total</string>
     <string name="bill_vault_note">Bills are kept encrypted on this phone. Purchases without one: %1$d.</string>
     <string name="billed">Billed</string>
     <string name="billed_and_open">Billed, not here yet</string>
@@ -318,6 +323,7 @@
     <string name="bought">Bought</string>
     <string name="bought_amount">%1$s bought</string>
     <string name="bought_and_left">%1$s bought · %2$s left</string>
+    <string name="bought_items">Items bought</string>
     <string name="bought_share">%1$s bought</string>
     <string name="bought_with_a_bill">Bought with a bill</string>
     <string name="bought_with_which_bill">Bought with which bill</string>
@@ -377,12 +383,15 @@
     <string name="buses">Buses &amp; vans</string>
     <string name="business_vendor_name">Business / Vendor Name</string>
     <string name="buy">Buying</string>
+    <string name="by_category">By category</string>
+    <string name="by_ceremony">By ceremony</string>
     <string name="by_count">Pieces</string>
     <string name="by_diet">By diet</string>
     <string name="by_group">By group</string>
     <string name="by_guests">By guests (%1$d : %2$d)</string>
     <string name="by_kind">By kind</string>
     <string name="by_person">By person</string>
+    <string name="by_rate">By rate</string>
     <string name="by_store">By store</string>
     <string name="by_supplier">By supplier</string>
     <string name="by_volume">Litres</string>
@@ -625,6 +634,7 @@
     <string name="contribution_history">Contribution History</string>
     <string name="contribution_is_voluntary">Contributions are voluntary. The app never asks for more than someone offered.</string>
     <string name="contribution_no_income">A contribution fills the wedding account. It doesn\'t lower any expense.</string>
+    <string name="contributions_note">Real money that has arrived. Promises stand beside it and count only when they are kept.</string>
     <string name="contributions_received">Contributions Received</string>
     <string name="contributor">Contributor</string>
     <string name="contributor_hint">Parents, uncle, sister…</string>
@@ -656,6 +666,7 @@
     <string name="cosmetics_note">Test new products on the skin well before the wedding.</string>
     <string name="cost">Cost</string>
     <string name="cost_of_all">Cost of all</string>
+    <string name="cost_per_guest">Cost per guest</string>
     <string name="costs_extra">Costs extra</string>
     <string name="costs_more_than_quote">%1$s more per guest than the full-service price, %2$s in all.</string>
     <string name="costs_that_grow">Costs that grow with guests</string>
@@ -673,6 +684,7 @@
     <string name="counted_">Counted</string>
     <string name="counted_again">Counted again</string>
     <string name="counted_in_the_bill">Counted once, in the bill</string>
+    <string name="counted_payments">Payments made</string>
     <string name="counter">Counter</string>
     <string name="counters_empty">Add chaat, dosa, jalebi and other live stalls with their place and power.</string>
     <string name="counters_note">Where they stand, who cooks there, and whether gas and power were checked</string>
@@ -787,6 +799,7 @@
     <string name="dietary_needs">Dietary needs</string>
     <string name="dietary_zones_verified">Dietary Zones Verified</string>
     <string name="diets_note">People who said yes, by what they eat. The app never guesses this.</string>
+    <string name="difference">Difference</string>
     <string name="digital_card_design">Digital card design</string>
     <string name="digital_rail_n">Digital · %1$d reference|Digital · %1$d references</string>
     <string name="dining_layout_and_buffet_flow">Dining Layout &amp; Buffet Flow</string>
@@ -811,6 +824,7 @@
     <string name="doesnt_add">Doesn\'t add up</string>
     <string name="donated">Given away</string>
     <string name="donation_separate">Donation, shown separately</string>
+    <string name="donations">Donations</string>
     <string name="done">Done</string>
     <string name="done_of">%1$d of %2$d done</string>
     <string name="donor_or_recipient">DONOR OR RECIPIENT</string>
@@ -846,6 +860,7 @@
     <string name="dynamic_sequence">Dynamic Sequence</string>
     <string name="each">Each</string>
     <string name="early_check_in_and_late_checkout">Early Check-in &amp; Late Checkout</string>
+    <string name="earned">Earned</string>
     <string name="earned_amount">%1$s earned</string>
     <string name="edit">Edit</string>
     <string name="edit_account">Edit account</string>
@@ -942,12 +957,14 @@
     <string name="err_wrong_unit">This item isn\'t measured in this unit</string>
     <string name="errand">Errand</string>
     <string name="escalation_register">Escalation Register</string>
+    <string name="estimate">Estimate</string>
     <string name="estimate_each">Estimate, each</string>
     <string name="estimated_grocery_cost">Estimated grocery cost</string>
     <string name="estimated_guests">Estimated Guests</string>
     <string name="estimated_requirement_not_expense">Estimated Requirement (Not Expense)</string>
     <string name="estimated_requirement_vs_actual_purchases_vs_stock_consumption">Estimated requirement vs actual purchases vs stock consumption tracked separately</string>
     <string name="estimated_unbooked">Estimated Unbooked</string>
+    <string name="estimates_are_no_expense">Estimates are plans. Only what has a price in the last column was really bought.</string>
     <string name="event_costing">Event Costing</string>
     <string name="events">Events</string>
     <string name="events_and_ceremonies">Events &amp; Ceremonies</string>
@@ -1120,6 +1137,7 @@
     <string name="fuel_vessels_and_rent">Fuel, vessels &amp; rent</string>
     <string name="full">Full</string>
     <string name="full_day">Full day</string>
+    <string name="full_days">Full days</string>
     <string name="full_financial_and_ceremony_control">Full financial &amp; ceremony control</string>
     <string name="full_name">Full Name</string>
     <string name="full_service_caterer">Full-service caterer</string>
@@ -1161,6 +1179,7 @@
     <string name="gifts_for_family">Gifts for family</string>
     <string name="gifts_given">GIFTS GIVEN</string>
     <string name="gifts_given_and_return_gifts">Gifts Given &amp; Return Gifts</string>
+    <string name="gifts_of_money_received">Gifts of money received</string>
     <string name="gifts_received">Gifts Received</string>
     <string name="gifts_received_non_expense">Gifts Received (Non-Expense)</string>
     <string name="gifts_received_register">Gifts Received Register</string>
@@ -1213,6 +1232,7 @@
     <string name="groups">Groups</string>
     <string name="groups_above_budget">The groups come to %1$s more than the grocery budget.</string>
     <string name="gst">GST</string>
+    <string name="gst_amount">GST amount</string>
     <string name="gst_and_cess">GST &amp; cess</string>
     <string name="gst_bills">GST Bills</string>
     <string name="gst_calculator">GST calculator</string>
@@ -1226,6 +1246,7 @@
     <string name="gst_on_the_fee">GST on the fee</string>
     <string name="gst_rates_change">GST rates change. Use the one on your bill or quote.</string>
     <string name="gst_service_and_levies">GST, Service &amp; Levies</string>
+    <string name="gstin">GSTIN</string>
     <string name="gstin_optional">GSTIN (Optional)</string>
     <string name="guaranteed_headcount">Guaranteed Headcount</string>
     <string name="guaranteed_plates">Guaranteed plates</string>
@@ -1245,6 +1266,7 @@
     <string name="guests_really_served">Guests who really came</string>
     <string name="halal">Halal</string>
     <string name="half_day">Half day</string>
+    <string name="half_days">Half days</string>
     <string name="half_days_n">%1$d half day|%1$d half days</string>
     <string name="hallmark_fee">Hallmark fee</string>
     <string name="hallmark_per_piece">Hallmark fee per piece</string>
@@ -1313,6 +1335,7 @@
     <string name="how_given">How it is given</string>
     <string name="how_many">How many</string>
     <string name="how_many_came">How many of %1$d came</string>
+    <string name="huid">HUID</string>
     <string name="huid_n_of">HUID %1$d of %2$d</string>
     <string name="huid_note">Six characters stamped on hallmarked gold. Check them in the BIS Care app.</string>
     <string name="huid_recorded">HUID noted</string>
@@ -1329,6 +1352,7 @@
     <string name="in_an_hour">In an hour</string>
     <string name="in_at">in %1$s</string>
     <string name="in_days">In %1$d day|In %1$d days</string>
+    <string name="in_detail">In detail</string>
     <string name="in_from">in from %1$s</string>
     <string name="in_stock_items">In-Stock Items</string>
     <string name="in_store_n">%1$s in store</string>
@@ -1428,9 +1452,11 @@
     <string name="keepsakes">Keepsakes</string>
     <string name="kept_amount">%1$s kept</string>
     <string name="kept_apart">Not in an account</string>
+    <string name="kept_apart_from_expenses">Kept apart from the expenses</string>
     <string name="kept_apart_note">Gifts, contributions and expenses are three different things and are never set off against each other.</string>
     <string name="kept_by_vendor">Kept by the vendor</string>
     <string name="kept_calculations">Kept calculations</string>
+    <string name="kept_for">Kept for: %1$s</string>
     <string name="kept_here">Kept here</string>
     <string name="kept_note">What the vendor keeps becomes an expense, already paid by the deposit.</string>
     <string name="key_contract_clauses">Key Contract Clauses</string>
@@ -1536,7 +1562,11 @@
     <string name="lowest">lowest</string>
     <string name="luggage_manifest">Luggage Manifest</string>
     <string name="lunch">Lunch</string>
+    <string name="made_on">Made on %1$s</string>
+    <string name="mahr_deferred">Deferred</string>
+    <string name="mahr_is_private">This page is private. No other report mentions it.</string>
     <string name="mahr_never_in_report">Mahr is never part of this report.</string>
+    <string name="mahr_prompt">Prompt</string>
     <string name="making">Making</string>
     <string name="making_and_wastage">Making &amp; wastage</string>
     <string name="making_charge">Making charge</string>
@@ -1565,6 +1595,7 @@
     <string name="meal_packs">Meal Packs</string>
     <string name="meal_time">Meal time</string>
     <string name="meals">Meals</string>
+    <string name="meals_and_plates">Meals &amp; plates</string>
     <string name="meant_for">Meant for</string>
     <string name="measured_by">Measured by</string>
     <string name="menu_and_service">Menu &amp; service</string>
@@ -1596,6 +1627,8 @@
     <string name="money_comes_back">The money comes back</string>
     <string name="money_comes_back_note">%1$s was paid already. Switch this off to keep it as an advance with the supplier.</string>
     <string name="money_has_arrived">The money has arrived</string>
+    <string name="money_in">In</string>
+    <string name="money_out">Out</string>
     <string name="money_received">Money received</string>
     <string name="month_by_month">Month by month</string>
     <string name="month_n">Month %1$d</string>
@@ -1700,6 +1733,7 @@
     <string name="no_bill_yet">no bill yet</string>
     <string name="no_bills_yet">No purchases yet</string>
     <string name="no_budget_yet">No budget set</string>
+    <string name="no_cap_no_difference">A dash means that no cap was set. It isn\'t a budget of zero.</string>
     <string name="no_caps_note">Give each category a cap and you see at once where money is left.</string>
     <string name="no_caps_yet">No caps yet</string>
     <string name="no_card_payments">No card payments yet</string>
@@ -1730,6 +1764,7 @@
     <string name="no_dishes_note">Add a dish and what goes into it. The kitchen list follows from the number of guests.</string>
     <string name="no_documents_note">Permits, bookings and agreements as PDF or photo. They are stored encrypted on this phone.</string>
     <string name="no_documents_yet">No documents yet</string>
+    <string name="no_entries">no entries</string>
     <string name="no_envelopes">No envelopes scanned</string>
     <string name="no_envelopes_note">Handwriting is often hard to read, so typing can be faster.</string>
     <string name="no_equipment">Nothing rented yet</string>
@@ -1945,6 +1980,7 @@
     <string name="of_budget">%1$s of the budget</string>
     <string name="of_five">/ 5.0</string>
     <string name="of_five_average">/ 5.0 average</string>
+    <string name="of_it_for_bills">Of it for bills</string>
     <string name="of_which_paid">Amount paid</string>
     <string name="of_which_reserve">Kept in reserve (INR)</string>
     <string name="off">Off</string>
@@ -2001,10 +2037,12 @@
     <string name="open_profile">Open profile</string>
     <string name="open_proposals">Open Proposals</string>
     <string name="open_seats">%1$d open</string>
+    <string name="open_tasks">Open tasks</string>
     <string name="open_the_books_again">Open the books again</string>
     <string name="open_udhaar">Open udhaar</string>
     <string name="open_universal_financial_settlement">Open Universal Financial Settlement</string>
     <string name="open_wedding_tasks">Open Wedding Tasks · Active Mode</string>
+    <string name="opening">Opening</string>
     <string name="opening_balance">Opening balance</string>
     <string name="opening_note">For goods you already had. They have a value but are no expense of this wedding.</string>
     <string name="opening_stock">Opening stock</string>
@@ -2061,6 +2099,7 @@
     <string name="overtime_per_hour">Overtime per hour and person</string>
     <string name="overtime_terms">Overtime</string>
     <string name="overview">Overview</string>
+    <string name="owed_to_relatives">Owed to relatives</string>
     <string name="own_">Own</string>
     <string name="own_dish">A dish of your own</string>
     <string name="own_helpers">Your own helpers</string>
@@ -2103,6 +2142,7 @@
     <string name="parking_note">%1$d pass · families who said yes: %2$d|%1$d passes · families who said yes: %2$d</string>
     <string name="parking_zone">Parking area</string>
     <string name="parsi">Parsi</string>
+    <string name="part">Part</string>
     <string name="part_of">Part of</string>
     <string name="partial">PARTIAL</string>
     <string name="partial_contribution_receipt">Partial Contribution Receipt</string>
@@ -2129,6 +2169,7 @@
     <string name="pay_back_note">The bill itself was counted when it was paid. Paying back adds no second expense.</string>
     <string name="pay_back_to">Pay back %1$s</string>
     <string name="pay_until">To be paid by</string>
+    <string name="payee">Paid to</string>
     <string name="payee_name">Name of the payee</string>
     <string name="payee_vendor">Payee / Vendor</string>
     <string name="payment">Payment</string>
@@ -2209,6 +2250,7 @@
     <string name="pickup_dispatch_queue">Pickup Dispatch Queue</string>
     <string name="pickup_roster">Pickup roster</string>
     <string name="pickup_time">Pickup time</string>
+    <string name="pickups_and_trips">Pickups &amp; trips</string>
     <string name="pickups_empty">Finished outfits appear here by themselves. Add other errands too.</string>
     <string name="pickups_note">Take the receipt and the balance along.</string>
     <string name="pickups_roster_note">Arrivals: %1$d · trips without a car: %2$d</string>
@@ -2357,6 +2399,7 @@
     <string name="projects_on_device_n">%1$d project on this phone|%1$d projects on this phone</string>
     <string name="promise_falls_away">The rest won\'t come</string>
     <string name="promise_falls_away_note">What %1$s has given stays. Only the open promise is dropped.</string>
+    <string name="promised">Promised</string>
     <string name="promised_amount">%1$s promised</string>
     <string name="promised_and_received">%1$s promised, %2$s received</string>
     <string name="proof_accounts">Accounts match their entries</string>
@@ -2399,6 +2442,7 @@
     <string name="quotes_vs_budget">Quotes vs budget</string>
     <string name="rail">Rail</string>
     <string name="rain_and_weather">Rain &amp; weather</string>
+    <string name="rate">Rate</string>
     <string name="rate_24k">24K: %1$s for 10 g</string>
     <string name="rate_a_vendor">Rate a vendor</string>
     <string name="rate_and_section">Rate and section</string>
@@ -2477,6 +2521,7 @@
     <string name="refunds_arrived">Refunds arrived</string>
     <string name="refunds_expected">Refunds expected</string>
     <string name="refunds_note">%1$s received · %2$s still expected</string>
+    <string name="refunds_received">Refunds received</string>
     <string name="reimbursement">Reimbursement</string>
     <string name="relation">Relation</string>
     <string name="relation_hint">e.g. uncle, sister, friend</string>
@@ -2521,8 +2566,33 @@
     <string name="rentals_note">Saved against buying. %1$s of deposits will come back.</string>
     <string name="rented">Rented</string>
     <string name="reopen">Open again</string>
+    <string name="repayment">Repayment</string>
     <string name="repeats">Repeats</string>
     <string name="replied">Replied</string>
+    <string name="report_book">Wedding account book</string>
+    <string name="report_cashflow">Cash flow</string>
+    <string name="report_categories">Expenses by category</string>
+    <string name="report_catering">Catering costs</string>
+    <string name="report_ceremonies">Expenses by ceremony</string>
+    <string name="report_consumption">Groceries used</string>
+    <string name="report_contributions">Family contributions</string>
+    <string name="report_dues">Outstanding dues</string>
+    <string name="report_gifts">Gifts</string>
+    <string name="report_gst">GST</string>
+    <string name="report_guests">Guests</string>
+    <string name="report_inventory">Stock</string>
+    <string name="report_jewellery">Jewellery</string>
+    <string name="report_labour">Cooks &amp; helpers</string>
+    <string name="report_mahr">Mahr (private)</string>
+    <string name="report_payments">Payments</string>
+    <string name="report_purchases">Grocery purchases</string>
+    <string name="report_shopping">Shopping</string>
+    <string name="report_stay">Rooms &amp; trips</string>
+    <string name="report_summary">Financial summary</string>
+    <string name="report_suppliers">Suppliers</string>
+    <string name="report_tasks">Tasks &amp; run sheet</string>
+    <string name="report_variance">Budget and actual</string>
+    <string name="report_vendors">Vendors</string>
     <string name="reports_and_documents">Reports &amp; documents</string>
     <string name="request_a_change">Request a change</string>
     <string name="requested_by">Requested by %1$s · %2$s</string>
@@ -2571,6 +2641,7 @@
     <string name="reversed">Reversed</string>
     <string name="review_linked_invoice">Review Linked Invoice</string>
     <string name="rice_dish">Biryani or pulao</string>
+    <string name="right_amount">adds up: %1$s</string>
     <string name="rise">Rise</string>
     <string name="rise_hint">Nobody knows future prices. These percentages are guesses you can change.</string>
     <string name="ritual_and_event_supplies">Ritual &amp; Event Supplies</string>
@@ -2770,6 +2841,7 @@
     <string name="shuttle">Shuttle</string>
     <string name="shuttle_loop">Shuttle Loop Schedule</string>
     <string name="shuttle_loop_schedule">Shuttle Loop Schedule</string>
+    <string name="side">Side</string>
     <string name="side_by_side_quotes">Side-by-Side Quotes</string>
     <string name="sign_contract_first">Instalments divide a contract. Write the contract first.</string>
     <string name="sign_grocery_note">Whoever signs confirms that all grocery bills are right and paid.</string>
@@ -2919,6 +2991,7 @@
     <string name="take_over">Take over</string>
     <string name="take_reserved_too">Take reserved goods too</string>
     <string name="taken_back">Taken back</string>
+    <string name="taken_back_entries">Entries taken back</string>
     <string name="taken_from">Taken from</string>
     <string name="taken_of">%1$d of %2$d taken</string>
     <string name="taken_of_seats">%1$d of %2$d seats taken</string>
@@ -2972,9 +3045,11 @@
     <string name="thanked">Thanked</string>
     <string name="thanks_gift_text">Dear %1$s, thank you for coming to the wedding of %2$s and for your kind gift.</string>
     <string name="thanks_text">Dear %1$s, thank you for celebrating the wedding of %2$s with us.</string>
+    <string name="the_books_add_up">Proof of the sums</string>
     <string name="there_is">%1$s is there</string>
     <string name="thing">Thing</string>
     <string name="things">Things</string>
+    <string name="things_received">Things received</string>
     <string name="this_envelope">This envelope</string>
     <string name="thrown_away">Thrown away</string>
     <string name="ticking_is_no_purchase">Ticking only helps while shopping. Enter the bill to record what was bought.</string>
@@ -3017,6 +3092,7 @@
     <string name="tomorrow_morning">Tomorrow morning</string>
     <string name="too_few_plates">too few plates</string>
     <string name="too_many">Too many</string>
+    <string name="total">Total</string>
     <string name="total_allocated">TOTAL ALLOCATED</string>
     <string name="total_amount">Total %1$s</string>
     <string name="total_budget">Total Budget</string>
@@ -3033,6 +3109,7 @@
     <string name="totals_agree">All totals agree</string>
     <string name="track_pending_partially_bought_and_collected_items_during">Track pending, partially bought, and collected items during mandi or kirana visits</string>
     <string name="track_pre_event_items_sound_checks_and_post_event">Track pre-event items, sound checks &amp; post-event media</string>
+    <string name="trade">Trade</string>
     <string name="tradition">Tradition</string>
     <string name="traditions">Traditions</string>
     <string name="traditions_and_ceremonies">Traditions &amp; ceremonies</string>
@@ -3115,6 +3192,7 @@
     <string name="use_pin_only">Use PIN only</string>
     <string name="use_reserve_note">The reserve becomes %1$s. It is %2$s now.</string>
     <string name="use_this_split">Start with this split</string>
+    <string name="used">Used</string>
     <string name="used_for">Used for</string>
     <string name="used_share">%1$s used</string>
     <string name="usual_rate">Usual rate</string>
@@ -3215,6 +3293,7 @@
     <string name="waste_note">Spoiled, torn or rained on. Kept apart from what was cooked.</string>
     <string name="wasted">Wasted</string>
     <string name="wasted_or_damaged">Wasted or damaged</string>
+    <string name="wasted_or_given">Wasted or given away</string>
     <string name="water_and_ice">Water &amp; ice</string>
     <string name="water_empty">Add bottles, jars and ice with their place and time.</string>
     <string name="water_need">%1$d guests drink about %2$s litres a day in mild weather, more in summer.</string>
@@ -3224,6 +3303,7 @@
     <string name="weak">Weak</string>
     <string name="wedding">Wedding</string>
     <string name="wedding_archive">Wedding archive</string>
+    <string name="wedding_budget">Wedding budget</string>
     <string name="wedding_budget_calculator">Wedding budget calculator</string>
     <string name="wedding_calendar">Wedding calendar</string>
     <string name="wedding_closed">The books of this wedding are closed. You can look at everything; to change something, open them again in the wedding\'s settings.</string>
@@ -3249,6 +3329,7 @@
     <string name="welcome_kit">Welcome kit</string>
     <string name="welcome_kits">Welcome kits</string>
     <string name="welcome_to_wedledger">Welcome to WedLedger</string>
+    <string name="what">What</string>
     <string name="what_and_how">What, and how</string>
     <string name="what_can_offset_it">What can offset it</string>
     <string name="what_for">What for</string>
@@ -3286,6 +3367,7 @@
     <string name="which_bill">Which bill?</string>
     <string name="which_list">Which list</string>
     <string name="which_paper">Which paper</string>
+    <string name="who">Who</string>
     <string name="who_and_what">Who, and what</string>
     <string name="who_approves">Who approves?</string>
     <string name="who_arrives">Who arrives</string>
@@ -3342,6 +3424,7 @@
     <string name="write_to_kitchen_list">Write the kitchen list</string>
     <string name="written_as">Written as: %1$s</string>
     <string name="written_to_list">Kitchen list written</string>
+    <string name="wrong_amount">does not add up: %1$s and %2$s</string>
     <string name="wrong_pin">Wrong PIN</string>
     <string name="wrong_pin_tries_left">Wrong PIN. Tries left: %1$d</string>
     <string name="yes_n">Yes · %1$d</string>

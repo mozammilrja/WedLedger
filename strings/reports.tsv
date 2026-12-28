@@ -1,0 +1,81 @@
+account	Account	खाता
+all_expenses	All expenses	सभी ख़र्च
+answer	Answer	जवाब
+bill_total	Bill total	बिल कुल
+bought_items	Items bought	ख़रीदी वस्तुएँ
+by_category	By category	श्रेणी के अनुसार
+by_ceremony	By ceremony	रस्म के अनुसार
+by_rate	By rate	दर के अनुसार
+cost_per_guest	Cost per guest	प्रति मेहमान ख़र्च
+counted_payments	Payments made	किए गए भुगतान
+difference	Difference	अंतर
+donations	Donations	दान
+earned	Earned	कमाया
+estimate	Estimate	अनुमान
+estimates_are_no_expense	Estimates are plans. Only what has a price in the last column was really bought.	अनुमान योजना है। सचमुच वही ख़रीदा गया जिसकी क़ीमत आख़िरी कॉलम में है।
+full_days	Full days	पूरे दिन
+gifts_of_money_received	Gifts of money received	मिले पैसे के उपहार
+gst_amount	GST amount	GST रक़म
+half_days	Half days	आधे दिन
+huid	HUID	HUID
+in_detail	In detail	विस्तार से
+kept_apart_from_expenses	Kept apart from the expenses	ख़र्च से अलग
+kept_for	Kept for: %1$s	किसका हिसाब: %1$s
+made_on	Made on %1$s	%1$s को बनाया
+mahr_deferred	Deferred	मुवज्जल
+mahr_is_private	This page is private. No other report mentions it.	यह पृष्ठ निजी है। किसी और रिपोर्ट में इसका उल्लेख नहीं।
+mahr_prompt	Prompt	मुअज्जल
+meals_and_plates	Meals & plates	भोजन व प्लेटें
+money_in	In	आया
+money_out	Out	गया
+no_cap_no_difference	A dash means that no cap was set. It isn't a budget of zero.	डैश का मतलब सीमा तय नहीं। यह शून्य बजट नहीं है।
+no_entries	no entries	कोई प्रविष्टि नहीं
+of_it_for_bills	Of it for bills	उसमें से बिलों के लिए
+open_tasks	Open tasks	बाक़ी काम
+opening	Opening	शुरुआती
+owed_to_relatives	Owed to relatives	रिश्तेदारों का बाक़ी
+part	Part	हिस्सा
+payee	Paid to	किसे दिया
+pickups_and_trips	Pickups & trips	पिकअप व सफ़र
+promised	Promised	वादा
+rate	Rate	भाव
+refunds_received	Refunds received	वापस मिला
+repayment	Repayment	लोन चुकाया
+report_book	Wedding account book	शादी की हिसाब बही
+report_cashflow	Cash flow	नक़दी प्रवाह
+report_categories	Expenses by category	श्रेणीवार ख़र्च
+report_catering	Catering costs	कैटरिंग ख़र्च
+report_ceremonies	Expenses by ceremony	रस्मवार ख़र्च
+report_consumption	Groceries used	इस्तेमाल हुआ किराना
+report_contributions	Family contributions	पारिवारिक योगदान
+report_dues	Outstanding dues	बाक़ी भुगतान
+report_gifts	Gifts	उपहार
+report_gst	GST	GST
+report_guests	Guests	मेहमान
+report_inventory	Stock	भंडार
+report_jewellery	Jewellery	आभूषण
+report_labour	Cooks & helpers	रसोइये व सहायक
+report_mahr	Mahr (private)	महर (निजी)
+report_payments	Payments	भुगतान
+report_purchases	Grocery purchases	किराना ख़रीद
+report_shopping	Shopping	ख़रीदारी
+report_stay	Rooms & trips	कमरे व सफ़र
+report_summary	Financial summary	वित्तीय सार
+report_suppliers	Suppliers	सप्लायर
+report_tasks	Tasks & run sheet	काम व दिन का क्रम
+report_variance	Budget and actual	बजट व असली ख़र्च
+report_vendors	Vendors	वेंडर
+right_amount	adds up: %1$s	जोड़ सही: %1$s
+side	Side	पक्ष
+taken_back_entries	Entries taken back	वापस ली गई प्रविष्टियाँ
+the_books_add_up	Proof of the sums	जोड़ का प्रमाण
+things_received	Things received	मिली चीज़ें
+total	Total	कुल
+trade	Trade	काम
+used	Used	ख़र्च %
+wasted_or_given	Wasted or given away	बर्बाद या दान
+wedding_budget	Wedding budget	शादी का बजट
+what	What	क्या
+who	Who	कौन
+wrong_amount	does not add up: %1$s and %2$s	जोड़ नहीं मिलता: %1$s और %2$s
+advances_no_bill	Advances without a bill	बिना बिल के अग्रिम

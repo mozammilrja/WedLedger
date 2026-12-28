@@ -33,6 +33,10 @@ out, missing, wrong, begun = {}, [], [], []
 filled = set()
 for f in glob.glob(root + "/**/src/main/**/*.kt", recursive=True):
     if "/build/" not in f: filled |= set(re.findall(r"\b(?:t|say)\(R\.string\.(\w+), ", open(f, encoding="utf-8").read()))
+# The other way round: t(R.string.name) without values. The gap itself would be shown on the screen.
+bare = set()
+for f in glob.glob(root + "/**/src/main/**/*.kt", recursive=True):
+    if "/build/" not in f: bare |= set(re.findall(r"\b(?:t|say|words|w|s)\(R\.string\.(\w+)\)", open(f, encoding="utf-8").read()))
 # The designs are full of example figures and people. None of them may get into the app as if it were real.
 SAMPLE = re.compile(r"[₹%]|\d|Rohan|Meera|Aarav|Kavita|Saffron|Royal|Noor|Heritage|Lucknow|Gulmohar|Lenscraft|Siddiqui|Prism|Awaiting Side", re.I)
 OK = set(open(root + "/strings/checked.txt", encoding="utf-8").read().split()) if os.path.exists(root + "/strings/checked.txt") else set()
@@ -46,6 +50,7 @@ for n in sorted(used):
         if len(c) != 1: missing.append(n + (" (%d texts begin like this)" % len(c) if c else "")); continue
         out[n] = c.pop(); begun.append((n, out[n][0]))
     if n in filled and '%1$' not in out[n][0]: wrong.append(n + ': gets a value in code but has no place for it: ' + out[n][0][:80])
+    if n in bare and '%1$' in out[n][0]: wrong.append(n + ': has a place for a value, but code gives it none: ' + out[n][0][:80])
     if n not in own and n not in OK and SAMPLE.search(out[n][0]): wrong.append(n + ': example data from the design? ' + out[n][0][:110])
     a, b = (sorted(set(re.findall(r"%\d+\$[sd]", x))) for x in out[n])
     if "|" in "".join(out[n]) and any("|" in x and len(x.split("|")) != 2 for x in out[n]): wrong.append(n + ": one form for 1 and one for the rest")

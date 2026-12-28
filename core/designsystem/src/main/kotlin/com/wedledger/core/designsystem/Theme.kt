@@ -58,6 +58,9 @@ class WlType internal constructor(f: Faces) {
     val labelL = style(f.sans600, 14, 18, 0.1, true); val label = style(f.sans500, 12, 16, 0.2, true); val tab = style(f.sans500, 12, 14, 0.4); val caps = style(f.mono500, 12, 14, 0.4); val capsWide = style(f.mono500, 12, 14, 0.8); val mono = style(f.mono600, 14, 20, 0.0); val key = style(f.wix600, 22, 28, 0.0)
 }
 
+/** The same fonts for drawing outside of Compose, such as the pages of a report. */
+class WlFonts(context: android.content.Context) { private val f = Faces.of(context.resources); val plain: Typeface = f.typeface(R.font.instrument_sans, 400); val strong: Typeface = f.typeface(R.font.instrument_sans, 600) }
+
 /**
  * The bundled fonts with a fixed order of fallbacks: Instrument Sans has no ₹ and none of the Latin fonts has Devanagari. Without this, both would come from whatever
  * the phone's maker installed, and look different on every phone.
@@ -65,9 +68,9 @@ class WlType internal constructor(f: Faces) {
 internal class Faces(private val r: Resources) {
     private fun font(id: Int, weight: Int) = android.graphics.fonts.FontFamily.Builder(Font.Builder(r, id).setWeight(weight).setFontVariationSettings("'wght' $weight").build()).build()
     private fun plain(id: Int) = android.graphics.fonts.FontFamily.Builder(Font.Builder(r, id).build()).build()
-    private fun face(id: Int, weight: Int): FontFamily = FontFamily(
-        Typeface.CustomFallbackBuilder(font(id, weight)).setStyle(android.graphics.fonts.FontStyle(weight, android.graphics.fonts.FontStyle.FONT_SLANT_UPRIGHT)).apply { if (id == R.font.instrument_sans) addCustomFallback(font(R.font.wix_madefor_display, weight)) }.addCustomFallback(font(R.font.noto_sans_devanagari, weight)).setSystemFallback("sans-serif").build(),
-    )
+    private fun face(id: Int, weight: Int): FontFamily = FontFamily(typeface(id, weight))
+    fun typeface(id: Int, weight: Int): Typeface =
+        Typeface.CustomFallbackBuilder(font(id, weight)).setStyle(android.graphics.fonts.FontStyle(weight, android.graphics.fonts.FontStyle.FONT_SLANT_UPRIGHT)).apply { if (id == R.font.instrument_sans) addCustomFallback(font(R.font.wix_madefor_display, weight)) }.addCustomFallback(font(R.font.noto_sans_devanagari, weight)).setSystemFallback("sans-serif").build()
     val wix700 = face(R.font.wix_madefor_display, 700); val wix600 = face(R.font.wix_madefor_display, 600)
     val sans400 = face(R.font.instrument_sans, 400); val sans500 = face(R.font.instrument_sans, 500); val sans600 = face(R.font.instrument_sans, 600)
     val mono500 = face(R.font.source_code_pro, 500); val mono600 = face(R.font.source_code_pro, 600)
