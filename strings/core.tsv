@@ -1,0 +1,75 @@
+# name	English	Hindi
+whole_wedding	Whole wedding	पूरी शादी
+grooms_side	Groom's side	वर पक्ष
+brides_side	Bride's side	वधू पक्ष
+both_sides	Both sides	दोनों पक्ष
+own_wedding	Our wedding	हमारी शादी
+bank_transfer	Bank transfer	बैंक ट्रांसफ़र
+cheque	Cheque	चेक
+demand_draft	Demand draft	डिमांड ड्राफ़्ट
+card	Card	कार्ड
+other	Other	अन्य
+offline	Offline	ऑफ़लाइन
+back	Back	वापस
+close	Close	बंद करें
+switch_language	Switch to Hindi	अंग्रेज़ी में बदलें
+switch_theme	Switch between light and dark	हल्की या गहरी थीम बदलें
+cancel	Cancel	रद्द करें
+ok	OK	ठीक है
+save	Save	सहेजें
+delete	Delete	हटाएँ
+search	Search	खोजें
+clear	Clear	साफ़ करें
+choose	Choose	चुनें
+none	None	कोई नहीं
+optional	optional	वैकल्पिक
+not_chosen	Not chosen	नहीं चुना
+today	Today	आज
+saved	Saved	सहेजा गया
+undo	Undo	वापस लें
+loading	Loading	लोड हो रहा है
+yes	Yes	हाँ
+no	No	नहीं
+increase	Increase	बढ़ाएँ
+decrease	Decrease	घटाएँ
+wedding_closed	The books of this wedding are closed. You can look at everything; to change something, open them again in the wedding's settings.	इस शादी का हिसाब बंद है। आप सब देख सकते हैं; बदलने के लिए शादी की सेटिंग में इसे फिर खोलें।
+save_anyway	Save anyway	फिर भी सहेजें
+already_exists	This may already be recorded	यह शायद पहले से दर्ज है
+err_required	This is needed	यह ज़रूरी है
+err_not_a_number	This doesn't look right. Please check it.	यह सही नहीं लगता। कृपया जाँचें।
+err_not_positive	Enter more than zero	शून्य से अधिक लिखें
+err_too_large	This is too much	यह बहुत अधिक है
+err_date_order	The end is before the beginning	अंत शुरुआत से पहले है
+err_pin_weak	This PIN is too easy to guess. Choose other digits.	यह पिन आसानी से पहचाना जा सकता है। दूसरे अंक चुनें।
+err_pin_mismatch	The two PINs aren't the same	दोनों पिन एक जैसे नहीं हैं
+err_duplicate	This is there already	यह पहले से मौजूद है
+err_not_found	Please choose this again; it may have been removed	कृपया फिर चुनें; यह हटाया जा चुका हो सकता है
+err_other_wedding	This belongs to another wedding	यह दूसरी शादी का है
+err_wedding_locked	The books of this wedding are closed	इस शादी का हिसाब बंद है
+err_category_locked	This category is locked	यह श्रेणी लॉक है
+err_already_recorded	This was recorded already	यह पहले ही दर्ज हो चुका है
+err_already_reversed	This entry was already taken back	यह प्रविष्टि पहले ही वापस ली जा चुकी है
+err_more_than_due	This is more than what is still due	यह बकाया राशि से अधिक है
+err_more_than_unallocated	This is more than what is still free of this payment	यह इस भुगतान की बची राशि से अधिक है
+err_more_than_held	This is more than the deposit still held	यह बची हुई जमानत से अधिक है
+err_more_than_available	Only this much is available	केवल इतना ही उपलब्ध है
+err_more_than_bought	This is more than the bill	यह बिल से अधिक है
+err_more_than_received	This is more than what was received	यह प्राप्त मात्रा से अधिक है
+err_split_mismatch	The parts don't add up. Difference	हिस्सों का जोड़ मेल नहीं खाता। अंतर
+err_total_mismatch	The amounts don't add up. Difference	राशियों का जोड़ मेल नहीं खाता। अंतर
+err_pack_size	Say how much one package of this holds	बताएँ कि एक पैकेज में कितना आता है
+err_wrong_unit	This item isn't measured in this unit	यह सामान इस इकाई में नहीं नापा जाता
+err_in_contract	Already paid for by the contract	अनुबंध में पहले से शामिल है
+err_still_in_use	Other entries depend on this	दूसरी प्रविष्टियाँ इस पर निर्भर हैं
+err_failed	This couldn't be saved. Nothing was changed.	यह सहेजा नहीं जा सका। कुछ भी नहीं बदला।
+upi	UPI	UPI
+pin_digits_entered	%1$d of %2$d digits entered	%2$d में से %1$d अंक भरे
+delete_last_digit	Delete last digit	आख़िरी अंक हटाएँ
+unlock_wedledger	Unlock WedLedger	WedLedger खोलें
+enter_your_pin	Enter your PIN	अपना पिन डालें
+wrong_pin	Wrong PIN	ग़लत पिन
+wrong_pin_tries_left	Wrong PIN. Tries left: %1$d	ग़लत पिन। बचे हुए प्रयास: %1$d
+try_again_in_seconds	Too many wrong tries. Try again in %1$d s.	बहुत अधिक ग़लत प्रयास। %1$d सेकंड बाद फिर कोशिश करें।
+forgot_pin	Forgot the PIN? Use the phone's screen lock	पिन भूल गए? फ़ोन का स्क्रीन लॉक इस्तेमाल करें
+no_wedding_title	No wedding yet	अभी कोई शादी नहीं
+no_wedding_note	Create a wedding to keep its budget, bills, payments and guests here. Everything stays on this phone.	बजट, बिल, भुगतान और मेहमानों का हिसाब रखने के लिए एक शादी बनाएँ। सब कुछ इसी फ़ोन पर रहता है।

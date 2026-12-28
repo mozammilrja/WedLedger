@@ -67,6 +67,14 @@ fun Txt(text: String, style: TextStyle = Wl.type.body, color: Color = Wl.color.t
 @Composable
 fun Caps(text: String, modifier: Modifier = Modifier, color: Color = Wl.color.soft, maxLines: Int = 3) = Txt(if (Wl.lang == Lang.EN) text.uppercase(java.util.Locale.ROOT) else text, Wl.type.capsWide, color, modifier, maxLines)
 
+/** The small monospaced line under a title: dates, places, numbers. */
+@Composable
+fun Small(text: String, color: Color = Wl.color.soft, modifier: Modifier = Modifier, maxLines: Int = 4, align: TextAlign? = null) = Txt(if (Wl.lang == Lang.EN) text.uppercase(java.util.Locale.ROOT) else text, if (Wl.lang == Lang.EN) Wl.type.caps else Wl.type.label, color, modifier, maxLines, align)
+
+/** A named value: the name in grey, the value on the right. */
+@Composable
+fun Fact(name: String, value: String?, tone: Tone = Tone.PLAIN, mono: Boolean = true, onClick: (() -> Unit)? = null) = Row(Modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick).heightIn(min = 48.dp) else Modifier).padding(12.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Txt(name, Wl.type.labelL, Wl.color.soft, Modifier.weight(1f)); Txt(value?.ifBlank { null } ?: "—", if (mono) Wl.type.mono else Wl.type.body, tone.ink(), Modifier.weight(1.2f, false), align = TextAlign.End); if (onClick != null) Icon(Sym.ChevronRight, 16.dp, Wl.color.soft) }
+
 @Composable
 fun Icon(symbol: String, size: Dp = 18.dp, color: Color = Wl.color.text, filled: Boolean = false, label: String? = null, modifier: Modifier = Modifier) {
     val sp = with(LocalDensity.current) { size.toSp() }
@@ -85,7 +93,7 @@ fun Tag(text: String, tone: Tone = Tone.SOFT, modifier: Modifier = Modifier) {
 @Composable
 fun Panel(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, selected: Boolean = false, tone: Tone? = null, shape: Shape = Radius.card, padding: PaddingValues = PaddingValues(16.dp), gap: Dp = 8.dp, content: @Composable ColumnScope.() -> Unit) {
     val c = Wl.color; val box = when (tone) { null -> c.card; Tone.GOOD -> c.goodBox; Tone.WARN -> c.warnBox; Tone.BAD -> c.badBox; Tone.INFO -> c.infoBox; else -> c.low }
-    Column(modifier.fillMaxWidth().clip(shape).background(box).border(BorderStroke(if (selected) 2.dp else 1.dp, if (selected) c.primary else c.hairline), shape).then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier).padding(padding), Arrangement.spacedBy(gap), content = content)
+    Column(modifier.fillMaxWidth().clip(shape).background(box).border(BorderStroke(if (selected) 2.dp else 1.dp, if (selected) c.primary else c.hairline), shape).then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier).padding(padding), Arrangement.spacedBy(gap)) { androidx.compose.runtime.CompositionLocalProvider(LocalOnCard provides (tone == null)) { content() } }
 }
 
 /** An empty place that can be filled: dashed edge, one action. */
@@ -123,7 +131,7 @@ fun Line(
         leading?.invoke(); if (icon != null) Icon(icon, 16.dp, if (iconTone == Tone.PLAIN) Wl.color.primary else iconTone.ink())
         Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) {
             Txt(title, if (struck) Wl.type.labelL.copy(textDecoration = androidx.compose.ui.text.style.TextDecoration.LineThrough) else Wl.type.labelL, if (soft) Wl.color.soft else Wl.color.text)
-            if (!sub.isNullOrBlank()) { if (plainSub || Wl.lang == Lang.HI) Txt(sub, Wl.type.body, Wl.color.soft) else Txt(sub.uppercase(java.util.Locale.ROOT), Wl.type.caps, Wl.color.soft) }
+            if (!sub.isNullOrBlank()) { if (plainSub || Wl.lang == Lang.HI) Txt(sub, Wl.type.label, Wl.color.soft) else Small(sub) }
             below?.invoke(this)
         }
         if (value != null || tag != null) Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) { if (value != null) Txt(value, Wl.type.mono, valueTone.ink(), align = TextAlign.End); if (tag != null) Tag(tag, tagTone) }
@@ -171,7 +179,7 @@ fun SmallButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier
 }
 
 @Composable
-fun LinkText(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, tone: Tone = Tone.BAD) = Box(modifier.heightIn(min = 48.dp).clip(Radius.small).clickable(role = Role.Button, onClick = onClick).padding(horizontal = 4.dp), Alignment.Center) { Txt(text, Wl.type.label, if (tone == Tone.BAD) Wl.color.primary else tone.ink()) }
+fun LinkText(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, tone: Tone = Tone.BAD) = Box(modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp).clip(Radius.small).clickable(role = Role.Button, onClick = onClick).padding(horizontal = 4.dp), Alignment.Center) { Txt(text, Wl.type.label, if (tone == Tone.BAD) Wl.color.primary else tone.ink()) }
 
 /** The title of a page: small capitals and a large line, with room for a button on the right. */
 @Composable

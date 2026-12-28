@@ -69,6 +69,8 @@ object Format {
 
     private val EN = listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
     private val HI = listOf("जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर")
+    private val LONG = listOf("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
+    fun monthLong(m: Int, lang: Lang) = (if (lang == Lang.HI) HI else LONG)[m - 1]
     fun month(m: Int, lang: Lang) = (if (lang == Lang.HI) HI else EN)[m - 1]
 
     /** 28 Dec 2026 · 28 दिसंबर 2026 */

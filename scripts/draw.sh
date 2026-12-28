@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Draws screens with the rendering harness: scripts/draw.sh [--full] [S021,S041…]. Pictures and findings go to verification/native. Without names: all registered screens.
+cd "$(dirname "$0")/.."; full=""; [ "${1:-}" = --full ] && { full="-Pfull"; shift; }
+rm -f verification/native/problems_*.txt
+(time timeout 580 scripts/gw -q :app:testVerifyUnitTest --tests '*DrawScreens*' $full ${1:+-Pshots=$1} --continue) > /tmp/wl_draw.log 2>&1; grep -E '^e: |real|went wrong' /tmp/wl_draw.log | sed "s#file://$PWD/##" | cut -c1-280 | sort -u | head -30
+echo "pictures: $(ls verification/native/*.png 2>/dev/null | wc -l)"; cat verification/native/problems_*.txt 2>/dev/null | grep . | sort | uniq > /tmp/wl_problems.txt; echo "findings: $(wc -l < /tmp/wl_problems.txt)"; head -${LINES_SHOWN:-40} /tmp/wl_problems.txt

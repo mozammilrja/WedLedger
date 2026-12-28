@@ -62,15 +62,16 @@ class WlType internal constructor(f: Faces) {
  * The bundled fonts with a fixed order of fallbacks: Instrument Sans has no ₹ and none of the Latin fonts has Devanagari. Without this, both would come from whatever
  * the phone's maker installed, and look different on every phone.
  */
-internal class Faces(r: Resources) {
+internal class Faces(private val r: Resources) {
     private fun font(id: Int, weight: Int) = android.graphics.fonts.FontFamily.Builder(Font.Builder(r, id).setWeight(weight).setFontVariationSettings("'wght' $weight").build()).build()
+    private fun plain(id: Int) = android.graphics.fonts.FontFamily.Builder(Font.Builder(r, id).build()).build()
     private fun face(id: Int, weight: Int): FontFamily = FontFamily(
         Typeface.CustomFallbackBuilder(font(id, weight)).setStyle(android.graphics.fonts.FontStyle(weight, android.graphics.fonts.FontStyle.FONT_SLANT_UPRIGHT)).apply { if (id == R.font.instrument_sans) addCustomFallback(font(R.font.wix_madefor_display, weight)) }.addCustomFallback(font(R.font.noto_sans_devanagari, weight)).setSystemFallback("sans-serif").build(),
     )
     val wix700 = face(R.font.wix_madefor_display, 700); val wix600 = face(R.font.wix_madefor_display, 600)
     val sans400 = face(R.font.instrument_sans, 400); val sans500 = face(R.font.instrument_sans, 500); val sans600 = face(R.font.instrument_sans, 600)
     val mono500 = face(R.font.source_code_pro, 500); val mono600 = face(R.font.source_code_pro, 600)
-    val icons = FontFamily(Typeface.CustomFallbackBuilder(font(R.font.symbols_outlined, 400)).build()); val iconsFilled = FontFamily(Typeface.CustomFallbackBuilder(font(R.font.symbols_filled, 400)).build())
+    val icons = FontFamily(Typeface.CustomFallbackBuilder(plain(R.font.symbols_outlined)).build()); val iconsFilled = FontFamily(Typeface.CustomFallbackBuilder(plain(R.font.symbols_filled)).build())
 
     companion object {
         @Volatile private var made: Faces? = null
@@ -83,6 +84,8 @@ private val LocalColors = staticCompositionLocalOf { Light }
 private val LocalType = staticCompositionLocalOf<WlType> { error("WedLedgerTheme is missing") }
 internal val LocalFaces = staticCompositionLocalOf<Faces> { error("WedLedgerTheme is missing") }
 val LocalLang = staticCompositionLocalOf { Lang.EN }
+/** Fields on a white card are grey, fields on the grey page are white. */
+val LocalOnCard = androidx.compose.runtime.compositionLocalOf { false }
 
 /** Shortcuts: `Wl.color.good`, `Wl.type.mono`. */
 object Wl {
@@ -95,7 +98,7 @@ object Radius { val small = RoundedCornerShape(10.dp); val field = RoundedCorner
 
 @Composable
 fun WedLedgerTheme(dark: Boolean, lang: Lang, content: @Composable () -> Unit) {
-    val res = LocalContext.current.resources; val faces = remember { Faces.of(res) }; val type = remember(faces) { WlType(faces) }; val c = wlColors(dark)
+    val res = LocalContext.current.applicationContext.resources; val faces = remember { Faces.of(res) }; val type = remember(faces) { WlType(faces) }; val c = wlColors(dark)
     MaterialTheme(colorScheme = remember(dark) { c.material() }, shapes = Shapes(Radius.small, Radius.field, Radius.tile, Radius.card, Radius.card), typography = remember(type) { type.material() }) {
         CompositionLocalProvider(LocalColors provides c, LocalType provides type, LocalFaces provides faces, LocalLang provides lang, content = content)
     }

@@ -73,4 +73,6 @@ subprojects {
             "ksp"(libs.hilt.compiler)
         }
     }
+    // A feature only draws screens. It gets the records and actions through core:ui and never knows another feature.
+    if (modulePath.startsWith(":feature:")) pluginManager.withPlugin("com.android.library") { dependencies { "implementation"(project(":core:ui")) } }
 }

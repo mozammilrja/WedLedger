@@ -1,0 +1,53 @@
+android_no_account	ANDROID 12+ · NO ACCOUNT REQUIRED	ANDROID 12+ · खाता ज़रूरी नहीं
+get_started	Get started	शुरू करें
+offline_ledger_ready	OFFLINE LEDGER ENGINE READY	ऑफ़लाइन बहीखाता तैयार
+on_device_encrypted_note	Bills, Mahr records and religious choices are kept strictly on your phone, encrypted with a key that never leaves it.	बिल, महर के रिकॉर्ड और धार्मिक विकल्प केवल आपके फ़ोन पर, ऐसी कुंजी से एन्क्रिप्ट होकर रहते हैं जो फ़ोन से बाहर नहीं जाती।
+backup_only_when_you_want	Backups are your own files	बैकअप आपकी अपनी फ़ाइलें हैं
+backup_only_when_you_want_note	You make an encrypted backup when you want and keep it where you want. This app has no connection to the internet.	आप जब चाहें एन्क्रिप्टेड बैकअप बनाएँ और जहाँ चाहें रखें। इस ऐप का इंटरनेट से कोई संपर्क नहीं है।
+continue_to_theme	Continue to theme	थीम चुनने के लिए आगे बढ़ें
+switch_anytime	Switch between English and हिन्दी anytime without losing any entered data or financial records.	दर्ज की गई जानकारी खोए बिना कभी भी English और हिन्दी के बीच बदलें।
+_continue	Continue	आगे बढ़ें
+appearance_note	High-contrast monochrome clarity in both light and dark modes.	हल्के और गहरे दोनों रूपों में साफ़ और स्पष्ट दिखावट।
+follow_the_phone	Follow the phone's setting	फ़ोन की सेटिंग के अनुसार
+offline_mode_note	The ledgers, Smart Scan and the calculators all run on this phone.	सभी खाते, स्मार्ट स्कैन और कैलकुलेटर इसी फ़ोन पर चलते हैं।
+encrypted_ledger	Encrypted ledger	एन्क्रिप्टेड बहीखाता
+internet_connection	Internet connection	इंटरनेट कनेक्शन
+never_used	This app can't go online	यह ऐप ऑनलाइन नहीं जा सकता
+not_needed	Not needed	ज़रूरत नहीं
+camera_note	Photograph GST bills, jewellery invoices and Nikahnama documents. The pictures never leave your phone.	जीएसटी बिल, आभूषण के बिल और निकाहनामा की फ़ोटो लें। तस्वीरें आपके फ़ोन से बाहर नहीं जातीं।
+microphone_note	Say an expense in English or Hindi, for example: "Paid ₹25,000 to the caterer through UPI today." Only used where the phone can understand speech without the internet.	अंग्रेज़ी या हिंदी में खर्च बोलें, जैसे: "आज कैटरर को यूपीआई से ₹25,000 दिए।" केवल वहीं काम आता है जहाँ फ़ोन बिना इंटरनेट के आवाज़ समझ सकता है।
+without_a_pin	Continue without a PIN	बिना पिन के आगे बढ़ें
+confirm_pin_note	Enter the PIN once more.	पिन एक बार और डालें।
+biometric_note	Open your ledger quickly during vendor payments. Your 4-digit PIN always works too.	भुगतान के समय अपना बहीखाता जल्दी खोलें। आपका 4 अंकों का पिन भी हमेशा काम करता है।
+not_set_up	Not set up	सेट नहीं है
+weekly_backup_prompt	A weekly reminder to save an encrypted .wlbackup file	एन्क्रिप्टेड .wlbackup फ़ाइल सहेजने की साप्ताहिक याद
+create_new_wedding	Create new wedding	नई शादी बनाएँ
+project_basics	Project %1$s · Basics	प्रोजेक्ट %1$s · मूल जानकारी
+independent_custom	Independent / Custom	स्वतंत्र
+mode_both_note	Both families keep one ledger. Nothing is divided between them unless you say so.	दोनों परिवार एक ही बहीखाता रखते हैं। आपके कहे बिना कुछ भी नहीं बाँटा जाता।
+mode_bride_note	Only the bride's side. Nothing about the other family is needed.	केवल वधू पक्ष। दूसरे परिवार की कोई जानकारी ज़रूरी नहीं।
+mode_groom_note	Only the groom's side. Nothing about the other family is needed.	केवल वर पक्ष। दूसरे परिवार की कोई जानकारी ज़रूरी नहीं।
+mode_independent_note	One ledger without sides, for a couple or anyone who organises alone.	बिना पक्षों का एक बहीखाता, जोड़े या अकेले आयोजन करने वालों के लिए।
+date_not_fixed_yet	The date isn't fixed yet	तारीख़ अभी तय नहीं है
+timeline_anchor	Main ceremony	मुख्य समारोह
+previous_month	Previous month	पिछला महीना
+next_month	Next month	अगला महीना
+includes_the_two_days_before	Includes the two days before	पिछले दो दिन भी शामिल
+financial_ceiling	Financial ceiling	खर्च की सीमा
+home_store	Home store	घर का भंडार
+create_wedding	Create wedding	शादी बनाएँ
+budget_can_wait	You can also set the budget later.	बजट बाद में भी तय कर सकते हैं।
+use_this_split	Start with this split	इसी बँटवारे से शुरू करें
+split_note	30% catering, 22% venue, 20% jewellery, 18% clothing, 10% kept in reserve. You can change it at any time.	30% कैटरिंग, 22% वेन्यू, 20% आभूषण, 18% वस्त्र, 10% सुरक्षित राशि। कभी भी बदल सकते हैं।
+reserve	Reserve	सुरक्षित राशि
+no_pin	No PIN	पिन नहीं
+pin_only	PIN	पिन
+en_hi_bundled	EN + HI BUNDLED	EN + HI शामिल
+encrypted_with_android_keystore	Encrypted with a key from the Android Keystore	Android Keystore की कुंजी से एन्क्रिप्टेड
+english_devanagari_hindi	English + Devanagari (Hindi)	अंग्रेज़ी + देवनागरी (हिंदी)
+every_rupee_is_classified_cleanly	Every rupee is classified cleanly: quotations, advances, deposits, gifts and obligations never distort what you really spent.	हर रुपया सही जगह दर्ज होता है: कोटेशन, एडवांस, जमानत, उपहार और दायित्व आपके असली खर्च को नहीं बिगाड़ते।
+independent	Independent	स्वतंत्र
+separate	Separate	अलग
+private_ledger	Private ledger	निजी खाता
+no_account_creation_no_mandatory_internet	No account, no internet, and no servers reading your family's financial records.	न खाता, न इंटरनेट, और न ही कोई सर्वर जो आपके परिवार का हिसाब पढ़े।
+photo_picker_keeps_personal_photos_private	The photo picker keeps personal photos private	फ़ोटो पिकर निजी तस्वीरें सुरक्षित रखता है

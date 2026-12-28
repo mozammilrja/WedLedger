@@ -13,7 +13,7 @@ interface Wrapper { fun wrap(plain: ByteArray): ByteArray; fun unwrap(blob: Byte
 
 /** An AES-256-GCM key that lives in the Android Keystore and can't be read out of it. It only wraps the app's other keys, which never leave the phone either. */
 class KeystoreCipher(private val alias: String = "wedledger_device_key") : Wrapper {
-    private val store: KeyStore = KeyStore.getInstance(PROVIDER).apply { load(null) }
+    private val store: KeyStore by lazy { KeyStore.getInstance(PROVIDER).apply { load(null) } }
 
     @Synchronized private fun key(): SecretKey {
         (store.getEntry(alias, null) as? KeyStore.SecretKeyEntry)?.let { return it.secretKey }

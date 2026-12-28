@@ -1,0 +1,105 @@
+nothing_here_yet	Nothing here yet	यहाँ अभी कुछ नहीं
+document_double	This file is here already	यह फ़ाइल पहले से मौजूद है
+document_failed	This file couldn't be read	यह फ़ाइल पढ़ी नहीं जा सकी
+stored_encrypted	Stored encrypted	एन्क्रिप्ट होकर सहेजा गया
+add	Add	जोड़ें
+all_n	All %1$d	सभी %1$d
+shared_timeline	One timeline for all days	सभी दिनों की एक समय-सारिणी
+shared_timeline_note	Every cue of every ceremony, with clashes	हर समारोह का हर काम, टकराव सहित
+templates_note	Start from a tradition and change everything	किसी परंपरा से शुरू करें और सब कुछ बदलें
+templates	Templates	टेम्पलेट
+move_up	Move up	ऊपर ले जाएँ
+move_down	Move down	नीचे ले जाएँ
+draft	Draft	प्रारूप
+remove_ceremony	Remove this ceremony	यह समारोह हटाएँ
+remove_ceremony_note	If bills, groceries or lists belong to it, it is only marked as cancelled and they stay.	यदि इससे बिल, किराना या सूचियाँ जुड़ी हैं तो यह केवल रद्द दिखेगा और वे बने रहेंगे।
+ceremony_name_hint	e.g. Walima, Sangeet, Nikah, Pheras	जैसे वलीमा, संगीत, निकाह, फेरे
+name_in_hindi	Name in Hindi	हिंदी में नाम
+end_time	End time	समाप्ति का समय
+address	Address	पता
+expected_guests	Expected guests	अपेक्षित मेहमान
+spent	Spent	खर्च
+run_sheet	Run sheet	कार्यक्रम सूची
+vendors_count	Vendors (%1$d)	वेंडर (%1$d)
+guests_count	Guests (%1$d)	मेहमान (%1$d)
+checklist	Checklist	चेकलिस्ट
+tasks_count	Tasks (%1$d)	काम (%1$d)
+materials	Materials	सामग्री
+documents_count	Documents (%1$d)	दस्तावेज़ (%1$d)
+gallery	Gallery	गैलरी
+expenses	Expenses	खर्च
+payments	Payments	भुगतान
+mark_ceremony_complete	Mark ceremony complete	समारोह पूरा करें
+ceremony_financial_report	Ceremony financial report	समारोह की वित्तीय रिपोर्ट
+cue	Cue	कार्यक्रम का बिंदु
+what_happens	What happens	क्या होगा
+time	Time	समय
+responsible	Who is responsible	ज़िम्मेदार
+running	Running	चल रहा है
+run_sheet_of	Run sheet · %1$s	कार्यक्रम सूची · %1$s
+no_cues_yet	The run sheet is empty	कार्यक्रम सूची ख़ाली है
+no_cues_note	Write down what happens when, and who sees to it.	लिखें कि कब क्या होगा और कौन देखेगा।
+budget_named	%1$s: budget	%1$s: बजट
+of_amount	of %1$s	%1$s में से
+set_a_budget	Set a budget for this ceremony	इस समारोह का बजट तय करें
+no_expenses_for_ceremony	Expenses you assign to this ceremony appear here.	इस समारोह से जुड़े खर्च यहाँ दिखेंगे।
+total_amount	Total %1$s	कुल %1$s
+due_amount	%1$s due	%1$s बकाया
+paid	Paid	भुगतान हुआ
+due	Due	बकाया
+checklist_item	Checklist item	चेकलिस्ट का काम
+what_to_check	What has to be checked	क्या जाँचना है
+checklist_empty	The checklist is empty	चेकलिस्ट ख़ाली है
+checklist_empty_note	Small things to tick off before the ceremony begins.	समारोह शुरू होने से पहले पूरे करने वाले छोटे काम।
+vendor_directory	Vendor directory	वेंडर सूची
+no_vendors_here	No vendors for this ceremony	इस समारोह के लिए कोई वेंडर नहीं
+no_vendors_here_note	A vendor appears here as soon as a contract or bill names this ceremony.	किसी अनुबंध या बिल में यह समारोह चुनते ही वेंडर यहाँ दिखता है।
+booked	Booked	बुक
+jain_meals	Jain meals	जैन भोजन
+nobody_invited	Nobody invited yet	अभी किसी को नहीं बुलाया
+nobody_invited_note	Families you invite to this ceremony are counted here by side.	इस समारोह में बुलाए गए परिवार यहाँ पक्ष के अनुसार गिने जाते हैं।
+invited_confirmed	%1$d invited · %2$d confirmed	%1$d आमंत्रित · %2$d पक्के
+over_capacity	%1$d more invited than the %2$d the place holds	जगह %2$d की है, %1$d अधिक आमंत्रित हैं
+within_capacity	Within the capacity of %1$d	%1$d की क्षमता के भीतर
+due_on	Due %1$s	%1$s तक
+seats_n	%1$d seat|%1$d seats	%1$d सीटें
+access_window	Access window	उपयोग का समय
+site_manager	Site manager	स्थल प्रबंधक
+show_on_map	Show on the map	नक्शे पर देखें
+material	Material	सामग्री
+quantity	Quantity	मात्रा
+cost	Cost	लागत
+vendor	Vendor	वेंडर
+needed	Needed	चाहिए
+ordered	Ordered	ऑर्डर किया
+packing	Packing	पैकिंग
+ready_of	%1$d of %2$d ready	%2$d में से %1$d तैयार
+no_materials_yet	No materials yet	अभी कोई सामग्री नहीं
+no_materials_note	Flowers, fabrics, ritual items: what has to be there on the day.	फूल, कपड़ा, रस्म का सामान: जो उस दिन चाहिए।
+add_document	Add document	दस्तावेज़ जोड़ें
+no_documents_yet	No documents yet	अभी कोई दस्तावेज़ नहीं
+no_documents_note	Permits, bookings and agreements as PDF or photo. They are stored encrypted on this phone.	परमिट, बुकिंग और समझौते PDF या फ़ोटो में। ये इसी फ़ोन पर एन्क्रिप्ट होकर रहते हैं।
+photos_n	%1$d photo|%1$d photos	%1$d फ़ोटो
+photos	Photos	फ़ोटो
+files_n	%1$d file|%1$d files	%1$d फ़ाइलें
+paid_of_due	Paid of %1$s · %2$s due	%1$s में से भुगतान · %2$s बकाया
+still_due	Still due	अभी बकाया
+open_bills	Open bills	बाकी बिल
+complete_note	Closes the run sheet of this ceremony. Bills that are still open stay due.	इस समारोह की कार्यक्रम सूची बंद होती है। जो बिल बाकी हैं वे बकाया रहेंगे।
+guests_really_served	Guests who really came	वास्तव में आए मेहमान
+open_bills_stay	%1$d bill is still open: %2$s|%1$d bills are still open: %2$s	%1$d बिल अभी बाकी: %2$s
+export_report	Export report	रिपोर्ट निर्यात करें
+planned_amount	Planned %1$s	योजना %1$s
+actual_amount	Actual %1$s	वास्तविक %1$s
+per_guest_amount	%1$s per guest	प्रति मेहमान %1$s
+under_budget	Under budget	बजट के भीतर
+bills_with_document	Bills with a document	दस्तावेज़ वाले बिल
+days_count	%1$d day|%1$d days	%1$d दिन
+clashes_n	%1$d clash|%1$d clashes	%1$d टकराव
+no_clashes	No clashes	कोई टकराव नहीं
+check	Check	जाँचें
+timeline_note	All ceremonies and cues in one order. The same place or person twice at the same time is pointed out.	सभी समारोह और काम एक क्रम में। एक ही समय पर एक ही जगह या व्यक्ति दो बार हो तो बताया जाता है।
+day_number	Day %1$d · %2$s	दिन %1$d · %2$s
+cues_n	%1$d cue|%1$d cues	%1$d बिंदु
+save_changes	Save changes	बदलाव सहेजें
+add_expense	Add expense	खर्च जोड़ें

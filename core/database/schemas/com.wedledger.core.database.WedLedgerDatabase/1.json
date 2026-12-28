@@ -2,11 +2,11 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "ece0ff11b2aff5c3344ebcff6a7d8d17",
+    "identityHash": "ccdc7b8d2c4f042551e4da281f2d4e6f",
     "entities": [
       {
         "tableName": "weddings",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `title` TEXT NOT NULL, `partnerOne` TEXT NOT NULL, `partnerTwo` TEXT NOT NULL, `mode` TEXT NOT NULL, `startDate` INTEGER, `endDate` INTEGER, `city` TEXT NOT NULL, `venue` TEXT NOT NULL, `budget` INTEGER, `reserve` INTEGER, `traditions` TEXT NOT NULL, `note` TEXT NOT NULL, `coverId` TEXT, `groomHosts` TEXT NOT NULL, `brideHosts` TEXT NOT NULL, `cateringModel` TEXT, `status` TEXT NOT NULL, `closedAt` INTEGER, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `title` TEXT NOT NULL, `partnerOne` TEXT NOT NULL, `partnerTwo` TEXT NOT NULL, `mode` TEXT NOT NULL, `startDate` INTEGER, `endDate` INTEGER, `city` TEXT NOT NULL, `venue` TEXT NOT NULL, `budget` INTEGER, `reserve` INTEGER, `traditions` TEXT NOT NULL, `note` TEXT NOT NULL, `coverId` TEXT, `guestsExpected` INTEGER, `partnerOnePhone` TEXT NOT NULL, `partnerTwoPhone` TEXT NOT NULL, `cateringModel` TEXT, `status` TEXT NOT NULL, `closedAt` INTEGER, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, PRIMARY KEY(`id`))",
         "fields": [
           {
             "fieldPath": "id",
@@ -88,14 +88,19 @@
             "affinity": "TEXT"
           },
           {
-            "fieldPath": "groomHosts",
-            "columnName": "groomHosts",
+            "fieldPath": "guestsExpected",
+            "columnName": "guestsExpected",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "partnerOnePhone",
+            "columnName": "partnerOnePhone",
             "affinity": "TEXT",
             "notNull": true
           },
           {
-            "fieldPath": "brideHosts",
-            "columnName": "brideHosts",
+            "fieldPath": "partnerTwoPhone",
+            "columnName": "partnerTwoPhone",
             "affinity": "TEXT",
             "notNull": true
           },
@@ -8997,7 +9002,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'ece0ff11b2aff5c3344ebcff6a7d8d17')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'ccdc7b8d2c4f042551e4da281f2d4e6f')"
     ]
   }
 }

@@ -1,0 +1,151 @@
+status	Status	स्थिति
+save_and_post_as_expense	Save and post as an expense	सहेजें और खर्च में दर्ज करें
+posted_as_expense	Recorded as an expense	खर्च के रूप में दर्ज
+remove_line	Remove this entry?	यह प्रविष्टि हटाएँ?
+post_as_expense	Post as an expense?	खर्च के रूप में दर्ज करें?
+post_as_expense_note	"%1$s" is added to the expenses with %2$s. This happens only once.	"%1$s" %2$s के साथ खर्चों में जोड़ा जाएगा। ऐसा केवल एक बार होता है।
+post	Post	दर्ज करें
+date_open	Date still open	तारीख़ बाकी है
+days_n	%1$d DAY|%1$d DAYS	%1$d दिन
+days_ago_n	%1$d DAY AGO|%1$d DAYS AGO	%1$d दिन पहले
+dues	Dues	बकाया
+expense	Expense	खर्च
+all	All	सभी
+no_expenses_yet	No expenses recorded yet	अभी कोई खर्च दर्ज नहीं
+no_budget_yet	No budget set	बजट तय नहीं
+share_of	%1$s OF %2$s	%2$s का %1$s
+over_budget	Over budget	बजट से ऊपर
+meter_paid_due	Paid %1$s, due %2$s	भुगतान %1$s, बकाया %2$s
+advances_without_bill	Advances without a bill yet: %1$s	बिना बिल के एडवांस: %1$s
+books_dont_add_up	The totals don't agree with each other. Please make a backup and report this.	कुल राशियाँ आपस में मेल नहीं खातीं। कृपया बैकअप लें और इसकी सूचना दें।
+open_now	Open	खुली है
+planning	Planning	योजना में
+settled	Settled	निपटारा हुआ
+archived	Archived	संग्रहित
+budget_of	Budget %1$s	बजट %1$s
+guests_n	%1$d guest|%1$d guests	%1$d मेहमान
+nearly_used	Nearly used up	लगभग समाप्त
+agreed_not_billed	Agreed, not billed yet	तय, पर बिल बाकी
+advances	Advances	एडवांस
+deposits_held	Refundable deposits held	वापस मिलने वाली जमानत
+for_a_bill_or_as_advance	For a bill or as an advance	बिल के लिए या एडवांस के रूप में
+grocery_purchase	Grocery purchase	किराना ख़रीद
+bill_from_a_supplier	A supplier's bill, item by item	दुकानदार का बिल, एक-एक सामान
+no_date	No date	तारीख़ नहीं
+overdue_by_days	Overdue by %1$d day|Overdue by %1$d days	%1$d दिन से बकाया
+due_today	Due today	आज देय
+in_days	In %1$d day|In %1$d days	%1$d दिन में
+installments_due_n	%1$d payment due|%1$d payments due	%1$d भुगतान बाकी
+nothing_due	Nothing is due	कुछ भी बकाया नहीं
+nothing_due_note	Bills that aren't fully paid and planned instalments appear here.	जिन बिलों का पूरा भुगतान नहीं हुआ और तय किस्तें यहाँ दिखती हैं।
+days_ago	Days ago	दिन पहले
+days_to_go	Days to go	दिन बाकी
+no_tasks_for_this_ceremony	No tasks for this ceremony yet	इस समारोह के लिए अभी कोई काम नहीं
+everything_done	Everything is done	सब कुछ हो गया
+tasks_pending_list	%1$d task open: %2$s|%1$d tasks open: %2$s	%1$d काम बाकी: %2$s
+projects_on_device_n	%1$d project on this phone|%1$d projects on this phone	इस फ़ोन पर %1$d प्रोजेक्ट
+edit	Edit	बदलें
+archive_n	Archive (%1$d)	संग्रह (%1$d)
+archive	Archive	संग्रहित करें
+everything_in_this_wedding	Everything in this wedding	इस शादी में सब कुछ
+budget	Budget	बजट
+wedding_profile	Wedding profile	शादी की जानकारी
+expenses_and_payments	Expenses & payments	खर्च व भुगतान
+vendors_and_contracts	Vendors & contracts	वेंडर व अनुबंध
+guests_and_invitations	Guests & invitations	मेहमान व निमंत्रण
+shopping_and_jewellery	Shopping & jewellery	ख़रीदारी व आभूषण
+catering_and_kitchen	Catering & kitchen	कैटरिंग व रसोई
+groceries_and_stock	Groceries & stock	किराना व भंडार
+stay_and_transport	Stay & transport	ठहरना व परिवहन
+gifts_and_contributions	Gifts & contributions	उपहार व योगदान
+tasks_and_reminders	Tasks & reminders	काम व रिमाइंडर
+calculators	Calculators	कैलकुलेटर
+traditions_and_ceremonies	Traditions & ceremonies	परंपराएँ व समारोह
+reports_and_documents	Reports & documents	रिपोर्ट व दस्तावेज़
+settings_and_backup	Settings & backup	सेटिंग व बैकअप
+search_everything	Search everything	सब में खोजें
+place_profile	Couple, families, timeline, notes	जोड़ा, परिवार, समय-सारिणी, नोट
+place_budget	Caps, forecast, reserve, approvals	सीमाएँ, अनुमान, सुरक्षित राशि, मंज़ूरी
+place_ledger	Bills, dues, cash book, accounts	बिल, बकाया, रोकड़ बही, खाते
+place_vendors	Quotes, contracts, instalments	कोटेशन, अनुबंध, किस्तें
+place_guests	RSVP, seating, dietary needs	जवाब, बैठक, खान-पान
+place_shopping	Clothes, gold, fittings, returns	कपड़े, सोना, फ़िटिंग, वापसी
+place_catering	Menu, plates, cooks, equipment	मेन्यू, प्लेट, रसोइए, बर्तन
+place_groceries	Lists, suppliers, udhaar, store	सूचियाँ, दुकानदार, उधार, भंडार
+place_stay	Hotels, rooms, vehicles, pickups	होटल, कमरे, गाड़ियाँ, पिकअप
+place_gifts	Shagun, envelopes, family fund	शगुन, लिफ़ाफ़े, पारिवारिक योगदान
+place_tasks	Checklists and the wedding day	सूचियाँ और शादी का दिन
+place_calculators	20 calculators for planning	योजना के लिए 20 कैलकुलेटर
+place_traditions	Templates for every tradition	हर परंपरा के लिए टेम्पलेट
+place_reports	PDF, Excel, CSV and all papers	PDF, Excel, CSV और सभी काग़ज़
+place_settings	Language, PIN, backup, privacy	भाषा, पिन, बैकअप, गोपनीयता
+place_search	Bills, people, items, papers	बिल, लोग, सामान, काग़ज़
+archive_is_empty	The archive is empty	संग्रह ख़ाली है
+archive_is_empty_note	Weddings whose books you close or archive appear here. They can always be read.	जिन शादियों का हिसाब बंद या संग्रहित होता है वे यहाँ दिखती हैं। उन्हें हमेशा पढ़ा जा सकता है।
+open	Open	खोलें
+venue	Venue	वेन्यू
+first_day	First day	पहला दिन
+last_day	Last day	आख़िरी दिन
+not_set	Not set	तय नहीं
+of_which_reserve	Kept in reserve (INR)	सुरक्षित राशि (INR)
+ceremonies_n	%1$d ceremony|%1$d ceremonies	%1$d समारोह
+parsi	Parsi	पारसी
+civil_registered	Civil	सिविल
+secular_custom	Secular	पंथनिरपेक्ष
+not_filled_in	Not filled in yet	अभी भरा नहीं
+people_n	%1$d person|%1$d people	%1$d लोग
+tasks_done_of	%1$d of %2$d tasks done	%2$d में से %1$d काम पूरे
+checklist_summary	Checklist summary	चेकलिस्ट सारांश
+notes_n	%1$d note|%1$d notes	%1$d नोट
+only_what_you_want_note	Fill in only what you want. Nothing here is required.	जितना चाहें उतना ही भरें। यहाँ कुछ भी ज़रूरी नहीं है।
+add_person	Add person	व्यक्ति जोड़ें
+edit_person	Edit person	जानकारी बदलें
+relation	Relation	रिश्ता
+relation_hint	e.g. uncle, sister, friend	जैसे चाचा, बहन, दोस्त
+role	Role	भूमिका
+owner	Owner	मुख्य
+approver	Approver	मंज़ूरी देने वाला
+editor	Editor	संपादक
+viewer	Viewer	केवल देखें
+agrees_to_budget_changes	Agrees to changes of the budget	बजट में बदलाव को मंज़ूरी देते हैं
+remove_from_list	Remove from this list	इस सूची से हटाएँ
+roles_note	Roles say who is responsible for what. The app runs on this phone only and doesn't sign anybody in.	भूमिकाएँ बताती हैं कि कौन किसके लिए ज़िम्मेदार है। ऐप केवल इसी फ़ोन पर चलता है और किसी को लॉगिन नहीं कराता।
+nobody_here_yet	Nobody here yet	अभी कोई नहीं
+nobody_here_note	Add relatives who host, pay or help. It isn't required.	मेज़बानी, भुगतान या मदद करने वाले रिश्तेदार जोड़ें। यह ज़रूरी नहीं है।
+no_ceremonies_yet	No ceremonies yet	अभी कोई समारोह नहीं
+no_ceremonies_note	Choose a tradition to start with its ceremonies, or add your own.	किसी परंपरा के समारोहों से शुरू करें या अपने जोड़ें।
+cancelled	Cancelled	रद्द
+done	Done	हो गया
+dues_n	%1$d due|%1$d dues	%1$d बकाया
+planned	Planned	तय
+venue_open	Venue still open	स्थान बाकी है
+done_of	%1$d of %2$d done	%2$d में से %1$d पूरे
+no_tasks_yet	No tasks yet	अभी कोई काम नहीं
+no_tasks_note	Write down what has to be done and who does it.	लिखें कि क्या करना है और कौन करेगा।
+add_task	Add task	काम जोड़ें
+general	General	सामान्य
+note	Note	नोट
+title	Title	शीर्षक
+text	Text	विवरण
+subject	Subject	विषय
+normal	Normal	सामान्य
+pinned	Pinned	पिन किया
+no_notes_yet	No notes yet	अभी कोई नोट नहीं
+no_notes_note	Decisions, phone numbers, promises: whatever shouldn't be forgotten.	फ़ैसले, फ़ोन नंबर, वादे: जो भूलना नहीं चाहिए।
+milestone	Milestone	पड़ाव
+date	Date	तारीख़
+open_	Open	बाकी
+no_milestones_yet	No milestones yet	अभी कोई पड़ाव नहीं
+milestones_suggestion	Three that suit most weddings: venue and catering fixed 60 days before, invitations 30 days before, last advances 7 days before.	अधिकतर शादियों के लिए तीन पड़ाव: 60 दिन पहले वेन्यू और कैटरिंग तय, 30 दिन पहले निमंत्रण, 7 दिन पहले आख़िरी एडवांस।
+start_with_these_three	Start with these three	इन तीन से शुरू करें
+set_date_first	Set the wedding date first and three suggestions appear here.	पहले शादी की तारीख़ तय करें, तब यहाँ तीन सुझाव दिखेंगे।
+overdue	Overdue	देरी
+active	Active	सक्रिय
+upcoming	Upcoming	आने वाला
+who_manages	Who manages this wedding	इस शादी का प्रबंधन कौन करता है
+fixed	Fixed	निश्चित
+archive_note	The wedding can still be read and exported, but nothing in it can be changed until you open it again.	शादी को पढ़ा और निर्यात किया जा सकेगा, पर दोबारा खोलने तक कुछ बदला नहीं जा सकेगा।
+open_the_books_again	Open the books again	हिसाब फिर खोलें
+open_again_note	Everything can be changed again. This is written into the history.	सब कुछ फिर बदला जा सकेगा। यह इतिहास में दर्ज होता है।
+closed_since	Closed since %1$s	%1$s से बंद
+inr_indian_numbering	INR (₹) · Indian numbering	INR (₹) · भारतीय अंक पद्धति

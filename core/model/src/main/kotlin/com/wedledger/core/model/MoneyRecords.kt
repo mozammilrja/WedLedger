@@ -21,7 +21,7 @@ data class Wedding(
     val startDate: LocalDate? = null, val endDate: LocalDate? = null, val city: String = "", val venue: String = "",
     /** Null: no budget set yet, which isn't the same as a budget of zero. */
     val budget: Money? = null, val reserve: Money? = null, val traditions: String = "", val note: String = "", val coverId: String? = null,
-    val groomHosts: String = "", val brideHosts: String = "", val cateringModel: CateringModel? = null,
+    val guestsExpected: Int? = null, val partnerOnePhone: String = "", val partnerTwoPhone: String = "", val cateringModel: CateringModel? = null,
     val status: WeddingStatus = WeddingStatus.ACTIVE, val closedAt: Long? = null, val createdAt: Long = 0, val updatedAt: Long = 0,
 )
 

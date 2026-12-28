@@ -1,0 +1,66 @@
+package com.wedledger.app
+
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.fragment.app.FragmentActivity
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
+import com.wedledger.core.data.AppLock
+import com.wedledger.core.data.Hub
+import com.wedledger.core.data.ThemeChoice
+import com.wedledger.core.designsystem.*
+import com.wedledger.core.model.Lang
+import com.wedledger.core.ui.*
+import kotlinx.coroutines.launch
+
+/** The whole app in one composition: theme, language, lock, navigation and messages. */
+@Composable
+fun Root(hub: Hub, lock: AppLock, documents: com.wedledger.core.data.DocumentStore, activity: FragmentActivity, lang: Lang, dark: Boolean, onboarded: Boolean, setLanguage: (Lang) -> Unit) {
+    val context = LocalContext.current; val scope = rememberCoroutineScope(); val messages = remember { SnackbarHostState() }; val screens = remember { allScreens() }
+    // The texts and the formats of Android's own date picker follow the language chosen here.
+    val base = LocalConfiguration.current; val texts = remember(lang, base) { context.texts(lang) }
+    val shell = remember(lang, dark) { Shell({ setLanguage(if (lang == Lang.EN) Lang.HI else Lang.EN) }, { scope.launch { hub.preferences.change { it.copy(theme = if (dark) ThemeChoice.LIGHT else ThemeChoice.DARK) } } }) { text, action, back -> scope.launch { messages.currentSnackbarData?.dismiss(); if (messages.showSnackbar(text, action, duration = if (action == null) SnackbarDuration.Short else SnackbarDuration.Long) == SnackbarResult.ActionPerformed) back() } } }
+    CompositionLocalProvider(LocalTexts provides texts, LocalConfiguration provides texts.configuration, LocalHub provides hub, LocalShell provides shell, LocalUnlock provides remember { Unlock(activity, lock) }, LocalActions provides remember { Actions(activity, documents, lock) }) {
+        WedLedgerTheme(dark, lang) {
+            val nav = rememberNavController(); val go = remember(nav) { Go(nav) }; val held = rememberSaveableStateHolder(); val first = rememberSaveable { if (onboarded) Scr.S021.id else Scr.S001.id }; val draft = rememberForm("wedding draft") { emptyMap() }
+            Box(Modifier.fillMaxSize().background(Wl.color.surface)) {
+                // While locked nothing of the app is in the composition: no dialog, no text for a screen reader. What was open and typed is kept and comes back.
+                if (lock.locked.now()) LockScreen(lock) else held.SaveableStateProvider("app") {
+                    CompositionLocalProvider(LocalGo provides go, LocalWeddingDraft provides draft) {
+                        val ease = CubicBezierEasing(0.2f, 0f, 0f, 1f)
+                        NavHost(nav, At(first), enterTransition = { slideInHorizontally(tween(200, easing = ease)) { it / 12 } + fadeIn(tween(200)) }, exitTransition = { fadeOut(tween(100)) }, popEnterTransition = { fadeIn(tween(200)) }, popExitTransition = { fadeOut(tween(100)) }) { composable<At> { e -> val at = e.toRoute<At>(); Scr.of(at.screen)?.let { s -> screens[s]?.invoke(at.arg) } } }
+                    }
+                }
+                SnackbarHost(messages, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().imePadding().padding(bottom = 64.dp)) { d -> androidx.compose.material3.Snackbar(d, shape = Radius.field, containerColor = Wl.color.inverse, contentColor = Wl.color.onInverse, actionColor = Wl.color.onInverse) }
+            }
+        }
+    }
+}

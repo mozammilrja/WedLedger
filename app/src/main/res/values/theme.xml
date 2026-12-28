@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">WedLedger</string>
+    <color name="start_background">#F7F7F8</color>
+    <color name="mark">#141416</color>
+    <color name="icon_background">#FFFFFF</color>
+    <style name="Theme.WedLedger" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/start_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <style name="Theme.WedLedger.Start" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/start_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_mark</item>
+        <item name="postSplashScreenTheme">@style/Theme.WedLedger</item>
+    </style>
+</resources>

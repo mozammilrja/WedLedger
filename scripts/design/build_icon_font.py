@@ -12,7 +12,7 @@ names = {l.strip() for f in ("docs/design/icons.txt", "scripts/design/icons_extr
 unknown = sorted(names - known.keys())
 names = sorted(names & known.keys())
 for fill in (0, 1):
-    font = instancer.instantiateVariableFont(TTFont(ttf), {"FILL": fill, "wght": 400, "GRAD": 0, "opsz": 24})
+    font = instancer.instantiateVariableFont(TTFont(ttf), {"FILL": fill, "wght": 600, "GRAD": 0, "opsz": 24})
     o = subset.Options(); o.layout_features = []; o.hinting = False; o.glyph_names = False
     s = subset.Subsetter(o); s.populate(unicodes=[int(known[n], 16) for n in names]); s.subset(font)
     font.save(f"{root}/core/designsystem/src/main/res/font/symbols_{'filled' if fill else 'outlined'}.ttf")
