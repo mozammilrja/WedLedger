@@ -1,0 +1,197 @@
+guest_summary	Guest summary	मेहमान सारांश
+thank_you_notes	Thank-you notes	धन्यवाद संदेश
+add_a_person	+ Add a person	+ व्यक्ति जोड़ें
+add_table	Add table	मेज़ जोड़ें
+adult	Adult	वयस्क
+adults_and_children	Adults & children	वयस्क व बच्चे
+airport_or_station	Airport or station	हवाई अड्डा या स्टेशन
+album_link	Link to the album	एल्बम का लिंक
+album_note	This app can't go online, so the album lives where your family already keeps photos. Keep its link and PIN here and send them to guests.	यह ऐप ऑनलाइन नहीं जा सकता, इसलिए एल्बम वहीं रहता है जहाँ आपका परिवार फ़ोटो रखता है। उसका लिंक और पिन यहाँ रखें और मेहमानों को भेजें।
+album_text	Photos of the wedding of %1$s: %2$s (PIN: %3$s)	%1$s की शादी की तस्वीरें: %2$s (पिन: %3$s)
+allergies_n	%1$d allergy|%1$d allergies	%1$d एलर्जी
+allergy_hint	Allergy, if any	एलर्जी, यदि हो
+another_family	Another family	दूसरा परिवार
+answered_share	%1$s answered	%1$s ने जवाब दिया
+answers_note	%1$d coming · %2$d not coming · %3$d still to answer	%1$d आ रहे हैं · %2$d नहीं आ रहे · %3$d का जवाब बाकी
+arrival_of	Arrival of %1$s	%1$s का आगमन
+arrival_unknown	Arrival not known yet	आगमन की जानकारी नहीं
+attended	Attended	आए
+botanical_arch	Botanical arch	वानस्पतिक मेहराब
+call	Call	फ़ोन करें
+camera_needed	The camera is used to photograph bills and to scan passes. The pictures stay on this phone.	कैमरा बिलों की फ़ोटो और पास स्कैन करने के लिए है। तस्वीरें इसी फ़ोन पर रहती हैं।
+camera_refused	The camera isn't allowed. You can allow it in the phone's settings, or choose a photo or type everything by hand.	कैमरे की अनुमति नहीं है। फ़ोन की सेटिंग में अनुमति दें, या फ़ोटो चुनें या हाथ से लिखें।
+camera_unavailable	The camera isn't available right now. Another app may be using it.	कैमरा अभी उपलब्ध नहीं है। शायद कोई दूसरा ऐप इसका उपयोग कर रहा है।
+cap_n	Room for %1$d	%1$d की जगह
+car_arranged	Car arranged	गाड़ी तय
+card_arch_note	Outdoor · daytime	खुले में · दिन
+card_geometric_note	Evening · several events	शाम · कई समारोह
+card_mono_note	Plain · clear type	सादा · साफ़ अक्षर
+cards_note	Frames made of lines and type, without religious signs. What you want to say goes into the text.	रेखाओं और अक्षरों के ढाँचे, बिना धार्मिक चिह्न। जो कहना है वह पाठ में लिखें।
+catering_plates	Plates for the caterer	कैटरर के लिए प्लेट
+check_in_at_the_gate	Check-in at the gate	गेट पर चेक-इन
+child	Child	बच्चा
+children_half_plate	Children (half a plate)	बच्चे (आधी प्लेट)
+choose_csv_file	Choose a CSV file	CSV फ़ाइल चुनें
+circle	Circle	समूह
+circle_hint	e.g. friends, colleagues, neighbours	जैसे दोस्त, सहकर्मी, पड़ोसी
+circles	Circles	समूह
+circles_and_sides	Circles & sides	समूह व पक्ष
+circles_note	Groups make it easier to invite, seat and count.	समूहों से बुलाना, बैठाना और गिनना आसान होता है।
+column_n	Column %1$d	कॉलम %1$d
+comes_from_outside	Comes from out of town	बाहर से आ रहे हैं
+comes_from_outside_note	Needs a pickup or a room	पिकअप या कमरा चाहिए
+coming	Coming	आ रहे हैं
+dietary_needs	Dietary needs	खान-पान
+diets_note	People who said yes, by what they eat. The app never guesses this.	जिन्होंने हाँ कहा, उनके खान-पान के अनुसार। ऐप इसका अनुमान कभी नहीं लगाता।
+dispatch_note	WhatsApp or SMS opens with your text; you press send. Whether it arrived is for you to mark.	WhatsApp या SMS आपके संदेश के साथ खुलता है; भेजते आप हैं। पहुँचने का निशान आप लगाएँ।
+doubles_found	%1$d family may be there twice|%1$d families may be there twice	%1$d परिवार शायद दो बार हैं
+draft_from_ceremonies	Write a new draft from the ceremonies	समारोहों से नया मसौदा बनाएँ
+draft_note	The draft is made from your ceremonies' names, dates and places. Change it as you like.	मसौदा आपके समारोहों के नाम, तारीख़ और जगह से बना है। जैसा चाहें बदलें।
+driver_set	Car set	गाड़ी तय
+editorial_monochrome	Editorial monochrome	सादा एकरंगी
+elder_priority	Elder	बुज़ुर्ग
+email	Email	ईमेल
+english_message	English message	अंग्रेज़ी संदेश
+enter_answers	Enter answers	जवाब दर्ज करें
+entry_pass	Entry pass	प्रवेश पास
+entry_pass_of	Entry pass of %1$s	%1$s का प्रवेश पास
+entry_passes	Entry passes	प्रवेश पास
+entry_passes_note	One code per family for the gate	गेट के लिए हर परिवार का एक कोड
+everybody_answered	Everybody has answered	सबका जवाब आ गया
+everybody_answered_note	There is nobody to remind.	किसी को याद दिलाने की ज़रूरत नहीं।
+families	Families	परिवार
+family_name	Family name	परिवार का नाम
+first_row_is_heading	The first row is a heading	पहली पंक्ति शीर्षक है
+flight_or_train	Flight or train	उड़ान या ट्रेन
+for_every_family	For every family without one	हर परिवार के लिए जिनके पास नहीं
+for_outstation	For outstation families	बाहर से आने वालों के लिए
+for_vip	For VIPs and elders	VIP और बुज़ुर्गों के लिए
+full	Full	भरी
+gallery_access_pin	PIN of the album	एल्बम का पिन
+gate_note	Scan the pass or search for the family. Each family is counted once.	पास स्कैन करें या परिवार खोजें। हर परिवार एक ही बार गिना जाता है।
+gate_pass	Gate pass	गेट पास
+geometric_heritage	Geometric heritage	ज्यामितीय विरासत
+gift_recorded	gift recorded	उपहार दर्ज
+gifts	Gifts	उपहार
+halal	Halal	हलाल
+hamper_hint	e.g. Sweets and dry fruit box	जैसे मिठाई और मेवे का डिब्बा
+hampers_for	%1$d outstation families and %2$d VIP families have none yet.	%1$d बाहर के और %2$d VIP परिवारों के लिए अभी तय नहीं।
+hampers_note	Tick each one off when it is in the room or handed over.	कमरे में रखने या देने पर निशान लगाएँ।
+handed_over	Handed over	दे दिया
+heads_note	Of those who said yes, with %1$d plus-one|Of those who said yes, with %1$d plus-ones	हाँ कहने वालों में, %1$d साथी सहित
+hotel	Hotel	होटल
+households	Households	परिवार
+households_guests	%1$d household · %2$d guests|%1$d households · %2$d guests	%1$d परिवार · %2$d मेहमान
+households_n	%1$d household|%1$d households	%1$d परिवार
+import_a_guest_list	Import a guest list	मेहमान सूची आयात करें
+import_n_households	Import %1$d household|Import %1$d households	%1$d परिवार आयात करें
+import_note	Families whose phone number or name is there already are left out.	जिन परिवारों का फ़ोन नंबर या नाम पहले से है वे छोड़ दिए जाते हैं।
+import_title	Bring in a list from a spreadsheet	स्प्रेडशीट से सूची लाएँ
+imported_n	%1$d household imported|%1$d households imported	%1$d परिवार आयात हुए
+infant	Infant	शिशु
+infants_no_plate	Infants (no plate)	शिशु (प्लेट नहीं)
+inside_n	%1$d inside	%1$d अंदर
+invitation_hub_note	Your words in two languages, a card, and a list of who has been invited.	दो भाषाओं में आपके शब्द, एक कार्ड और किसे बुलाया गया इसकी सूची।
+invitations	Invitations	निमंत्रण
+invitations_sent	invitations sent	निमंत्रण भेजे
+invited_note	%1$d invited in %2$d households · %3$d seats without an answer	%2$d परिवारों में %1$d आमंत्रित · %3$d सीटों का जवाब बाकी
+invited_to	Invited to	किस समारोह में
+kitchen_needs_numbers_by	the kitchen needs numbers by %1$s	रसोई को %1$s तक संख्या चाहिए
+let_in	Let in	प्रवेश दें
+maybe	Maybe	शायद
+maybe_the_same_family	Maybe the same family	शायद एक ही परिवार
+merge	Merge	मिलाएँ
+mutual	Mutual	साझा
+needs_a_car	Needs a car	गाड़ी चाहिए
+no_answer	No answer	जवाब नहीं
+no_guests_note	Add families one by one or bring in a list from a spreadsheet.	परिवार एक-एक कर जोड़ें या स्प्रेडशीट से सूची लाएँ।
+no_guests_yet	No guests yet	अभी कोई मेहमान नहीं
+no_hampers	No hampers planned	कोई हैंपर तय नहीं
+no_hampers_note	Decide what guests find in their room and who gets one.	तय करें कि मेहमानों को कमरे में क्या मिले और किसे।
+no_tables	No tables yet	अभी कोई मेज़ नहीं
+no_tables_note	Add tables and put the families that said yes there.	मेज़ें जोड़ें और हाँ कहने वाले परिवारों को बैठाएँ।
+no_vip	Nobody marked yet	अभी किसी को चिह्नित नहीं किया
+no_vip_note	Mark elders and guests of honour in their entry, so nobody is overlooked.	बुज़ुर्गों और विशेष मेहमानों को चिह्नित करें ताकि कोई छूटे नहीं।
+nobody_confirmed	Nobody has said yes yet	अभी किसी ने हाँ नहीं कहा
+nobody_confirmed_note	The count for the kitchen begins with the first yes.	रसोई की गिनती पहली हाँ से शुरू होती है।
+nobody_from_outside	Nobody from out of town	बाहर से कोई नहीं
+nobody_from_outside_note	Mark families that travel, and plan who picks them up.	सफ़र कर रहे परिवारों को चिह्नित करें और पिकअप तय करें।
+nobody_to_thank	Nobody to thank yet	अभी धन्यवाद देने को कोई नहीं
+nobody_to_thank_note	Families that came or gave something appear here.	जो आए या जिन्होंने कुछ दिया वे परिवार यहाँ दिखते हैं।
+non_vegetarian	Non-vegetarian	मांसाहारी
+not_arranged_yet	Not arranged yet	अभी तय नहीं
+not_asked_yet	Not asked yet	अभी पूछा नहीं
+not_coming	Not coming	नहीं आ रहे
+not_guessed	Ask these families. Nothing is assumed.	इन परिवारों से पूछें। कुछ भी माना नहीं जाता।
+not_in_the_file	Not in the file	फ़ाइल में नहीं
+not_invited_here	This family isn't invited to this ceremony.	यह परिवार इस समारोह में आमंत्रित नहीं है।
+not_invited_yet	Not invited to any ceremony yet.	अभी किसी समारोह में आमंत्रित नहीं।
+not_reminded	Not reminded yet	अभी याद नहीं दिलाया
+open_app_settings	Open settings	सेटिंग खोलें
+open_seats	%1$d open	%1$d ख़ाली
+outstation_families	Families from out of town	बाहर से आने वाले परिवार
+outstation_note	%1$d guests · %2$d pickups with a car	%1$d मेहमान · %2$d पिकअप के लिए गाड़ी तय
+pass_note	The code holds no name and no number. Only this wedding's app can read it.	कोड में न नाम है न नंबर। केवल इस शादी का ऐप इसे पढ़ सकता है।
+pass_text	Entry pass for %1$s, wedding of %2$s. Show this code at the gate: %3$s	%1$s के लिए प्रवेश पास, %2$s की शादी। गेट पर यह कोड दिखाएँ: %3$s
+pass_unknown	This pass isn't from this wedding.	यह पास इस शादी का नहीं है।
+people_by_name	People by name	नाम से लोग
+people_note	Optional. It helps to count children, diets and allergies correctly.	वैकल्पिक। इससे बच्चे, खान-पान और एलर्जी सही गिने जाते हैं।
+people_of_seats	%1$d of %2$d people	%2$d में से %1$d लोग
+person_n	Person %1$d	व्यक्ति %1$d
+phone	Phone	फ़ोन
+photo_sharing	Photo sharing	फ़ोटो साझा करना
+pickup_roster	Pickup roster	पिकअप सूची
+plan_hampers	Plan hampers	हैंपर तय करें
+plates_to_order	Plates to order	ऑर्डर की प्लेटें
+plus_one	Plus one	साथी
+plus_ones	Plus-ones	साथी
+preview	Preview	पूर्वावलोकन
+printed_card	Printed card	छपा कार्ड
+put_here	Put here	यहाँ बैठाएँ
+remind	Remind	याद दिलाएँ
+reminded_on	Reminded %1$s	%1$s को याद दिलाया
+remove_household	Remove this family	यह परिवार हटाएँ
+room	Room	कमरा
+room_n	Room %1$s	कमरा %1$s
+rsvp_reminder_text	We would love to see you at the wedding of %1$s. Could you please tell us if you can come, and how many of you?	%1$s की शादी में आपका इंतज़ार रहेगा। कृपया बताएँ कि क्या आप आ पाएँगे और कितने लोग?
+scan_pass	Scan pass	पास स्कैन करें
+search_household_city_or_side	Search family, city or number	परिवार, शहर या नंबर खोजें
+seating_and_tables	Seating & tables	बैठक व मेज़ें
+seating_note	%1$d guest who said yes has no table yet|%1$d guests who said yes have no table yet	हाँ कहने वाले %1$d मेहमानों की मेज़ तय नहीं
+seating_of	%1$s: seating	%1$s: बैठक
+seats_pending	%1$d seat without an answer|%1$d seats without an answer	%1$d सीटों का जवाब बाकी
+seats_taken	seats taken	सीटें भरीं
+selected	Selected	चुना हुआ
+sent	Sent	भेजा
+sent_and_open	%1$d sent · %2$d still to send	%1$d भेजे · %2$d बाकी
+share_	Share	साझा करें
+sms	SMS	SMS
+still_to_send	Still to send (%1$d)	भेजना बाकी (%1$d)
+stop_scanning	Stop scanning	स्कैन बंद करें
+table	Table	मेज़
+take_away_from_table	Take away from this table	इस मेज़ से हटाएँ
+taken_of_seats	%1$d of %2$d seats taken	%2$d में से %1$d सीटें भरीं
+taken_to	Taken to	कहाँ ले जाना है
+thank	Thank	धन्यवाद दें
+thanks_gift_text	Dear %1$s, thank you for coming to the wedding of %2$s and for your kind gift.	प्रिय %1$s, %2$s की शादी में आने और आपके स्नेहपूर्ण उपहार के लिए धन्यवाद।
+thanks_text	Dear %1$s, thank you for celebrating the wedding of %2$s with us.	प्रिय %1$s, %2$s की शादी में हमारे साथ शामिल होने के लिए धन्यवाद।
+too_many	Too many	अधिक
+unnamed_are_adults	People without a name are counted as adults, so there is never too little food.	बिना नाम के लोग वयस्क गिने जाते हैं, ताकि खाना कम न पड़े।
+update_named	Update %1$s	%1$s बदलें
+valid_for_ceremonies	Valid for %1$d ceremony|Valid for %1$d ceremonies	%1$d समारोहों के लिए मान्य
+vegan	Vegan	वीगन
+vegetarian	Vegetarian	शाकाहारी
+vehicle	Vehicle	गाड़ी
+vip	VIP	VIP
+vip_and_elder_priority_list	VIPs & elders	VIP व बुज़ुर्ग
+vip_n	%1$d VIP	%1$d VIP
+waiting_n	%1$d waiting	%1$d बाकी
+what_is_in_it	What is in it	इसमें क्या है
+whatsapp	WhatsApp	WhatsApp
+wheelchair	Wheelchair	व्हीलचेयर
+where_it_stands	Where it stands	कहाँ है
+with_egg	With egg	अंडे सहित
+without_a_table	Without a table	बिना मेज़
+write_a_message	Write a message	संदेश लिखें
+yes_n	Yes · %1$d	हाँ · %1$d
+zone_hint	e.g. front row, lawn east	जैसे पहली पंक्ति, लॉन पूर्व

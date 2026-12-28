@@ -1,0 +1,422 @@
+utilized	%1$s utilized	%1$s उपयोग
+set_a_total_budget	Set a total budget	कुल बजट तय करें
+caps_above_budget	The categories add up to %1$s more than the budget	श्रेणियों का जोड़ बजट से %1$s अधिक है
+not_given_out	%1$s isn't given to any category yet	%1$s अभी किसी श्रेणी को नहीं दिया गया
+plus_add_category	+ Add category	+ श्रेणी जोड़ें
+no_caps_yet	No caps yet	अभी कोई सीमा नहीं
+no_caps_note	Give each category a cap and you see at once where money is left.	हर श्रेणी की सीमा तय करें, तब तुरंत दिखेगा कि कहाँ पैसा बचा है।
+set_category_caps	Set category caps	श्रेणियों की सीमा तय करें
+budget_tools	Budget tools	बजट के साधन
+expense_forecast	Expense forecast	खर्च का अनुमान
+move_money_between_categories	Move money between categories	श्रेणियों के बीच राशि बदलें
+taxes_and_hidden_costs	Taxes & hidden costs	कर व छिपे खर्च
+recovery_plan	Recovery plan	बजट सुधार योजना
+cap_exceeded	%1$s is %2$s over its cap	%1$s अपनी सीमा से %2$s ऊपर है
+cap_nearly	%1$s has used %2$s of its cap	%1$s ने अपनी सीमा का %2$s उपयोग कर लिया
+paid_amount	Paid: %1$s	भुगतान: %1$s
+due_amount_	Due: %1$s	बकाया: %1$s
+agreed_more	%1$s more is agreed in contracts	अनुबंधों में %1$s और तय है
+parts	Parts	हिस्से
+cap_of	Cap %1$s	सीमा %1$s
+allocated_of	Allocated: %1$s / %2$s	आवंटित: %1$s / %2$s
+edit_category	Edit category	श्रेणी बदलें
+part_of	Part of	इसका हिस्सा
+stands_alone	Stands on its own	अलग श्रेणी
+counts_as	Counts as	गिनती
+donation_separate	Donation, shown separately	दान, अलग दिखाया जाता है
+remove_category	Remove category	श्रेणी हटाएँ
+category_in_use	This category has entries and therefore can't be removed. You can rename it.	इस श्रेणी में प्रविष्टियाँ हैं, इसलिए इसे हटाया नहीं जा सकता। नाम बदला जा सकता है।
+spent_amount	Spent: %1$s	खर्च: %1$s
+more_than_budget	%1$s more than the budget	बजट से %1$s अधिक
+family_split_note	Counted from each family's own bills and from shared bills you divided. Nothing is halved by itself.	हर परिवार के अपने बिलों और आपके बाँटे हुए साझा बिलों से गिना गया। कुछ भी अपने आप आधा नहीं होता।
+one_side_only_note	You manage one side only, so there is nothing to divide.	आप केवल एक पक्ष का हिसाब रखते हैं, इसलिए बाँटने को कुछ नहीं है।
+groom_owes_bride	Groom's side owes the bride's side	वर पक्ष को वधू पक्ष को देना है
+bride_owes_groom	Bride's side owes the groom's side	वधू पक्ष को वर पक्ष को देना है
+families_even	Nobody owes the other	किसी का कुछ बाकी नहीं
+shared_not_divided	%1$d shared bill isn't divided|%1$d shared bills aren't divided	%1$d साझा बिल बाँटे नहीं गए
+set_aside_a_reserve	Set aside a reserve	सुरक्षित राशि रखें
+no_reserve_yet	No reserve has been set aside yet	अभी कोई सुरक्षित राशि नहीं रखी गई
+drawn_from_reserve	%1$s drawn from a reserve of %2$s	%2$s की सुरक्षित राशि में से %1$s निकाले
+what_for	What for	किसके लिए
+allocate	Allocate	आवंटित करें
+alert90_note	A clear warning before the cap is reached	सीमा पूरी होने से पहले साफ़ चेतावनी
+gifts_and_stay	Gifts & stay	उपहार व ठहरना
+fixed_costs	Costs that don't depend on guests	मेहमानों पर निर्भर न होने वाले खर्च
+per_guest_note	Food, gifts and rooms grow with the guests; hall and decoration don't. Based on %1$d guests and what is recorded or agreed.	खाना, उपहार और कमरे मेहमानों के साथ बढ़ते हैं; हॉल और सजावट नहीं। %1$d मेहमानों और दर्ज या तय राशि पर आधारित।
+days_left	%1$d day left|%1$d days left	%1$d दिन बाकी
+avg_burn	%1$s a day in the last 30 days	पिछले 30 दिनों में रोज़ %1$s
+projected_over	%1$s over budget	बजट से %1$s ऊपर
+projected_buffer	%1$s to spare	%1$s की गुंजाइश
+recorded_so_far	Recorded so far	अब तक दर्ज
+forecast_note	Recorded bills, what is agreed but not billed, and the caps of categories where nothing is booked yet.	दर्ज बिल, तय पर बिल न हुई राशि, और उन श्रेणियों की सीमाएँ जिनमें अभी कुछ बुक नहीं है।
+no_changes_yet	No changes yet	अभी कोई बदलाव नहीं
+no_changes_note	Every change of the budget and its caps is kept here.	बजट और सीमाओं का हर बदलाव यहाँ रहता है।
+budget_set	Budget set	बजट तय किया
+budget_changed	Budget changed	बजट बदला
+cap_changed	%1$s: cap changed	%1$s: सीमा बदली
+moved_from_to	%1$s → %2$s	%1$s → %2$s
+reserve_changed	Reserve changed	सुरक्षित राशि बदली
+from_reserve_to	From the reserve to %1$s	सुरक्षित राशि से %1$s में
+waiting	Waiting	प्रतीक्षा में
+declined	Declined	अस्वीकृत
+rates_note	The app can't go online, so enter the rates yourself.	ऐप ऑनलाइन नहीं जा सकता, इसलिए दरें स्वयं भरें।
+amount_in_rupees	Amount in rupees	रुपयों में राशि
+one_unit_is	1 %1$s is	1 %1$s =
+no_quotes_yet	No quotes yet	अभी कोई कोटेशन नहीं
+no_quotes_note	Record what vendors offer and compare it with your caps.	वेंडर जो दाम बताएँ उन्हें दर्ज करें और अपनी सीमा से तुलना करें।
+vendor_quotes	Vendor quotes	वेंडर कोटेशन
+budget_and_quote	Budget %1$s · Quote %2$s	बजट %1$s · कोटेशन %2$s
+save_percentages	Save percentages	प्रतिशत सहेजें
+season_note	Venues, rooms and decoration cost more in the wedding season. The percentages are yours; ask vendors and adjust them.	शादी के मौसम में वेन्यू, कमरे और सजावट महँगे होते हैं। प्रतिशत आपके हैं; वेंडर से पूछकर बदलें।
+peak_season	Peak season	शादियों का मौसम
+quiet_season	Quieter season	शांत मौसम
+peak_adds	Peak dates add about %1$s to venue, rooms, decoration, photo and music.	व्यस्त तारीख़ों से वेन्यू, कमरे, सजावट, फ़ोटो और संगीत पर लगभग %1$s बढ़ते हैं।
+quiet_is_cheaper	Outside the season prices are often lower.	मौसम के बाहर दाम अक्सर कम होते हैं।
+percent_less	%1$s less	%1$s कम
+your_percentages	Your percentages	आपके प्रतिशत
+peak	Peak	व्यस्त
+weekday	Weekday	कार्यदिवस
+off_peak	Off-peak	बिना मौसम
+share_of_spend	%1$s of what was spent went into taxes and extra charges.	खर्च का %1$s कर और अतिरिक्त शुल्क में गया।
+no_tax_yet	No bill with a tax rate yet. Enter the GST rate with a bill and it is added up here.	अभी किसी बिल में कर की दर नहीं है। बिल के साथ जीएसटी दर भरें, यहाँ जोड़ दिखेगा।
+damage_and_penalties	Damage & penalties	नुकसान व जुर्माना
+tax_ledger	Tax ledger	कर खाता
+request_a_change	Request a change	बदलाव का अनुरोध करें
+approvals_note	A change waits here until somebody agrees. Until then nothing changes in the budget.	कोई सहमत होने तक बदलाव यहाँ रुका रहता है। तब तक बजट में कुछ नहीं बदलता।
+nothing_waiting	Nothing is waiting	कुछ भी प्रतीक्षा में नहीं
+nothing_waiting_note	Ask here before a category gets more money than planned.	किसी श्रेणी को योजना से अधिक पैसा देने से पहले यहाँ पूछें।
+requested_by	Requested by %1$s · %2$s	अनुरोध: %1$s · %2$s
+requested_by_	Requested by	अनुरोध करने वाला
+decided	Decided	तय हो चुके
+approved	Approved	मंज़ूर
+who_approves	Who approves?	कौन मंज़ूरी दे रहा है?
+who_declines	Who declines?	कौन अस्वीकार कर रहा है?
+me	Me	मैं
+additional_amount	Additional amount	अतिरिक्त राशि
+send_request	Save request	अनुरोध सहेजें
+locks_note	Nothing can be added to a locked category without a second confirmation.	लॉक श्रेणी में दोबारा पुष्टि के बिना कुछ नहीं जोड़ा जा सकता।
+locked_at	Locked at %1$s	%1$s पर लॉक
+flexible_at	Flexible · %1$s	खुली · %1$s
+savings_note	The difference between a vendor's quote and what you signed, for %1$d contract.|The difference between a vendor's quote and what you signed, for %1$d contracts.	वेंडर के कोटेशन और तय राशि का अंतर, %1$d अनुबंधों के लिए।
+no_savings_yet	No savings to show yet	अभी कोई बचत नहीं दिखी
+no_savings_note	Record a quote first and the contract afterwards: the difference appears here.	पहले कोटेशन और फिर अनुबंध दर्ज करें: अंतर यहाँ दिखेगा।
+finished_below_cap	Finished below the cap	सीमा से कम में पूरा
+templates_budget_note	Shares of your own budget as a starting point. The amounts are examples.	शुरुआत के लिए आपके बजट के हिस्से। राशियाँ केवल उदाहरण हैं।
+guests_and_amount	%1$d guests · %2$s	%1$d मेहमान · %2$s
+set_total_first	Set your total budget first. The shares are worked out from it.	पहले अपना कुल बजट तय करें। हिस्से उसी से निकलते हैं।
+apply	Apply	लागू करें
+total_stays	The total budget stays %1$s	कुल बजट %1$s ही रहता है
+saving_idea	Saving idea	बचत का सुझाव
+saving_ideas	Saving ideas	बचत के सुझाव
+would_save	Would save	बचत होगी
+idea	Idea	सुझाव
+agreed	Agreed	सहमति
+no_overrun	Every category is within its cap.	हर श्रेणी अपनी सीमा में है।
+recoverable_note	%1$s is available to offset it.	भरपाई के लिए %1$s उपलब्ध है।
+not_recoverable_note	Only %1$s is available to offset it. More has to be saved.	भरपाई के लिए केवल %1$s उपलब्ध है। और बचत करनी होगी।
+short_	Not enough yet	अभी पर्याप्त नहीं
+over_their_cap	Over their cap	सीमा से ऊपर
+what_can_offset_it	What can offset it	भरपाई कहाँ से हो सकती है
+left_in_cap	Left in its cap	सीमा में बचा
+health_note	From four questions: are bills documented, is little spent without a bill, are categories within their caps, is the reserve untouched.	चार सवालों से: क्या बिल सहेजे हैं, क्या बिना बिल कम खर्च है, क्या श्रेणियाँ सीमा में हैं, क्या सुरक्षित राशि बची है।
+fair	Fair	ठीक
+weak	Weak	कमज़ोर
+reserve_used	Reserve used	सुरक्षित राशि का उपयोग
+on_hold	On hold	रोका हुआ
+payment	Payment	भुगतान
+advance	Advance	एडवांस
+not_verified	Not verified	जाँचा नहीं
+awaiting_clearance	Awaiting clearance	क्लियर होना बाकी
+bounced	Bounced	बाउंस
+reversed	Reversed	वापस लिया
+paid_from_own_pocket	From their own pocket; to be paid back	अपनी जेब से; लौटाना है
+original_amount	Originally %1$s	पहले %1$s
+would_exceed	%1$s would be %2$s over its cap	%1$s अपनी सीमा से %2$s ऊपर हो जाएगी
+what_was_it_for	What was it for	किस काम के लिए
+whose_expense	Whose expense	किसका खर्च
+paid_now	Paid already	भुगतान हो चुका
+paid_now_note	Switch this off if you will pay later	बाद में देना हो तो इसे बंद करें
+of_which_paid	Amount paid	दी गई राशि
+reference	Reference	संदर्भ
+why_changed	Why is it changed	क्यों बदला गया
+more_details	More details	और जानकारी
+invoice_number	Invoice number	बिल नंबर
+not_known	Not known	पता नहीं
+due_date	Due date	देय तारीख़
+contains_tax	Contains %1$s of tax	इसमें %1$s कर शामिल है
+take_back_expense	Take this expense back?	यह खर्च वापस लें?
+take_back_note	It no longer counts but stays in the history. Payments made for it become an advance.	यह गिना नहीं जाएगा पर इतिहास में रहेगा। इसके लिए किए गए भुगतान एडवांस बन जाते हैं।
+take_back	Take back	वापस लें
+no_expenses_note	Add the first bill or scan one. Payments and dues follow from it.	पहला बिल जोड़ें या स्कैन करें। भुगतान और बकाया उसी से बनते हैं।
+pay_amount	Pay %1$s	%1$s दें
+add_payment	Add payment	भुगतान जोड़ें
+without_bill	Without a bill	बिना बिल
+billed_less	Billed %1$s, less %2$s credited	बिल %1$s, जिसमें से %2$s घटाए गए
+was_reversed	Taken back on %2$s: %1$s	%2$s को वापस लिया: %1$s
+gst_included_pct	GST included (%1$s)	शामिल जीएसटी (%1$s)
+returns_and_credits	Returns & credits	वापसी व छूट
+credit	Credit	क्रेडिट
+attach_receipt	Attach a receipt	रसीद जोड़ें
+return_or_discount	Return, cancellation or discount	वापसी, रद्दीकरण या छूट
+return_or_discount_note	Lowers what this bill really costs	इस बिल की असली लागत घटाता है
+hold_part_of_it	Hold back part of it	कुछ राशि रोकें
+history	History	इतिहास
+kind	Kind	प्रकार
+goods_returned	Goods returned	सामान लौटाया
+service_cancelled	Service cancelled	सेवा रद्द
+later_discount	Discount afterwards	बाद में छूट
+billing_mistake	Mistake in the bill	बिल में ग़लती
+reason	Reason	कारण
+paid_too_much	%1$s was already paid beyond the new amount. It stays as a credit with the vendor.	नई राशि से %1$s अधिक दिया जा चुका है। यह वेंडर के पास जमा रहेगा।
+expect_money_back	The vendor pays it back	वेंडर इसे लौटाएगा
+expected_by	Expected by	कब तक
+schedule_a_payment	Schedule a payment	भुगतान तय करें
+scheduled_note	A plan, not an expense. It counts only when you record the payment.	यह योजना है, खर्च नहीं। भुगतान दर्ज करने पर ही गिना जाता है।
+payments_n	%1$d payment|%1$d payments	%1$d भुगतान
+nothing_scheduled	Nothing is scheduled	कुछ तय नहीं है
+nothing_scheduled_note	Plan instalments and weekly payments and be reminded in time.	किस्तें और साप्ताहिक भुगतान तय करें और समय पर याद पाएँ।
+later	Later	बाद में
+repeats	Repeats	दोहराव
+once	Once	एक बार
+every_week	Every week	हर हफ़्ते
+every_month	Every month	हर महीने
+remind_me	Remind me	मुझे याद दिलाएँ
+not_needed_any_more	Not needed any more	अब ज़रूरत नहीं
+search_vendor_receipt_or_ceremony	Search vendor, receipt or ceremony	वेंडर, रसीद या समारोह खोजें
+all_count	All (%1$d)	सभी (%1$d)
+no_matches	No matches	कुछ नहीं मिला
+no_matches_note	Nothing fits these words and filters.	इन शब्दों और फ़िल्टर से कुछ मेल नहीं खाता।
+clear_filters	Clear filters	फ़िल्टर हटाएँ
+entries_n	%1$d entry|%1$d entries	%1$d प्रविष्टियाँ
+no_tags_yet	No tags yet	अभी कोई टैग नहीं
+no_tags_note	Write #words into an expense's tags to group bills across categories.	अलग-अलग श्रेणियों के बिल साथ देखने के लिए खर्च में #शब्द लिखें।
+export_as_file	Export as a file	फ़ाइल के रूप में निर्यात करें
+transactions_n	%1$d transaction|%1$d transactions	%1$d लेन-देन
+bills	Bills	बिल
+no_payments_yet	No payments yet	अभी कोई भुगतान नहीं
+no_payments_note	Payments lower what is due. They never add to the expenses.	भुगतान से बकाया घटता है। इससे खर्च कभी नहीं बढ़ता।
+ledger_tools	Ledger tools	खाते के साधन
+payment_schedule	Payment schedule	भुगतान की समय-सारिणी
+overdue_payments	Overdue payments	समय से पिछड़े भुगतान
+reconciliation	Reconciliation	मिलान
+advances_and_tokens	Advances & tokens	एडवांस व टोकन
+refunds	Refunds	रिफ़ंड
+cheques_and_drafts	Cheques & drafts	चेक व ड्राफ़्ट
+cards_and_emi	Cards & EMI	कार्ड व ईएमआई
+divide_a_bill	Divide a bill	बिल बाँटें
+family_pool	Family fund	पारिवारिक कोष
+disputes_and_holds	Disputes & holds	विवाद व रोक
+receipt_vault	Receipts	रसीदें
+scheduled_expenses	Scheduled payments	तय भुगतान
+csv_preview	Table preview	तालिका पूर्वावलोकन
+vendor_acknowledgements	Vendor acknowledgements	वेंडर की पुष्टि
+vendor_acknowledgement	Vendor acknowledgement	वेंडर की पुष्टि
+close_the_ledger	Close the ledger	खाता बंद करें
+open_amount	Still open: %1$s	अभी बाकी: %1$s
+someone_else	Somebody else	कोई और
+payee_name	Name of the payee	पाने वाले का नाम
+cheque_number	Cheque number	चेक नंबर
+paid_from	Paid from	कहाँ से दिया
+date_on_cheque	Date on the cheque	चेक की तारीख़
+pdc_note	A post-dated cheque pays nothing yet. The bill stays due until the cheque clears.	आगे की तारीख़ वाले चेक से अभी भुगतान नहीं होता। चेक क्लियर होने तक बिल बकाया रहता है।
+emi	EMI	ईएमआई
+months_n	%1$d month|%1$d months	%1$d महीने
+paid_at_once	In full	एक साथ
+seen_in_the_account	Seen in the account	खाते में देखा
+seen_note	Switch off if you only have a screenshot. It counts as paid but stays marked for checking.	केवल स्क्रीनशॉट हो तो बंद करें। भुगतान गिना जाएगा पर जाँच के लिए चिह्नित रहेगा।
+where_it_goes	Where the money goes	पैसा कहाँ जाता है
+due_after	%1$s stays due	%1$s बकाया रहेगा
+stays_as_advance	Stays as an advance	एडवांस रहेगा
+advance_note	No bill explains it yet	अभी इसका कोई बिल नहीं
+use_for_oldest_bills	Use for the oldest open bills	सबसे पुराने बाकी बिलों में लगाएँ
+unverified_note	Not compared with the bank statement yet.	अभी बैंक स्टेटमेंट से मिलाया नहीं गया।
+seen	Seen	देखा
+from_deposit	from the deposit	जमानत से
+used_for	Used for	इसमें लगा
+advance_without_bill	Advance without a bill	बिना बिल का एडवांस
+came_back	Came back	वापस आया
+use_for_a_bill	Use for a bill	किसी बिल में लगाएँ
+vendor_gives_it_back	The vendor pays it back	वेंडर इसे लौटाएगा
+bill	Bill	बिल
+refund	Refund	रिफ़ंड
+instalments_paid_of	Instalments paid (of %1$d)	दी गई किस्तें (%1$d में से)
+status_opens_bills	The bills it was used for become due again.	जिन बिलों में यह लगा था वे फिर बकाया हो जाएँगे।
+apply_filters_n	Apply filters (%1$d match)|Apply filters (%1$d matches)	फ़िल्टर लगाएँ (%1$d मिले)
+all_rails	All	सभी
+next_due_today	Next one is due today	अगला भुगतान आज देय है
+next_due_in	Next one in %1$d day|Next one in %1$d days	अगला %1$d दिन में
+reminders_on	reminders are on	रिमाइंडर चालू हैं
+reminders_off	reminders are off	रिमाइंडर बंद हैं
+n_due	%1$d due	%1$d बकाया
+overdue_total	%1$d payment is overdue: %2$s|%1$d payments are overdue: %2$s	%1$d भुगतान की तारीख़ निकल गई: %2$s
+later_or_without_date	Later or without a date	बाद में या बिना तारीख़
+nothing_overdue	No payment is overdue.	कोई भुगतान पिछड़ा नहीं है।
+past_settlement_date	%1$d payment is past the agreed date|%1$d payments are past the agreed date	%1$d भुगतान तय तारीख़ से आगे निकल गए
+all_good	All good	सब ठीक
+record_an_advance	Record an advance	एडवांस दर्ज करें
+advances_without_bill_	Advances without a bill	बिना बिल के एडवांस
+advances_note	Paid, but no bill explains it yet. It isn't an expense until the bill is there.	दिया गया, पर अभी बिल नहीं है। बिल आने तक यह खर्च नहीं है।
+no_open_advances	No open advances	कोई एडवांस बाकी नहीं
+no_open_advances_note	Every payment belongs to a bill.	हर भुगतान किसी बिल से जुड़ा है।
+percent_of_contract	%1$s of the contract	अनुबंध का %1$s
+add_a_cheque	Add a cheque	चेक जोड़ें
+cheques_note	%1$d cleared · %2$d post-dated and waiting	%1$d क्लियर · %2$d आगे की तारीख़ वाले बाकी
+no_cheques	No cheques yet	अभी कोई चेक नहीं
+no_cheques_note	Cheques and drafts you give are listed here until they clear.	आपके दिए चेक और ड्राफ़्ट क्लियर होने तक यहाँ रहते हैं।
+emi_calculator	EMI calculator	ईएमआई कैलकुलेटर
+emi_note	%1$d running EMI · %2$s a month|%1$d running EMIs · %2$s a month	%1$d चालू ईएमआई · हर महीने %2$s
+no_card_payments	No card payments yet	अभी कोई कार्ड भुगतान नहीं
+no_card_payments_note	Payments by card and their instalments appear here.	कार्ड से किए भुगतान और उनकी किस्तें यहाँ दिखती हैं।
+emi_of	EMI %1$d/%2$d	ईएमआई %1$d/%2$d
+per_month	%1$s a month	%1$s प्रति माह
+card_note	To the vendor a card payment is paid in full. The instalments to the bank are only a reminder.	वेंडर के लिए कार्ड भुगतान पूरा हो चुका है। बैंक की किस्तें केवल याद के लिए हैं।
+nothing_to_divide	No shared bills	कोई साझा बिल नहीं
+nothing_to_divide_note	Bills marked for both families can be divided here.	दोनों परिवारों के बिल यहाँ बाँटे जा सकते हैं।
+save_division	Save this division	यह बँटवारा सहेजें
+adds_up	Adds up	जोड़ सही है
+open_part	%1$s open	%1$s बाकी
+which_bill	Which bill?	कौन सा बिल?
+by_guests	By guests (%1$d : %2$d)	मेहमानों के अनुसार (%1$d : %2$d)
+divide_note	Only a division you save here counts. Shared bills without one are shown as undivided.	केवल यहाँ सहेजा गया बँटवारा गिना जाता है। बाकी साझा बिल बिना बँटे दिखते हैं।
+refunds_note	%1$s received · %2$s still expected	%1$s मिले · %2$s अभी आने हैं
+no_refunds	No refunds	कोई रिफ़ंड नहीं
+no_refunds_note	When something is cancelled or sent back, the money to expect appears here.	कुछ रद्द या वापस होने पर आने वाली राशि यहाँ दिखती है।
+credited_on	Received %1$s	%1$s को मिला
+expected_on	Expected %1$s	%1$s तक अपेक्षित
+refund_received	Refund received	रिफ़ंड मिला
+into_account	Into account	किस खाते में
+money_has_arrived	The money has arrived	पैसा आ गया
+wont_come	It won't come	अब नहीं आएगा
+hold_a_payment	Hold a payment	भुगतान रोकें
+holds_note	Held back until something is delivered or the bill is corrected.	कुछ मिलने या बिल सुधरने तक रोका गया।
+open_holds_n	%1$d open|%1$d open	%1$d बाकी
+no_holds	Nothing is held back	कुछ भी रोका नहीं है
+no_holds_note	If something is missing or wrong, hold back part of the bill and write down why.	कुछ कम या ग़लत हो तो बिल का हिस्सा रोकें और कारण लिखें।
+release	Release	छोड़ें
+amount_held_back	Amount held back	रोकी गई राशि
+hold	Hold back	रोकें
+ack_text	Payment of %1$s on %2$s for the wedding %3$s. Reference: %4$s. Please confirm that you received it.	%3$s की शादी के लिए %2$s को %1$s का भुगतान। संदर्भ: %4$s। कृपया प्राप्ति की पुष्टि करें।
+share_receipt	Share	साझा करें
+mark_as_acknowledged	The vendor has confirmed	वेंडर ने पुष्टि कर दी
+not_acknowledged_yet	Not confirmed yet	अभी पुष्टि नहीं हुई
+acknowledged_on	Confirmed by %1$s on %2$s	%2$s को %1$s ने पुष्टि की
+ask_vendor_to_confirm	Ask the vendor to confirm	वेंडर से पुष्टि माँगें
+deposit	Deposit	जमानत
+deposit_back	Deposit returned	जमानत वापस
+contribution	Contribution	योगदान
+gift	Gift	उपहार
+loan	Loan	ऋण
+loan_repayment	Loan repayment	ऋण की किस्त
+reimbursement	Reimbursement	प्रतिपूर्ति
+transfer	Transfer	स्थानांतरण
+between_accounts	Between accounts	खातों के बीच
+transfer_note	Moving money between your own accounts is neither income nor an expense.	अपने खातों के बीच पैसा भेजना न आय है न खर्च।
+from	From	से
+to	To	में
+take_from_bank	Take from the bank	बैंक से निकालें
+withdrawn_amount	Withdrawn: %1$s	निकाला: %1$s
+no_cash_yet	The cash book is empty	रोकड़ बही ख़ाली है
+no_cash_note	Record what you take from the bank and what you pay in cash.	बैंक से निकाली और नक़द दी गई राशि दर्ज करें।
+digital_rail_n	Digital · %1$d reference|Digital · %1$d references	डिजिटल · %1$d संदर्भ
+no_reference	No reference	संदर्भ नहीं
+relative_paid_something	A relative paid something	किसी रिश्तेदार ने भुगतान किया
+nobody_waits	Nobody is waiting for money	किसी का पैसा बाकी नहीं
+nobody_waits_note	If a relative pays a bill, choose them as "Paid by" and they appear here.	कोई रिश्तेदार बिल दे तो "भुगतानकर्ता" में उन्हें चुनें, वे यहाँ दिखेंगे।
+bills_n	%1$d bill|%1$d bills	%1$d बिल
+paid_back	Paid back	लौटाया
+pay_back_to	Pay back %1$s	%1$s को लौटाएँ
+pay_back_note	The bill itself was counted when it was paid. Paying back adds no second expense.	बिल भुगतान के समय ही गिना गया था। लौटाने से दूसरा खर्च नहीं जुड़ता।
+entries_matched	%1$d of %2$d payments compared with the bank or cash book	%2$d में से %1$d भुगतान बैंक या रोकड़ बही से मिलाए गए
+compare_with_statement	Compare with your statement	अपने स्टेटमेंट से मिलाएँ
+please_look_at	Please look at these	कृपया इन्हें देखें
+cross_checks_note	Each total is worked out in two different ways. A red line would mean that they disagree.	हर जोड़ दो अलग तरीक़ों से निकाला जाता है। लाल पंक्ति का मतलब होगा कि वे मेल नहीं खाते।
+statement_for	A financial summary for %1$s, made on this phone.	%1$s के लिए इसी फ़ोन पर बना वित्तीय सारांश।
+mahr_never_in_report	Mahr is never part of this report.	महर कभी इस रिपोर्ट में नहीं आता।
+add_deposit	Add deposit	जमानत जोड़ें
+deposits_note	Still your money. Not counted as an expense until a vendor keeps some of it.	यह अब भी आपका पैसा है। वेंडर के रखने तक खर्च नहीं गिना जाता।
+no_deposits	No deposits	कोई जमानत नहीं
+no_deposits_note	Security money you get back later belongs here, not under expenses.	बाद में लौटने वाली जमानत यहाँ रखें, खर्च में नहीं।
+refund_due_on	Refund due %1$s	वापसी %1$s तक
+ended	Ended	समाप्त
+returned	Returned	लौटाई गई
+kept_amount	%1$s kept	%1$s रखे गए
+refund_due	Refund due	वापसी की तारीख़
+still_held	Still held: %1$s	अभी जमा: %1$s
+given_back	Given back	लौटाया
+kept_by_vendor	Kept by the vendor	वेंडर ने रखा
+why_kept	Why was it kept	क्यों रखा गया
+kept_note	What the vendor keeps becomes an expense, already paid by the deposit.	वेंडर जो रखता है वह खर्च बनता है, जिसका भुगतान जमानत से हो चुका है।
+pool_note	%1$d contribution · %2$s promised but not received|%1$d contributions · %2$s promised but not received	%1$d योगदान · %2$s का वादा, अभी मिला नहीं
+no_contributions	No contributions yet	अभी कोई योगदान नहीं
+no_contributions_note	Voluntary contributions from the family. A promise counts only when the money arrives.	परिवार का स्वैच्छिक योगदान। वादा तभी गिना जाता है जब पैसा आ जाए।
+received_in_full	Received in full	पूरा मिला
+received_and_pledged	%1$s received · %2$s promised	%1$s मिले · %2$s का वादा
+vault_note	%1$s on this phone, each file encrypted	इस फ़ोन पर %1$s, हर फ़ाइल एन्क्रिप्टेड
+no_receipts	No receipts yet	अभी कोई रसीद नहीं
+no_receipts_note	Attach photos or PDFs to bills and payments.	बिल और भुगतान के साथ फ़ोटो या PDF जोड़ें।
+bills_without_receipt	%1$d bill has no receipt|%1$d bills have no receipt	%1$d बिल बिना रसीद
+add_account	Add account	खाता जोड़ें
+awaiting_amount	%1$s in cheques still to clear	%1$s के चेक क्लियर होने बाकी
+default_	Default	मुख्य
+edit_account	Edit account	खाता बदलें
+name	Name	नाम
+account_name_hint	e.g. HDFC joint account	जैसे HDFC साझा खाता
+last_4_digits	Last 4 digits	आख़िरी 4 अंक
+opening_balance	Opening balance	शुरुआती शेष
+upi_id	UPI ID	यूपीआई आईडी
+whose_account	Whose account	किसका खाता
+use_first	Suggest this account first	पहले यही खाता सुझाएँ
+close_account	Close this account	यह खाता बंद करें
+bank_account	Bank account	बैंक खाता
+wallet	Wallet	वॉलेट
+tds_entry	TDS entry	टीडीएस प्रविष्टि
+amount_deducted	Amount deducted	काटी गई राशि
+rate_and_section	Rate and section	दर और धारा
+to_be_deposited	To be deposited	जमा करना है
+deposited	Deposited	जमा किया
+gst_note	%1$d bills with GST · rates %2$s	जीएसटी वाले %1$d बिल · दरें %2$s
+tds_deducted	TDS deducted	काटा गया टीडीएस
+close_note	Nothing can be changed after this until you open the books again. Everything can still be read and exported.	इसके बाद दोबारा खोलने तक कुछ बदला नहीं जा सकेगा। सब कुछ पढ़ा और निर्यात किया जा सकेगा।
+close_books	Close the books	हिसाब बंद करें
+closed	Closed	बंद
+closing_note	The ledger can be closed when everything is paid, returned and compared.	सब कुछ चुकाने, लौटने और मिलाने के बाद खाता बंद किया जा सकता है।
+items_left	%1$d item left|%1$d items left	%1$d बाकी
+held_amount	%1$s held	%1$s जमा
+advances_matched	Advances matched with bills	एडवांस बिलों से जुड़े
+payments_verified	Payments compared with the bank	भुगतान बैंक से मिलाए गए
+relatives_paid_back	Relatives paid back	रिश्तेदारों को लौटाया
+refunds_arrived	Refunds arrived	रिफ़ंड आ गए
+totals_agree	All totals agree	सभी जोड़ मेल खाते हैं
+consent	Consent	सहमति
+signed_off	Agreed	सहमति दी
+not_signed_off	Not agreed yet	अभी सहमति नहीं
+agree	Agree	सहमत
+close_with_open_points	Close with open points	बाकी मदों के साथ बंद करें
+close_open_note	%1$d point is still open. Write down why the books are closed anyway.|%1$d points are still open. Write down why the books are closed anyway.	%1$d बातें अभी बाकी हैं। लिखें कि फिर भी हिसाब क्यों बंद किया जा रहा है।
+same_reference	Same reference twice: %1$s	एक ही संदर्भ दो बार: %1$s
+same_invoice	Same invoice twice: %1$s	एक ही बिल दो बार: %1$s
+looks_double	Recorded twice? %1$s	दो बार दर्ज? %1$s
+same_amount_same_day	%1$s on the same day, %2$d times	एक ही दिन %1$s, %2$d बार
+payments_not_verified	%1$d payment isn't verified|%1$d payments aren't verified	%1$d भुगतान जाँचे नहीं गए
+advance_open	Open advance: %1$s	बाकी एडवांस: %1$s
+never_split_note	They are never split in half by themselves	ये अपने आप आधे-आधे नहीं बँटते
+account_below_zero	%1$s is below zero	%1$s शून्य से नीचे है
+account_below_zero_note	A deposit, transfer or opening balance may be missing	शायद कोई जमा, स्थानांतरण या शुरुआती शेष छूट गया है
+category_over_cap	%1$s is over its cap	%1$s सीमा से ऊपर है
+actual_of_cap	%1$s of %2$s	%2$s में से %1$s
+proof_categories	Categories add up to the total	श्रेणियों का जोड़ कुल के बराबर
+proof_ceremonies	Ceremonies add up to the total	समारोहों का जोड़ कुल के बराबर
+proof_sides	Family sides add up to the total	पक्षों का जोड़ कुल के बराबर
+proof_vendors	Vendors add up to the total	वेंडरों का जोड़ कुल के बराबर
+proof_bills	Paid and due make up the bills	भुगतान और बकाया मिलकर बिल के बराबर
+proof_payments	Every payment is explained	हर भुगतान का हिसाब है
+proof_accounts	Accounts match their entries	खाते अपनी प्रविष्टियों से मेल खाते हैं
+proof_transfers	Transfers cancel out	स्थानांतरण आपस में बराबर
+proof_deposits	Deposits are complete	जमानत का पूरा हिसाब है
+acknowledged_by	Acknowledged by	पुष्टि करने वाला
+gst_included	GST rate included	शामिल जीएसटी दर
+safety_buffer	Safety buffer	सुरक्षा राशि
+cross_checks	The ledger checks itself	बहीखाता ख़ुद को जाँचता है
+operational_expense	Expense of the wedding	शादी का खर्च
+add_contribution	Add contribution	योगदान जोड़ें
+mark_cleared	Mark as cleared	क्लियर हुआ

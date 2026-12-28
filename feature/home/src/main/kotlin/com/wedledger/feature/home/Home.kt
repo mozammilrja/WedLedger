@@ -55,7 +55,7 @@ private fun Dashboard() {
 @Composable
 internal fun MoneyCard(b: Books, onOpen: () -> Unit) = Panel {
     val s = b.total; val whole = maxOf(b.budget?.paise ?: 0, s.actual.paise).coerceAtLeast(1).toFloat()
-    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { Caps(t(R.string.actual_expenses), Modifier.weight(1f)); Tag(if (b.budget == null) t(R.string.no_budget_yet) else t(R.string.share_of, pct(b.usedBp), rs(b.budget)), if (b.remaining?.isNegative == true) Tone.BAD else Tone.PLAIN) }
+    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { Caps(t(R.string.actual_expenses), Modifier.weight(1f)); Tag(if (b.budget == null) t(R.string.no_budget_yet) else t(R.string.share_of, share(b.usedBp), rs(b.budget)), if (b.remaining?.isNegative == true) Tone.BAD else Tone.PLAIN) }
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) { BigValue(rs(s.actual), modifier = Modifier.weight(1f)); LinkText(t(R.string.overview), onOpen) }
     Meter(s.paid.paise / whole to Tone.DARK, s.due.paise / whole to Tone.ACCENT, height = 8.dp, label = t(R.string.meter_paid_due, rs(s.paid), rs(s.due)))
     Stats(Triple(t(R.string.paid), rs(s.paid), Tone.PLAIN), Triple(t(R.string.dues), rs(s.due), if (s.due.isPositive) Tone.BAD else Tone.PLAIN), Triple(t(if (b.remaining?.isNegative == true) R.string.over_budget else R.string.remaining), rs(b.remaining), if (b.remaining?.isNegative == true) Tone.BAD else Tone.GOOD))

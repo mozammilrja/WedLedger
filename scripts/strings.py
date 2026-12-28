@@ -28,7 +28,14 @@ used = set()
 for f in glob.glob(root + "/**/src/main/**/*.kt", recursive=True):
     if "/build/" not in f: used |= set(re.findall(r"\bR\.string\.(\w+)", open(f, encoding="utf-8").read()))
 used -= {'app_name'}; used |= set(re.findall(r"@string/(?!app_name)(\w+)", " ".join(open(f, encoding="utf-8").read() for f in glob.glob(root + "/app/src/main/**/*.xml", recursive=True) if "/values" not in f)))
-out, missing, wrong = {}, [], []
+out, missing, wrong, begun = {}, [], [], []
+# Texts that get values in code: t(R.string.name, …). They need a place for them, or the value would silently be left out.
+filled = set()
+for f in glob.glob(root + "/**/src/main/**/*.kt", recursive=True):
+    if "/build/" not in f: filled |= set(re.findall(r"\b(?:t|say)\(R\.string\.(\w+), ", open(f, encoding="utf-8").read()))
+# The designs are full of example figures and people. None of them may get into the app as if it were real.
+SAMPLE = re.compile(r"[₹%]|\d|Rohan|Meera|Aarav|Kavita|Saffron|Royal|Noor|Heritage|Lucknow|Gulmohar|Lenscraft|Siddiqui|Prism|Awaiting Side", re.I)
+OK = set(open(root + "/strings/checked.txt", encoding="utf-8").read().split()) if os.path.exists(root + "/strings/checked.txt") else set()
 for n in sorted(used):
     if n in own: out[n] = own[n]
     # Labels shown in capitals are written normally here; the app sets the capitals itself.
@@ -37,7 +44,9 @@ for n in sorted(used):
         # The beginning of a long sentence is enough, as long as only one text of the designs begins like that.
         c = {t for k, v in whole.items() if len(n) >= 12 and k.startswith(n) for t in [v.most_common(1)[0][0]]}
         if len(c) != 1: missing.append(n + (" (%d texts begin like this)" % len(c) if c else "")); continue
-        out[n] = c.pop()
+        out[n] = c.pop(); begun.append((n, out[n][0]))
+    if n in filled and '%1$' not in out[n][0]: wrong.append(n + ': gets a value in code but has no place for it: ' + out[n][0][:80])
+    if n not in own and n not in OK and SAMPLE.search(out[n][0]): wrong.append(n + ': example data from the design? ' + out[n][0][:110])
     a, b = (sorted(set(re.findall(r"%\d+\$[sd]", x))) for x in out[n])
     if "|" in "".join(out[n]) and any("|" in x and len(x.split("|")) != 2 for x in out[n]): wrong.append(n + ": one form for 1 and one for the rest")
     if a != b: wrong.append(f"{n}: {a} / {b}")
@@ -49,6 +58,7 @@ for folder, i in (("values", 0), ("values-hi", 1)):
         for n, t in out.items(): f.write('    <string name="%s"%s>%s</string>\n' % (n, "" if re.search(r"%\d+\$", t[i]) or "%" not in t[i] else ' formatted="false"', esc(t[i])))
         f.write("</resources>\n")
 print("%d texts, %d of them from the designs; %d in strings/*.tsv unused" % (len(out), sum(n not in own for n in out), len(set(own) - used)))
-for w in wrong: print("PLACEHOLDERS DIFFER", w)
+for w in wrong: print("CHECK", w)
+if "--begun" in sys.argv: [print("BEGINS", n, "->", t) for n, t in begun]
 if missing: print("NOT FOUND (%d):" % len(missing)); [print("  " + m) for m in missing]
 sys.exit(bool(missing or wrong))

@@ -48,7 +48,8 @@ class Things(val shopping: List<ShoppingItem>, val jewellery: List<Jewellery>, v
 
 /** Documents, scans, private Mahr and the small settings of a wedding. */
 class Papers(val documents: List<Document>, val scans: List<Scan>, val rules: List<ScanRule>, val mahr: MahrBook?, val signOffs: List<SignOff>, settings: List<Setting>, val history: List<AuditEntry>) {
-    private val settings = settings.associate { it.name to it.value }; fun setting(name: String): String? = settings[name]; fun flag(name: String, default: Boolean) = settings[name]?.let { it == "1" } ?: default
+    private val settings = settings.associate { it.name to it.value }; fun setting(name: String): String? = settings[name]
+    fun flag(name: String, default: Boolean) = settings[name]?.let { it == "1" } ?: default
     fun of(kind: String, id: String?) = documents.filter { it.linkKind == kind && it.linkId == id && !it.archived }; fun document(id: String?) = documents.find { it.id == id }; fun scan(id: String?) = scans.find { it.id == id }
 }
 

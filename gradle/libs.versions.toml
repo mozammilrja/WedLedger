@@ -21,6 +21,7 @@ camera = "1.7.0"
 mlkitText = "16.0.1"
 exif = "1.4.2"
 documentfile = "1.1.0"
+zxing = "3.5.3"
 coil = "3.7.0"
 serialization = "1.13.0"
 tink = "1.24.0"
@@ -81,6 +82,7 @@ sqlcipher-android = { group = "net.zetetic", name = "sqlcipher-android", version
 mlkit-text-recognition = { group = "com.google.mlkit", name = "text-recognition", version.ref = "mlkitText" }
 mlkit-text-devanagari = { group = "com.google.mlkit", name = "text-recognition-devanagari", version.ref = "mlkitText" }
 tink-android = { group = "com.google.crypto.tink", name = "tink-android", version.ref = "tink" }
+zxing-core = { group = "com.google.zxing", name = "core", version.ref = "zxing" }
 coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref = "coil" }
 kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "coroutines" }
 kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }

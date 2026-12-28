@@ -103,4 +103,11 @@ class LedgerTest {
         p.wedding(); p.bank(); val before = p.books().cash; p.ledger.saveMahr("w", newId(), Mahr("h", "w", 100_000.rupees, 100_000.rupees, deferredGoldMg = 50_000)).ok(); p.ledger.payMahr("w", newId(), MahrPayment("1", "w", "h", MahrPart.PROMPT, 75_000.rupees, date = p.clock.day)).ok(); p.ledger.payMahr("w", newId(), MahrPayment("2", "w", "h", MahrPart.PROMPT, 25_001.rupees, date = p.clock.day)).refused(Problem.MORE_THAN_DUE, "₹25,000"); p.ledger.payMahr("w", newId(), MahrPayment("3", "w", "h", MahrPart.DEFERRED, goldMg = 50_001, date = p.clock.day)).refused(Problem.MORE_THAN_DUE)
         p.books().run { assertEquals(Money.ZERO, total.actual); assertEquals(before, cash); assertTrue(gifts.isEmpty()) }; assertTrue("the common history says nothing about it", p.dao.listAuditEntry("w").none { "mahr" in (it.record + it.title + it.after).lowercase() }); p.ledger.saveMahr("w", newId(), Mahr("h", "w", 74_999.rupees, 100_000.rupees)).refused(Problem.STILL_IN_USE); p.ledger.saveMahr("w", newId(), Mahr("i", "w")).refused(Problem.DUPLICATE)
     }
+
+    @Test fun `a weekly payment plans the next one, up to the wedding and once`() = runTest {
+        p.wedding(); p.bank(); p.vendor("Shuttle"); val on = p.clock.day; p.ledger.saveMilestone("w", newId(), Milestone("a", "w", Side.SHARED, "Weekly retainer", 15_000.rupees, on, "Shuttle", repeat = Repeat.WEEKLY)).ok()
+        p.ledger.pay("w", newId(), NewPayment(p.payment(5_000.rupees, "Shuttle").copy(milestoneId = "a"))).ok(); assertEquals("half paid plans nothing", 1, p.books().milestones.size); p.ledger.pay("w", newId(), NewPayment(p.payment(10_000.rupees, "Shuttle").copy(milestoneId = "a"))).ok()
+        p.books().dues.single().run { assertEquals(on.plusWeeks(1), this.on); assertEquals(15_000.rupees, amount); assertEquals(Repeat.WEEKLY, milestone!!.repeat) }; assertEquals("a plan is no expense", Money.ZERO, p.books().total.actual)
+        repeat(9) { val next = p.books().dues.firstOrNull()?.milestone ?: return@repeat; p.ledger.pay("w", newId(), NewPayment(p.payment(15_000.rupees, "Shuttle").copy(milestoneId = next.id))).ok() }; assertTrue(p.books().dues.isEmpty()); assertEquals("six weeks to the wedding and the first day", 7, p.books().milestones.size)
+    }
 }

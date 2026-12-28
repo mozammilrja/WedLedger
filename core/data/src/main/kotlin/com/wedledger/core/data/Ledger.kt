@@ -250,6 +250,9 @@ internal suspend fun Entry.insertPayment(n: NewPayment, just: Map<String, Money>
     val on = n.on ?: Rules.oldestFirst(p.amount, books.expenses.filter { (p.vendorId != null && it.vendorId == p.vendorId) || (p.workerId != null && it.workerId == p.workerId) }.sortedWith(compareBy({ it.date }, { it.createdAt })).map { it.id to books.due(it) })
     var free = p.amount; val due = HashMap(just)
     for ((id, m) in on) { val d = due[id] ?: books.due(active(id)); check(Rules.allocation(m, d, free)); dao.add(Allocation(newId(), w, p.id, id, m, now)); free -= m; due[id] = d - m }
+    // A weekly or monthly payment plans the next one as soon as it is paid in full, until the wedding is over.
+    books.milestone(p.milestoneId)?.let { m -> if (m.repeat != Repeat.NONE && p.status.counts && books.paidOn(m) + p.amount >= m.amount) { val next = m.dueOn?.let { if (m.repeat == Repeat.WEEKLY) it.plusWeeks(1) else it.plusMonths(1) }; val end = wedding.endDate ?: wedding.startDate
+        if (next != null && (end == null || next <= end) && books.milestones.none { it.title == m.title && it.vendorId == m.vendorId && it.dueOn == next }) dao.add(m.copy(id = newId(), dueOn = next, createdAt = now)) } }
     return p
 }
 

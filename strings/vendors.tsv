@@ -1,0 +1,196 @@
+gst_invoices	GST invoices	जीएसटी बिल
+open_contract	Open the contract	अनुबंध खोलें
+deliverables	Deliverables	सुपुर्दगी
+agreed_contract_value	Agreed value	तय राशि
+quoted_value	Quoted value	बताई गई राशि
+access_passes	Access passes	प्रवेश पास
+add_bill	Add a bill	बिल जोड़ें
+add_quote	Add quote	कोटेशन जोड़ें
+agreed_price	Agreed price	तय क़ीमत
+agreement_no	Agreement %1$s	अनुबंध %1$s
+agreement_number	Agreement number	अनुबंध नंबर
+all_in	All-in	कुल मिलाकर
+already_signed	It is signed	हस्ताक्षर हो चुके हैं
+arrival	Arrival	आगमन
+arrival_and_setup	Arrival & setup	आगमन व तैयारी
+arrivals_empty	Write down who arrives when and at which gate, so nobody blocks the way.	लिखें कि कौन कब और किस गेट से आएगा, ताकि रास्ता न रुके।
+arrived	Arrived	पहुँच गए
+ask	Ask	पूछें
+assign_note	Vendors with a contract or bill for a ceremony appear by themselves. Add what is still missing.	जिन वेंडरों का किसी समारोह के लिए अनुबंध या बिल है वे ख़ुद दिखते हैं। जो कमी है उसे जोड़ें।
+assigned_n	%1$d assigned	%1$d तय
+at_least_days_before	At least so many days before	कम से कम इतने दिन पहले
+attach_signed_contract	Attach the signed contract	हस्ताक्षरित अनुबंध जोड़ें
+backup_vendors	Backup vendors	वैकल्पिक वेंडर
+backups_note	Who could step in at short notice, and how fast.	कौन कम समय में काम सँभाल सकता है और कितनी जल्दी।
+balance	Balance	शेष
+basic_price	Basic price	मूल क़ीमत
+bill_missing	Bill missing	बिल नहीं है
+billed_so_far	Billed so far	अब तक का बिल
+booked_without_number	Booked, but without a number	बुक हैं, पर नंबर नहीं
+booking_token	Booking token	बुकिंग टोकन
+call_named	Call %1$s	%1$s को फ़ोन करें
+cancel_this_contract	Cancel this contract	यह अनुबंध रद्द करें
+cancellation_fee	Cancellation fee	रद्दीकरण शुल्क
+cancellation_step	Cancellation step	रद्दीकरण की शर्त
+cancellation_terms	Cancellation terms	रद्दीकरण की शर्तें
+chosen	Chosen	चुना गया
+completed	Completed	पूरा
+connection	Connection	कनेक्शन
+contacts	Contacts	संपर्क
+contacts_on_site	Contacts on site	मौक़े के संपर्क
+contract_paid_due	Contract %1$s · Paid %2$s · Due %3$s	अनुबंध %1$s · भुगतान %2$s · बकाया %3$s
+contract_terms	Contract terms	अनुबंध की शर्तें
+contract_value_and_due	Total contract value %1$s · %2$s balance due	कुल अनुबंध मूल्य %1$s · %2$s बकाया
+contract_with	Contract with %1$s	%1$s के साथ अनुबंध
+costs_extra	Costs extra	अलग से लगेगा
+credit_agreed	Credit agreed	तय छूट
+credits_note	A credit lowers what is due only when you enter it with the bill.	छूट से बकाया तभी घटता है जब आप उसे बिल में दर्ज करें।
+crew	Crew	दल
+crew_and_meals	Crew & meals	दल व भोजन
+crew_empty	Count the vendors' people, so there is food for them too.	वेंडरों के लोगों को गिनें ताकि उनके लिए भी खाना हो।
+crew_name	Crew	दल का नाम
+deliverable	Deliverable	सुपुर्दगी
+deliverables_empty	What each vendor has to bring or hand over, and by when.	हर वेंडर को क्या और कब तक देना है।
+documents	Documents	दस्तावेज़
+edit_quote	Edit quote	कोटेशन बदलें
+enquiry	Enquiry	पूछताछ
+equipment	Equipment	उपकरण
+expired	Expired	अवधि समाप्त
+exposure_note	What would be lost if everything booked were cancelled today, %1$d day before the wedding.|What would be lost if everything booked were cancelled today, %1$d days before the wedding.	शादी से %1$d दिन पहले, आज सब रद्द करने पर कितना नुकसान होगा।
+fee_of	%1$d%% fee	%1$d%% शुल्क
+fee_percent	Fee in % of the advance	एडवांस का % शुल्क
+first_arrival	First arrival	पहला आगमन
+found	Found	मिल गया
+gate_and_place	Gate and place	गेट और जगह
+gate_or_area	Gate or area	गेट या क्षेत्र
+given	Given	दिया
+gst_invoices_note	%1$d invoice, %2$d with the document|%1$d invoices, %2$d of them with the document	%1$d बिल, %2$d के दस्तावेज़ मौजूद
+gst_invoices_with_document	GST invoices with document	दस्तावेज़ वाले जीएसटी बिल
+held_back	Held back	रोका गया
+held_back_amount	%1$s held back	%1$s रोके गए
+how_given	How it is given	कैसे दिया
+if_cancelled_today	If cancelled today	आज रद्द करने पर
+incl_gst	incl. GST	जीएसटी सहित
+included	Included	शामिल
+issue	Issue	समस्या
+issued	Issued	जारी
+issues_empty	Write problems down when they happen; it helps when the bill comes.	समस्या होते ही लिखें; बिल आने पर काम आएगा।
+issues_log	Issues	समस्याएँ
+item	Item	मद
+kva_at_the_same_time	kVA together	kVA एक साथ
+load_kva	Load in kVA	लोड kVA में
+lowest	lowest	सबसे कम
+mark_as_signed	Mark as signed	हस्ताक्षरित करें
+meal_and_diet	Meal and diet	भोजन और खान-पान
+meal_time	Meal time	भोजन का समय
+name_a_backup	Name a backup	विकल्प चुनें
+no_backups	No backups named	कोई विकल्प नहीं चुना
+no_backups_note	For the vendors you can't do without, know whom to call if they drop out.	जिन वेंडरों के बिना काम नहीं चलेगा, उनके हटने पर किसे बुलाना है यह तय रखें।
+no_contacts	No phone numbers yet	अभी कोई फ़ोन नंबर नहीं
+no_contacts_note	Enter a contact person and number with each vendor.	हर वेंडर के साथ संपर्क व्यक्ति और नंबर भरें।
+no_gst_invoices	No GST invoices yet	अभी कोई जीएसटी बिल नहीं
+no_instalments	No instalments planned	कोई किस्त तय नहीं
+no_instalments_note	Divide the contract into payments with dates and be reminded.	अनुबंध को तारीख़ वाली किस्तों में बाँटें और याद पाएँ।
+no_longer_backup	No longer a backup	अब विकल्प नहीं
+no_number	No number	नंबर नहीं
+no_ratings	No ratings yet	अभी कोई रेटिंग नहीं
+no_ratings_note	Rate vendors after the ceremony. It helps the next family that asks you.	समारोह के बाद रेटिंग दें। अगले परिवार को पूछने पर काम आएगी।
+no_vendors_booked	No vendors booked yet	अभी कोई वेंडर बुक नहीं
+no_vendors_note	Caterer, hall, photographer: add them with their number, compare quotes and keep the contract here.	कैटरर, हॉल, फ़ोटोग्राफ़र: नंबर के साथ जोड़ें, कोटेशन की तुलना करें और अनुबंध यहाँ रखें।
+no_vendors_yet	No vendors yet	अभी कोई वेंडर नहीं
+not_signed_yet	Not signed yet	अभी हस्ताक्षर नहीं हुए
+of_five_average	/ 5.0 average	/ 5.0 औसत
+one_less	One less	एक कम
+one_more	One more	एक और
+one_more_item	+ One more item	+ एक और मद
+open_profile	Open profile	प्रोफ़ाइल खोलें
+other_terms	Other terms	अन्य शर्तें
+overdue_since	Overdue since %1$s	%1$s से बकाया
+paid_no_dues	%1$s paid · no dues	%1$s भुगतान · कुछ बकाया नहीं
+paid_of	%1$s of %2$s paid	%2$s में से %1$s भुगतान
+paid_share	%1$s paid	%1$s भुगतान
+paid_so_far	Paid so far: %1$s	अब तक भुगतान: %1$s
+pass	Pass	पास
+pass_number	Pass number	पास नंबर
+passes_empty	Wristbands, gate passes and vehicle stickers for the vendors' people.	वेंडरों के लोगों के लिए रिस्टबैंड, गेट पास और वाहन स्टिकर।
+passes_note	%1$d of %2$d passes issued	%2$d में से %1$d पास जारी
+payment_milestones	Payment instalments	भुगतान की किस्तें
+pending_n	%1$d pending	%1$d बाकी
+people	People	लोग
+plan_again	Plan the instalments again	किस्तें फिर तय करें
+plan_instalments	Plan instalments	किस्तें तय करें
+plus_gst	+%1$s GST	+%1$s जीएसटी
+portfolio_note	Across %1$d signed agreement|Across %1$d signed agreements	%1$d हस्ताक्षरित अनुबंधों में
+power_and_equipment	Power & equipment	बिजली व उपकरण
+power_empty	Add what needs power and how much, and see what the generator has to carry.	लिखें कि किसे कितनी बिजली चाहिए, तब दिखेगा कि जनरेटर पर कितना भार होगा।
+power_note	If everything runs at once. Ask the venue what it can supply.	यदि सब एक साथ चले। वेन्यू से पूछें कि वह कितना दे सकता है।
+price_includes_gst	The price includes GST	क़ीमत में जीएसटी शामिल है
+quote_for	What it is for	किसके लिए
+quote_for_hint	e.g. Audio & lighting	जैसे ऑडियो व लाइटिंग
+quotes_and_proposals	Quotes & proposals	कोटेशन व प्रस्ताव
+quotes_n	%1$d quote|%1$d quotes	%1$d कोटेशन
+rate_a_vendor	Rate a vendor	वेंडर को रेटिंग दें
+ratings	Ratings	रेटिंग
+ready_after_hours	Can be ready after (hours)	कितने घंटे में तैयार
+ready_within_hours	Ready within %1$d hour|Ready within %1$d hours	%1$d घंटे में तैयार
+refunds_expected	Refunds expected	अपेक्षित रिफ़ंड
+remove_from_directory	Remove from the directory	सूची से हटाएँ
+search_vendor_category_or_city	Search vendor, category or city	वेंडर, श्रेणी या शहर खोजें
+second_instalment	Second instalment	दूसरी किस्त
+second_number	Second number	दूसरा नंबर
+select_and_draft	Choose %1$s & draft the contract	%1$s चुनें और अनुबंध तैयार करें
+set_date_for_exposure	Set the wedding date to see what a cancellation would cost.	रद्दीकरण की लागत देखने के लिए शादी की तारीख़ तय करें।
+settlement_on_the_day	Settlement on the day	समारोह के दिन हिसाब
+settlement_sign_off	Settlement & sign-off	निपटारा व पुष्टि
+share	Share	हिस्सा
+share_terms	Share the terms	शर्तें साझा करें
+shares_must_be_100	The shares add up to %1$s. They must be 100%%.	हिस्सों का जोड़ %1$s है। यह 100%% होना चाहिए।
+shortlisted	Shortlisted	चयनित
+sign_contract_first	Instalments divide a contract. Write the contract first.	किस्तें अनुबंध को बाँटती हैं। पहले अनुबंध लिखें।
+sign_off	Sign off	पूरा करें
+sign_off_note	A vendor can be signed off when nothing is due or held back.	जब कुछ बकाया या रोका न हो तब वेंडर का काम पूरा माना जा सकता है।
+signed	Signed	हस्ताक्षरित
+signed_contracts	Signed contracts	हस्ताक्षरित अनुबंध
+signed_means	The agreed amount then counts as committed	तब तय राशि प्रतिबद्ध गिनी जाती है
+signed_n	%1$d signed	%1$d हस्ताक्षरित
+signed_off_	Signed off	पूरा
+signed_on	signed %1$s	%1$s को हस्ताक्षर
+signed_without_document	Signed, but without the document	हस्ताक्षरित, पर दस्तावेज़ नहीं
+standby	Standby	विकल्प
+still_needed	Still needed	अभी चाहिए
+supplier_trade_hint	e.g. Kirana, dairy, vegetables	जैसे किराना, डेयरी, सब्ज़ी
+suppliers	Suppliers	दुकानदार
+tiers_empty	Write down your contracts' steps, for example: at least 30 days before, 25 percent of the advance is lost.	अपने अनुबंध की शर्तें लिखें, जैसे: कम से कम 30 दिन पहले, एडवांस का 25 प्रतिशत कटेगा।
+tip	Tip	बख़्शीश
+tips	Tips	बख़्शीश
+tips_empty	Envelopes for waiters, drivers and helpers, so that nobody is forgotten.	वेटर, ड्राइवर और सहायकों के लिफ़ाफ़े, ताकि कोई छूटे नहीं।
+tips_not_posted	%1$s isn't in the expenses yet. Open an entry to post it.	%1$s अभी खर्च में नहीं है। दर्ज करने के लिए प्रविष्टि खोलें।
+to_be_issued	To be issued	जारी करना है
+to_give	To give	देना है
+tranches_paid_due	%1$d instalment · %2$s paid · %3$s due|%1$d instalments · %2$s paid · %3$s due	%1$d किस्तें · %2$s भुगतान · %3$s बकाया
+trucks	Trucks	ट्रक
+unknown_is_dash	— means the quote doesn't mention it. Ask before you decide.	— का मतलब है कि कोटेशन में यह लिखा नहीं है। तय करने से पहले पूछें।
+valid_till	valid till %1$s	%1$s तक मान्य
+valid_until	Valid until	कब तक मान्य
+vendor_must_return	The vendor owes you %1$s back.	वेंडर को आपको %1$s लौटाने हैं।
+vendor_name_hint	e.g. Zoya Mehendi Collective	जैसे ज़ोया मेहंदी कलेक्टिव
+vendor_owes	The vendor owes you %1$s	वेंडर पर आपके %1$s बाकी हैं
+vendor_summary	Vendor summary	वेंडर सारांश
+vendor_tools	Vendor tools	वेंडर के साधन
+vendors	Vendors	वेंडर
+vendors_by_ceremony	Vendors by ceremony	समारोह के अनुसार वेंडर
+verified	Verified	जाँचा गया
+what_is_agreed	What is agreed	क्या तय हुआ
+what_is_delivered	What is delivered	क्या मिलेगा
+what_is_included	What is included	क्या शामिल है
+what_they_do	What they do	क्या काम करते हैं
+what_they_sell	What they sell	क्या बेचते हैं
+what_was_good_or_bad	What was good, what wasn't	क्या अच्छा था, क्या नहीं
+what_went_wrong	What went wrong	क्या गड़बड़ हुई
+who_arrives	Who arrives	कौन आएगा
+who_gets_it	Who gets it	किसे देना है
+who_is_needed	Who is needed	किसकी ज़रूरत है
+who_sees_to_it	Who sees to it	कौन देखेगा
+write_a_contract	Write a contract	अनुबंध लिखें
+you_still_pay	You still pay %1$s.	आपको %1$s और देने हैं।
+your_choice	Your choice	आपकी पसंद

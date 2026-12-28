@@ -6,6 +6,8 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -40,12 +42,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -73,7 +78,7 @@ fun Small(text: String, color: Color = Wl.color.soft, modifier: Modifier = Modif
 
 /** A named value: the name in grey, the value on the right. */
 @Composable
-fun Fact(name: String, value: String?, tone: Tone = Tone.PLAIN, mono: Boolean = true, onClick: (() -> Unit)? = null) = Row(Modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick).heightIn(min = 48.dp) else Modifier).padding(12.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Txt(name, Wl.type.labelL, Wl.color.soft, Modifier.weight(1f)); Txt(value?.ifBlank { null } ?: "—", if (mono) Wl.type.mono else Wl.type.body, tone.ink(), Modifier.weight(1.2f, false), align = TextAlign.End); if (onClick != null) Icon(Sym.ChevronRight, 16.dp, Wl.color.soft) }
+fun Fact(name: String, value: String?, tone: Tone = Tone.PLAIN, mono: Boolean = true, onClick: (() -> Unit)? = null) = Row(Modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick).heightIn(min = 48.dp) else Modifier).padding(12.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Txt(name, Wl.type.labelL, Wl.color.soft, Modifier.weight(1f)); Txt(value?.ifBlank { null } ?: "—", if (mono) Wl.type.mono else Wl.type.body, tone.ink(), Modifier.weight(1.2f), align = TextAlign.End); if (onClick != null) Icon(Sym.ChevronRight, 16.dp, Wl.color.soft) }
 
 @Composable
 fun Icon(symbol: String, size: Dp = 18.dp, color: Color = Wl.color.text, filled: Boolean = false, label: String? = null, modifier: Modifier = Modifier) {
@@ -125,17 +130,20 @@ fun Rows(vararg rows: (@Composable () -> Unit)?, modifier: Modifier = Modifier) 
 @Composable
 fun Line(
     title: String, sub: String? = null, value: String? = null, valueTone: Tone = Tone.PLAIN, tag: String? = null, tagTone: Tone = Tone.SOFT, icon: String? = null, iconTone: Tone = Tone.PLAIN, arrow: Boolean = false, onClick: (() -> Unit)? = null, modifier: Modifier = Modifier, /** A sentence instead of the small capitals. */ plainSub: Boolean = false,
-    struck: Boolean = false, soft: Boolean = false, leading: (@Composable () -> Unit)? = null, below: (@Composable ColumnScope.() -> Unit)? = null, trailing: (@Composable RowScope.() -> Unit)? = null,
+    struck: Boolean = false, soft: Boolean = false, /** The state as coloured letters instead of a pill, as in the ledger. */ plainTag: Boolean = false, leading: (@Composable () -> Unit)? = null, below: (@Composable ColumnScope.() -> Unit)? = null, trailing: (@Composable RowScope.() -> Unit)? = null,
 ) {
-    Row(modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier).defaultMinSize(minHeight = if (onClick != null) 48.dp else 44.dp).padding(12.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
-        leading?.invoke(); if (icon != null) Icon(icon, 16.dp, if (iconTone == Tone.PLAIN) Wl.color.primary else iconTone.ink())
-        Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) {
-            Txt(title, if (struck) Wl.type.labelL.copy(textDecoration = androidx.compose.ui.text.style.TextDecoration.LineThrough) else Wl.type.labelL, if (soft) Wl.color.soft else Wl.color.text)
-            if (!sub.isNullOrBlank()) { if (plainSub || Wl.lang == Lang.HI) Txt(sub, Wl.type.label, Wl.color.soft) else Small(sub) }
-            below?.invoke(this)
+    Column(modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier).defaultMinSize(minHeight = if (onClick != null) 48.dp else 44.dp).padding(12.dp), Arrangement.spacedBy(4.dp, Alignment.CenterVertically)) {
+        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+            leading?.invoke(); if (icon != null) Icon(icon, 16.dp, if (iconTone == Tone.PLAIN) Wl.color.primary else iconTone.ink())
+            Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) {
+                Txt(title, if (struck) Wl.type.labelL.copy(textDecoration = androidx.compose.ui.text.style.TextDecoration.LineThrough) else Wl.type.labelL, if (soft) Wl.color.soft else Wl.color.text)
+                if (!sub.isNullOrBlank()) { if (plainSub || Wl.lang == Lang.HI) Txt(sub, Wl.type.label, Wl.color.soft) else Small(sub) }
+            }
+            if (value != null || tag != null) Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) { if (value != null) Txt(value, Wl.type.mono, valueTone.ink(), align = TextAlign.End); if (tag != null) { if (plainTag) Small(tag, tagTone.ink(), align = TextAlign.End) else Tag(tag, tagTone) } }
+            trailing?.invoke(this); if (arrow) Icon(Sym.ChevronRight, 16.dp, Wl.color.soft)
         }
-        if (value != null || tag != null) Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) { if (value != null) Txt(value, Wl.type.mono, valueTone.ink(), align = TextAlign.End); if (tag != null) Tag(tag, tagTone) }
-        trailing?.invoke(this); if (arrow) Icon(Sym.ChevronRight, 16.dp, Wl.color.soft)
+        // What belongs to the line as a whole, such as its vendors or a meter, gets the full width.
+        below?.invoke(this)
     }
 }
 
@@ -162,7 +170,7 @@ fun RoundButton(icon: String, label: String, onClick: () -> Unit, modifier: Modi
 @Composable
 fun Chip(text: String, on: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, icon: String? = null, primary: Boolean = false) {
     val c = Wl.color; val box by animateColorAsState(if (on) (if (primary) c.primary else c.inverse) else c.card, tween(100), label = "chip"); val ink = if (on) (if (primary) c.onPrimary else c.onInverse) else c.text
-    Row(modifier.heightIn(min = 48.dp).clip(Radius.pill).background(box).border(1.dp, if (on) box else c.hairline, Radius.pill).clickable(role = Role.Button, onClick = onClick).semantics { this[androidx.compose.ui.semantics.SemanticsProperties.Selected] = on }.padding(horizontal = 12.dp, vertical = 8.dp), Arrangement.spacedBy(4.dp), Alignment.CenterVertically) { if (icon != null) Icon(icon, 16.dp, ink); Txt(text, Wl.type.label, ink) }
+    Row(modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp).clip(Radius.pill).background(box).border(1.dp, if (on) box else c.hairline, Radius.pill).clickable(role = Role.Button, onClick = onClick).semantics { this[androidx.compose.ui.semantics.SemanticsProperties.Selected] = on }.padding(horizontal = 12.dp, vertical = 8.dp), Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) { if (icon != null) Icon(icon, 16.dp, ink); Txt(text, Wl.type.label, ink) }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -189,7 +197,7 @@ fun Heading(title: String, caps: String? = null, note: String? = null, trailing:
 }
 
 @Composable
-fun SectionTitle(text: String, action: String? = null, onAction: () -> Unit = {}, caps: Boolean = true, tone: Tone = Tone.SOFT) = Row(Modifier.fillMaxWidth().heightIn(min = if (action != null) 48.dp else 24.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+fun SectionTitle(text: String, action: String? = null, onAction: () -> Unit = {}, caps: Boolean = true, tone: Tone = Tone.BAD) = Row(Modifier.fillMaxWidth().heightIn(min = if (action != null) 48.dp else 24.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
     if (caps) Caps(text, Modifier.weight(1f).semantics { heading() }) else Txt(text, Wl.type.title, modifier = Modifier.weight(1f).semantics { heading() }); if (action != null) LinkText(action, onAction, tone = tone)
 }
 
@@ -238,4 +246,17 @@ fun Meter(vararg parts: Pair<Float, Tone>, modifier: Modifier = Modifier, height
 fun Note(text: String, icon: String = Sym.Info, tone: Tone? = null, modifier: Modifier = Modifier, title: String? = null, action: (@Composable () -> Unit)? = null) {
     val c = Wl.color; val ink = when (tone) { Tone.GOOD -> c.onGoodBox; Tone.WARN -> c.onWarnBox; Tone.BAD -> c.onBadBox; Tone.INFO -> c.onInfoBox; else -> c.soft }
     Panel(modifier, tone = tone ?: Tone.SOFT, shape = Radius.tile, padding = PaddingValues(12.dp)) { Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), if (title == null) Alignment.CenterVertically else Alignment.Top) { Icon(icon, 18.dp, ink); Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) { if (title != null) Txt(title, Wl.type.labelL, if (tone == null) c.text else ink); Txt(text, Wl.type.body, ink) }; action?.invoke() } }
+}
+
+/** A slider as in the design: a thin line with a round handle. Tapping, dragging and a screen reader's volume keys all move it. */
+@Composable
+fun Slide(value: Float, onChange: (Float) -> Unit, most: Float, label: String, enabled: Boolean = true) {
+    val c = Wl.color; val top = most.coerceAtLeast(1f); val part = (value / top).coerceIn(0f, 1f); val change by androidx.compose.runtime.rememberUpdatedState(onChange); val ink = if (enabled) c.primary else c.outline
+    androidx.compose.foundation.Canvas(
+        Modifier.fillMaxWidth().height(48.dp).semantics(true) { contentDescription = label; progressBarRangeInfo = androidx.compose.ui.semantics.ProgressBarRangeInfo(value.coerceIn(0f, top), 0f..top); if (enabled) setProgress { change(it.coerceIn(0f, top)); true } }
+            .then(if (!enabled) Modifier else Modifier.pointerInput(top) { detectTapGestures { p -> change((p.x / size.width).coerceIn(0f, 1f) * top) } }.pointerInput(top) { detectHorizontalDragGestures { p, _ -> p.consume(); change((p.position.x / size.width).coerceIn(0f, 1f) * top) } }),
+    ) {
+        val h = 8.dp.toPx(); val r = 8.dp.toPx(); val y = size.height / 2; val x = r + part * (size.width - 2 * r)
+        drawRoundRect(c.tone, Offset(0f, y - h / 2), Size(size.width, h), CornerRadius(h / 2)); drawRoundRect(c.hairline, Offset(0f, y - h / 2), Size(size.width, h), CornerRadius(h / 2), Stroke(1.dp.toPx())); drawRoundRect(ink, Offset(0f, y - h / 2), Size(x, h), CornerRadius(h / 2)); drawCircle(ink, r, Offset(x, y))
+    }
 }

@@ -152,7 +152,7 @@ data class Option(val id: String, val text: String, val sub: String? = null, val
 fun Form.Pick(key: String, label: String?, options: List<Option>, modifier: Modifier = Modifier, hint: String = t(R.string.choose), none: String? = null, addText: String? = null, onAdd: (() -> Unit)? = null, onPicked: (String) -> Unit = {}) {
     var open by rememberSaveable { mutableStateOf(false) }; val now = options.find { it.id == this[key] }; val issue = issue(key)
     Boxed(label, issue, modifier) {
-        Row(Modifier.field(issue != null).clickable(role = Role.DropdownList) { open = true }.padding(horizontal = 12.dp, vertical = 10.dp), Arrangement.spacedBy(6.dp), Alignment.CenterVertically) { if (now?.icon != null) Icon(now.icon, 16.dp, Wl.color.soft); Txt(now?.text ?: none.takeIf { this@Pick[key].isBlank() } ?: hint, Wl.type.bodyL, if (now == null) Wl.color.soft else Wl.color.text, Modifier.weight(1f), 2); Icon(Sym.ExpandMore, 18.dp, Wl.color.soft) }
+        Row(Modifier.field(issue != null).clickable(role = Role.DropdownList) { open = true }.padding(horizontal = 12.dp, vertical = 10.dp), Arrangement.spacedBy(6.dp), Alignment.CenterVertically) { Txt(now?.text ?: none.takeIf { this@Pick[key].isBlank() } ?: hint, Wl.type.bodyL, if (now == null) Wl.color.soft else Wl.color.text, Modifier.weight(1f), 3); Icon(Sym.ExpandMore, 18.dp, Wl.color.soft) }
     }
     if (open) ChooseSheet(label ?: hint, (if (none != null) listOf(Option("", none)) else emptyList()) + options, this[key], { open = false }, addText, onAdd) { this[key] = it; onPicked(it); open = false }
 }

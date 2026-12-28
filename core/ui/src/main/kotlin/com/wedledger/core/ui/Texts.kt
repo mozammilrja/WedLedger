@@ -35,7 +35,12 @@ fun Resources.say(@StringRes id: Int, vararg args: Any): String { val s = getStr
 @Composable @ReadOnlyComposable fun qty(q: Qty?, d: Dimension): String = Format.qty(q, d, lang())
 @Composable @ReadOnlyComposable fun unit(u: MeasureUnit): String = Format.unit(u, lang())
 fun rs(m: Money?, plus: Boolean = false): String = Format.money(m, plus)
+/** A rate, as exact as it was entered: 18%, 12.5%. */
 fun pct(bp: Int?): String = Format.percent(bp)
+/** How much of something is used or done: whole percents, and never 100% before it really is. */
+fun share(bp: Int?): String = if (bp == null) Format.UNKNOWN else "${if (bp in 9_950..9_999) 99 else Math.floorDiv(bp + 50, 100)}%"
+/** An average, to the rupee: its paise mean nothing. */
+fun about(m: Money?): String = rs(m?.let { Money.rupees(it.share(1, 100).paise) })
 
 private fun pick(l: Lang, en: String, hi: String) = if (l == Lang.HI && hi.isNotBlank()) hi else en
 @Composable @ReadOnlyComposable fun Category?.label(): String = this?.let { pick(lang(), it.name, it.nameHi) } ?: Format.UNKNOWN

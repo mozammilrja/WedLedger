@@ -22,6 +22,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.paneTitle
@@ -61,9 +62,12 @@ val LocalHub = staticCompositionLocalOf<Hub> { error("no hub") }
 @Composable fun prefs(): Prefs = LocalHub.current.prefs.now() ?: Prefs()
 @Composable fun today(): LocalDate = LocalHub.current.today.now()
 
+/** Room below a block, but none when the block turned out to be empty, such as a warning that doesn't apply. */
+private fun Modifier.gapBelow(gap: Int) = layout { m, c -> val p = m.measure(c); layout(p.width, if (p.height == 0) 0 else p.height + gap.dp.roundToPx()) { p.place(0, 0) } }
+
 /** Builds a page from blocks with the design's spacing. Lists are drawn row by row, so thousands of entries scroll smoothly. */
 class PageScope internal constructor(private val list: LazyListScope) {
-    fun block(key: Any? = null, gap: Int = 16, content: @Composable () -> Unit) = list.item(key) { Box(Modifier.fillMaxWidth().padding(bottom = gap.dp)) { content() } }
+    fun block(key: Any? = null, gap: Int = 16, content: @Composable () -> Unit) = list.item(key) { Box(Modifier.fillMaxWidth().gapBelow(gap)) { content() } }
     fun <T> rows(items: List<T>, key: (T) -> Any, gap: Int = 16, row: @Composable (T) -> Unit) = list.itemsIndexed(items, { _, x -> key(x) }) { i, x -> Box(Modifier.padding(bottom = if (i == items.lastIndex) gap.dp else 0.dp)) { Box(Modifier.cardSlice(i, items.size)) { row(x) } } }
     /** Separate cards below each other. */
     fun <T> cards(items: List<T>, key: (T) -> Any, gap: Int = 8, card: @Composable (T) -> Unit) = list.itemsIndexed(items, { _, x -> key(x) }) { i, x -> Box(Modifier.padding(bottom = if (i == items.lastIndex) 16.dp else gap.dp)) { card(x) } }
