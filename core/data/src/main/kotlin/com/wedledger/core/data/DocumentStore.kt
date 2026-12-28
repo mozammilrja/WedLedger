@@ -60,6 +60,10 @@ class DocumentStore @Inject constructor(@ApplicationContext private val context:
     /** Takes a paper away: the entry is kept as removed, the content is deleted. */
     suspend fun remove(d: Document): Outcome<String> = withContext(io) { registry.save(d.weddingId, newId(), d.copy(archived = true, text = "")).also { if (it is Outcome.Done) file(d).delete() } }
 
+    /** Copies of guests' identity papers go a week after the family has left, unless the user chose to keep them. They belong to other people. */
+    suspend fun forgetGuestIds(today: java.time.LocalDate): Int = withContext(io) { val dao = db.records(); var n = 0
+        for (w in dao.listWedding()) { val ids = dao.listDocument(w.id).filter { it.kind == DocKind.IDENTITY && it.linkKind == "household" && !it.archived }; if (ids.isEmpty()) continue; val stays = dao.listStay(w.id).filter { it.status != StayStatus.CANCELLED }.groupBy { it.householdId }; for (d in ids) { val last = stays[d.linkId]?.maxOfOrNull { it.to } ?: continue; if (last.plusDays(7) <= today && remove(d) is Outcome.Done) n++ } }; n }
+
     private val small = object : LruCache<String, Bitmap>(24 * 1024 * 1024) { override fun sizeOf(key: String, value: Bitmap) = value.byteCount }
     /** A picture of the document, no larger than [side] pixels: a photo turned the right way up, or a page of a PDF. Null for other files. */
     suspend fun picture(d: Document, side: Int, page: Int = 0): Bitmap? = withContext(io) { val key = "${d.fileName}:$side:$page"; small.get(key) ?: runCatching { if (d.mime == "application/pdf") pdf(d, side, page) else if (d.mime.startsWith("image/")) photo({ open(d) }, side) else null }.getOrNull()?.also { if (side <= 600) small.put(key, it) } }

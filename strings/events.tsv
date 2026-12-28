@@ -81,7 +81,7 @@ no_documents_yet	No documents yet	अभी कोई दस्तावेज�
 no_documents_note	Permits, bookings and agreements as PDF or photo. They are stored encrypted on this phone.	परमिट, बुकिंग और समझौते PDF या फ़ोटो में। ये इसी फ़ोन पर एन्क्रिप्ट होकर रहते हैं।
 photos_n	%1$d photo|%1$d photos	%1$d फ़ोटो
 photos	Photos	फ़ोटो
-files_n	%1$d file|%1$d files	%1$d फ़ाइलें
+files_n	%1$d file|%1$d files	%1$d फ़ाइल|%1$d फ़ाइलें
 paid_of_due	Paid of %1$s · %2$s due	%1$s में से भुगतान · %2$s बकाया
 still_due	Still due	अभी बकाया
 open_bills	Open bills	बाकी बिल

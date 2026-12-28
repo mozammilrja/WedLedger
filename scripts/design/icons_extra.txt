@@ -182,3 +182,8 @@ directions_car
 qr_code_scanner
 done_all
 remove
+add_a_photo
+link
+text_snippet
+zoom_in
+zoom_out

@@ -28,6 +28,7 @@ import com.wedledger.core.designsystem.WedLedgerTheme
 import com.wedledger.core.designsystem.Wl
 import com.wedledger.core.model.Lang
 import com.wedledger.core.ui.*
+import com.wedledger.feature.documents.LocalExportModel
 import java.io.File
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -54,25 +55,30 @@ class DrawScreens(private val part: Int) {
         val only = System.getProperty("shots").orEmpty().split(',').filter { it.isNotBlank() }; val full = System.getProperty("full") == "true"; val dir = File(System.getProperty("shotsDir")!!).apply { mkdirs() }
         val screens = allScreens(); val mine = screens.known.filter { only.isEmpty() || it.name in only }.filterIndexed { i, _ -> i % PARTS == part }; if (mine.isEmpty()) return
         val world = World(ApplicationProvider.getApplicationContext()); runBlocking { world.fill(); world.hub.books.first { it != null } }
-        var now by mutableStateOf<Triple<Scr, Lang, Boolean>?>(null); val problems = ArrayList<String>()
+        data class Shot(val scr: Scr, val lang: Lang, val dark: Boolean, val arg: String?)
+        var now by mutableStateOf<Shot?>(null); val problems = ArrayList<String>()
         rule.setContent {
-            val (scr, lang, dark) = now ?: return@setContent
-            key(scr, lang, dark) {
-                val texts = rule.activity.texts(lang); val m = remember { world.model() }; val draft = rememberForm("draft") { mapOf("id" to "x", "one" to "Aarav", "two" to "Meera", "city" to "Lucknow, Uttar Pradesh", "mode" to "BOTH", "guests" to "350", "main" to "2027-12-14", "span" to "1", "budget" to "1500000") }
-                CompositionLocalProvider(LocalTexts provides texts, LocalConfiguration provides texts.configuration, LocalHub provides world.hub, LocalScreenModel provides m, LocalGo provides Go(null) { }, LocalWeddingDraft provides draft) { WedLedgerTheme(dark, lang) { Box(Modifier.fillMaxSize().background(Wl.color.surface)) { screens[scr]!!.invoke(world.argument(scr.name)) } } }
+            val (scr, lang, dark, arg) = now ?: return@setContent
+            key(scr, lang, dark, arg) {
+                val texts = rule.activity.texts(lang); val m = remember { world.model() }; val exports = remember { world.exports() }; val actions = remember { Actions(null, world.documents, null) }; val draft = rememberForm("draft") { mapOf("id" to "x", "one" to "Aarav", "two" to "Meera", "city" to "Lucknow, Uttar Pradesh", "mode" to "BOTH", "guests" to "350", "main" to "2027-12-14", "span" to "1", "budget" to "1500000") }
+                CompositionLocalProvider(LocalTexts provides texts, LocalConfiguration provides texts.configuration, LocalHub provides world.hub, LocalScreenModel provides m, LocalExportModel provides exports, LocalActions provides actions, LocalGo provides Go(null) { }, LocalWeddingDraft provides draft) { WedLedgerTheme(dark, lang) { Box(Modifier.fillMaxSize().background(Wl.color.surface)) { screens[scr]!!.invoke(arg) } } }
             }
         }
-        var food = false; var clothes = false; var away = false; var tasks = false
-        for (scr in mine.sortedBy { if (world.isKitchen(it.name)) 4 else if (world.isShopping(it.name)) 3 else if (world.isTravel(it.name)) 2 else if (world.isPlanning(it.name)) 1 else 0 }) for ((lang, dark) in if (full) listOf(Lang.EN to false, Lang.EN to true, Lang.HI to false, Lang.HI to true) else listOf(Lang.EN to false)) {
+        var food = false; var clothes = false; var away = false; var tasks = false; var papers = false
+        for (scr in mine.sortedBy { if (world.isPapers(it.name)) 5 else if (world.isKitchen(it.name)) 4 else if (world.isShopping(it.name)) 3 else if (world.isTravel(it.name)) 2 else if (world.isPlanning(it.name)) 1 else 0 }) for ((lang, dark) in if (full) listOf(Lang.EN to false, Lang.EN to true, Lang.HI to false, Lang.HI to true) else listOf(Lang.EN to false)) {
             val name = "${scr.id}_${lang.name.lowercase()}_${if (dark) "dark" else "light"}"
             try {
-                if (!tasks && world.isPlanning(scr.name)) { now = null; rule.waitForIdle(); runBlocking { world.planning(); world.hub.plans.first { p -> p?.list("permits")?.size == 3 } }; tasks = true }
-                if (!away && world.isTravel(scr.name)) { now = null; rule.waitForIdle(); runBlocking { world.travel(); world.hub.things.first { it?.stays?.size == 2 }; world.hub.plans.first { p -> p?.list("favours")?.size == 2 }; world.hub.books.first { b -> b?.gifts?.any { it.id == "g6" } == true } }; away = true }
-                if (!clothes && world.isShopping(scr.name)) { now = null; rule.waitForIdle(); runBlocking { world.shopping(); world.hub.things.first { it?.jewellery?.size == 3 }; world.hub.plans.first { p -> p?.list("trunks")?.size == 2 }; world.hub.books.first { it?.expense("x-r1") != null } }; clothes = true }
+                if (!tasks && (world.isPlanning(scr.name) || world.isPapers(scr.name))) { now = null; rule.waitForIdle(); runBlocking { world.planning(); world.hub.plans.first { p -> p?.list("permits")?.size == 3 } }; tasks = true }
+                if (!away && (world.isTravel(scr.name) || world.isPapers(scr.name))) { now = null; rule.waitForIdle(); runBlocking { world.travel(); world.hub.things.first { it?.stays?.size == 2 }; world.hub.plans.first { p -> p?.list("favours")?.size == 2 }; world.hub.books.first { b -> b?.gifts?.any { it.id == "g6" } == true } }; away = true }
+                if (!clothes && (world.isShopping(scr.name) || world.isPapers(scr.name))) { now = null; rule.waitForIdle(); runBlocking { world.shopping(); world.hub.things.first { it?.jewellery?.size == 3 }; world.hub.plans.first { p -> p?.list("trunks")?.size == 2 }; world.hub.books.first { it?.expense("x-r1") != null } }; clothes = true }
                 if (!food && world.isKitchen(scr.name)) { now = null; rule.waitForIdle(); runBlocking { world.kitchen(); world.hub.kitchen.first { k -> k?.dishes?.size == 3 }; world.hub.plans.first { p -> p?.list("rescue")?.size == 1 }; world.hub.papers.first { p -> p?.setting("crew.pack") != null } }; food = true }
-                now = Triple(scr, lang, dark); rule.waitForIdle(); Thread.sleep(60); rule.waitForIdle()
-                val root = rule.onAllNodes(isRoot()).fetchSemanticsNodes().last(); look(root, name, problems)
-                rule.onRoot().captureToImage().asAndroidBitmap().let { b -> File(dir, "$name.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) } }
+                if (!papers && world.isPapers(scr.name)) { now = null; rule.waitForIdle(); runBlocking { world.papers(); world.hub.papers.first { p -> p?.documents?.size == 9 }; world.hub.plans.first { p -> p?.list("regpack")?.size == 5 } }; papers = true }
+                for ((more, arg) in mapOf("" to world.argument(scr.name)) + world.more(scr.name)) {
+                    val file = if (more.isEmpty()) name else "${scr.id}-${more}_${name.substringAfter('_')}"
+                    now = Shot(scr, lang, dark, arg); rule.waitForIdle(); Thread.sleep(if (world.isPapers(scr.name)) 250 else 60); rule.waitForIdle()
+                    val root = rule.onAllNodes(isRoot()).fetchSemanticsNodes().last(); look(root, file, problems)
+                    rule.onRoot().captureToImage().asAndroidBitmap().let { b -> File(dir, "$file.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) } }
+                }
             } catch (e: Throwable) { problems += "$name: ${e.javaClass.simpleName} ${e.message?.take(160)}" }
         }
         world.close(); File(dir, "problems_$part.txt").writeText(problems.joinToString("\n")); assertTrue(problems.joinToString("\n", "\n"), problems.none { ": cut off" !in it && ": small" !in it })

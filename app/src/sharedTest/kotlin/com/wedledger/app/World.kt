@@ -1,6 +1,10 @@
 package com.wedledger.app
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
 import androidx.room.Room
 import com.wedledger.core.common.Outcome
 import com.wedledger.core.common.TimeSource
@@ -8,7 +12,13 @@ import com.wedledger.core.common.issues
 import com.wedledger.core.data.*
 import com.wedledger.core.database.WedLedgerDatabase
 import com.wedledger.core.model.*
+import com.wedledger.core.security.SecretFile
+import com.wedledger.core.security.SecureFiles
+import com.wedledger.core.security.Wrapper
 import com.wedledger.core.ui.ScreenModel
+import com.wedledger.feature.documents.ExportModel
+import java.io.ByteArrayOutputStream
+import java.io.File
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneOffset
@@ -20,9 +30,12 @@ import kotlinx.coroutines.SupervisorJob
 class FixedClock(var day: LocalDate = LocalDate.of(2027, 10, 31)) : TimeSource { private var n = 0L; override fun nowMillis() = day.toEpochDay() * 86_400_000 + ++n * 1000; override fun today() = day; override fun zone(): java.time.ZoneId = ZoneOffset.UTC }
 
 /** The real repositories over a database in memory, filled with a made-up wedding whose figures are those of the design, so both can be laid side by side. */
-class World(context: Context, val clock: FixedClock = FixedClock()) {
+class World(private val context: Context, val clock: FixedClock = FixedClock()) {
     val db: WedLedgerDatabase = Room.inMemoryDatabaseBuilder(context, WedLedgerDatabase::class.java).addCallback(Vault.ForeignKeys).allowMainThreadQueries().build(); private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val desk = Desk(db, clock); val ledger = Ledger(desk); val pantry = Pantry(desk); val registry = Registry(desk); val setup = Setup(db, clock); val preferences = PreferenceStore(context, scope); val hub = Hub(db, preferences, clock, scope, Dispatchers.IO, Dispatchers.Default)
+    /** Papers are kept as the app keeps them, only the key isn't in the phone's key store, which a computer doesn't have. */
+    val documents = DocumentStore(context, SecureFiles(SecretFile(File(context.filesDir, "demo/${newId()}"), object : Wrapper { override fun wrap(plain: ByteArray) = plain; override fun unwrap(blob: ByteArray) = blob })), registry, db, Dispatchers.IO)
+    fun exports() = ExportModel(context, hub, documents, Dispatchers.IO)
     fun model() = ScreenModel(hub, ledger, pantry, registry, setup)
     val w = "demo"; private val day get() = clock.day; private val both = Side.SHARED
     private fun op() = newId(); private fun cat(k: String) = Catalogue.categoryId(w, k)
@@ -130,6 +143,16 @@ class World(context: Context, val clock: FixedClock = FixedClock()) {
         for (x in listOf(Task("t4", w, both, "Confirm the officiants' arrival", "Transport, kit and envelope", "Ceremony", "vows", "m3", dueOn = day, dueAt = LocalTime.of(17, 0), priority = Priority.HIGH, remind = true, vendorId = "caterer"), Task("t4a", w, both, "Share the venue pin", parentId = "t4", doneAt = clock.nowMillis()), Task("t4b", w, both, "Prepare the envelope", parentId = "t4"), Task("t5", w, both, "Collect the tent vendor's GST invoice", area = "Vendors & contracts", memberId = "m4", dueOn = day.minusDays(3)), Task("t6", w, both, "Look at budget & ledger", dueOn = day.plusDays(7), dueAt = LocalTime.of(11, 0), remind = true, repeat = Repeat.WEEKLY), Task("t7", w, both, "Invitations posted", area = "Guests", doneAt = clock.nowMillis()))) registry.save(w, op(), x).ok()
         registry.saveAll(w, op(), listOf(r("permits", "Marriage registration") { it.copy(date = day.plusDays(12), detail = "Sub-registrar", state = "filed") }, r("permits", "Loudspeaker permission") { it.copy(date = day.minusDays(1), state = "open") }, r("permits", "Copies of guests' IDs") { it.copy(count = 26, target = 28, state = "ok") }, r("milestones", "Plates confirmed with the caterer") { it.copy(date = d.minusDays(10), state = "open") }, r("milestones", "Final number of guests") { it.copy(date = d.minusDays(14), state = "done") })).ok()
     }
+    private var bill = ""; private var secret = ""
+    /** A sheet of paper with some print on it, as a camera would see it. */
+    private fun sheet(vararg lines: String): ByteArray { val b = Bitmap.createBitmap(900, 1_200, Bitmap.Config.ARGB_8888); val c = Canvas(b); c.drawColor(Color.WHITE); val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.BLACK; textSize = 38f }; lines.forEachIndexed { i, l -> p.isFakeBoldText = i == 0; c.drawText(l, 60f, 110f + i * 74f, p) }; return ByteArrayOutputStream().also { b.compress(Bitmap.CompressFormat.PNG, 100, it) }.toByteArray() }
+    suspend fun papers() {
+        suspend fun add(title: String, kind: DocKind, link: String = "", id: String? = null, private: Boolean = false, vararg lines: String): String { val made = documents.add(w, both, sheet(title, *lines).inputStream(), title, "image/png", kind, link, id, private = private).ok(); if (lines.isNotEmpty()) registry.save(w, op(), db.records().getDocument(w, made)!!.copy(text = lines.joinToString("\n"))).ok(); return made }
+        bill = add("Catering invoice", DocKind.BILL, "expense", "e1", false, "Royal Marquee Catering", "INV-2027-418", "500 plates    3,00,000"); add("Advance receipt", DocKind.RECEIPT, "expense", "e2", false, "Gomti Banquet Lawn", "Received 1,25,000"); add("Lawn agreement", DocKind.CONTRACT, "vendor", "lawn", false, "Agreement for two days"); add("Hallmark card", DocKind.BILL, "jewellery", "j1", false, "HUID 9A4K21", "916   84.200 g"); add("Invitation card", DocKind.INVITATION, "ceremony", "reception"); add("Family portrait", DocKind.PHOTO); add("Identity card", DocKind.IDENTITY, "household", "h2"); secret = add("Agreement about Mahr", DocKind.NIKAHNAMA, private = true)
+        registry.saveAll(w, op(), listOf("Proof of age, both" to "ok", "Proof of identity, both" to "ok", "Proof of address, both" to "open", "IDs of the witnesses" to "open", "Certificate of the ceremony" to "after").mapIndexed { i, (n, s) -> RegisterLine("rp$i", w, both, "regpack", n, state = s, position = i) }).ok(); add("Birth certificates", DocKind.REGISTRATION, "regpack", "rp0")
+    }
+    /** Further ways to open a screen that shows different things: one paper instead of all of them. */
+    fun more(s: String): Map<String, String?> = when (s) { "S279" -> mapOf("paper" to bill, "private" to secret, "drawer" to "g:LEGAL"); "S284" -> mapOf("one" to "k:VARIANCE"); else -> emptyMap() }
     private data class Q(val id: String, val name: String, val amount: Int, val side: Side)
     private fun hubName(v: String) = mapOf("caterer" to "Royal Marquee Catering", "lawn" to "Gomti Banquet Lawn", "jewels" to "Zaveri Heritage Jewels", "atelier" to "Zardozi Atelier", "flowers" to "Noor Floral & Mandap").getValue(v)
     /** What a screen that shows one record is opened with. */
@@ -138,6 +161,7 @@ class World(context: Context, val clock: FixedClock = FixedClock()) {
     fun isPlanning(s: String) = s[0] == 'S' && s.drop(1).toInt() in 256..270
     fun isTravel(s: String) = s[0] == 'S' && s.drop(1).toInt() in 206..235
     fun isShopping(s: String) = s[0] == 'S' && s.drop(1).toInt() in 166..185
+    fun isPapers(s: String) = s[0] == 'S' && s.drop(1).toInt() in 279..285
     fun isKitchen(s: String) = s[0] == 'G' || s[0] == 'C' || s.drop(1).toInt() in 186..205 && s[0] == 'S'
     fun close() = db.close()
 }

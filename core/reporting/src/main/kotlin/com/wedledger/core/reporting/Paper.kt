@@ -16,7 +16,11 @@ import java.io.OutputStream
  * of a PDF or a picture, makes no difference; that is how the pages are looked at in tests.
  */
 class Paper(private val report: Report, private val plain: Typeface, private val bold: Typeface, private val page: (Int, Int) -> String) {
-    companion object { const val WIDTH = 595; const val HEIGHT = 842; private const val EDGE = 40f; private const val TOP = 44f; private const val FOOT = 40f; private const val PAD = 4f; private const val INK = 0xFF111114.toInt(); private const val SOFT = 0xFF5C5C66.toInt(); private const val LINE = 0xFFD9D9DE.toInt(); private const val SHADE = 0xFFF1F1F4.toInt(); private const val RED = 0xFFAE0011.toInt() }
+    companion object {
+        /** Several reports in one file, each beginning on a new page and counting its own pages. */
+        fun writePdf(papers: List<Paper>, out: OutputStream) { val pdf = PdfDocument(); try { var n = 0; for (x in papers) for (i in 0 until x.count) { val p = pdf.startPage(PdfDocument.PageInfo.Builder(WIDTH, HEIGHT, ++n).create()); x.draw(p.canvas, i); pdf.finishPage(p) }; pdf.writeTo(out) } finally { pdf.close() } }
+        const val WIDTH = 595; const val HEIGHT = 842; private const val EDGE = 40f; private const val TOP = 44f; private const val FOOT = 40f; private const val PAD = 4f; private const val INK = 0xFF111114.toInt(); private const val SOFT = 0xFF5C5C66.toInt(); private const val LINE = 0xFFD9D9DE.toInt(); private const val SHADE = 0xFFF1F1F4.toInt(); private const val RED = 0xFFAE0011.toInt()
+    }
     private val wide = WIDTH - 2 * EDGE; private val steps = ArrayList<Step>()
     /** Something that is drawn as a whole: a row isn't cut in two between pages. */
     private class Step(val height: Float, /** Drawn again on top of a new page while its table goes on. */ val head: Step? = null, val keep: Boolean = false, val draw: (Canvas, Float) -> Unit)
@@ -33,7 +37,7 @@ class Paper(private val report: Report, private val plain: Typeface, private val
 
     fun draw(canvas: Canvas, number: Int) { for ((y, s) in pages[number]) s.draw(canvas, y); val foot = lay("WedLedger · ${report.title} · ${report.made}", small, wide * .8f, lines = 1); canvas.drawLine(EDGE, HEIGHT - FOOT + 8, WIDTH - EDGE, HEIGHT - FOOT + 8, rule); canvas.at(EDGE, HEIGHT - FOOT + 13, foot); canvas.at(EDGE + wide * .8f, HEIGHT - FOOT + 13, lay(page(number + 1, count), small, wide * .2f, true)) }
 
-    fun writePdf(out: OutputStream) { val pdf = PdfDocument(); try { for (i in 0 until count) { val p = pdf.startPage(PdfDocument.PageInfo.Builder(WIDTH, HEIGHT, i + 1).create()); draw(p.canvas, i); pdf.finishPage(p) }; pdf.writeTo(out) } finally { pdf.close() } }
+    fun writePdf(out: OutputStream) = writePdf(listOf(this), out)
 
     private fun gap(h: Float) { steps += Step(h) { _, _ -> } }
     private fun text(t: String, p: TextPaint, after: Float, keep: Boolean = false) { val l = lay(t, p, wide, lines = 40); steps += Step(l.height + after, keep = keep) { c, y -> c.at(EDGE, y, l) } }

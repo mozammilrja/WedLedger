@@ -1,0 +1,135 @@
+after_the_wedding	After the wedding	शादी के बाद
+ask_your_registrar	Which papers are needed depends on the law you marry under and on the office. Ask your registrar early.	कौन से काग़ज़ चाहिए, यह विवाह क़ानून और दफ़्तर पर निर्भर है। रजिस्ट्रार से जल्दी पूछ लें।
+attach_	Attach	जोड़ें
+bank_and_cheque	Bank & cheque	बैंक व चेक
+belongs_to_	Belongs to	किससे जुड़ा
+bills_and_receipts	Bills & receipts	बिल व रसीदें
+bills_with_a_paper	Expenses with a bill or receipt	बिल या रसीद वाले ख़र्च
+both_	Both	दोनों
+bundle_is_readable	Whoever has this file can read it. Send it only to somebody you trust with these figures.	जिसके पास यह फ़ाइल है वह इसे पढ़ सकता है। सिर्फ़ भरोसेमंद को भेजें।
+bundle_note	Workbook, account book as PDF, and every bill with a name that says what it is	वर्कबुक, हिसाब बही PDF, और हर बिल साफ़ नाम के साथ
+by_account	By account	खाते के अनुसार
+cash_and_digital	Cash & digital payments	नक़द व डिजिटल भुगतान
+cash_and_other	Cash & other	नक़द व अन्य
+cash_limits	Large cash amounts	बड़ी नक़द रक़म
+cash_without_proof	One cash payment has neither a receipt nor a signature: %2$s|%1$d cash payments have neither a receipt nor a signature: %2$s	एक नक़द भुगतान की न रसीद है न हस्ताक्षर: %2$s|%1$d नक़द भुगतानों की न रसीद है न हस्ताक्षर: %2$s
+ceremony_certificate	Certificate of the ceremony	विवाह संस्कार का प्रमाण
+ceremony_report_note	Spread over %1$d ceremony|Spread over %1$d ceremonies	%1$d रस्म में|%1$d रस्मों में
+checked_	checked	जाँचे गए
+compliance_note	Cash from two lakh on for one occasion, and jewellery bills that need a PAN	एक अवसर पर दो लाख या अधिक नक़द, और PAN वाले आभूषण बिल
+contract	Contract	अनुबंध
+contracts_and_quotes	Contracts & quotes	अनुबंध व कोटेशन
+contracts_note	Signed without a paper in here: %1$d	हस्ताक्षरित पर काग़ज़ यहाँ नहीं: %1$d
+create	Create file	फ़ाइल बनाएँ
+delete_all_ids	Delete all copies of IDs	पहचान की सब प्रतियाँ हटाएँ
+delete_all_ids_note	%1$d copies are deleted for good. They can't be brought back.	%1$d प्रतियाँ हमेशा के लिए हटेंगी। वापस नहीं आएँगी।
+delete_ids_by_itself	Delete IDs a week after check-out	चेक-आउट के एक हफ़्ते बाद पहचान प्रतियाँ हटाएँ
+delete_ids_by_itself_note	Guests' IDs aren't yours to keep. Switch this off if you need them longer.	मेहमानों की पहचान रखना ज़रूरी नहीं। ज़्यादा समय चाहिए तो बंद करें।
+delete_paper	Delete this paper	यह काग़ज़ हटाएँ
+delete_paper_note	The file is deleted for good. The expense or vendor it belongs to stays as it is.	फ़ाइल हमेशा के लिए हटेगी। जिस ख़र्च या वेंडर की है वह वैसा ही रहेगा।
+digital_and_cash	%1$s by bank, UPI or card · %2$s in cash	%1$s बैंक, UPI या कार्ड से · %2$s नक़द
+encrypted	Encrypted	एन्क्रिप्टेड
+file_failed	The file couldn't be made. Nothing was changed.	फ़ाइल नहीं बन सकी। कुछ बदला नहीं।
+files_stay_encrypted	The file is kept encrypted in the app. A readable copy exists only where you save or send it.	फ़ाइल ऐप में एन्क्रिप्ट रहती है। पढ़ने योग्य प्रति वहीं होगी जहाँ आप सहेजें या भेजें।
+folders	Folders	फ़ोल्डर
+for_the_accountant	For the accountant	अकाउंटेंट के लिए
+format	Format	प्रारूप
+generator_note	Made on this phone, without internet. Every sum is compared with the ledger first.	इसी फ़ोन पर, बिना इंटरनेट बनता है। हर जोड़ पहले खाते से मिलाया जाता है।
+gifts_from_fifty_thousand	Gifts from ₹50,000 on	₹50,000 या अधिक के उपहार
+grocery_list	Grocery list	किराना सूची
+gst_at	GST at %1$s	%1$s GST
+gst_on_vendor_invoices	GST on vendor bills	वेंडर बिलों पर GST
+gst_report_note	As it stands on the bills. The app doesn't check GST numbers with the authorities.	जैसा बिलों पर लिखा है। ऐप GST नंबर सरकारी साइट से नहीं जाँचता।
+gstin_missing_n	%1$d vendor charged GST but has no GSTIN noted.|%1$d vendors charged GST but have no GSTIN noted.	%1$d वेंडर ने GST लिया पर GSTIN नहीं लिखा।|%1$d वेंडरों ने GST लिया पर GSTIN नहीं लिखा।
+guest_id_and_permit_folder	Guest IDs & permits	मेहमान पहचान व अनुमति
+guest_ids_note	Families with a room whose ID the hotel asked for	कमरे वाले परिवार जिनकी पहचान होटल ने माँगी
+guest_list	Guest list	मेहमान सूची
+hallmarks_note	Bills, hallmark cards and certificates of each piece	हर आभूषण के बिल, हॉलमार्क कार्ड और प्रमाणपत्र
+huid_missing	HUID missing	HUID नहीं
+huid_noted_	HUID noted	HUID लिखा है
+identity_paper	Identity paper	पहचान पत्र
+ids	IDs	पहचान पत्र
+in_and_out	in %1$s · out %2$s	आया %1$s · गया %2$s
+in_cash_altogether	in cash altogether	कुल नक़द
+inflows_note	Neither is income of the wedding, and neither lowers an expense.	न यह शादी की आमदनी है, न इससे ख़र्च घटता है।
+insurance	Insurance	बीमा
+invitation	Invitation	निमंत्रण
+invitation_card	Invitation card	निमंत्रण पत्र
+jewellery_bills_and_hallmark_vault	Jewellery bills & hallmarks	आभूषण बिल व हॉलमार्क
+large_cash_amounts	Large cash amounts	बड़ी नक़द रक़म
+larger	Larger	बड़ा करें
+legal_papers	Legal papers	क़ानूनी काग़ज़
+local_document_vault	Papers on this phone	इस फ़ोन के काग़ज़
+look	Look	देखें
+look_at_this	Please look	कृपया देखें
+make_a_file	PDF, Excel or CSV	PDF, Excel या CSV
+marriage_photo	Photo of the ceremony	समारोह की फ़ोटो
+missing_	Missing	नहीं है
+most_cash_from_one_guest	Most cash from one guest	एक मेहमान से सबसे ज़्यादा नक़द
+most_cash_to_one_payee	Most cash to one payee	एक को सबसे ज़्यादा नक़द
+name_and_kind	Name & kind	नाम व प्रकार
+nikahnama	Nikahnama	निकाहनामा
+nikahnama_and_other_records	Nikahnama & other records	निकाहनामा व दूसरे अभिलेख
+no_contracts	No contracts yet	अभी कोई अनुबंध नहीं
+no_contracts_note	Contracts written with vendors appear here.	वेंडरों के अनुबंध यहाँ दिखते हैं।
+no_huid_needed	no HUID	HUID नहीं
+no_ids	Nothing needed yet	अभी कुछ नहीं चाहिए
+no_ids_note	Families appear here once they have a room.	कमरा मिलने पर परिवार यहाँ दिखते हैं।
+no_preview	No preview	झलक नहीं
+no_preview_note	Open it with another app on this phone.	इस फ़ोन के किसी और ऐप से खोलें।
+not_for_one_ceremony	Not for one ceremony	किसी एक रस्म का नहीं
+not_legal_advice	These are the limits commonly named for section 269ST and rule 114B. The app only counts and isn't legal advice. Ask your accountant.	ये धारा 269ST और नियम 114B की आम बताई सीमाएँ हैं। ऐप सिर्फ़ गिनता है, क़ानूनी सलाह नहीं। अपने अकाउंटेंट से पूछें।
+nothing_stands_out	Nothing stands out	सब ठीक दिखता है
+open_private_paper	Open private paper	निजी काग़ज़ खोलें
+open_with	Open with another app	दूसरे ऐप से खोलें
+pages_n	%1$d page|%1$d pages	%1$d पृष्ठ|%1$d पृष्ठ
+pan_given_to_jeweller	PAN given to the jeweller	ज्वेलर को PAN दिया
+paper_is_gone	It was deleted, or belongs to another wedding.	हटा दिया गया, या दूसरी शादी का है।
+papers_and_permits	Papers & permits	काग़ज़ व अनुमति
+passport_photos	Passport photos	पासपोर्ट फ़ोटो
+payments_checked	Payments seen in the bank or cash book	बैंक या नक़द बही में देखे भुगतान
+photo	Photo	फ़ोटो
+planned_and_committed	Planned %1$s · spent and agreed %2$s	योजना %1$s · ख़र्च व तय %2$s
+print_	Print	प्रिंट
+private_mahr_page	Private page about Mahr	महर का निजी पृष्ठ
+private_paper	Private paper	निजी काग़ज़
+private_paper_note	Its name is hidden in lists, and the phone's screen lock is asked before it opens.	सूची में नाम छिपा रहता है और खोलने से पहले फ़ोन का लॉक पूछा जाता है।
+proof_of_address	Proof of address, both	दोनों का पता प्रमाण
+proof_of_age	Proof of age, both	दोनों का आयु प्रमाण
+proof_of_identity	Proof of identity, both	दोनों का पहचान प्रमाण
+quote	Quote	कोटेशन
+receipt	Receipt	रसीद
+registration	Registration	पंजीकरण
+registration_empty	Collect here what the registrar asks for.	रजिस्ट्रार जो माँगे वह यहाँ इकट्ठा करें।
+registration_note	For registration under any marriage law	किसी भी विवाह क़ानून के पंजीकरण के लिए
+reports	Reports	रिपोर्ट
+reports_note	Made from the ledger on this phone, in English and Hindi	इसी फ़ोन के खाते से, अंग्रेज़ी और हिन्दी में
+save_as	Save as…	सहेजें…
+save_bundle	Save the bundle	पैकेट सहेजें
+search_documents	Search names and what is printed on papers	नाम और काग़ज़ पर छपा पाठ खोजें
+share_of_all	%1$s of all spending	कुल ख़र्च का %1$s
+shown	shown	दिख रहा
+shown_apart	Shown apart from the wedding's expenses	शादी के ख़र्च से अलग
+smaller	Smaller	छोटा करें
+spent_by_month	Spent by month	महीनेवार ख़र्च
+spent_no_cap	%1$s spent and agreed · no cap	%1$s ख़र्च व तय · सीमा नहीं
+statement	Report	रिपोर्ट
+still_promised_amount	%1$s still promised	%1$s का वादा बाक़ी
+sums_differ	These tables don't agree with the ledger, so no file was made: %1$s	ये तालिकाएँ खाते से नहीं मिलतीं, इसलिए फ़ाइल नहीं बनी: %1$s
+text_on_the_paper	Text on the paper	काग़ज़ पर लिखा पाठ
+the_line_is_the_cap	The upright line is the cap. What goes past it is red.	खड़ी रेखा सीमा है। उससे आगे लाल है।
+two_lakh_in_cash	Two lakh or more in cash	दो लाख या अधिक नक़द
+upi_and_card	UPI & card	UPI व कार्ड
+used_of_cap	%1$s of %2$s	%2$s में से %1$s
+vendor_contracts_archive	Vendor contracts	वेंडर अनुबंध
+vendors_and_gst	Vendors & GST	वेंडर व GST
+what_goes_in	What goes into the file	फ़ाइल में क्या जाएगा
+whose	Whose	किसका
+with_references	Payment references in full	पूरे भुगतान संदर्भ
+with_references_note	Switched off, only the last four digits are printed	बंद रहने पर सिर्फ़ आख़िरी चार अंक छपते हैं
+with_totals	With totals	कुल जोड़ सहित
+without_gifts_and_mahr	Without gifts, contributions and Mahr	उपहार, योगदान और महर के बिना
+without_gst	without GST	GST के बिना
+witness_ids	IDs of the witnesses	गवाहों के पहचान पत्र
+contracts_n	%1$d contract|%1$d contracts	%1$d अनुबंध
+gifts_you_gave	Gifts you gave	आपके दिए उपहार

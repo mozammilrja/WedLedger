@@ -104,6 +104,7 @@
     <string name="advances_without_bill">बिना बिल के एडवांस: %1$s</string>
     <string name="advances_without_bill_">बिना बिल के एडवांस</string>
     <string name="after_returns">वापसी के बाद</string>
+    <string name="after_the_wedding">शादी के बाद</string>
     <string name="again_at">फिर %1$s</string>
     <string name="age_and_plate_split">आयु व प्लेट विभाजन</string>
     <string name="agree">सहमत</string>
@@ -207,6 +208,7 @@
     <string name="ask">पूछें</string>
     <string name="ask_">पूछें</string>
     <string name="ask_vendor_to_confirm">वेंडर से पुष्टि माँगें</string>
+    <string name="ask_your_registrar">कौन से काग़ज़ चाहिए, यह विवाह क़ानून और दफ़्तर पर निर्भर है। रजिस्ट्रार से जल्दी पूछ लें।</string>
     <string name="asked">पूछा गया</string>
     <string name="assign_a_room">कमरा दें</string>
     <string name="assign_note">जिन वेंडरों का किसी समारोह के लिए अनुबंध या बिल है वे ख़ुद दिखते हैं। जो कमी है उसे जोड़ें।</string>
@@ -221,6 +223,7 @@
     <string name="at_home">घर आ गया</string>
     <string name="at_least_days_before">कम से कम इतने दिन पहले</string>
     <string name="attach">जोड़ें</string>
+    <string name="attach_">जोड़ें</string>
     <string name="attach_bills_nikahnama_or_vendor_contracts">बिल, दस्तावेज़ या विक्रेता अनुबंध जोड़ें</string>
     <string name="attach_receipt">रसीद जोड़ें</string>
     <string name="attach_signed_contract">हस्ताक्षरित अनुबंध जोड़ें</string>
@@ -254,6 +257,7 @@
     <string name="balance_note">अब तक %1$s दिए</string>
     <string name="balance_pending">शेष भुगतान</string>
     <string name="bank_account">बैंक खाता</string>
+    <string name="bank_and_cheque">बैंक व चेक</string>
     <string name="bank_transfer">बैंक ट्रांसफ़र</string>
     <string name="baraat_or_procession_vehicles">बारात व जुलूस की गाड़ियाँ</string>
     <string name="base_contract">गारंटी प्लेटें</string>
@@ -265,6 +269,7 @@
     <string name="beds_n_of">%2$d में से %1$d बिस्तर</string>
     <string name="being_made">बन रहा है</string>
     <string name="belongs_to">किसका है</string>
+    <string name="belongs_to_">किससे जुड़ा</string>
     <string name="best">सबसे सस्ता</string>
     <string name="best_before">%1$s तक ठीक</string>
     <string name="best_before_date">कब तक ठीक</string>
@@ -296,14 +301,17 @@
     <string name="billed_so_far">अब तक का बिल</string>
     <string name="billing_mistake">बिल में ग़लती</string>
     <string name="bills">बिल</string>
+    <string name="bills_and_receipts">बिल व रसीदें</string>
     <string name="bills_come_from">बिल किससे आएगा</string>
     <string name="bills_kept">रखे गए बिल</string>
     <string name="bills_n">%1$d बिल</string>
     <string name="bills_note">हर किराना बिल, नया सबसे ऊपर। वापसी उसी बिल को घटाती है।</string>
+    <string name="bills_with_a_paper">बिल या रसीद वाले ख़र्च</string>
     <string name="bills_with_document">दस्तावेज़ वाले बिल</string>
     <string name="bills_without_receipt">%1$d बिल बिना रसीद</string>
     <string name="biometric_data_never_leaves_android_os">बायोमेट्रिक डेटा Android OS से बाहर नहीं जाता</string>
     <string name="biometric_note">भुगतान के समय अपना बहीखाता जल्दी खोलें। आपका 4 अंकों का पिन भी हमेशा काम करता है।</string>
+    <string name="bis_huid_and_bullion_invoices">BIS HUID व बुलियन चालान</string>
     <string name="bis_huid_verification">BIS HUID सत्यापन</string>
     <string name="blessing_or_message">आशीर्वाद या संदेश</string>
     <string name="block_screenshots_and_recents_preview">स्क्रीनशॉट और रीसेंट प्रीव्यू रोकें</string>
@@ -316,6 +324,7 @@
     <string name="books_say">हिसाब में %1$s है</string>
     <string name="borrowed">माँगी हुई</string>
     <string name="botanical_arch">वानस्पतिक मेहराब</string>
+    <string name="both_">दोनों</string>
     <string name="both_families">दोनों परिवार</string>
     <string name="both_sides">दोनों पक्ष</string>
     <string name="both_sides_together">दोनों पक्ष</string>
@@ -372,6 +381,7 @@
     <string name="budget_target">बजट लक्ष्य</string>
     <string name="budget_templates">बजट टेम्पलेट</string>
     <string name="budget_tools">बजट के साधन</string>
+    <string name="budget_vs_actual_variance">बजट बनाम वास्तविक अंतर</string>
     <string name="budget_warnings">बजट चेतावनी</string>
     <string name="budget_warnings_note" formatted="false">श्रेणी की सीमा के 75, 90 और 100% पर</string>
     <string name="budget_without_reserve">रिज़र्व के बिना बजट</string>
@@ -379,10 +389,13 @@
     <string name="buffet_island">बुफ़े टापू</string>
     <string name="buffet_throughput">बुफे प्रवाह क्षमता</string>
     <string name="bulk_spreadsheet_import">सीएसवी सूची आयात</string>
+    <string name="bundle_is_readable">जिसके पास यह फ़ाइल है वह इसे पढ़ सकता है। सिर्फ़ भरोसेमंद को भेजें।</string>
+    <string name="bundle_note">वर्कबुक, हिसाब बही PDF, और हर बिल साफ़ नाम के साथ</string>
     <string name="bundled_offline_ocr">बंडल ऑफ़लाइन OCR</string>
     <string name="buses">बसें व वैन</string>
     <string name="business_vendor_name">व्यवसाय / विक्रेता नाम</string>
     <string name="buy">ख़रीद</string>
+    <string name="by_account">खाते के अनुसार</string>
     <string name="by_category">श्रेणी के अनुसार</string>
     <string name="by_ceremony">रस्म के अनुसार</string>
     <string name="by_count">गिनती</string>
@@ -442,11 +455,16 @@
     <string name="carried_by">किसने पहुँचाया</string>
     <string name="cars">कारें</string>
     <string name="cash">नकद</string>
+    <string name="cash_and_digital">नक़द व डिजिटल भुगतान</string>
+    <string name="cash_and_other">नक़द व अन्य</string>
     <string name="cash_and_shagun_envelope_counter">नकद व शगुन लिफाफा गणना</string>
+    <string name="cash_and_upi_gifts_received">नकद व UPI उपहार प्राप्त</string>
     <string name="cash_envelopes_and_upi_tips_distributed_to_on_site">स्थल पर कार्यरत टीमों को दिए गए नकद व यूपीआई टिप्स</string>
     <string name="cash_gift_recording">शगुन लिफ़ाफ़े गिनें</string>
     <string name="cash_in_hand">हाथ में नकद</string>
+    <string name="cash_limits">बड़ी नक़द रक़म</string>
     <string name="cash_upi_bank_transfer_or_card">नकद, यूपीआई, बैंक या कार्ड</string>
+    <string name="cash_without_proof">एक नक़द भुगतान की न रसीद है न हस्ताक्षर: %2$s|%1$d नक़द भुगतानों की न रसीद है न हस्ताक्षर: %2$s</string>
     <string name="cashbook_and_petty_cash">कैशबुक और खुदरा नकद</string>
     <string name="cashbook_verified">रोकड़ बही सत्यापित</string>
     <string name="catalogue_note">नाम अंग्रेज़ी और हिन्दी में। भाव आपके अपने: पहले से कोई नहीं भरा।</string>
@@ -483,6 +501,7 @@
     <string name="ceremony">समारोह</string>
     <string name="ceremony_audit">समारोह ऑडिट</string>
     <string name="ceremony_budget_split">समारोह बजट विभाजन</string>
+    <string name="ceremony_certificate">विवाह संस्कार का प्रमाण</string>
     <string name="ceremony_checklist">समारोह चेकलिस्ट</string>
     <string name="ceremony_countdown_badge">समारोह काउंटडाउन बैज</string>
     <string name="ceremony_documents">समारोह दस्तावेज़</string>
@@ -498,6 +517,7 @@
     <string name="ceremony_name_hint">जैसे वलीमा, संगीत, निकाह, फेरे</string>
     <string name="ceremony_outfit_mapping">समारोह पोशाक मैपिंग</string>
     <string name="ceremony_readiness">समारोह की तैयारी</string>
+    <string name="ceremony_report_note">%1$d रस्म में|%1$d रस्मों में</string>
     <string name="ceremony_schedule">समारोह समय-सारणी</string>
     <string name="ceremony_schedule_alerts">समारोह समय अलर्ट</string>
     <string name="ceremony_tasks">समारोह कार्य</string>
@@ -509,11 +529,13 @@
     <string name="change_guests">मेहमानों की संख्या</string>
     <string name="change_guests_note">%1$s के सभी व्यंजन इसी संख्या के लिए बनेंगे।</string>
     <string name="change_it">बदलना है</string>
+    <string name="chartered_accountant_bundle">चार्टर्ड अकाउंटेंट बंडल</string>
     <string name="check">जाँचें</string>
     <string name="check_in_at_the_gate">गेट पर चेक-इन</string>
     <string name="check_in_from">चेक-इन कब से</string>
     <string name="check_marked_fields">कृपया चिह्नित जगहें जाँचें।</string>
     <string name="check_out_until">चेक-आउट कब तक</string>
+    <string name="checked_">जाँचे गए</string>
     <string name="checked_by">किसने जाँचा</string>
     <string name="checked_in">चेक-इन पूर्ण</string>
     <string name="checked_out">चले गए</string>
@@ -602,6 +624,7 @@
     <string name="completed_note">फिर से खोलने के लिए काम पर टैप करें।</string>
     <string name="completed_projects">पूर्ण प्रोजेक्ट्स</string>
     <string name="completed_tasks_archive">पूरे हुए काम</string>
+    <string name="compliance_note">एक अवसर पर दो लाख या अधिक नक़द, और PAN वाले आभूषण बिल</string>
     <string name="configured_payment_accounts">कॉन्फ़िगर किए गए भुगतान खाते</string>
     <string name="confirm">पक्का करें</string>
     <string name="confirm_and_generate_report">पुष्टि करें व रिपोर्ट बनाएं</string>
@@ -623,6 +646,7 @@
     <string name="continue_to_permissions">अनुमतियों पर आगे बढ़ें</string>
     <string name="continue_to_pin_security">पिन सुरक्षा पर आगे बढ़ें</string>
     <string name="continue_to_theme">थीम चुनने के लिए आगे बढ़ें</string>
+    <string name="contract">अनुबंध</string>
     <string name="contract_paid_due">अनुबंध %1$s · भुगतान %2$s · बकाया %3$s</string>
     <string name="contract_portfolio">अनुबंध पोर्टफोलियो</string>
     <string name="contract_terms">अनुबंध की शर्तें</string>
@@ -630,6 +654,9 @@
     <string name="contract_with">%1$s के साथ अनुबंध</string>
     <string name="contracted_vendors">अनुबंधित विक्रेता</string>
     <string name="contracts">अनुबंध</string>
+    <string name="contracts_and_quotes">अनुबंध व कोटेशन</string>
+    <string name="contracts_n">%1$d अनुबंध</string>
+    <string name="contracts_note">हस्ताक्षरित पर काग़ज़ यहाँ नहीं: %1$d</string>
     <string name="contribution">योगदान</string>
     <string name="contribution_history">योगदान इतिहास</string>
     <string name="contribution_is_voluntary">योगदान स्वेच्छा से है। ऐप किसी से उसके कहे से ज़्यादा नहीं माँगता।</string>
@@ -693,6 +720,7 @@
     <string name="couple_project_title">जोड़े / प्रोजेक्ट का नाम</string>
     <string name="course">कोर्स</string>
     <string name="covered">बीमा है</string>
+    <string name="create">फ़ाइल बनाएँ</string>
     <string name="create_a_4_digit_ledger_pin">4-अंकीय लेजर पिन बनाएं</string>
     <string name="create_category">श्रेणी बनाएं</string>
     <string name="create_ceremony">समारोह बनाएं</string>
@@ -767,7 +795,13 @@
     <string name="default_">मुख्य</string>
     <string name="default_payment_state">डिफ़ॉल्ट भुगतान स्थिति</string>
     <string name="delete">हटाएँ</string>
+    <string name="delete_all_ids">पहचान की सब प्रतियाँ हटाएँ</string>
+    <string name="delete_all_ids_note">%1$d प्रतियाँ हमेशा के लिए हटेंगी। वापस नहीं आएँगी।</string>
+    <string name="delete_ids_by_itself">चेक-आउट के एक हफ़्ते बाद पहचान प्रतियाँ हटाएँ</string>
+    <string name="delete_ids_by_itself_note">मेहमानों की पहचान रखना ज़रूरी नहीं। ज़्यादा समय चाहिए तो बंद करें।</string>
     <string name="delete_last_digit">आख़िरी अंक हटाएँ</string>
+    <string name="delete_paper">यह काग़ज़ हटाएँ</string>
+    <string name="delete_paper_note">फ़ाइल हमेशा के लिए हटेगी। जिस ख़र्च या वेंडर की है वह वैसा ही रहेगा।</string>
     <string name="delete_task">काम हटाएँ</string>
     <string name="deliverable">सुपुर्दगी</string>
     <string name="deliverables">सुपुर्दगी</string>
@@ -800,8 +834,10 @@
     <string name="dietary_zones_verified">आहार क्षेत्र सत्यापित</string>
     <string name="diets_note">जिन्होंने हाँ कहा, उनके खान-पान के अनुसार। ऐप इसका अनुमान कभी नहीं लगाता।</string>
     <string name="difference">अंतर</string>
+    <string name="digital_and_cash">%1$s बैंक, UPI या कार्ड से · %2$s नक़द</string>
     <string name="digital_card_design">डिजिटल कार्ड डिज़ाइन</string>
     <string name="digital_rail_n">डिजिटल · %1$d संदर्भ</string>
+    <string name="digital_traceability_ratio">डिजिटल भुगतान अनुपात</string>
     <string name="dining_layout_and_buffet_flow">डाइनिंग लेआउट व बुफे प्रवाह</string>
     <string name="dinner">रात का खाना</string>
     <string name="direct_mobile_numbers_and_escalation_backups_for_event_day">कार्यक्रम के दिन के लिए सीधे नंबर व बैकअप संपर्क</string>
@@ -889,6 +925,8 @@
     <string name="en_hi_bundled">EN + HI शामिल</string>
     <string name="enable_biometric_unlock">बायोमेट्रिक अनलॉक चालू करें</string>
     <string name="enable_local_reminders">रिमाइंडर चालू करें</string>
+    <string name="encrypted">एन्क्रिप्टेड</string>
+    <string name="encrypted_document_vault">एन्क्रिप्टेड दस्तावेज़ वॉल्ट</string>
     <string name="encrypted_ledger">एन्क्रिप्टेड बहीखाता</string>
     <string name="encrypted_local_backup_reminders">एन्क्रिप्टेड लोकल बैकअप रिमाइंडर</string>
     <string name="encrypted_offline_vault">एन्क्रिप्टेड ऑफ़लाइन वॉल्ट</string>
@@ -1021,6 +1059,7 @@
     <string name="family">परिवार</string>
     <string name="family_and_host_details">परिवार व मेज़बान विवरण</string>
     <string name="family_contribution_dashboard">पारिवारिक योगदान डैशबोर्ड</string>
+    <string name="family_funding_contributions">पारिवारिक वित्तपोषण योगदान</string>
     <string name="family_gifting_sarees_and_suits">पारिवारिक उपहार साड़ी व सूट</string>
     <string name="family_gifts_empty">परिवारों के लिए साड़ियाँ, शॉल और सूट के कपड़े जोड़ें।</string>
     <string name="family_gifts_note">कुल %1$s। लपेटकर नाम लगाने पर टिक करें।</string>
@@ -1039,7 +1078,9 @@
     <string name="fee_of">%1$d%% शुल्क</string>
     <string name="fee_percent" formatted="false">एडवांस का % शुल्क</string>
     <string name="fetched">ले आए</string>
-    <string name="files_n">%1$d फ़ाइलें</string>
+    <string name="file_failed">फ़ाइल नहीं बन सकी। कुछ बदला नहीं।</string>
+    <string name="files_n">%1$d फ़ाइल|%1$d फ़ाइलें</string>
+    <string name="files_stay_encrypted">फ़ाइल ऐप में एन्क्रिप्ट रहती है। पढ़ने योग्य प्रति वहीं होगी जहाँ आप सहेजें या भेजें।</string>
     <string name="film">फ़िल्म</string>
     <string name="film_per_day">फ़िल्म, प्रति दिन</string>
     <string name="filter">फ़िल्टर</string>
@@ -1051,6 +1092,7 @@
     <string name="final_stay_and_fleet_ledger">अंतिम आवास व वाहन बहीखाता</string>
     <string name="final_tax_inclusive_jewellery_bill">कर सहित अंतिम आभूषण बिल</string>
     <string name="final_vendor_advances">अंतिम विक्रेता अग्रिम</string>
+    <string name="financial_and_compliance_reports">वित्तीय व अनुपालन रिपोर्ट</string>
     <string name="financial_ceiling">खर्च की सीमा</string>
     <string name="financial_engine">वित्तीय इंजन</string>
     <string name="fine_tune_auto_lock_timing_and_screen_privacy_for">परिवार के साझा फ़ोन के लिए ऑटो-लॉक समय और स्क्रीन गोपनीयता सेट करें।</string>
@@ -1078,6 +1120,7 @@
     <string name="floral_and_stage_decor_calculator">फूल व स्टेज</string>
     <string name="floral_and_stage_styling_estimate">फूल व स्टेज सजावट अनुमान</string>
     <string name="flowers_hint">शादियों के मौसम में फूल महँगे होते हैं। जल्दी पूछें।</string>
+    <string name="folders">फ़ोल्डर</string>
     <string name="follow_the_phone">फ़ोन की सेटिंग के अनुसार</string>
     <string name="food">भोजन</string>
     <string name="food_hint">रात के खाने की आम मात्राएँ प्रति व्यक्ति। आपका रसोइया अलग बता सकता है।</string>
@@ -1103,6 +1146,7 @@
     <string name="for_outstation">बाहर से आने वालों के लिए</string>
     <string name="for_portions">%1$d थाली के लिए|%1$d थालियों के लिए</string>
     <string name="for_servings">%2$d प्लेट के लिए %1$s</string>
+    <string name="for_the_accountant">अकाउंटेंट के लिए</string>
     <string name="for_the_home">घर के लिए</string>
     <string name="for_the_job">पूरे काम के लिए</string>
     <string name="for_vip">VIP और बुज़ुर्गों के लिए</string>
@@ -1110,6 +1154,7 @@
     <string name="for_whom_and_shelf_life">किसके लिए, कब तक ताज़ा</string>
     <string name="forecast_note">दर्ज बिल, तय पर बिल न हुई राशि, और उन श्रेणियों की सीमाएँ जिनमें अभी कुछ बुक नहीं है।</string>
     <string name="forgot_pin">पिन भूल गए? फ़ोन का स्क्रीन लॉक इस्तेमाल करें</string>
+    <string name="format">प्रारूप</string>
     <string name="found">मिल गया</string>
     <string name="found_item">मिली चीज़</string>
     <string name="free">ख़ाली</string>
@@ -1158,6 +1203,7 @@
     <string name="general">सामान्य</string>
     <string name="generate_pdf_statement">PDF स्टेटमेंट बनाएं</string>
     <string name="generator_hire">जनरेटर किराया</string>
+    <string name="generator_note">इसी फ़ोन पर, बिना इंटरनेट बनता है। हर जोड़ पहले खाते से मिलाया जाता है।</string>
     <string name="geometric_heritage">ज्यामितीय विरासत</string>
     <string name="get_started">शुरू करें</string>
     <string name="gift">उपहार</string>
@@ -1177,6 +1223,7 @@
     <string name="gifts_and_stay">उपहार व ठहरना</string>
     <string name="gifts_board_note">पैसे के %1$d उपहार और %2$d चीज़ें। ये न आमदनी हैं, न ख़र्च घटाते हैं।</string>
     <string name="gifts_for_family">परिवार को उपहार</string>
+    <string name="gifts_from_fifty_thousand">₹50,000 या अधिक के उपहार</string>
     <string name="gifts_given">दिए गए उपहार</string>
     <string name="gifts_given_and_return_gifts">दिए गए व रिटर्न उपहार</string>
     <string name="gifts_of_money_received">मिले पैसे के उपहार</string>
@@ -1185,6 +1232,7 @@
     <string name="gifts_received_register">प्राप्त उपहार रजिस्टर</string>
     <string name="gifts_received_separate_from_expenses">प्राप्त उपहार (खर्च से अलग)</string>
     <string name="gifts_register_note">%1$d उपहार · %2$s पैसे|%1$d उपहार · %2$s पैसे</string>
+    <string name="gifts_you_gave">आपके दिए उपहार</string>
     <string name="give_an_advance">अग्रिम दें</string>
     <string name="give_away">दान करें</string>
     <string name="give_back_by">कब तक लौटाना</string>
@@ -1213,6 +1261,7 @@
     <string name="grocery_catalogue">किराना सूची</string>
     <string name="grocery_groups">किराना समूह</string>
     <string name="grocery_hint">खाने के प्रकार से पहला अनुमान। असली सूची के लिए हर वस्तु अलग निकालें।</string>
+    <string name="grocery_list">किराना सूची</string>
     <string name="grocery_purchase">किराना ख़रीद</string>
     <string name="grocery_quantity_calculator">किराना मात्रा कैलकुलेटर</string>
     <string name="grocery_report">किराना रिपोर्ट</string>
@@ -1234,6 +1283,7 @@
     <string name="gst">GST</string>
     <string name="gst_amount">GST रक़म</string>
     <string name="gst_and_cess">GST व सेस</string>
+    <string name="gst_at">%1$s GST</string>
     <string name="gst_bills">जीएसटी बिल</string>
     <string name="gst_calculator">GST कैलकुलेटर</string>
     <string name="gst_included">शामिल जीएसटी दर</string>
@@ -1244,15 +1294,21 @@
     <string name="gst_is_inside">GST शामिल है</string>
     <string name="gst_note">जीएसटी वाले %1$d बिल · दरें %2$s|जीएसटी वाले %1$d बिल · दरें %2$s</string>
     <string name="gst_on_the_fee">शुल्क पर GST</string>
+    <string name="gst_on_vendor_invoices">वेंडर बिलों पर GST</string>
     <string name="gst_rates_change">GST की दरें बदलती हैं। अपने बिल या कोटेशन की दर लें।</string>
+    <string name="gst_report_note">जैसा बिलों पर लिखा है। ऐप GST नंबर सरकारी साइट से नहीं जाँचता।</string>
     <string name="gst_service_and_levies">GST, सेवा व अतिरिक्त शुल्क</string>
     <string name="gstin">GSTIN</string>
+    <string name="gstin_missing_n">%1$d वेंडर ने GST लिया पर GSTIN नहीं लिखा।|%1$d वेंडरों ने GST लिया पर GSTIN नहीं लिखा।</string>
     <string name="gstin_optional">जीएसटीआईएन (वैकल्पिक)</string>
     <string name="guaranteed_headcount">सुनिश्चित अतिथि संख्या</string>
     <string name="guaranteed_plates">गारंटी प्लेटें</string>
     <string name="guardrails">बजट सीमा अलर्ट</string>
     <string name="guest_directory_and_search">अतिथि निर्देशिका व खोज</string>
     <string name="guest_groups">अतिथि समूह</string>
+    <string name="guest_id_and_permit_folder">मेहमान पहचान व अनुमति</string>
+    <string name="guest_ids_note">कमरे वाले परिवार जिनकी पहचान होटल ने माँगी</string>
+    <string name="guest_list">मेहमान सूची</string>
     <string name="guest_overview">अतिथि सारांश</string>
     <string name="guest_room_assignment_list">अतिथि कमरा आवंटन सूची</string>
     <string name="guest_scaled_ration">अतिथि-आधारित राशन</string>
@@ -1270,6 +1326,7 @@
     <string name="half_days_n">%1$d आधा दिन|%1$d आधे दिन</string>
     <string name="hallmark_fee">हॉलमार्क शुल्क</string>
     <string name="hallmark_per_piece">हॉलमार्क शुल्क प्रति नग</string>
+    <string name="hallmarks_note">हर आभूषण के बिल, हॉलमार्क कार्ड और प्रमाणपत्र</string>
     <string name="hamper_hint">जैसे मिठाई और मेवे का डिब्बा</string>
     <string name="hampers_for">%1$d बाहर के और %2$d VIP परिवारों के लिए अभी तय नहीं।</string>
     <string name="hampers_note">कमरे में रखने या देने पर निशान लगाएँ।</string>
@@ -1321,6 +1378,7 @@
     <string name="hotel_deposits_note">होटल के पास रखा पैसा जो जाँच के बाद लौटेगा</string>
     <string name="hotel_hint">होटल, गेस्ट हाउस, रिश्तेदार का घर</string>
     <string name="hotel_id_copies">होटल के लिए मेहमानों की पहचान प्रतियाँ</string>
+    <string name="hotel_kyc_and_municipal_permits">होटल KYC व स्थानीय अनुमतियां</string>
     <string name="hotel_room_and_tariff_calculator">होटल ख़र्च कैलकुलेटर</string>
     <string name="hotel_room_list">होटल को कमरों की सूची</string>
     <string name="hotel_rules_hint">चाय-कॉफ़ी हमारी ओर से, मिनीबार मेहमान का…</string>
@@ -1336,11 +1394,15 @@
     <string name="how_many">कितने</string>
     <string name="how_many_came">%1$d में से कितने आए</string>
     <string name="huid">HUID</string>
+    <string name="huid_missing">HUID नहीं</string>
     <string name="huid_n_of">HUID %2$d में से %1$d</string>
     <string name="huid_note">हॉलमार्क वाले सोने पर खुदे छह अक्षर। BIS Care ऐप में जाँचें।</string>
+    <string name="huid_noted_">HUID लिखा है</string>
     <string name="huid_recorded">HUID लिखे गए</string>
     <string name="hygiene_checked">सफ़ाई जाँची</string>
     <string name="idea">सुझाव</string>
+    <string name="identity_paper">पहचान पत्र</string>
+    <string name="ids">पहचान पत्र</string>
     <string name="if_cancelled_today">आज रद्द करने पर</string>
     <string name="immediate">तुरंत</string>
     <string name="impact_on_cash_outflow">नकद प्रवाह पर प्रभाव</string>
@@ -1350,7 +1412,9 @@
     <string name="import_title">स्प्रेडशीट से सूची लाएँ</string>
     <string name="imported_n">%1$d परिवार आयात हुए</string>
     <string name="in_an_hour">एक घंटे बाद</string>
+    <string name="in_and_out">आया %1$s · गया %2$s</string>
     <string name="in_at">आना %1$s</string>
+    <string name="in_cash_altogether">कुल नक़द</string>
     <string name="in_days">%1$d दिन में</string>
     <string name="in_detail">विस्तार से</string>
     <string name="in_from">चेक-इन %1$s से</string>
@@ -1375,6 +1439,7 @@
     <string name="infant">शिशु</string>
     <string name="infants_no_plate">शिशु (प्लेट नहीं)</string>
     <string name="inflation_and_price_hike_calculator">रुकने से कितना महँगा</string>
+    <string name="inflows_note">न यह शादी की आमदनी है, न इससे ख़र्च घटता है।</string>
     <string name="ingredient">सामग्री</string>
     <string name="ingredients">सामग्री</string>
     <string name="initial_budget_target">प्रारंभिक बजट लक्ष्य</string>
@@ -1383,6 +1448,7 @@
     <string name="installments_due_n">%1$d भुगतान बाकी</string>
     <string name="instalments_paid_of">दी गई किस्तें (%1$d में से)</string>
     <string name="instant_capture">त्वरित एंट्री</string>
+    <string name="insurance">बीमा</string>
     <string name="insured_for">%1$s का बीमा</string>
     <string name="insurer">बीमा कंपनी</string>
     <string name="interest">ब्याज</string>
@@ -1392,7 +1458,9 @@
     <string name="internet_connection">इंटरनेट कनेक्शन</string>
     <string name="intimate_civil_and_dinner">अंतरंग सिविल व रात्रिभोज</string>
     <string name="into_account">किस खाते में</string>
+    <string name="invitation">निमंत्रण</string>
     <string name="invitation_budget">निमंत्रण कुल</string>
+    <string name="invitation_card">निमंत्रण पत्र</string>
     <string name="invitation_card_and_postage_calculator">निमंत्रण व डाक</string>
     <string name="invitation_hub_note">दो भाषाओं में आपके शब्द, एक कार्ड और किसे बुलाया गया इसकी सूची।</string>
     <string name="invitation_suite">डिजिटल निमंत्रण केंद्र</string>
@@ -1438,6 +1506,7 @@
     <string name="jeweller_advances">जौहरी अग्रिम लॉग</string>
     <string name="jeweller_order_and_advance_log">जौहरी ऑर्डर व अग्रिम लॉग</string>
     <string name="jewellery">आभूषण</string>
+    <string name="jewellery_bills_and_hallmark_vault">आभूषण बिल व हॉलमार्क</string>
     <string name="jewellery_gst_and_hallmark_calculator">आभूषण कुल, GST सहित</string>
     <string name="jewellery_insurance_and_custody">आभूषण बीमा व अभिरक्षा</string>
     <string name="jewellery_inventory_and_vault">आभूषण सूची व वॉल्ट</string>
@@ -1481,6 +1550,8 @@
     <string name="labour_contract_note">तय क़ीमत पर रसोइया या हलवाई, जबकि किराना परिवार ख़रीदता है</string>
     <string name="labour_only">सिर्फ़ मज़दूरी</string>
     <string name="language">भाषा</string>
+    <string name="large_cash_amounts">बड़ी नक़द रक़म</string>
+    <string name="larger">बड़ा करें</string>
     <string name="last_4_digits">आख़िरी 4 अंक</string>
     <string name="last_day">आख़िरी दिन</string>
     <string name="last_envelopes">पिछले लिफ़ाफ़े</string>
@@ -1506,6 +1577,7 @@
     <string name="leftover_food_and_donation_plan">बचा भोजन व दान योजना</string>
     <string name="leftovers">बचा सामान</string>
     <string name="leftovers_note">शादी के बाद क्या बचा और कहाँ गया</string>
+    <string name="legal_papers">क़ानूनी काग़ज़</string>
     <string name="less">कम</string>
     <string name="less_purchase_returns">घटा: खरीद वापसी</string>
     <string name="let_in">प्रवेश दें</string>
@@ -1532,6 +1604,7 @@
     <string name="loan_hint">घटती बाक़ी पर। बैंक शुल्क भी लेते हैं; पूरा ख़र्च पूछें।</string>
     <string name="loan_note">%1$s, %2$d महीनों में</string>
     <string name="loan_repayment">ऋण की किस्त</string>
+    <string name="local_document_vault">इस फ़ोन के काग़ज़</string>
     <string name="local_labels_only_no_live_bank_credentials_stored">केवल स्थानीय लेबल · कोई लाइव बैंक विवरण संग्रहीत नहीं</string>
     <string name="local_payment_and_ceremony_reminders">स्थानीय भुगतान और समारोह रिमाइंडर</string>
     <string name="local_reminders">इस फ़ोन के रिमाइंडर</string>
@@ -1545,7 +1618,9 @@
     <string name="log_expenses_and_scan_receipts">खर्च दर्ज व रसीद स्कैन</string>
     <string name="log_new_gift_entry">नया उपहार दर्ज करें</string>
     <string name="log_payment">भुगतान दर्ज करें</string>
+    <string name="look">देखें</string>
     <string name="look_at_the_budget">बजट व खाता देखें</string>
+    <string name="look_at_this">कृपया देखें</string>
     <string name="looks_double">दो बार दर्ज? %1$s</string>
     <string name="loops_empty">होटल और वेन्यू के बीच शटल, पहली और आख़िरी सवारी के साथ जोड़ें।</string>
     <string name="loops_note">%1$d चक्कर · %2$d चल रहे|%1$d चक्कर · %2$d चल रहे</string>
@@ -1567,6 +1642,7 @@
     <string name="mahr_is_private">यह पृष्ठ निजी है। किसी और रिपोर्ट में इसका उल्लेख नहीं।</string>
     <string name="mahr_never_in_report">महर कभी इस रिपोर्ट में नहीं आता।</string>
     <string name="mahr_prompt">मुअज्जल</string>
+    <string name="make_a_file">PDF, Excel या CSV</string>
     <string name="making">बनवाई</string>
     <string name="making_and_wastage">बनवाई व घटौती</string>
     <string name="making_charge">बनवाई शुल्क</string>
@@ -1579,6 +1655,8 @@
     <string name="mark_ceremony_complete">समारोह पूरा करें</string>
     <string name="mark_cleared">क्लियर हुआ</string>
     <string name="market_run_tracker">बाज़ार खरीदारी ट्रैकर</string>
+    <string name="marriage_photo">समारोह की फ़ोटो</string>
+    <string name="marriage_registration_and_legal_pack">विवाह पंजीकरण व कानूनी पैक</string>
     <string name="marriage_registration_notice">विवाह पंजीकरण</string>
     <string name="mask_private_family_notes">निजी पारिवारिक नोट्स छुपाएं</string>
     <string name="master_schedule">मुख्य समयरेखा</string>
@@ -1614,6 +1692,7 @@
     <string name="milestone">पड़ाव</string>
     <string name="milestones_suggestion">अधिकतर शादियों के लिए तीन पड़ाव: 60 दिन पहले वेन्यू और कैटरिंग तय, 30 दिन पहले निमंत्रण, 7 दिन पहले आख़िरी एडवांस।</string>
     <string name="minute_by_minute_command_sheet">मिनट-दर-मिनट संचालन शीट</string>
+    <string name="missing_">नहीं है</string>
     <string name="missing_n">%1$s कम है। यह फ़र्क़ रिपोर्ट में दिखता रहेगा।</string>
     <string name="missing_pieces">%1$d कम</string>
     <string name="mithai_and_sweet_box_orders">मिठाई व स्वीट बॉक्स ऑर्डर</string>
@@ -1645,6 +1724,8 @@
     <string name="morning_briefing_and_task_deadlines">सुबह की जानकारी और कार्य समय-सीमा</string>
     <string name="morning_overview">काम व सुबह का सार</string>
     <string name="morning_overview_note">काम अपने समय पर, और 8:00 बजे दिन का सार</string>
+    <string name="most_cash_from_one_guest">एक मेहमान से सबसे ज़्यादा नक़द</string>
+    <string name="most_cash_to_one_payee">एक को सबसे ज़्यादा नक़द</string>
     <string name="move_between_stores">भंडार बदलें</string>
     <string name="move_down">नीचे ले जाएँ</string>
     <string name="move_goods">सामान पहुँचाएँ</string>
@@ -1677,6 +1758,7 @@
     <string name="n_due">%1$d बकाया</string>
     <string name="name">नाम</string>
     <string name="name_a_backup">विकल्प चुनें</string>
+    <string name="name_and_kind">नाम व प्रकार</string>
     <string name="name_in_english">नाम अंग्रेज़ी में</string>
     <string name="name_in_hindi">हिंदी में नाम</string>
     <string name="name_not_readable">नाम पढ़ा नहीं गया</string>
@@ -1693,6 +1775,7 @@
     <string name="negotiated_savings">वार्ता द्वारा बचत</string>
     <string name="net_above_gross">धातु का वज़न पूरे आभूषण से ज़्यादा नहीं हो सकता।</string>
     <string name="net_balance_payable">शुद्ध देय शेष</string>
+    <string name="net_budget_variance">शुद्ध बजट अंतर (सक्रिय पक्ष)</string>
     <string name="net_family_pool_balance">शुद्ध पारिवारिक पूल शेष</string>
     <string name="net_groceries">किराना, वापसी घटाकर</string>
     <string name="net_grocery_spend">शुद्ध किराना खर्च</string>
@@ -1722,6 +1805,8 @@
     <string name="next_up">अगला</string>
     <string name="next_well_initialize_your_offline_ledger_permissions_and">अगले चरण में हम पहला विवाह बनाने से पहले आपका ऑफ़लाइन बहीखाता, अनुमतियाँ और सुरक्षा पिन सेट करेंगे।</string>
     <string name="nights">रातें</string>
+    <string name="nikahnama">निकाहनामा</string>
+    <string name="nikahnama_and_other_records">निकाहनामा व दूसरे अभिलेख</string>
     <string name="no">नहीं</string>
     <string name="no_account_creation_no_mandatory_internet">न खाता, न इंटरनेट, और न ही कोई सर्वर जो आपके परिवार का हिसाब पढ़े।</string>
     <string name="no_answer">जवाब नहीं</string>
@@ -1751,6 +1836,8 @@
     <string name="no_clashes">कोई टकराव नहीं</string>
     <string name="no_contacts">अभी कोई फ़ोन नंबर नहीं</string>
     <string name="no_contacts_note">हर वेंडर के साथ संपर्क व्यक्ति और नंबर भरें।</string>
+    <string name="no_contracts">अभी कोई अनुबंध नहीं</string>
+    <string name="no_contracts_note">वेंडरों के अनुबंध यहाँ दिखते हैं।</string>
     <string name="no_contributions">अभी कोई योगदान नहीं</string>
     <string name="no_contributions_note">परिवार का स्वैच्छिक योगदान। वादा तभी गिना जाता है जब पैसा आ जाए।</string>
     <string name="no_cook_note">हलवाई या बावर्ची को पूरे काम की क़ीमत के साथ जोड़ें।</string>
@@ -1786,6 +1873,9 @@
     <string name="no_hotel_deposits_note">होटल वेंडरों को दी ज़मानत यहाँ दिखेगी।</string>
     <string name="no_hotels">अभी कोई होटल नहीं</string>
     <string name="no_hotels_note">होटल, गेस्ट हाउस या रिश्तेदार का घर और उसके कमरे जोड़ें।</string>
+    <string name="no_huid_needed">HUID नहीं</string>
+    <string name="no_ids">अभी कुछ नहीं चाहिए</string>
+    <string name="no_ids_note">कमरा मिलने पर परिवार यहाँ दिखते हैं।</string>
     <string name="no_ingredients">अभी कोई सामग्री नहीं</string>
     <string name="no_ingredients_note">व्यंजन में क्या लगता है और कितनी प्लेटों के लिए काफ़ी है, जोड़ें।</string>
     <string name="no_instalments">कोई किस्त तय नहीं</string>
@@ -1825,6 +1915,8 @@
     <string name="no_plates">अभी कोई भोजन नहीं</string>
     <string name="no_plates_note">हर भोजन के लिए लिखें कितनी प्लेटें तय हैं और किस भाव पर।</string>
     <string name="no_policy">अभी कोई बीमा नहीं लिखा</string>
+    <string name="no_preview">झलक नहीं</string>
+    <string name="no_preview_note">इस फ़ोन के किसी और ऐप से खोलें।</string>
     <string name="no_purchases">अभी कोई बिल नहीं</string>
     <string name="no_purchases_note">सहेजे गए बिल यहाँ दिखेंगे।</string>
     <string name="no_quotes_note">वेंडर जो दाम बताएँ उन्हें दर्ज करें और अपनी सीमा से तुलना करें।</string>
@@ -1910,6 +2002,7 @@
     <string name="not_covered">बीमा नहीं</string>
     <string name="not_divided">बाँटा नहीं</string>
     <string name="not_filled_in">अभी भरा नहीं</string>
+    <string name="not_for_one_ceremony">किसी एक रस्म का नहीं</string>
     <string name="not_given_out">%1$s अभी किसी श्रेणी को नहीं दिया गया</string>
     <string name="not_guessed">इन परिवारों से पूछें। कुछ भी माना नहीं जाता।</string>
     <string name="not_in_catalogue">सूची में नहीं</string>
@@ -1919,6 +2012,7 @@
     <string name="not_invited_here">यह परिवार इस समारोह में आमंत्रित नहीं है।</string>
     <string name="not_invited_yet">अभी किसी समारोह में आमंत्रित नहीं।</string>
     <string name="not_known">पता नहीं</string>
+    <string name="not_legal_advice">ये धारा 269ST और नियम 114B की आम बताई सीमाएँ हैं। ऐप सिर्फ़ गिनता है, क़ानूनी सलाह नहीं। अपने अकाउंटेंट से पूछें।</string>
     <string name="not_needed">ज़रूरत नहीं</string>
     <string name="not_needed_any_more">अब ज़रूरत नहीं</string>
     <string name="not_on_the_list">सूची में नहीं</string>
@@ -1961,6 +2055,7 @@
     <string name="nothing_scheduled_note">किस्तें और साप्ताहिक भुगतान तय करें और समय पर याद पाएँ।</string>
     <string name="nothing_shared">कुछ साझा नहीं</string>
     <string name="nothing_shared_note">दोनों पक्षों के लिए लिखे ख़र्च यहाँ दिखते हैं।</string>
+    <string name="nothing_stands_out">सब ठीक दिखता है</string>
     <string name="nothing_to_divide">कोई साझा बिल नहीं</string>
     <string name="nothing_to_divide_note">दोनों परिवारों के बिल यहाँ बाँटे जा सकते हैं।</string>
     <string name="nothing_to_return">लौटाने को कुछ नहीं</string>
@@ -1993,6 +2088,7 @@
     <string name="offline_ledger_ready">ऑफ़लाइन बहीखाता तैयार</string>
     <string name="offline_mode_note">सभी खाते, स्मार्ट स्कैन और कैलकुलेटर इसी फ़ोन पर चलते हैं।</string>
     <string name="offline_mode_setup">ऑफ़लाइन मोड सेटअप</string>
+    <string name="offline_report_compiler">ऑफलाइन रिपोर्ट कंपाइलर</string>
     <string name="oil_and_ghee">तेल व घी</string>
     <string name="ok">ठीक है</string>
     <string name="on">चालू</string>
@@ -2034,6 +2130,7 @@
     <string name="open_n">%1$s बाक़ी</string>
     <string name="open_now">खुली है</string>
     <string name="open_part">%1$s बाकी</string>
+    <string name="open_private_paper">निजी काग़ज़ खोलें</string>
     <string name="open_profile">प्रोफ़ाइल खोलें</string>
     <string name="open_proposals">खुले प्रस्ताव</string>
     <string name="open_seats">%1$d ख़ाली</string>
@@ -2042,6 +2139,7 @@
     <string name="open_udhaar">बाक़ी उधार</string>
     <string name="open_universal_financial_settlement">सार्वभौमिक वित्तीय निपटान खोलें</string>
     <string name="open_wedding_tasks">बाकी विवाह कार्य · सक्रिय मोड</string>
+    <string name="open_with">दूसरे ऐप से खोलें</string>
     <string name="opening">शुरुआती</string>
     <string name="opening_balance">शुरुआती शेष</string>
     <string name="opening_note">जो सामान पहले से था। उसकी क़ीमत है पर इस शादी का ख़र्च नहीं।</string>
@@ -2114,6 +2212,7 @@
     <string name="packed_and_spent">पैक होने पर टिक करें · %1$s ख़र्च</string>
     <string name="packed_in">किसमें पैक</string>
     <string name="packing">पैकिंग</string>
+    <string name="pages_n">%1$d पृष्ठ|%1$d पृष्ठ</string>
     <string name="paid">भुगतान हुआ</string>
     <string name="paid_ahead">पहले दिए</string>
     <string name="paid_already">भुगतान हो गया</string>
@@ -2135,7 +2234,10 @@
     <string name="paid_so_far_">अब तक दिया</string>
     <string name="paid_to_date">अब तक भुगतान</string>
     <string name="paid_too_much">नई राशि से %1$s अधिक दिया जा चुका है। यह वेंडर के पास जमा रहेगा।</string>
+    <string name="pan_given_to_jeweller">ज्वेलर को PAN दिया</string>
+    <string name="paper_is_gone">हटा दिया गया, या दूसरी शादी का है।</string>
     <string name="paper_or_permit">काग़ज़ या अनुमति</string>
+    <string name="papers_and_permits">काग़ज़ व अनुमति</string>
     <string name="parking">पार्किंग</string>
     <string name="parking_and_valet_passes">पार्किंग व वैलेट पास</string>
     <string name="parking_empty">पार्किंग की जगहें और पास जोड़ें।</string>
@@ -2160,6 +2262,7 @@
     <string name="passes">पास</string>
     <string name="passes_empty">वेंडरों के लोगों के लिए रिस्टबैंड, गेट पास और वाहन स्टिकर।</string>
     <string name="passes_note">%2$d में से %1$d पास जारी</string>
+    <string name="passport_photos">पासपोर्ट फ़ोटो</string>
     <string name="past_settlement_date">%1$d भुगतान तय तारीख़ से आगे निकल गए</string>
     <string name="pay">भुगतान करें</string>
     <string name="pay_a_supplier">सप्लायर को भुगतान</string>
@@ -2182,6 +2285,7 @@
     <string name="payment_schedule">भुगतान की समय-सारिणी</string>
     <string name="payment_status">भुगतान स्थिति</string>
     <string name="payments">भुगतान</string>
+    <string name="payments_checked">बैंक या नक़द बही में देखे भुगतान</string>
     <string name="payments_due">भुगतान की तारीख़</string>
     <string name="payments_n">%1$d भुगतान</string>
     <string name="payments_not_verified">%1$d भुगतान जाँचे नहीं गए</string>
@@ -2232,6 +2336,7 @@
     <string name="personalized_thank_you_messages_linked_with_gift_and">उपहार व शगुन लॉग से जुड़े व्यक्तिगत धन्यवाद संदेश</string>
     <string name="phone">फ़ोन</string>
     <string name="phone_offline_contact">फ़ोन (ऑफ़लाइन संपर्क)</string>
+    <string name="photo">फ़ोटो</string>
     <string name="photo_and_film_package">फ़ोटो व फ़िल्म पैकेज</string>
     <string name="photo_picker_keeps_personal_photos_private">फ़ोटो पिकर निजी तस्वीरें सुरक्षित रखता है</string>
     <string name="photo_sharing">फ़ोटो साझा करना</string>
@@ -2245,6 +2350,7 @@
     <string name="photos_per_day">फ़ोटो, प्रति दिन</string>
     <string name="physical_cash">नकद बही</string>
     <string name="physical_gift_gallery">भौतिक उपहार गैलरी</string>
+    <string name="physical_gifts_catalogued">भौतिक उपहार सूचीबद्ध</string>
     <string name="pick_up_on">कब लेना है</string>
     <string name="pickup">पिकअप</string>
     <string name="pickup_dispatch_queue">पिकअप प्रेषण कतार</string>
@@ -2288,6 +2394,7 @@
     <string name="plan_instalments">किस्तें तय करें</string>
     <string name="planned">तय</string>
     <string name="planned_amount">योजना %1$s</string>
+    <string name="planned_and_committed">योजना %1$s · ख़र्च व तय %2$s</string>
     <string name="planned_vs_actual">नियोजित बनाम वास्तविक</string>
     <string name="planning">योजना में</string>
     <string name="planning_side">योजना पक्ष</string>
@@ -2373,6 +2480,7 @@
     <string name="primary_contact">मुख्य संपर्क</string>
     <string name="primary_currency">मुख्य मुद्रा</string>
     <string name="primary_guest_family_name">मुख्य अतिथि / परिवार का नाम</string>
+    <string name="print_">प्रिंट</string>
     <string name="printed_card">छपा कार्ड</string>
     <string name="printed_cards">छपे कार्ड</string>
     <string name="printed_text">छपा हुआ पाठ</string>
@@ -2380,7 +2488,10 @@
     <string name="private_and_offline_by_default">डिफ़ॉल्ट रूप से निजी और ऑफ़लाइन</string>
     <string name="private_gallery">निजी फोटो गैलरी</string>
     <string name="private_ledger">निजी खाता</string>
+    <string name="private_mahr_page">महर का निजी पृष्ठ</string>
     <string name="private_obligations_mahr">निजी दायित्व (महर)</string>
+    <string name="private_paper">निजी काग़ज़</string>
+    <string name="private_paper_note">सूची में नाम छिपा रहता है और खोलने से पहले फ़ोन का लॉक पूछा जाता है।</string>
     <string name="procession">जुलूस</string>
     <string name="procession_empty">सजी हुई गाड़ी, बग्घी या बुज़ुर्गों की गाड़ियाँ जोड़ें।</string>
     <string name="procession_note">सजी गाड़ियाँ, बग्घी और कार्ट, और वे कहाँ लगेंगी</string>
@@ -2407,6 +2518,9 @@
     <string name="proof_categories">श्रेणियों का जोड़ कुल के बराबर</string>
     <string name="proof_ceremonies">समारोहों का जोड़ कुल के बराबर</string>
     <string name="proof_deposits">जमानत का पूरा हिसाब है</string>
+    <string name="proof_of_address">दोनों का पता प्रमाण</string>
+    <string name="proof_of_age">दोनों का आयु प्रमाण</string>
+    <string name="proof_of_identity">दोनों का पहचान प्रमाण</string>
     <string name="proof_payments">हर भुगतान का हिसाब है</string>
     <string name="proof_sides">पक्षों का जोड़ कुल के बराबर</string>
     <string name="proof_transfers">स्थानांतरण आपस में बराबर</string>
@@ -2432,6 +2546,7 @@
     <string name="quiet_note">22:30 से 6:30 तक कुछ नहीं, शादी के दिन के क्षण छोड़कर</string>
     <string name="quiet_season">शांत मौसम</string>
     <string name="quotations_and_commitments">कोटेशन और प्रतिबद्धताएं</string>
+    <string name="quote">कोटेशन</string>
     <string name="quote_benchmark">कोटेशन तुलना</string>
     <string name="quote_for">किसके लिए</string>
     <string name="quote_for_hint">जैसे ऑडियो व लाइटिंग</string>
@@ -2474,6 +2589,7 @@
     <string name="reassign">सौंपें</string>
     <string name="rebalance">संतुलित करें</string>
     <string name="rebalance_caps">बजट विभाजन</string>
+    <string name="receipt">रसीद</string>
     <string name="receipt_and_bill_vault">रसीद व बिल वॉल्ट</string>
     <string name="receipt_coverage">रसीद कवरेज</string>
     <string name="receipt_id">पावती आईडी</string>
@@ -2522,6 +2638,9 @@
     <string name="refunds_expected">अपेक्षित रिफ़ंड</string>
     <string name="refunds_note">%1$s मिले · %2$s अभी आने हैं</string>
     <string name="refunds_received">वापस मिला</string>
+    <string name="registration">पंजीकरण</string>
+    <string name="registration_empty">रजिस्ट्रार जो माँगे वह यहाँ इकट्ठा करें।</string>
+    <string name="registration_note">किसी भी विवाह क़ानून के पंजीकरण के लिए</string>
     <string name="reimbursement">प्रतिपूर्ति</string>
     <string name="relation">रिश्ता</string>
     <string name="relation_hint">जैसे चाचा, बहन, दोस्त</string>
@@ -2593,7 +2712,9 @@
     <string name="report_tasks">काम व दिन का क्रम</string>
     <string name="report_variance">बजट व असली ख़र्च</string>
     <string name="report_vendors">वेंडर</string>
+    <string name="reports">रिपोर्ट</string>
     <string name="reports_and_documents">रिपोर्ट व दस्तावेज़</string>
+    <string name="reports_note">इसी फ़ोन के खाते से, अंग्रेज़ी और हिन्दी में</string>
     <string name="request_a_change">बदलाव का अनुरोध करें</string>
     <string name="requested_by">अनुरोध: %1$s · %2$s</string>
     <string name="requested_by_">अनुरोध करने वाला</string>
@@ -2690,6 +2811,8 @@
     <string name="save_and_next">सहेजें व अगला लिफ़ाफ़ा</string>
     <string name="save_and_post_as_expense">सहेजें और खर्च में दर्ज करें</string>
     <string name="save_anyway">फिर भी सहेजें</string>
+    <string name="save_as">सहेजें…</string>
+    <string name="save_bundle">पैकेट सहेजें</string>
     <string name="save_changes">बदलाव सहेजें</string>
     <string name="save_commitment_pledge">योगदान वादा सहेजें</string>
     <string name="save_couple_details">विवरण सहेजें</string>
@@ -2730,6 +2853,7 @@
     <string name="scoped_file_and_receipt_storage">सीमित फ़ाइल और रसीद संग्रहण</string>
     <string name="score_out_of_five">5 में से अंक</string>
     <string name="search">खोजें</string>
+    <string name="search_documents">नाम और काग़ज़ पर छपा पाठ खोजें</string>
     <string name="search_everything">सब में खोजें</string>
     <string name="search_gifts">नाम, चीज़ या लिफ़ाफ़ा खोजें</string>
     <string name="search_household_city_or_side">परिवार, शहर या नंबर खोजें</string>
@@ -2755,6 +2879,7 @@
     <string name="seen">देखा</string>
     <string name="seen_in_the_account">खाते में देखा</string>
     <string name="seen_note">केवल स्क्रीनशॉट हो तो बंद करें। भुगतान गिना जाएगा पर जाँच के लिए चिह्नित रहेगा।</string>
+    <string name="segregated_inflows">पृथक आवक (सक्रिय पक्ष)</string>
     <string name="select_and_draft">%1$s चुनें और अनुबंध तैयार करें</string>
     <string name="select_card_architecture">कार्ड डिज़ाइन चुनें</string>
     <string name="select_your_main_ceremony_date_multi_day_schedules_and">मुख्य समारोह की तारीख चुनें। सभी कार्यक्रम और भुगतान अनुस्मारक इसी के अनुसार सेट होंगे।</string>
@@ -2807,6 +2932,7 @@
     <string name="share_">साझा करें</string>
     <string name="share_amount">हिस्सा: %1$s</string>
     <string name="share_of">%2$s का %1$s</string>
+    <string name="share_of_all">कुल ख़र्च का %1$s</string>
     <string name="share_of_spend">खर्च का %1$s कर और अतिरिक्त शुल्क में गया।</string>
     <string name="share_receipt">साझा करें</string>
     <string name="share_terms">शर्तें साझा करें</string>
@@ -2838,6 +2964,8 @@
     <string name="should_cost">इतना होना चाहिए</string>
     <string name="show">दिखाएँ</string>
     <string name="show_on_map">नक्शे पर देखें</string>
+    <string name="shown">दिख रहा</string>
+    <string name="shown_apart">शादी के ख़र्च से अलग</string>
     <string name="shuttle">शटल</string>
     <string name="shuttle_loop">शटल लूप शेड्यूल</string>
     <string name="shuttle_loop_schedule">शटल लूप शेड्यूल</string>
@@ -2869,6 +2997,7 @@
     <string name="skip_introduction">परिचय छोड़ें</string>
     <string name="slots_empty">चेक-इन से पहले या चेक-आउट के बाद चाहिए वे कमरे जोड़ें।</string>
     <string name="slots_note">%1$d परिवार जल्दी आएँगे या देर से जाएँगे|%1$d परिवार जल्दी आएँगे या देर से जाएँगे</string>
+    <string name="smaller">छोटा करें</string>
     <string name="smart_scan_ocr">स्मार्ट स्कैन OCR</string>
     <string name="smart_scan_offline">स्मार्ट स्कैन · ऑफ़लाइन</string>
     <string name="smart_scan_receipt">स्मार्ट स्कैन रसीद</string>
@@ -2881,10 +3010,13 @@
     <string name="sound_and_channels_note">फ़ोन की सेटिंग में</string>
     <string name="spare_cards">अतिरिक्त कार्ड</string>
     <string name="speak_amount_vendor_and_ceremony">राशि, विक्रेता और समारोह बोलें</string>
+    <string name="spend_across_custom_ceremonies">कस्टम समारोहों का व्यय</string>
     <string name="spend_guardrails">खर्च नियंत्रण</string>
     <string name="spent">खर्च</string>
     <string name="spent_amount">खर्च: %1$s</string>
     <string name="spent_and_back">%1$s ख़र्च, %2$s लौटाए</string>
+    <string name="spent_by_month">महीनेवार ख़र्च</string>
+    <string name="spent_no_cap">%1$s ख़र्च व तय · सीमा नहीं</string>
     <string name="split_calc_note">सिर्फ़ हिसाब। असली ख़र्च बाँटने के लिए उसे खाते में खोलें।</string>
     <string name="split_hint">हिस्से लिखें: 1 और 1 यानी आधा-आधा, 2 और 1 यानी दो तिहाई और एक तिहाई।</string>
     <string name="split_lot_tracking">किश्त डिलीवरी ट्रैकिंग</string>
@@ -2907,6 +3039,7 @@
     <string name="start_with_these_three">इन तीन से शुरू करें</string>
     <string name="starter_blueprints">प्रारंभिक खाका</string>
     <string name="starters">स्टार्टर, नग</string>
+    <string name="statement">रिपोर्ट</string>
     <string name="statement_for">%1$s के लिए इसी फ़ोन पर बना वित्तीय सारांश।</string>
     <string name="status">स्थिति</string>
     <string name="status_opens_bills">जिन बिलों में यह लगा था वे फिर बकाया हो जाएँगे।</string>
@@ -2925,6 +3058,7 @@
     <string name="still_open">अभी बाक़ी</string>
     <string name="still_open_after">इसके बाद बाक़ी</string>
     <string name="still_promised">वादा बाक़ी</string>
+    <string name="still_promised_amount">%1$s का वादा बाक़ी</string>
     <string name="still_there">अभी मौजूद</string>
     <string name="still_to_buy">ख़रीदना बाक़ी</string>
     <string name="still_to_come">आना बाक़ी</string>
@@ -2955,6 +3089,7 @@
     <string name="suggested_starting_split">सुझावित विभाजन</string>
     <string name="sum_insured">बीमा राशि</string>
     <string name="sum_is_shared">राशि चुने आभूषणों में उनकी क़ीमत के अनुसार बँटती है।</string>
+    <string name="sums_differ">ये तालिकाएँ खाते से नहीं मिलतीं, इसलिए फ़ाइल नहीं बनी: %1$s</string>
     <string name="supplier">सप्लायर</string>
     <string name="supplier_credits">सप्लायर घटाएगा</string>
     <string name="supplier_details">सप्लायर का विवरण</string>
@@ -3039,6 +3174,7 @@
     <string name="tent_lighting_and_generator_calculator">टेंट, लाइट व जनरेटर</string>
     <string name="test_sent">जाँच सूचना भेजी</string>
     <string name="text">विवरण</string>
+    <string name="text_on_the_paper">काग़ज़ पर लिखा पाठ</string>
     <string name="thank">धन्यवाद दें</string>
     <string name="thank_you_note">धन्यवाद नोट</string>
     <string name="thank_you_notes">धन्यवाद संदेश</string>
@@ -3046,6 +3182,7 @@
     <string name="thanks_gift_text">प्रिय %1$s, %2$s की शादी में आने और आपके स्नेहपूर्ण उपहार के लिए धन्यवाद।</string>
     <string name="thanks_text">प्रिय %1$s, %2$s की शादी में हमारे साथ शामिल होने के लिए धन्यवाद।</string>
     <string name="the_books_add_up">जोड़ का प्रमाण</string>
+    <string name="the_line_is_the_cap">खड़ी रेखा सीमा है। उससे आगे लाल है।</string>
     <string name="there_is">%1$s मौजूद है</string>
     <string name="thing">चीज़</string>
     <string name="things">चीज़ें</string>
@@ -3103,6 +3240,7 @@
     <string name="total_interest">कुल ब्याज</string>
     <string name="total_labour_and_helper_cost">कुल मज़दूरी व सहायक ख़र्च</string>
     <string name="total_on_the_bill">बिल पर कुल</string>
+    <string name="total_operational_spend">कुल परिचालन व्यय</string>
     <string name="total_repayment">कुल भुगतान राशि</string>
     <string name="total_stays">कुल बजट %1$s ही रहता है</string>
     <string name="total_wedding_budget">कुल विवाह बजट</string>
@@ -3140,6 +3278,7 @@
     <string name="trunks_empty">हर ट्रंक और उसकी देखभाल करने वाला जोड़ें, फिर कपड़ों के लिए चुनें।</string>
     <string name="trunks_note">किस बैग में क्या है और किसके पास है</string>
     <string name="try_again_in_seconds">बहुत अधिक ग़लत प्रयास। %1$d सेकंड बाद फिर कोशिश करें।</string>
+    <string name="two_lakh_in_cash">दो लाख या अधिक नक़द</string>
     <string name="type_instead">लिखें</string>
     <string name="type_the_list">सूची लिखें</string>
     <string name="udhaar">उधार</string>
@@ -3153,6 +3292,7 @@
     <string name="undivided_amount">%1$s दोनों पक्षों के नाम है पर बँटा नहीं। न बाँटना चाहें तो भी ठीक है।</string>
     <string name="unit">इकाई</string>
     <string name="unit_economics">प्रति मेहमान लागत</string>
+    <string name="universal_legal_filing_checklist">सार्वभौमिक कानूनी पंजीकरण सूची</string>
     <string name="unknown_is_dash">— का मतलब है कि कोटेशन में यह लिखा नहीं है। तय करने से पहले पूछें।</string>
     <string name="unlock">खोलें</string>
     <string name="unlock_wedledger">WedLedger खोलें</string>
@@ -3179,6 +3319,7 @@
     <string name="upi">UPI</string>
     <string name="upi_and_bank_matched">यूपीआई एवं बैंक मिलान</string>
     <string name="upi_and_bank_transfers">यूपीआई और बैंक ट्रांसफर</string>
+    <string name="upi_and_card">UPI व कार्ड</string>
     <string name="upi_bank">यूपीआई / बैंक</string>
     <string name="upi_id">यूपीआई आईडी</string>
     <string name="upi_only">केवल यूपीआई</string>
@@ -3194,6 +3335,7 @@
     <string name="use_this_split">इसी बँटवारे से शुरू करें</string>
     <string name="used" formatted="false">ख़र्च %</string>
     <string name="used_for">इसमें लगा</string>
+    <string name="used_of_cap">%2$s में से %1$s</string>
     <string name="used_share">%1$s ख़र्च</string>
     <string name="usual_rate">सामान्य भाव</string>
     <string name="usual_rate_is">आम तौर पर %1$s प्रति %2$s</string>
@@ -3226,6 +3368,7 @@
     <string name="vendor_and_crew_meal_tracker">विक्रेता व क्रू भोजन ट्रैकर</string>
     <string name="vendor_balances">वेंडरों का बाक़ी</string>
     <string name="vendor_closure">वेंडर समापन</string>
+    <string name="vendor_contracts_archive">वेंडर अनुबंध</string>
     <string name="vendor_directory">वेंडर सूची</string>
     <string name="vendor_due_reminders">विक्रेता भुगतान रिमाइंडर</string>
     <string name="vendor_dues_settled">विक्रेता बकाया निपटान</string>
@@ -3242,6 +3385,7 @@
     <string name="vendor_tools">वेंडर के साधन</string>
     <string name="vendors">वेंडर</string>
     <string name="vendors_and_contracts">वेंडर व अनुबंध</string>
+    <string name="vendors_and_gst">वेंडर व GST</string>
     <string name="vendors_by_ceremony">समारोह के अनुसार वेंडर</string>
     <string name="vendors_count">वेंडर (%1$d)</string>
     <string name="venue">वेन्यू</string>
@@ -3333,6 +3477,7 @@
     <string name="what_and_how">क्या और कैसे</string>
     <string name="what_can_offset_it">भरपाई कहाँ से हो सकती है</string>
     <string name="what_for">किसके लिए</string>
+    <string name="what_goes_in">फ़ाइल में क्या जाएगा</string>
     <string name="what_happens">क्या होगा</string>
     <string name="what_has_to_be_done">क्या करना है</string>
     <string name="what_is_agreed">क्या तय हुआ</string>
@@ -3388,6 +3533,7 @@
     <string name="whole_on_our_ledger">पूरा हमारे खाते में</string>
     <string name="whole_price">पूरी क़ीमत</string>
     <string name="whole_wedding">पूरी शादी</string>
+    <string name="whose">किसका</string>
     <string name="whose_account">किसका खाता</string>
     <string name="whose_expense">किसका खर्च</string>
     <string name="whose_guest">किसके मेहमान</string>
@@ -3398,15 +3544,21 @@
     <string name="with_a_caterer">कैटरर के साथ</string>
     <string name="with_egg">अंडे सहित</string>
     <string name="with_gst">%1$s GST सहित</string>
+    <string name="with_references">पूरे भुगतान संदर्भ</string>
+    <string name="with_references_note">बंद रहने पर सिर्फ़ आख़िरी चार अंक छपते हैं</string>
     <string name="with_stones">रत्न सहित</string>
+    <string name="with_totals">कुल जोड़ सहित</string>
     <string name="withdrawn_amount">निकाला: %1$s</string>
     <string name="within_capacity">%1$d की क्षमता के भीतर</string>
     <string name="without_a_date">बिना तारीख़</string>
     <string name="without_a_pin">बिना पिन के आगे बढ़ें</string>
     <string name="without_a_table">बिना मेज़</string>
     <string name="without_bill">बिना बिल</string>
+    <string name="without_gifts_and_mahr">उपहार, योगदान और महर के बिना</string>
+    <string name="without_gst">GST के बिना</string>
     <string name="without_person">बिना व्यक्ति</string>
     <string name="without_price_n">%1$d बिना भाव</string>
+    <string name="witness_ids">गवाहों के पहचान पत्र</string>
     <string name="wont_come">अब नहीं आएगा</string>
     <string name="worked_out_from_24k">24K भाव से निकाला; ज्वेलर का भाव अलग हो सकता है।</string>
     <string name="worked_out_price">निकाली गई क़ीमत</string>
