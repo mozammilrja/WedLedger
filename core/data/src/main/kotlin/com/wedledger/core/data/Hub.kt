@@ -70,6 +70,10 @@ class Hub @Inject constructor(private val db: WedLedgerDatabase, val preferences
     val weddingId: Flow<String?> = combine(preferences.flow.map { it.weddingId }.distinctUntilChanged(), weddings) { chosen, all -> all?.let { l -> (l.find { it.id == chosen } ?: l.firstOrNull { it.status == WeddingStatus.ACTIVE } ?: l.firstOrNull())?.id } }.distinctUntilChanged()
     /** Every wedding that is still being planned, loaded once. For reminders, which run while no screen is open. */
     suspend fun everything(): List<Pair<Books, Plans>> = withContext(io) { val all = dao.watchWedding().first().filter { it.status == WeddingStatus.ACTIVE }; all.mapNotNull { w -> db.withTransaction { dao.getWedding(w.id)?.let { x -> Books(dao.money(x), time.today()) to Plans(dao.listTask(x.id), dao.listRegisterLine(x.id), x.mode, time.today()) } } } }
+    companion object {
+        /** Whether a whole database adds up: every wedding's money and stock, each worked out in two ways. The last test of a restored backup. */
+        suspend fun sound(db: WedLedgerDatabase, today: LocalDate): Boolean = db.records().let { dao -> dao.watchWedding().first().all { w -> db.withTransaction { Books(dao.money(w), today).isSound && Kitchen(dao.kitchen(w.id), w.mode, today).isSound } } }
+    }
     suspend fun choose(id: String?) = preferences.change { it.copy(weddingId = id) }
 
     private fun <T : Any> watch(vararg tables: String, load: suspend RecordsDao.(Wedding) -> T): Flow<T?> = weddingId.flatMapLatest { id ->

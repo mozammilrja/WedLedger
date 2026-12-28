@@ -28,6 +28,7 @@ for n, t, compound in found:
         elif n != "AuditEntry":
             out.append(f'    @Query("SELECT * FROM {t} WHERE weddingId = :w AND id = :id") suspend fun get{n}(w: String, id: String): {n}?')
             if n not in KEEP: out.append(f'    @Query("DELETE FROM {t} WHERE weddingId = :w AND id = :id") suspend fun delete{n}(w: String, id: String): Int')
+out += ['    /** The files of all papers that are still kept, in every wedding. */', '    @Query("SELECT fileName FROM documents WHERE archived = 0") suspend fun allDocumentFiles(): List<String>']
 out += ['    /** Only when a whole wedding is erased. */', '    @Query("DELETE FROM operations WHERE weddingId = :w") suspend fun forgetOperations(w: String)', "}", ""]
 open(f"{root}/core/database/src/main/kotlin/com/wedledger/core/database/Generated.kt", "w").write("\n".join(out))
 print(len(found), "tables")

@@ -485,6 +485,8 @@ interface RecordsDao {
     @Query("SELECT * FROM backups") fun watchBackupRecord(): Flow<List<BackupRecord>>
     @Query("SELECT * FROM backups WHERE id = :id") suspend fun getBackupRecord(id: String): BackupRecord?
     @Query("DELETE FROM backups WHERE id = :id") suspend fun deleteBackupRecord(id: String): Int
+    /** The files of all papers that are still kept, in every wedding. */
+    @Query("SELECT fileName FROM documents WHERE archived = 0") suspend fun allDocumentFiles(): List<String>
     /** Only when a whole wedding is erased. */
     @Query("DELETE FROM operations WHERE weddingId = :w") suspend fun forgetOperations(w: String)
 }
