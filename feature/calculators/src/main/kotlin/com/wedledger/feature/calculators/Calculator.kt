@@ -64,7 +64,7 @@ internal fun Calculator(tool: Tool, asks: List<Ask>, arg: String?, known: Map<St
         block { Figure(label, r?.value ?: "—", r?.note ?: t(if (typed.wrong.isEmpty()) R.string.numbers_too_large else R.string.check_marked_fields), unit = r?.unit, tone = r?.tone ?: Tone.PLAIN) }
         if (r != null && r.rows.isNotEmpty()) block { Rows(*r.rows.map { o -> @Composable { Line(o.label, o.sub, value = o.value, valueTone = o.tone) } }.toTypedArray()) }
         block { Panel(gap = 12.dp) { Caps(t(R.string.your_figures)); val rows = ArrayList<List<Ask>>(); var i = 0; while (i < asks.size) { val x = asks[i]; val y = asks.getOrNull(i + 1); if (x.kind != Kind.CHOICE && y != null && y.kind != Kind.CHOICE) { rows += listOf(x, y); i += 2 } else { rows += listOf(x); i++ } }
-            for (row in rows) if (row.size == 1 && row[0].kind == Kind.CHOICE) { val x = row[0]; Chips { x.options.forEach { (k, n) -> Chip(t(n), f[x.key] == k, { f[x.key] = k }) } } } else Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { row.forEach { x -> f.One(x, Modifier.weight(1f)) } }
+            for (row in rows) if (row.size == 1 && row[0].kind == Kind.CHOICE) { val x = row[0]; Chips { x.options.forEach { (k, n) -> Chip(t(n), f[x.key] == k, { f[x.key] = k }) } } } else Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = androidx.compose.ui.Alignment.Bottom) { row.forEach { x -> f.One(x, Modifier.weight(1f)) } }
             if (hint != null) Txt(hint, Wl.type.label, Wl.color.soft) } }
         if (r != null && action != null) block { action(r) }; more?.invoke(this, f, r); block { Note(t(R.string.calculators_post_nothing), Sym.Info) }
     }

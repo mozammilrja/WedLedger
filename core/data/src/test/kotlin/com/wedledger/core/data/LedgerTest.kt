@@ -110,4 +110,13 @@ class LedgerTest {
         p.books().dues.single().run { assertEquals(on.plusWeeks(1), this.on); assertEquals(15_000.rupees, amount); assertEquals(Repeat.WEEKLY, milestone!!.repeat) }; assertEquals("a plan is no expense", Money.ZERO, p.books().total.actual)
         repeat(9) { val next = p.books().dues.firstOrNull()?.milestone ?: return@repeat; p.ledger.pay("w", newId(), NewPayment(p.payment(15_000.rupees, "Shuttle").copy(milestoneId = next.id))).ok() }; assertTrue(p.books().dues.isEmpty()); assertEquals("six weeks to the wedding and the first day", 7, p.books().milestones.size)
     }
+
+    @Test fun `a task that repeats moves on and leaves a finished copy, until the wedding is over`() = runTest {
+        p.wedding(); val on = p.clock.day; p.registry.save("w", newId(), Task("t", "w", Side.SHARED, "Look at the budget", dueOn = on, repeat = Repeat.WEEKLY, remind = true, snoozedUntil = 5)).ok(); suspend fun task(id: String) = p.dao.getTask("w", id)!!
+        p.registry.finishTask("w", "tap", "t").ok(); p.registry.finishTask("w", "tap", "t").ok()
+        task("t").run { assertEquals("two taps count once", on.plusWeeks(1), dueOn); assertNull(doneAt); assertNull(snoozedUntil) }; assertEquals(1, p.dao.listTask("w").count { it.doneAt != null && it.repeat == Repeat.NONE }); p.clock.day = on.plusDays(20); p.registry.finishTask("w", newId(), "t").ok(); assertEquals("weeks that were missed aren't made up for", on.plusWeeks(3), task("t").dueOn)
+        p.clock.day = on.plusDays(42); p.registry.finishTask("w", newId(), "t").ok(); assertNotNull("after the wedding it simply ends", task("t").doneAt); p.registry.reopenTask("w", newId(), "t").ok(); assertNull(task("t").doneAt)
+        val end = java.time.LocalDate.of(2027, 1, 31); p.clock.day = end.minusDays(1); p.registry.save("w", newId(), Task("m", "w", Side.SHARED, "Rent", dueOn = java.time.LocalDate.of(2026, 12, 31), repeat = Repeat.MONTHLY)).ok(); p.registry.finishTask("w", newId(), "m").ok(); assertEquals("the last of the month stays the last", end, task("m").dueOn)
+    }
+    @Test fun `a reminder can only be put off into the future`() = runTest { p.wedding(); p.registry.save("w", newId(), Task("t", "w", Side.SHARED, "Call")).ok(); p.registry.snoozeTask("w", newId(), "t", 1).refused(Problem.DATE_ORDER); val later = p.clock.nowMillis() + 3_600_000; p.registry.snoozeTask("w", newId(), "t", later).ok(); p.dao.getTask("w", "t")!!.run { assertTrue(remind); assertEquals(later, snoozedUntil) } }
 }

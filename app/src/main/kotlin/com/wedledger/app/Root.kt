@@ -19,6 +19,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -39,22 +40,24 @@ import com.wedledger.core.data.ThemeChoice
 import com.wedledger.core.designsystem.*
 import com.wedledger.core.model.Lang
 import com.wedledger.core.ui.*
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
 /** The whole app in one composition: theme, language, lock, navigation and messages. */
 @Composable
-fun Root(hub: Hub, lock: AppLock, documents: com.wedledger.core.data.DocumentStore, activity: FragmentActivity, lang: Lang, dark: Boolean, onboarded: Boolean, setLanguage: (Lang) -> Unit) {
+fun Root(hub: Hub, lock: AppLock, documents: com.wedledger.core.data.DocumentStore, activity: FragmentActivity, lang: Lang, dark: Boolean, onboarded: Boolean, bell: Notifications, asked: MutableStateFlow<At?>, setLanguage: (Lang) -> Unit) {
     val context = LocalContext.current; val scope = rememberCoroutineScope(); val messages = remember { SnackbarHostState() }; val screens = remember { allScreens() }
     // The texts and the formats of Android's own date picker follow the language chosen here.
     val base = LocalConfiguration.current; val texts = remember(lang, base) { context.texts(lang) }
     val shell = remember(lang, dark) { Shell({ setLanguage(if (lang == Lang.EN) Lang.HI else Lang.EN) }, { scope.launch { hub.preferences.change { it.copy(theme = if (dark) ThemeChoice.LIGHT else ThemeChoice.DARK) } } }) { text, action, back -> scope.launch { messages.currentSnackbarData?.dismiss(); if (messages.showSnackbar(text, action, duration = if (action == null) SnackbarDuration.Short else SnackbarDuration.Long) == SnackbarResult.ActionPerformed) back() } } }
-    CompositionLocalProvider(LocalTexts provides texts, LocalConfiguration provides texts.configuration, LocalHub provides hub, LocalShell provides shell, LocalUnlock provides remember { Unlock(activity, lock) }, LocalActions provides remember { Actions(activity, documents, lock) }) {
+    CompositionLocalProvider(LocalTexts provides texts, LocalConfiguration provides texts.configuration, LocalHub provides hub, LocalShell provides shell, LocalNotifications provides bell, LocalUnlock provides remember { Unlock(activity, lock) }, LocalActions provides remember { Actions(activity, documents, lock) }) {
         WedLedgerTheme(dark, lang) {
             val nav = rememberNavController(); val go = remember(nav) { Go(nav) }; val held = rememberSaveableStateHolder(); val first = rememberSaveable { if (onboarded) Scr.S021.id else Scr.S001.id }; val draft = rememberForm("wedding draft") { emptyMap() }
             Box(Modifier.fillMaxSize().background(Wl.color.surface)) {
                 // While locked nothing of the app is in the composition: no dialog, no text for a screen reader. What was open and typed is kept and comes back.
                 if (lock.locked.now()) LockScreen(lock) else held.SaveableStateProvider("app") {
                     CompositionLocalProvider(LocalGo provides go, LocalWeddingDraft provides draft) {
+                        val goal = asked.now(); LaunchedEffect(goal) { if (goal != null && onboarded) { asked.value = null; nav.navigate(goal) } }
                         val ease = CubicBezierEasing(0.2f, 0f, 0f, 1f)
                         NavHost(nav, At(first), enterTransition = { slideInHorizontally(tween(200, easing = ease)) { it / 12 } + fadeIn(tween(200)) }, exitTransition = { fadeOut(tween(100)) }, popEnterTransition = { fadeIn(tween(200)) }, popExitTransition = { fadeOut(tween(100)) }) { composable<At> { e -> val at = e.toRoute<At>(); Scr.of(at.screen)?.let { s -> screens[s]?.invoke(at.arg) } } }
                     }

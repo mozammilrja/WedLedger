@@ -49,6 +49,9 @@ import kotlinx.coroutines.flow.StateFlow
 /** What the frame of the app offers to every screen. */
 class Shell(val switchLanguage: () -> Unit, val switchTheme: () -> Unit, /** A short message at the bottom, with an optional way back. */ val say: (text: String, action: String?, onAction: () -> Unit) -> Unit) { fun say(text: String) = say(text, null) {} }
 val LocalShell = staticCompositionLocalOf { Shell({}, {}, { _, _, _ -> }) }
+/** The phone's notifications, as far as screens have to know about them. */
+class Notifications(val allowed: () -> Boolean, val test: () -> Unit, /** Sets the next alarm again after something changed. */ val refresh: () -> Unit, val settings: () -> Unit)
+val LocalNotifications = staticCompositionLocalOf { Notifications({ true }, {}, {}, {}) }
 val LocalHub = staticCompositionLocalOf<Hub> { error("no hub") }
 
 @Composable fun <T> StateFlow<T>.now(): T = collectAsStateWithLifecycle().value

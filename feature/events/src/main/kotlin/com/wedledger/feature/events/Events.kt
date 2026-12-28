@@ -88,7 +88,6 @@ private fun Detail(b: Books, c: Ceremony) { val go = LocalGo.current; val s = b.
     }
 }
 
-val RUN = ListSpec("run", R.string.cue, listOf(field(Field.What.TITLE, R.string.what_happens, true), field(Field.What.TIME, R.string.time, true), field(Field.What.PERSON, R.string.responsible), field(Field.What.DETAIL, R.string.note), field(Field.What.CEREMONY, R.string.ceremony)), listOf(ListState("planned", R.string.planned, Tone.SOFT), ListState("now", R.string.running, Tone.WARN), ListState("done", R.string.done, Tone.GOOD, true)))
 @Composable
 private fun RunSheet(b: Books, c: Ceremony) { val m = model(); val p = plans() ?: return Loading(Scr.S046); val edit = rememberRegister(RUN, m) { it.copy(ceremonyId = c.id, date = c.date) }; val l = p.list(RUN.name).filter { it.ceremonyId == c.id }.sortedWith(compareBy({ it.time?.let { x -> if (x.hour < 4) x.toSecondOfDay() + 86_400 else x.toSecondOfDay() } ?: Int.MAX_VALUE }, { it.position }))
     Page(Scr.S046, bottom = { MainButton(t(R.string.cue), edit::add, icon = Sym.Add) }) { block { Heading(t(R.string.ceremony_schedule), t(R.string.run_sheet_of, c.label() + " · " + dayMonth(c.date))) }
@@ -107,7 +106,6 @@ private fun Bills(b: Books, c: Ceremony) { val go = LocalGo.current; val l = b.e
         if (l.isEmpty()) block { Empty(Sym.ReceiptLong, t(R.string.no_expenses_yet), t(R.string.no_expenses_for_ceremony), actionIcon = null) } else rows(l, { it.id }) { e -> val due = b.due(e); val how = b.paymentsFor(e).firstOrNull()?.first?.method; Line(e.title, listOfNotNull(dayMonth(e.date), how?.label(), if (due.isPositive) t(R.string.due_amount, rs(due)) else t(R.string.paid)).joinToString(" · "), value = rs(b.net(e)), valueTone = if (due.isPositive) Tone.BAD else Tone.PLAIN, onClick = { go(Scr.S082, e.id) }) } }
 }
 
-val CHECK = ListSpec("check", R.string.checklist_item, listOf(field(Field.What.TITLE, R.string.what_to_check, true), field(Field.What.PERSON, R.string.responsible), field(Field.What.CEREMONY, R.string.ceremony)), ticks = true)
 @Composable
 private fun Checklist(b: Books, c: Ceremony) { val m = model(); val p = plans() ?: return Loading(Scr.S049); val edit = rememberRegister(CHECK, m) { it.copy(ceremonyId = c.id) }; val l = p.list(CHECK.name).filter { it.ceremonyId == c.id }.sortedBy { it.done }
     Page(Scr.S049, bottom = { MainButton(t(R.string.checklist_item), edit::add, icon = Sym.Add) }) { block { Heading(t(R.string.ceremony_checklist), c.label(), if (l.isEmpty()) null else t(R.string.done_of, l.count { it.done }, l.size)) }; if (l.isEmpty()) block { Empty(Sym.Checklist, t(R.string.checklist_empty), t(R.string.checklist_empty_note), t(R.string.checklist_item), onAction = edit::add) } else rows(l, { it.id }) { x -> RegisterRow(CHECK, x, m) { edit.open(x) } } }

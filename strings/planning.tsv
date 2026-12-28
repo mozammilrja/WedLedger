@@ -1,0 +1,126 @@
+payments_due	Payments due	भुगतान की तारीख़
+wedding_day_cues	Wedding day cues	शादी के दिन के क्षण
+budget_and_backup	Budget & backup	बजट व बैकअप
+reminders_work	Reminders work	रिमाइंडर काम कर रहे हैं
+reminders_work_note	This is how WedLedger reminds you.	WedLedger ऐसे याद दिलाएगा।
+payment_due_to	Payment due: %1$s	भुगतान बाक़ी: %1$s
+your_day	Your day	आपका दिन
+tasks_today_n	%1$d task today|%1$d tasks today	आज %1$d काम|आज %1$d काम
+payments_today_n	%1$d payment due today|%1$d payments due today	आज %1$d भुगतान|आज %1$d भुगतान
+overdue_n	%1$d overdue	%1$d देर से
+budget_exceeded	Over budget: %1$s	बजट से ऊपर: %1$s
+budget_nearly_used	Budget nearly used: %1$s	बजट लगभग ख़र्च: %1$s
+used_share	%1$s used	%1$s ख़र्च
+time_for_a_backup	Time for a backup	बैकअप का समय
+time_for_a_backup_note	The app has no cloud. A backup file is your only copy if the phone is lost.	ऐप का कोई क्लाउड नहीं। फ़ोन खो जाए तो बैकअप फ़ाइल ही आपकी प्रति है।
+in_an_hour	In an hour	एक घंटे बाद
+tasks	Tasks	काम
+add_a_step	Add a step	एक क़दम जोड़ें
+again_at	again %1$s	फिर %1$s
+all_done	All done	सब पूरा
+allow_notifications	Allow notifications	सूचनाएँ चालू करें
+another_day	Another day	किसी और दिन
+area_hint	Venue, vendors, clothes…	वेन्यू, वेंडर, कपड़े…
+area_of_work	Area	क्षेत्र
+ask_	Ask	पूछें
+assigned_	Assigned	सौंपा गया
+assigned_to	Assigned to	किसे सौंपा
+briefing_note	Everything the helpers have to know, to share or print	सहायकों के लिए सब जानकारी, साझा करने या छापने के लिए
+budget_warnings	Budget warnings	बजट चेतावनी
+budget_warnings_note	At 75, 90 and 100% of a category's cap	श्रेणी की सीमा के 75, 90 और 100% पर
+by_person	By person	व्यक्ति के अनुसार
+call_about_replies	Call families without an answer	जवाब न देने वालों को फ़ोन
+checklists_note	Tasks and checklists of every ceremony together	हर रस्म के काम और चेकलिस्ट एक साथ
+coming_up	Coming up	आने वाले
+completed_note	Tap a task to open it again.	फिर से खोलने के लिए काम पर टैप करें।
+completed_tasks_archive	Completed tasks	पूरे हुए काम
+copies_needed	Copies needed	कितनी प्रतियाँ चाहिए
+copies_ready	Copies ready	तैयार प्रतियाँ
+countdown_and_milestone_alerts	Countdown & milestones	उलटी गिनती व पड़ाव
+countdown_suggestion	Begin with the usual ones: number of guests, plates, balances, rooms and cash.	आम पड़ावों से शुरू करें: मेहमान, प्लेटें, बाक़ी भुगतान, कमरे और नक़द।
+cues	Cues	क्षण
+cues_note	Ten minutes before each one	हर एक से दस मिनट पहले
+day_of_timeline	Whole day at a glance	पूरा दिन एक नज़र में
+days_before_n	%1$d day before|%1$d days before	%1$d दिन पहले|%1$d दिन पहले
+delete_task	Delete task	काम हटाएँ
+document_submission_deadlines	Papers & permits	काग़ज़ात व अनुमति
+due_in_n_days	Due within %1$d days	%1$d दिनों में देना है
+envelopes_and_cash	Envelopes & cash ready	लिफ़ाफ़े व नक़द तैयार
+final_number_of_guests	Final number of guests	मेहमानों की पक्की संख्या
+final_plate_count	Plates confirmed with the caterer	कैटरर को प्लेटें पक्की
+hand_in_by	Hand in by	कब तक जमा
+handed_in	Handed in	जमा किया
+high_priority	High	ज़्यादा
+hotel_id_copies	Copies of guests' IDs for the hotel	होटल के लिए मेहमानों की पहचान प्रतियाँ
+hotel_room_list	Room list to the hotel	होटल को कमरों की सूची
+inexact_note	When the phone sleeps, a reminder can come some minutes late. The app doesn't ask for the special permission for exact alarms.	फ़ोन सोया हो तो रिमाइंडर कुछ मिनट देर से आ सकता है। ऐप सटीक अलार्म की विशेष अनुमति नहीं माँगता।
+later_today	Later today	आज शाम
+local_reminders	Reminders on this phone	इस फ़ोन के रिमाइंडर
+look_at_the_budget	Look at budget & ledger	बजट व खाता देखें
+loudspeaker_permission	Loudspeaker permission	लाउडस्पीकर की अनुमति
+low_priority	Low	कम
+marriage_registration_notice	Marriage registration	विवाह पंजीकरण
+message_to	Message to %1$s	%1$s को संदेश
+morning_overview	Tasks & morning overview	काम व सुबह का सार
+morning_overview_note	Your tasks at their time, and at 8:00 what the day brings	काम अपने समय पर, और 8:00 बजे दिन का सार
+move_the_due_date	Move the due date	तारीख़ बदलें
+next_cue	Next: %1$s %2$s	अगला: %1$s %2$s
+next_monday	Next Monday	अगले सोमवार
+no_routines	Nothing repeats yet	अभी कुछ नहीं दोहराता
+no_routines_note	Look at the budget, call about replies, save a backup: once a week is enough.	बजट देखना, जवाब पूछना, बैकअप रखना: हफ़्ते में एक बार काफ़ी है।
+nobody_yet	Nobody yet	अभी कोई नहीं
+nothing_done_note	Finished tasks are kept here with their date.	पूरे काम तारीख़ के साथ यहाँ रहते हैं।
+nothing_done_yet	Nothing finished yet	अभी कुछ पूरा नहीं
+nothing_overdue_note	Everything is on schedule.	सब समय पर है।
+notifications_are_off	Notifications are switched off for this app.	इस ऐप की सूचनाएँ बंद हैं।
+notifications_denied_note	Without them the app still shows everything that is due, but only when you open it.	इनके बिना भी ऐप सब दिखाता है, पर सिर्फ़ खोलने पर।
+off	Off	बंद
+office_and_note	Office & note	दफ़्तर व नोट
+overdue_note	Do it, hand it to somebody else, or give it a new date.	करें, किसी और को दें, या नई तारीख़ दें।
+overdue_tasks_escalation	Overdue tasks	देर हो चुके काम
+paper_or_permit	Paper or permit	काग़ज़ या अनुमति
+payments_open_n	%1$d payment|%1$d payments	%1$d भुगतान|%1$d भुगतान
+permits_empty	Note what has to be handed in, where and until when. Rules differ from place to place.	लिखें क्या, कहाँ और कब तक जमा करना है। नियम जगह के अनुसार अलग होते हैं।
+permits_note	Registration, permissions and copies of IDs	पंजीकरण, अनुमतियाँ और पहचान की प्रतियाँ
+please_do	Could you please see to this: %1$s	कृपया यह देख लें: %1$s
+priority	Priority	प्राथमिकता
+procession_permission	Procession permission	जुलूस की अनुमति
+quiet_at_night	Quiet at night	रात में शांत
+quiet_note	Nothing between 22:30 and 6:30, except cues of the wedding day	22:30 से 6:30 तक कुछ नहीं, शादी के दिन के क्षण छोड़कर
+reassign	Hand over	सौंपें
+recurring_note	They come back by themselves until the wedding is over.	शादी पूरी होने तक अपने आप लौटते हैं।
+recurring_weekly_prep_tasks	Weekly routines	साप्ताहिक काम
+remind_before_payments	Remind me of payments	भुगतान याद दिलाएँ
+remind_before_payments_note	Two days before and on the day	दो दिन पहले और उसी दिन
+remind_me_again	Remind me again	फिर याद दिलाएँ
+remind_me_note	At the time above, or at 9:00	ऊपर के समय पर, या 9:00 बजे
+reminder	Reminder	रिमाइंडर
+reminder_set	Reminder set	रिमाइंडर लगा
+reminders_note	They are worked out on the phone. Nothing is sent anywhere.	सब फ़ोन पर ही बनता है। कहीं कुछ नहीं भेजा जाता।
+reopen	Open again	फिर खोलें
+routines	repeating	दोहराने वाले
+run_sheet_note	The whole day in order, whichever ceremony it belongs to	पूरा दिन क्रम से, चाहे किसी भी रस्म का हो
+save_a_backup	Save a backup	बैकअप रखें
+save_task	Save task	काम सहेजें
+send_a_test	Send a test	जाँच सूचना भेजें
+sound_and_channels	Sound & kinds of notification	आवाज़ व सूचना के प्रकार
+sound_and_channels_note	In the phone's settings	फ़ोन की सेटिंग में
+start_with_the_usual	Start with the usual ones	आम चीज़ों से शुरू करें
+tasks_board_note	Today: %1$d · overdue: %2$d · finished: %3$d	आज: %1$d · देर से: %2$d · पूरे: %3$d
+tasks_n	%1$d task|%1$d tasks	%1$d काम|%1$d काम
+tasks_summary_and_export	Tasks summary & export	कामों का सार व एक्सपोर्ट
+test_sent	Test sent	जाँच सूचना भेजी
+tomorrow_morning	Tomorrow morning	कल सुबह
+vendor_balances	Balances to vendors	वेंडरों का बाक़ी
+vendor_payment_reminders	Payment reminders	भुगतान रिमाइंडर
+vendor_payments	Payments	भुगतान
+wedding_calendar	Wedding calendar	शादी का कैलेंडर
+wedding_day_run_sheet	Wedding-day run sheet	शादी के दिन का क्रम
+weekly_backup	Weekly backup	साप्ताहिक बैकअप
+what_has_to_be_done	What has to be done	क्या करना है
+which_paper	Which paper	कौन सा काग़ज़
+who_does	Who does: %1$s	कौन करेगा: %1$s
+without_a_date	Without a date	बिना तारीख़
+without_person	Without a person	बिना व्यक्ति
+assign_people_note	Tap somebody to see their tasks, or send them the list.	किसी पर टैप करके उनके काम देखें, या उन्हें सूची भेजें।
+ready	Ready	तैयार

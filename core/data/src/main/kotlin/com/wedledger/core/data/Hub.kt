@@ -24,12 +24,14 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.withContext
 
 /** Tasks and all the simple lists. */
 class Plans(tasks: List<Task>, lines: List<RegisterLine>, mode: Mode, val today: LocalDate) {
@@ -66,6 +68,8 @@ class Hub @Inject constructor(private val db: WedLedgerDatabase, val preferences
     /** Null while loading; an empty list means there is no wedding yet. */
     val weddings: StateFlow<List<Wedding>?> = dao.watchWedding().map<List<Wedding>, List<Wedding>?> { l -> l.sortedWith(compareBy({ it.status }, { it.startDate ?: LocalDate.MAX }, { it.createdAt })) }.flowOn(io).keep(null)
     val weddingId: Flow<String?> = combine(preferences.flow.map { it.weddingId }.distinctUntilChanged(), weddings) { chosen, all -> all?.let { l -> (l.find { it.id == chosen } ?: l.firstOrNull { it.status == WeddingStatus.ACTIVE } ?: l.firstOrNull())?.id } }.distinctUntilChanged()
+    /** Every wedding that is still being planned, loaded once. For reminders, which run while no screen is open. */
+    suspend fun everything(): List<Pair<Books, Plans>> = withContext(io) { val all = dao.watchWedding().first().filter { it.status == WeddingStatus.ACTIVE }; all.mapNotNull { w -> db.withTransaction { dao.getWedding(w.id)?.let { x -> Books(dao.money(x), time.today()) to Plans(dao.listTask(x.id), dao.listRegisterLine(x.id), x.mode, time.today()) } } } }
     suspend fun choose(id: String?) = preferences.change { it.copy(weddingId = id) }
 
     private fun <T : Any> watch(vararg tables: String, load: suspend RecordsDao.(Wedding) -> T): Flow<T?> = weddingId.flatMapLatest { id ->

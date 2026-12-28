@@ -62,6 +62,17 @@ class Registry @Inject constructor(private val desk: Desk) {
     /** A line of a list (a tip, a toll, a rented shuttle) that became an expense. */
     suspend fun postLine(w: String, op: String, l: RegisterLine, n: NewExpense) = desk.write(w, op, "register.post") { if (dao.getRegisterLine(w, l.id)?.expenseId != null) refuse(Problem.ALREADY_RECORDED); val e = insertExpense(n.copy(expense = n.expense.copy(source = Source.REGISTER, sourceId = l.id))); put(l.copy(amount = e.amount, expenseId = e.id)); e.id }
 
+    // ---- tasks
+    /** Marks a task as done. One that repeats leaves a finished copy behind and moves on to its next day, until the wedding is over. */
+    suspend fun finishTask(w: String, op: String, id: String) = desk.write(w, op, "task.done") {
+        val x = dao.getTask(w, id) ?: refuse(Problem.NOT_FOUND); if (x.doneAt != null) return@write id; val on = x.dueOn; val end = wedding.endDate ?: wedding.startDate
+        // Counted from the first day each time: the 31st stays the last of the month and doesn't slide to the 28th for good.
+        val next = if (on == null || x.repeat == Repeat.NONE) null else generateSequence(1L) { it + 1 }.map { if (x.repeat == Repeat.WEEKLY) on.plusWeeks(it) else on.plusMonths(it) }.first { it > today }.takeIf { end == null || it <= end }
+        if (next == null) dao.change(x.copy(doneAt = now, snoozedUntil = null, updatedAt = now)) else { dao.add(x.copy(id = newId(), repeat = Repeat.NONE, remind = false, doneAt = now, snoozedUntil = null, createdAt = now, updatedAt = now)); dao.change(x.copy(dueOn = next, snoozedUntil = null, updatedAt = now)) }; id
+    }
+    suspend fun reopenTask(w: String, op: String, id: String) = desk.write(w, op, "task.reopen") { val x = dao.getTask(w, id) ?: refuse(Problem.NOT_FOUND); dao.change(x.copy(doneAt = null, updatedAt = now)); id }
+    suspend fun snoozeTask(w: String, op: String, id: String, until: Long) = desk.write(w, op, "task.snooze") { val x = dao.getTask(w, id) ?: refuse(Problem.NOT_FOUND); if (until <= now) refuse(Problem.DATE_ORDER, "until"); dao.change(x.copy(remind = true, snoozedUntil = until, updatedAt = now)); id }
+
     /** The plates of one meal. What was served there also counts for the ceremony, for the cost per plate and the waste. */
     suspend fun savePlates(w: String, op: String, l: RegisterLine) = desk.write(w, op, "plates") {
         put(l); val c = books.ceremony(l.ceremonyId); if (c != null) { val served = dao.listRegisterLine(w).filter { it.list == l.list && it.ceremonyId == c.id }.mapNotNull { it.target }; dao.change(c.copy(guestsServed = served.takeIf { it.isNotEmpty() }?.sum(), updatedAt = now)) }; l.id

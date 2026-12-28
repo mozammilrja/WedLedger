@@ -44,6 +44,17 @@
         <!-- One paper at a time, for the app the user shares it with. -->
         <provider android:name="com.wedledger.core.ui.PaperProvider" android:authorities="${applicationId}.documents" android:exported="false" android:grantUriPermissions="true" />
 
+        <!-- Reminders. Neither receiver can be reached by other apps; the system's own broadcasts arrive all the same. -->
+        <receiver android:name="com.wedledger.core.notifications.ReminderReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+        <receiver android:name="com.wedledger.core.notifications.ReminderActions" android:exported="false" />
+
         <!-- WorkManager starts only when it is needed, with the app's own worker factory. -->
         <provider android:name="androidx.startup.InitializationProvider" android:authorities="${applicationId}.androidx-startup" android:exported="false" tools:node="merge">
             <meta-data android:name="androidx.work.WorkManagerInitializer" android:value="androidx.startup" tools:node="remove" />
