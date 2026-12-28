@@ -24,6 +24,8 @@ class Go(private val nav: NavController?, private val replaced: ((At) -> Unit)? 
     fun tab(t: Tab) = once { nav?.navigate(At(t.start.id)) { popUpTo(0) { inclusive = t == Tab.HOME }; if (t != Tab.HOME) popUpTo(At(Scr.S021.id)); launchSingleTop = true } }
     /** Leaves the form it is called from, so "back" doesn't lead into it again. */
     fun instead(s: Scr, arg: String? = null) { nav?.popBackStack(); nav?.navigate(At(s.id, arg)) }
+    /** Back to a screen that is still open below, past everything that was opened from it. */
+    fun backTo(s: Scr) { nav?.let { if (!it.popBackStack(At(s.id), false) && !it.popBackStack()) home() } }
     fun home() { nav?.navigate(At(Scr.S021.id)) { popUpTo(0) { inclusive = true } } }
 }
 val LocalGo = staticCompositionLocalOf { Go(null) }

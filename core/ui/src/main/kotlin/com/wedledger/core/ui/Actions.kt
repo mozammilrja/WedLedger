@@ -54,6 +54,8 @@ class Actions(private val context: Context?, val documents: DocumentStore?, priv
     fun view(d: Document) = start(Intent(Intent.ACTION_VIEW).setDataAndType(address(d), d.mime).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
     fun copy(text: String) { context?.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("WedLedger", text)) }
     fun appSettings() = context?.let { start(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", it.packageName, null))) } ?: false
+    /** One of Android's own settings pages. */
+    fun system(i: Intent) = start(i)
     fun leavingForPicker() { lock?.openingPicker() }
     private fun address(d: Document): Uri = Uri.Builder().scheme("content").authority(context!!.packageName + ".documents").appendPath(d.fileName).build()
 
@@ -74,7 +76,7 @@ class Actions(private val context: Context?, val documents: DocumentStore?, priv
 
     companion object {
         fun icon(d: Document) = if (d.mime == "application/pdf") Sym.PictureAsPdf else if (d.mime.startsWith("image/")) Sym.Image else Sym.Description
-        fun size(bytes: Long) = if (bytes >= 1_000_000) "%.1f MB".format(java.util.Locale.ROOT, bytes / 1e6) else "${(bytes / 1000).coerceAtLeast(1)} KB"
+        fun size(bytes: Long) = if (bytes >= 1_000_000) "%.1f MB".format(java.util.Locale.ROOT, bytes / 1e6) else "${(bytes + 999) / 1000} KB"
     }
 }
 val LocalActions = staticCompositionLocalOf { Actions(null, null, null) }

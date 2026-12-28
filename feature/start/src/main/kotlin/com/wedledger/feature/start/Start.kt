@@ -182,10 +182,10 @@ private fun Biometric() { val go = LocalGo.current; val m = model(); val unlock 
 
 @Composable
 private fun Security() { val go = LocalGo.current; val m = model(); val p = prefs(); val has = weddings().orEmpty().isNotEmpty()
-    Page(Scr.S016, state = null, bottom = { MainButton(t(if (has) R.string.done else R.string.create_your_first_wedding), { if (has) go.back() else go(Scr.S017) }) }) {
+    Page(Scr.S016, state = null, bottom = { MainButton(t(if (has) R.string.done else R.string.create_your_first_wedding), { if (has) go.backTo(Scr.S291) else go(Scr.S017) }) }) {
         block { Heading(t(R.string.security_preferences), t(R.string.vault_controls), t(R.string.fine_tune_auto_lock_timing_and_screen_privacy_for)) }
         block { Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { Caps(t(R.string.auto_lock_timeout)); Row(Modifier.height(IntrinsicSize.Min), Arrangement.spacedBy(8.dp)) { for ((ms, name) in listOf(0L to R.string.immediate, 60_000L to R.string.n1_min, 300_000L to R.string.n5_min)) Tile(t(name), p.lockAfterMs == ms, Modifier.weight(1f)) { m.choose { it.copy(lockAfterMs = ms) } } } } }
-        block { Rows({ SwitchLine(t(R.string.block_screenshots_and_recents_preview), p.blockScreenshots, { on -> m.choose { it.copy(blockScreenshots = on) } }, t(R.string.hides_financial_totals_in_android_app_switcher)) }, { SwitchLine(t(R.string.encrypted_local_backup_reminders), "noBackupReminder" !in p.flags, { on -> m.choose { it.copy(flags = if (on) it.flags - "noBackupReminder" else it.flags + "noBackupReminder") } }, t(R.string.weekly_backup_prompt)) }) }
+        block { Rows({ SwitchLine(t(R.string.block_screenshots_and_recents_preview), p.blockScreenshots, { on -> m.choose { it.copy(blockScreenshots = on) } }, t(R.string.hides_financial_totals_in_android_app_switcher)) }, { SwitchLine(t(R.string.encrypted_local_backup_reminders), "reminders.no-backup" !in p.flags, { on -> m.choose { it.copy(flags = if (on) it.flags - "reminders.no-backup" else it.flags + "reminders.no-backup") } }, t(R.string.weekly_backup_prompt)) }) }
     }
 }
 

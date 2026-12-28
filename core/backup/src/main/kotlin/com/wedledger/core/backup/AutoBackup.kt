@@ -46,6 +46,9 @@ class AutoBackup @Inject constructor(@ApplicationContext private val context: Co
     fun choose(tree: Uri) { folder?.takeIf { it != tree }?.let(::release); resolver.takePersistableUriPermission(tree, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION); choices.edit().putString("folder", tree.toString()).putBoolean("failed", false).apply() }
     private fun release(u: Uri) { runCatching { resolver.releasePersistableUriPermission(u, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION) } }
     suspend fun start(every: Every, password: CharArray) = withContext(io) { require(every != Every.OFF); secret.write(String(password).toByteArray()); choices.edit().putString("every", every.name).putBoolean("failed", false).apply(); plan() }
+    /** Another rhythm with the password that is kept already. */
+    fun every(e: Every) { if (e == Every.OFF) stop() else if (secret.exists) { choices.edit().putString("every", e.name).apply(); plan() } }
+    val hasPassword get() = secret.exists
     fun stop() { secret.delete(); choices.edit().putString("every", Every.OFF.name).putBoolean("failed", false).apply(); WorkManager.getInstance(context).cancelUniqueWork(WORK) }
     private fun plan() { WorkManager.getInstance(context).enqueueUniquePeriodicWork(WORK, ExistingPeriodicWorkPolicy.UPDATE, PeriodicWorkRequestBuilder<BackupWorker>(if (every == Every.DAY) 1 else 7, TimeUnit.DAYS).setConstraints(Constraints.Builder().setRequiresBatteryNotLow(true).setRequiresStorageNotLow(true).build()).setInitialDelay(if (every == Every.DAY) 12 else 24, TimeUnit.HOURS).build()) }
 

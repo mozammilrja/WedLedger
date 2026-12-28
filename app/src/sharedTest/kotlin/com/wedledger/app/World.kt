@@ -6,12 +6,17 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import androidx.room.Room
+import com.wedledger.core.backup.AutoBackup
+import com.wedledger.core.backup.BackupDesk
+import com.wedledger.core.backup.Backups
+import com.wedledger.core.backup.Portable
 import com.wedledger.core.common.Outcome
 import com.wedledger.core.common.TimeSource
 import com.wedledger.core.common.issues
 import com.wedledger.core.data.*
 import com.wedledger.core.database.WedLedgerDatabase
 import com.wedledger.core.model.*
+import com.wedledger.core.security.DatabaseKey
 import com.wedledger.core.security.SecretFile
 import com.wedledger.core.security.SecureFiles
 import com.wedledger.core.security.Wrapper
@@ -34,7 +39,10 @@ class World(private val context: Context, val clock: FixedClock = FixedClock()) 
     val db: WedLedgerDatabase = Room.inMemoryDatabaseBuilder(context, WedLedgerDatabase::class.java).addCallback(Vault.ForeignKeys).allowMainThreadQueries().build(); private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val desk = Desk(db, clock); val ledger = Ledger(desk); val pantry = Pantry(desk); val registry = Registry(desk); val setup = Setup(db, clock); val preferences = PreferenceStore(context, scope); val hub = Hub(db, preferences, clock, scope, Dispatchers.IO, Dispatchers.Default)
     /** Papers are kept as the app keeps them, only the key isn't in the phone's key store, which a computer doesn't have. */
-    val documents = DocumentStore(context, SecureFiles(SecretFile(File(context.filesDir, "demo/${newId()}"), object : Wrapper { override fun wrap(plain: ByteArray) = plain; override fun unwrap(blob: ByteArray) = blob })), registry, db, Dispatchers.IO)
+    private val wrapper = object : Wrapper { override fun wrap(plain: ByteArray) = plain; override fun unwrap(blob: ByteArray) = blob }; private val secure = SecureFiles(SecretFile(File(context.filesDir, "demo/${newId()}"), wrapper))
+    val documents = DocumentStore(context, secure, registry, db, Dispatchers.IO)
+    val lock = AppLock(context, wrapper, preferences, scope)
+    val backups by lazy { val b = Backups(context, db, DatabaseKey(SecretFile(File(context.filesDir, "demo/${newId()}"), wrapper)), documents, secure, preferences, clock, Dispatchers.IO); BackupDesk(context, b, AutoBackup(context, b, wrapper, clock, Dispatchers.IO), Portable(context, db, documents, clock, Dispatchers.IO), scope, Dispatchers.IO) }
     fun exports() = ExportModel(context, hub, documents, Dispatchers.IO)
     fun model() = ScreenModel(hub, ledger, pantry, registry, setup)
     val w = "demo"; private val day get() = clock.day; private val both = Side.SHARED
@@ -152,7 +160,7 @@ class World(private val context: Context, val clock: FixedClock = FixedClock()) 
         registry.saveAll(w, op(), listOf("Proof of age, both" to "ok", "Proof of identity, both" to "ok", "Proof of address, both" to "open", "IDs of the witnesses" to "open", "Certificate of the ceremony" to "after").mapIndexed { i, (n, s) -> RegisterLine("rp$i", w, both, "regpack", n, state = s, position = i) }).ok(); add("Birth certificates", DocKind.REGISTRATION, "regpack", "rp0")
     }
     /** Further ways to open a screen that shows different things: one paper instead of all of them. */
-    fun more(s: String): Map<String, String?> = when (s) { "S279" -> mapOf("paper" to bill, "private" to secret, "drawer" to "g:LEGAL"); "S284" -> mapOf("one" to "k:VARIANCE"); else -> emptyMap() }
+    fun more(s: String): Map<String, String?> = when (s) { "S279" -> mapOf("paper" to bill, "private" to secret, "drawer" to "g:LEGAL"); "S284" -> mapOf("one" to "k:VARIANCE"); "S299" -> mapOf("guide" to "SIDE"); "S300" -> mapOf("privacy" to "privacy", "licences" to "licences", "text" to "t:ofl"); else -> emptyMap() }
     private data class Q(val id: String, val name: String, val amount: Int, val side: Side)
     private fun hubName(v: String) = mapOf("caterer" to "Royal Marquee Catering", "lawn" to "Gomti Banquet Lawn", "jewels" to "Zaveri Heritage Jewels", "atelier" to "Zardozi Atelier", "flowers" to "Noor Floral & Mandap").getValue(v)
     /** What a screen that shows one record is opened with. */

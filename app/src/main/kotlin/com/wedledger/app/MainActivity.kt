@@ -20,6 +20,7 @@ import com.wedledger.core.data.ThemeChoice
 import com.wedledger.core.notifications.Reminders
 import com.wedledger.core.model.Lang
 import com.wedledger.core.ui.At
+import com.wedledger.core.ui.Bell
 import com.wedledger.core.ui.Notifications
 import com.wedledger.core.ui.Scr
 import com.wedledger.core.ui.locale
@@ -38,7 +39,8 @@ class MainActivity : FragmentActivity() {
     @Inject lateinit var reminders: Reminders
     /** Where a tapped notification leads. It waits until the app is unlocked. */
     private val asked = MutableStateFlow<At?>(null)
-    private val bell by lazy { Notifications({ reminders.allowed }, { lifecycleScope.launch { reminders.test() } }, { lifecycleScope.launch { reminders.refresh(false) } }) { lock.openingPicker(); startActivity(Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, packageName)) } }
+    private val bell by lazy { Notifications({ reminders.allowed }, { lifecycleScope.launch { reminders.test() } }, { lifecycleScope.launch { reminders.refresh(false) } }, { settings(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS, null) }, { reminders.levels().map { (id, name, level) -> Bell(id, name, level) } }) { id -> settings(android.provider.Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS, id) } }
+    private fun settings(action: String, channel: String?) { lock.openingPicker(); startActivity(Intent(action).putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, packageName).apply { if (channel != null) putExtra(android.provider.Settings.EXTRA_CHANNEL_ID, channel) }) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         val splash = installSplashScreen(); super.onCreate(savedInstanceState)

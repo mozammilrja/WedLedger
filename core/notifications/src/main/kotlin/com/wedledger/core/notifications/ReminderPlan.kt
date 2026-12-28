@@ -54,7 +54,7 @@ object ReminderPlan {
         }
         if (prefs.remindBudget) for (l in b.byCategory) { val used = l.usedBp ?: continue; val step = listOf(10_000, 9_000, 7_500).firstOrNull { used >= it } ?: continue; add("budget/${l.category.id}/$step", today.atTime(DIGEST).millis(), ReminderKind.BUDGET, Said.Spent(l.category.name, l.category.nameHi, used), "062", l.category.id) }
         if (ReminderFlags.NO_BACKUP !in prefs.flags && (b.expenses.isNotEmpty() || b.payments.isNotEmpty())) { val last = if (prefs.lastBackupAt > 0) java.time.Instant.ofEpochMilli(prefs.lastBackupAt).atZone(zone).toLocalDate() else java.time.Instant.ofEpochMilli(w.createdAt).atZone(zone).toLocalDate()
-            val due = last.plusDays(BACKUP_DAYS).let { if (it < today) today else it }; add("backup/$last/${java.time.temporal.ChronoUnit.WEEKS.between(last, due)}", due.atTime(19, 0).millis(), ReminderKind.BACKUP, Said.Backup, "293") }
+            val due = last.plusDays(BACKUP_DAYS).let { if (it < today) today else it }; add("backup/$last/${java.time.temporal.ChronoUnit.WEEKS.between(last, due)}", due.atTime(19, 0).millis(), ReminderKind.BACKUP, Said.Backup, "294") }
         return out.sortedBy { it.at }
     }
 

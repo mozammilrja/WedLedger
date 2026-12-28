@@ -87,6 +87,13 @@ private val LocalColors = staticCompositionLocalOf { Light }
 private val LocalType = staticCompositionLocalOf<WlType> { error("WedLedgerTheme is missing") }
 internal val LocalFaces = staticCompositionLocalOf<Faces> { error("WedLedgerTheme is missing") }
 val LocalLang = staticCompositionLocalOf { Lang.EN }
+/** How amounts are drawn: as dots while somebody else looks at the phone, or always with their paise. */
+class Amounts(val hidden: Boolean = false, val paise: Boolean = false)
+val LocalAmounts = staticCompositionLocalOf { Amounts() }
+private val AMOUNT = Regex("""₹\s?[0-9][0-9,]*(\.[0-9]+)?""")
+/** Works on the finished text, in the one place where all text is drawn: no screen can forget it. What is copied, shared or printed stays as it is. */
+fun Amounts.of(text: String): String = if ('₹' !in text || (!hidden && !paise)) text else AMOUNT.replace(text) { if (hidden) "₹••••" else if (it.groupValues[1].isEmpty()) it.value + ".00" else it.value }
+
 /** Fields on a white card are grey, fields on the grey page are white. */
 val LocalOnCard = androidx.compose.runtime.compositionLocalOf { false }
 

@@ -39,6 +39,11 @@ class Backups @Inject constructor(@ApplicationContext private val context: Conte
     /** One at a time: they share the folder for the copy. */
     private val one = Mutex(); private val swap = Swap(context); private val room get() = File(context.noBackupFilesDir, "backup-copy")
     val canUndo get() = swap.canUndo; val undoSince get() = swap.undoSince
+    /** The exchange at the last start didn't work, and everything was put back as it was. */
+    val failed get() = swap.failed
+    fun failureSeen() = swap.failureSeen()
+    /** How many records there are now, by table: to be laid beside those of a backup. */
+    suspend fun counts(tables: List<String>): Map<String, Long> = withContext(io) { val d = db.openHelper.readableDatabase; tables.associateWith { t -> require(t.all { it.isLowerCase() || it == '_' }); d.query("SELECT COUNT(*) FROM `$t`").use { it.moveToFirst(); it.getLong(0) } } }
     private val version: String get() = context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
 
     /** Writes a backup of all weddings to [out]. The caller owns the stream. */

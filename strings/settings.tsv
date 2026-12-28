@@ -1,0 +1,239 @@
+about_and_legal	About & legal	ऐप के बारे में व क़ानूनी
+about_note	An account book for Indian weddings that works without internet. No ads, no tracking, no account.	भारतीय शादियों की हिसाब बही, जो बिना इंटरनेट चलती है। न विज्ञापन, न निगरानी, न खाता।
+about_this_large	About this large	लगभग इतनी बड़ी
+active_n	%1$d active|%1$d active	%1$d चालू
+always	Always	हमेशा
+always_show_paise	Always show paise	पैसे हमेशा दिखाएँ
+app_lock	App lock	ऐप लॉक
+app_switcher_note	Hides the app in the list of recent apps and stops screenshots	हाल के ऐप की सूची में ऐप छिपाता है और स्क्रीनशॉट रोकता है
+app_with_text_recognition	The app, with text recognition	ऐप, पाठ पहचान सहित
+asked_for	Asked for	माँगा गया
+automatic_backup	Automatic backup	अपने आप बैकअप
+automatic_backup_note	Into a folder you choose, daily or weekly	आपके चुने फ़ोल्डर में, रोज़ या हर हफ़्ते
+automatic_failed	The last automatic backup didn't work. Save one by hand and check that the folder has room.	पिछला अपने आप बैकअप नहीं हुआ। एक ख़ुद सहेजें और देखें कि फ़ोल्डर में जगह है।
+back_up_now	Back up now	अभी बैकअप लें
+backup_and_phone	In the backup / on this phone	बैकअप में / इस फ़ोन पर
+backup_cant_open	The password is wrong, or the file is damaged. Nothing was changed.	पासवर्ड ग़लत है या फ़ाइल ख़राब है। कुछ बदला नहीं।
+backup_damaged	This backup is damaged and can't be used. Nothing was changed.	यह बैकअप ख़राब है, काम नहीं आएगा। कुछ बदला नहीं।
+backup_file_trouble	The file couldn't be read or written. Choose another place and try again.	फ़ाइल पढ़ी या लिखी नहीं जा सकी। दूसरी जगह चुनकर फिर कोशिश करें।
+backup_incomplete	Parts of this backup are missing. Nothing was changed.	इस बैकअप के कुछ हिस्से नहीं हैं। कुछ बदला नहीं।
+backup_newer	This backup comes from a newer version of WedLedger. Update the app first.	यह बैकअप WedLedger के नए संस्करण का है। पहले ऐप अपडेट करें।
+backup_no_space	There isn't enough room on the phone. Nothing was changed.	फ़ोन में जगह कम है। कुछ बदला नहीं।
+backup_note	One .wlbackup file with all weddings, saved where you want. Only its password opens it, on this phone or another.	सब शादियों की एक .wlbackup फ़ाइल, जहाँ आप चाहें। सिर्फ़ पासवर्ड से खुलती है, इस फ़ोन पर या दूसरे पर।
+backup_other_trouble	That didn't work. Nothing was changed.	यह नहीं हो पाया। कुछ बदला नहीं।
+backup_password	Backup password	बैकअप पासवर्ड
+backup_saved	Saved, read back and compared	सहेजा, वापस पढ़ा और मिलाया गया
+backup_saved_note	Weddings: %1$d · photos and papers: %2$d	शादियाँ: %1$d · फ़ोटो व काग़ज़: %2$d
+backup_too_large	This file is too large to be a backup of this app.	यह फ़ाइल इस ऐप का बैकअप होने के लिए बहुत बड़ी है।
+backup_without_papers	Photos and papers were left out of this backup. After restoring they are missing.	इस बैकअप में फ़ोटो और काग़ज़ नहीं हैं। वापस लाने पर वे नहीं होंगे।
+backup_wrong_sums	The sums in this backup don't add up, so it isn't taken. Nothing was changed.	इस बैकअप के जोड़ नहीं मिलते, इसलिए नहीं लिया गया। कुछ बदला नहीं।
+backups_in_it	Backups in it	उसमें बैकअप
+backups_n	%1$d backup|%1$d backups	%1$d बैकअप
+before_the_last_restore	How it was before the last restore	पिछली वापसी से पहले की स्थिति
+before_the_last_restore_note	Kept since %1$s. You can still go back to it.	%1$s से रखी है। आप अब भी वहाँ लौट सकते हैं।
+books_checked_note	Every total worked out in two ways and compared	हर जोड़ दो तरह से निकालकर मिलाया गया
+both_books_note	Both families' figures are kept in one place, side by side.	दोनों परिवारों का हिसाब एक जगह, साथ-साथ।
+change_pin	Change PIN	PIN बदलें
+change_who_manages	Change who manages	कौन सँभालता है, बदलें
+channels_note	Android keeps the sound of each kind. Tap one to change it.	हर प्रकार की आवाज़ Android रखता है। बदलने के लिए छुएँ।
+checked_and_ready	Checked and ready	जाँचा और तैयार
+checked_before_note	A backup is read to the end, compared with its fingerprints, and its sums are worked out again before anything on this phone changes.	इस फ़ोन पर कुछ बदलने से पहले बैकअप पूरा पढ़ा जाता है, छापों से मिलाया जाता है और जोड़ फिर से किए जाते हैं।
+checking_backup	Reading and checking the backup…	बैकअप पढ़ा और जाँचा जा रहा है…
+choose_a_backup	Choose a backup file	बैकअप फ़ाइल चुनें
+choose_a_file	Choose a file	फ़ाइल चुनें
+choose_a_folder	Choose a folder	फ़ोल्डर चुनें
+choose_another_folder	Choose another folder	दूसरा फ़ोल्डर चुनें
+clean_up	Clean up	साफ़ करें
+cleaned_up	Cleaned up	साफ़ हो गया
+copy_from_before_restore	Copy from before the last restore	पिछली वापसी से पहले की प्रति
+copy_version_details	Copy version details	संस्करण का ब्योरा कॉपी करें
+currency_and_numbers	Currency & numbers	मुद्रा व अंक
+data_on_this_phone	Data on this phone	इस फ़ोन का डेटा
+delete_all_data	Delete all data	सारा डेटा हटाएँ
+delete_all_note	All weddings, photos, papers, settings and the PIN go from this phone. Backups you saved elsewhere stay.	सब शादियाँ, फ़ोटो, काग़ज़, सेटिंग और PIN इस फ़ोन से हट जाएँगे। कहीं और सहेजे बैकअप रहेंगे।
+delete_everything	Delete everything	सब कुछ हटाएँ
+delete_everything_note	This can't be undone. Without a backup nobody can bring these records back.	यह वापस नहीं हो सकता। बिना बैकअप यह हिसाब कोई नहीं लौटा सकता।
+delete_it	Delete it	हटा दें
+delete_the_old_copy	Delete the copy from before the restore	वापसी से पहले की प्रति हटाएँ
+delete_the_old_copy_note	After this you can't go back to how it was before the restore.	इसके बाद वापसी से पहले की स्थिति में नहीं लौट सकेंगे।
+digit_grouping_note	Lakhs and crores	लाख और करोड़
+even_figures	Even figures	बराबर अंक
+even_figures_note	All digits are equally wide, so amounts line up	सब अंक बराबर चौड़े, ताकि रक़म सीध में रहे
+every_day	Every day	रोज़
+every_list_as_a_workbook	Every list as a workbook	हर सूची की वर्कबुक
+every_week	Every week	हर हफ़्ते
+exact_sums_note	All amounts are kept in whole paise and never as rounded decimals.	हर रक़म पूरे पैसों में रखी जाती है, गोल दशमलव में नहीं।
+expenses_by_side	Expenses by side	पक्ष के अनुसार ख़र्च
+export_is_readable	Unlike a backup, this file can be read by anyone who has it. It can't be restored into the app.	बैकअप के उलट यह फ़ाइल जिसके पास हो वह पढ़ सकता है। इसे ऐप में वापस नहीं लाया जा सकता।
+export_note	Your records belong to you. Take them to any other program.	हिसाब आपका है। इसे किसी भी दूसरे प्रोग्राम में ले जाएँ।
+export_saved	Saved	सहेजा गया
+family_and_roles	Family & roles	परिवार व ज़िम्मेदारियाँ
+fingerprint_and_pin	Fingerprint & PIN	फ़िंगरप्रिंट व PIN
+fingerprint_or_face	Fingerprint or face	फ़िंगरप्रिंट या चेहरा
+folder	Folder	फ़ोल्डर
+folder_is_gone	The folder can't be reached any more. Choose it again.	फ़ोल्डर अब नहीं मिल रहा। उसे फिर चुनें।
+fonts_and_icons	Fonts & icons	फ़ॉन्ट व चिह्न
+go_back	Go back to it	वहाँ लौटें
+go_back_note	The records from before the last restore return. What was added since then is kept as a copy. The app starts again.	पिछली वापसी से पहले का हिसाब लौटेगा। तब से जोड़ा हुआ प्रति के रूप में रहेगा। ऐप फिर से शुरू होगा।
+go_back_to_before	Go back to before the restore?	वापसी से पहले पर लौटें?
+grocery_bills	Grocery bills	किराना बिल
+guide_n_of	Guide %1$d of %2$d	गाइड %1$d / %2$d
+guides_n	%1$d guide|%1$d guides	%1$d गाइड
+help_and_guides	Help & guides	सहायता व गाइड
+help_note	Short steps in English and Hindi. They are part of the app and need no internet.	अंग्रेज़ी और हिन्दी में छोटे क़दम। ये ऐप में ही हैं, इंटरनेट नहीं चाहिए।
+hide_amounts_note	Shows dots instead of amounts while somebody else looks. The eye at the top brings them back.	कोई और देख रहा हो तो रक़म की जगह बिंदु। ऊपर की आँख से वापस।
+hide_amounts_now	Hide amounts in the app	ऐप में रक़म छिपाएँ
+hide_password	Hide password	पासवर्ड छिपाएँ
+how_often	How often	कितनी बार
+i_know_its_gone	I know that this can't be undone	मुझे पता है कि यह वापस नहीं होगा
+in_your_folder	In your backup folder	आपके बैकअप फ़ोल्डर में
+internet_access	Internet access	इंटरनेट की अनुमति
+internet_asked_note	This build asks for internet access.	यह संस्करण इंटरनेट की अनुमति माँगता है।
+internet_impossible_note	The app doesn't have the permission, so Android wouldn't let it send anything.	ऐप के पास अनुमति ही नहीं है, इसलिए Android कुछ भेजने नहीं देगा।
+keeps_last_n	Keeps the last %1$d of its own backups	अपने पिछले %1$d बैकअप रखता है
+language_note	Changes at once, also while you are typing.	तुरंत बदलती है, लिखते समय भी।
+last_automatic_backup	Last automatic backup	पिछला अपने आप बैकअप
+last_backup	Last backup: %1$s	पिछला बैकअप: %1$s
+last_backup_	last backup	पिछला बैकअप
+left_over_files	Left-over files	बची हुई फ़ाइलें
+left_over_note	From something that was interrupted. No record needs them.	बीच में रुके काम की। किसी हिसाब को इनकी ज़रूरत नहीं।
+libraries	Libraries	लाइब्रेरी
+libraries_n	%1$d library|%1$d libraries	%1$d लाइब्रेरी
+like_the_phone	Like the phone	फ़ोन जैसा
+local_first	On this phone	इसी फ़ोन पर
+lock_again_after	Lock again after leaving	छोड़ने के बाद फिर लॉक
+lock_note	The PIN keeps others out of the open app. The records are encrypted either way, with a key of this phone.	PIN दूसरों को खुले ऐप से दूर रखता है। हिसाब हर हाल में इस फ़ोन की चाबी से एन्क्रिप्ट रहता है।
+lock_now	Lock now	अभी लॉक करें
+lock_screen_note	On the locked screen a reminder shows only that there is one, not what it says.	लॉक स्क्रीन पर सिर्फ़ यह दिखता है कि रिमाइंडर है, उसमें क्या है यह नहीं।
+look_and_language	Look & language	रूप व भाषा
+loud	With sound	आवाज़ सहित
+made_with_version	Made with version %1$s	संस्करण %1$s से बना
+mirror_note	An encrypted copy by itself, into a folder you choose.	आपके चुने फ़ोल्डर में अपने आप एन्क्रिप्टेड प्रति।
+mode_change_note	When you change this, everything entered so far stays with the side it was entered for.	बदलने पर अब तक दर्ज सब कुछ उसी पक्ष में रहता है जिसके लिए दर्ज हुआ था।
+never	Never	कभी नहीं
+never_asked	Never asked for	कभी नहीं पूछा
+never_split_by_itself_note	A shared expense stays as entered until you say how it is split.	साझा ख़र्च वैसा ही रहता है जब तक आप बँटवारा न बताएँ।
+next_guide	Next guide	अगली गाइड
+no_cloud_note	WedLedger never goes online. If another app on this phone keeps your folder in a cloud, that app does the upload, and it only gets the encrypted file.	WedLedger कभी ऑनलाइन नहीं जाता। अगर कोई और ऐप आपका फ़ोल्डर क्लाउड में रखता है तो अपलोड वही करता है, और उसे सिर्फ़ एन्क्रिप्टेड फ़ाइल मिलती है।
+no_fingerprint_note	No fingerprint or face is set up on this phone.	इस फ़ोन पर फ़िंगरप्रिंट या चेहरा सेट नहीं है।
+no_lock	No lock	लॉक नहीं
+no_support_line_note	The app has no support line and no account behind it. Everything it can do is explained here.	ऐप के पीछे कोई हेल्पलाइन या खाता नहीं। जो यह कर सकता है वह सब यहाँ समझाया है।
+no_wedding_yet	No wedding yet	अभी कोई शादी नहीं
+nobody_yet	Nobody yet	अभी कोई नहीं
+not_advice_note	Tax limits, religious plans and calculators are aids to planning. They are no legal, religious or financial advice.	कर सीमाएँ, धार्मिक योजनाएँ और कैलकुलेटर योजना में मदद हैं, क़ानूनी, धार्मिक या वित्तीय सलाह नहीं।
+nothing_changed_yet	Nothing has been changed on this phone yet.	इस फ़ोन पर अभी कुछ नहीं बदला।
+set_nothing_left_over	Nothing is left over	कुछ बचा नहीं
+notifications	Notifications	सूचनाएँ
+numbers_note	The same way of writing amounts in both languages	दोनों भाषाओं में रक़म लिखने का एक ही तरीक़ा
+ok_	OK	ठीक है
+only_by_you	Only by you	सिर्फ़ आपसे
+open_backup	Open the backup	बैकअप खोलें
+open_the_page	Open the page	पेज खोलें
+other_books_note	You see and keep your own side only.	आप सिर्फ़ अपना पक्ष देखते और रखते हैं।
+other_currencies	Money in other currencies	दूसरी मुद्राओं का पैसा
+other_currencies_note	With rates you enter yourself; kept in rupees	आपकी लिखी दर से; हिसाब रुपये में
+other_familys_books	The other family's books	दूसरे परिवार का हिसाब
+other_words_note	Try other words.	दूसरे शब्द आज़माएँ।
+paise_always_note	₹500 is shown as ₹500.00	₹500 को ₹500.00 दिखाता है
+paise_note	Paise are shown where there are any	पैसे वहीं दिखते हैं जहाँ हों
+papers	Papers	काग़ज़
+papers_done_of	Photos and papers: %1$d of %2$d	फ़ोटो व काग़ज़: %2$d में से %1$d
+papers_missing	%1$d paper was missing and isn't in the backup.|%1$d papers were missing and aren't in the backup.	%1$d काग़ज़ नहीं मिला, बैकअप में नहीं है।|%1$d काग़ज़ नहीं मिले, बैकअप में नहीं हैं।
+password_again	Password again	पासवर्ड फिर से
+password_cant_be_found	Nobody can recover this password, not even we. Write it down and keep it apart from the phone.	यह पासवर्ड कोई नहीं लौटा सकता, हम भी नहीं। लिखकर फ़ोन से अलग रखें।
+password_hint	At least %1$d characters. Three or four words that don't belong together are best.	कम से कम %1$d अक्षर। आपस में बेमेल तीन-चार शब्द सबसे अच्छे।
+password_kept_note	So that backups can happen by themselves, the password is kept on this phone, locked by its hardware key.	अपने आप बैकअप के लिए पासवर्ड इस फ़ोन पर रखा जाता है, इसकी हार्डवेयर चाबी से बंद।
+password_lost_on_the_way	The page was closed on the way and the password wasn't kept. Please type it again.	बीच में पेज बंद हो गया और पासवर्ड नहीं रखा गया। फिर से लिखें।
+password_too_short	Too short: at least %1$d characters	बहुत छोटा: कम से कम %1$d अक्षर
+passwords_differ	The two passwords differ	दोनों पासवर्ड अलग हैं
+people_and_privacy	People & privacy	लोग व निजता
+phone_without_lock_note	This phone has no screen lock. With one, a forgotten PIN isn't a problem and private papers can ask again.	इस फ़ोन पर स्क्रीन लॉक नहीं है। हो तो भूला PIN समस्या नहीं और निजी काग़ज़ फिर पूछ सकते हैं।
+photos_and_papers	Photos & papers	फ़ोटो व काग़ज़
+pin_on	PIN on	PIN चालू
+private_asks_note	Ask for the phone's lock each time	हर बार फ़ोन का लॉक पूछते हैं
+private_no_screen_lock	Can only ask when the phone has a screen lock	तभी पूछ सकते हैं जब फ़ोन पर स्क्रीन लॉक हो
+private_papers_and_mahr	Private papers & Mahr	निजी काग़ज़ व महर
+read_and_check	Read and check	पढ़ें और जाँचें
+reading_bills	Reading bills	बिल पढ़ना
+reading_bills_note	English and Devanagari letters, without internet	अंग्रेज़ी और देवनागरी अक्षर, बिना इंटरनेट
+records_and_papers	Records & papers	हिसाब व काग़ज़
+records_encrypted_note	Kept in an encrypted database and encrypted files	एन्क्रिप्टेड डेटाबेस और फ़ाइलों में
+region_and_calendar	Region & calendar	क्षेत्र व कैलेंडर
+region_note	India: rupees, lakhs, day before month	भारत: रुपये, लाख, पहले दिन फिर महीना
+remove_pin	Remove PIN	PIN हटाएँ
+replace_	Replace	बदलें
+replace_everything	Replace everything on this phone?	इस फ़ोन का सब कुछ बदलें?
+replace_everything_note	The backup takes the place of all weddings on this phone. How it is now is kept as a copy you can go back to. The app starts again.	बैकअप इस फ़ोन की सब शादियों की जगह लेगा। अभी की स्थिति प्रति के रूप में रहेगी, जहाँ आप लौट सकते हैं। ऐप फिर से शुरू होगा।
+restore_a_backup	Restore a backup	बैकअप वापस लाएँ
+restore_failed_note	The last restore couldn't be finished. Everything was put back as it was.	पिछली वापसी पूरी नहीं हो सकी। सब पहले जैसा कर दिया गया।
+restore_note	You see what is in a backup before anything is replaced.	कुछ बदलने से पहले आप देखते हैं कि बैकअप में क्या है।
+save_backup	Save the backup	बैकअप सहेजें
+save_everything_as_json	Save everything as JSON	सब कुछ JSON में सहेजें
+saving_backup	Saving the backup…	बैकअप सहेजा जा रहा है…
+search_guides	Search the guides	गाइड में खोजें
+set_a_pin	Set a PIN	PIN लगाएँ
+settings_hub_note	Everything stays on this phone, encrypted. English and Hindi.	सब कुछ इसी फ़ोन पर, एन्क्रिप्टेड। अंग्रेज़ी और हिन्दी।
+short_and_complete	Short and complete	छोटी और पूरी
+show_amounts	Show amounts	रक़म दिखाएँ
+show_password	Show password	पासवर्ड दिखाएँ
+silent	Silent	मौन
+size_of_letters	Size of letters	अक्षरों का आकार
+size_of_letters_note	Follows the phone's setting	फ़ोन की सेटिंग के अनुसार
+smart_scan_and_voice	Smart scan & voice	स्मार्ट स्कैन व आवाज़
+splitting_shared_expenses	Splitting shared expenses	साझा ख़र्च का बँटवारा
+steps_n	%1$d step|%1$d steps	%1$d क़दम
+storage_and_deleting	Storage & deleting	जगह व हटाना
+storage_note	Everything the app keeps, on this phone only	ऐप जो कुछ रखता है, सिर्फ़ इसी फ़ोन पर
+switch_on	Switch on	चालू करें
+take_your_data_elsewhere	Take your data elsewhere	अपना डेटा कहीं और ले जाएँ
+takes_a_moment	This can take a moment.	थोड़ा समय लग सकता है।
+theme_note	Contrast is at least 4.5 : 1 in both.	दोनों में कंट्रास्ट कम से कम 4.5 : 1।
+time_zone	Time zone	समय क्षेत्र
+two_names_note	Ceremonies, categories and groceries can have a name in each language.	रस्मों, श्रेणियों और किराने के नाम दोनों भाषाओं में हो सकते हैं।
+weddings	Weddings	शादियाँ
+weights_and_measures	Weights & measures	तौल व नाप
+weights_note	Kilograms, grams, litres, dozens, bori, quintal; jewellery to the milligram	किलो, ग्राम, लीटर, दर्जन, बोरी, क्विंटल; गहने मिलीग्राम तक
+what_is_reminded	Choose what is reminded	क्या याद दिलाना है, चुनें
+with_photos_and_papers	With photos and papers	फ़ोटो व काग़ज़ सहित
+with_private_records	With private records	निजी अभिलेख सहित
+with_private_records_note	Mahr, and papers marked as private	महर और निजी चिह्नित काग़ज़
+writing_file	Writing the file…	फ़ाइल लिखी जा रही है…
+yesterday	Yesterday	कल
+policy_offline	Nothing leaves this phone by itself	अपने आप कुछ बाहर नहीं जाता
+policy_offline_note	The app has no internet permission, no account, no advertising and no measuring of what you do. There is no server that could know you.	ऐप के पास इंटरनेट की अनुमति नहीं, न खाता, न विज्ञापन, न आपके काम की गिनती। ऐसा कोई सर्वर नहीं जो आपको जाने।
+policy_encrypted	Encrypted on the phone	फ़ोन पर एन्क्रिप्टेड
+policy_encrypted_note	Records, photos and papers are encrypted with keys that only this phone has. The PIN keeps others out of the app; it isn't what encrypts.	हिसाब, फ़ोटो और काग़ज़ ऐसी चाबियों से एन्क्रिप्ट हैं जो सिर्फ़ इस फ़ोन के पास हैं। PIN दूसरों को ऐप से दूर रखता है, एन्क्रिप्ट वह नहीं करता।
+policy_permissions	Permissions only when you need them	अनुमति सिर्फ़ ज़रूरत पर
+policy_permissions_note	The camera for scanning, the microphone for speaking entries, notifications for reminders. Each can be refused; everything can also be typed.	स्कैन के लिए कैमरा, बोलकर लिखने के लिए माइक, याद दिलाने के लिए सूचनाएँ। हर एक को मना कर सकते हैं; सब कुछ हाथ से भी लिखा जा सकता है।
+policy_leaving	What you send, you send yourself	जो भेजते हैं, आप ही भेजते हैं
+policy_leaving_note	Sharing, saving, printing, calling and WhatsApp open another app with what you chose. From then on that app's rules apply.	शेयर, सहेजना, प्रिंट, कॉल और WhatsApp आपके चुने हुए के साथ दूसरा ऐप खोलते हैं। उसके बाद उस ऐप के नियम चलते हैं।
+policy_others	Other people's data	दूसरों का डेटा
+policy_others_note	Copies of guests' identity papers are deleted a week after check-out unless you switch that off. Mahr and private papers have pages of their own.	मेहमानों के पहचान पत्र की प्रतियाँ चेक-आउट के हफ़्ते भर बाद हटती हैं, जब तक आप बंद न करें। महर और निजी काग़ज़ों के अलग पेज हैं।
+policy_deleting	Deleting means deleted	हटाना मतलब हटा दिया
+policy_deleting_note	Under storage you can wipe everything at once. Money entries are corrected or reversed instead of deleted, so the books stay honest.	"जगह" में सब कुछ एक साथ मिटा सकते हैं। पैसों की प्रविष्टियाँ हटाई नहीं, सुधारी या उलटी जाती हैं, ताकि हिसाब सच्चा रहे।
+guide_begin	The first ten minutes	पहले दस मिनट
+guide_begin_steps	Enter names, place and dates. What you don't know yet can stay open. ¶ Choose who keeps the books: the groom's side, the bride's side, both, or independently. ¶ Set the ceiling: the amount the wedding may cost altogether. A reserve inside it is optional. ¶ Pick traditions if you like. They suggest ceremonies and lists; you can rename or remove everything. ¶ Set a PIN and save a first backup.	नाम, जगह और तारीख़ लिखें। जो अभी पता नहीं वह खुला रह सकता है। ¶ चुनें कि हिसाब कौन रखेगा: वर पक्ष, वधू पक्ष, दोनों, या स्वतंत्र। ¶ सीमा तय करें: शादी पर कुल कितना ख़र्च हो सकता है। उसमें आरक्षित रक़म रखना आपकी मर्ज़ी है। ¶ चाहें तो परंपराएँ चुनें। वे रस्में और सूचियाँ सुझाती हैं; सब कुछ बदला या हटाया जा सकता है। ¶ PIN लगाएँ और पहला बैकअप सहेजें।
+guide_side	Keeping only your own side	सिर्फ़ अपना पक्ष रखना
+guide_side_steps	With "groom's side" or "bride's side" the app never asks for the other family's figures. ¶ Totals, reports and dues then mean your side only. ¶ With "both" every expense gets a side: groom, bride or shared. ¶ A shared expense is never halved by itself. You say who bears which part, in amounts or percent. ¶ If you change the setting later, old entries stay where they are.	"वर पक्ष" या "वधू पक्ष" में ऐप दूसरे परिवार का हिसाब कभी नहीं पूछता। ¶ तब जोड़, रिपोर्ट और बाक़ी का मतलब सिर्फ़ आपका पक्ष है। ¶ "दोनों" में हर ख़र्च का पक्ष होता है: वर, वधू या साझा। ¶ साझा ख़र्च अपने आप आधा नहीं होता। कौन कितना उठाएगा यह आप बताते हैं, रक़म या प्रतिशत में। ¶ बाद में बदलने पर पुरानी प्रविष्टियाँ अपनी जगह रहती हैं।
+guide_expense	An expense and its payments	ख़र्च और उसके भुगतान
+guide_expense_steps	An expense is what something costs. A payment is money that left an account. The app keeps them apart. ¶ Enter the bill first: amount, category, vendor. If you paid at once, switch that on in the same form. ¶ Pay the rest later from the expense. What is still open appears under dues. ¶ An advance without a bill is a payment too. When the bill comes, tie the advance to it. ¶ Something was wrong? Correct or reverse it. The old entry stays visible, so everybody can follow it.	ख़र्च वह है जो किसी चीज़ की क़ीमत है। भुगतान वह पैसा है जो खाते से गया। ऐप दोनों को अलग रखता है। ¶ पहले बिल दर्ज करें: रक़म, श्रेणी, वेंडर। तुरंत चुकाया हो तो उसी फ़ॉर्म में चालू करें। ¶ बाक़ी बाद में ख़र्च से चुकाएँ। जो बचा है वह "बाक़ी" में दिखता है। ¶ बिना बिल का अग्रिम भी भुगतान है। बिल आने पर उसे बिल से जोड़ें। ¶ कुछ ग़लत हुआ? सुधारें या उलटें। पुरानी प्रविष्टि दिखती रहती है, ताकि सब समझ सकें।
+guide_scan	Scanning bills, also handwritten Hindi	बिल स्कैन करना, हाथ से लिखी हिन्दी भी
+guide_scan_steps	Lay the bill flat in good light and fill the frame with it. Long bills can have several pages. ¶ The text is read on the phone. Printed bills go well, clear handwriting partly, joined writing often not at all. ¶ Check what was read. Uncertain fields are marked, and a tap shows the place on the paper. ¶ Correct what is wrong. Nothing is entered into the books before you confirm. ¶ If a bill looks like one you already have, the app shows both side by side.	बिल को अच्छी रोशनी में सीधा रखें और फ़्रेम भर लें। लंबे बिल के कई पेज हो सकते हैं। ¶ पाठ फ़ोन पर ही पढ़ा जाता है। छपे बिल अच्छे पढ़े जाते हैं, साफ़ लिखावट कुछ हद तक, जुड़ी लिखावट अक्सर नहीं। ¶ जो पढ़ा गया उसे जाँचें। अनिश्चित ख़ाने चिह्नित हैं, छूने पर काग़ज़ की जगह दिखती है। ¶ ग़लत को सुधारें। आपकी पुष्टि से पहले कुछ भी हिसाब में नहीं जाता। ¶ बिल पहले जैसा लगे तो ऐप दोनों को साथ दिखाता है।
+guide_vendor	Vendors, contracts and instalments	वेंडर, अनुबंध और किस्तें
+guide_vendor_steps	Add a vendor, note quotes and compare them side by side. ¶ Agreed? Write the contract with its amount. It now counts as committed, but not as spent. ¶ Split it into instalments with dates. You are reminded before each one. ¶ When the bill comes, enter it as an expense of this contract, and pay against it. ¶ Deposits that come back are kept apart from the cost.	वेंडर जोड़ें, कोटेशन लिखें और साथ रखकर मिलाएँ। ¶ बात पक्की? रक़म के साथ अनुबंध लिखें। अब वह "तय" में गिना जाता है, ख़र्च में नहीं। ¶ उसे तारीख़ों वाली किस्तों में बाँटें। हर किस्त से पहले याद दिलाया जाता है। ¶ बिल आने पर उसे इसी अनुबंध का ख़र्च दर्ज करें और उस पर चुकाएँ। ¶ जो जमानत वापस मिलनी है वह ख़र्च से अलग रहती है।
+guide_grocery	Groceries: from the list to the store	किराना: सूची से भंडार तक
+guide_grocery_steps	Write the halwai's list or let the app work it out from dishes and guests. ¶ Compare prices of two or three shops. ¶ Enter the shop's bill once: it becomes an expense and fills the store at the same time. ¶ Give goods out to the kitchen for a dish. Using them up is not a second expense. ¶ Take back what was unopened, and count the store at the end.	हलवाई की सूची लिखें या व्यंजन और मेहमानों से ऐप को निकालने दें। ¶ दो-तीन दुकानों के भाव मिलाएँ। ¶ दुकान का बिल एक बार दर्ज करें: वही ख़र्च बनता है और भंडार भी भरता है। ¶ व्यंजन के लिए रसोई को सामान दें। ख़र्च होना दूसरा ख़र्च नहीं है। ¶ बिना खुला सामान लौटाएँ और अंत में भंडार गिनें।
+guide_cook	What one plate really costs	एक थाली की असली लागत
+guide_cook_steps	For your own kitchen, enter groceries, the halwai's wages, gas, hired vessels and helpers. ¶ Plan dishes with their recipes for a number of guests. ¶ Before the wedding you see the planned cost of a plate, afterwards the real one from what was used. ¶ Groceries that are left over have their value taken off. ¶ With a caterer, count the plates served and compare them with the bill.	अपनी रसोई के लिए किराना, हलवाई की मज़दूरी, गैस, किराये के बर्तन और मददगार दर्ज करें। ¶ मेहमानों की गिनती के लिए विधि के साथ व्यंजन बनाएँ। ¶ शादी से पहले थाली की अनुमानित लागत दिखती है, बाद में असली, जो सचमुच लगा उससे। ¶ बचे किराने का मूल्य घटा दिया जाता है। ¶ कैटरर हो तो परोसी थालियाँ गिनें और बिल से मिलाएँ।
+guide_guests	Guests and invitations	मेहमान और निमंत्रण
+guide_guests_steps	Guests are kept as families, because that is how they are invited. ¶ Enter a family with the number of people, or paste a whole list. ¶ Choose which ceremonies each family is invited to. ¶ Send the invitation through WhatsApp or print a card with a code. The app opens the message; you send it. ¶ Note who is coming. Plates, rooms and seats follow from that.	मेहमान परिवार के रूप में रहते हैं, क्योंकि न्योता ऐसे ही जाता है। ¶ लोगों की गिनती के साथ परिवार लिखें, या पूरी सूची चिपका दें। ¶ हर परिवार किन रस्मों में बुलाया है, चुनें। ¶ न्योता WhatsApp से भेजें या कोड वाला कार्ड छापें। संदेश ऐप खोलता है, भेजते आप हैं। ¶ कौन आ रहा है लिखें। थाली, कमरे और कुर्सियाँ उसी से निकलती हैं।
+guide_gifts	Gifts are not income	उपहार आमदनी नहीं
+guide_gifts_steps	Enter each envelope with the family's name, the amount and the account it goes into. ¶ Gifts never lower an expense and are never counted as wedding budget. ¶ Things and jewellery go into the same list, with or without a value. "Unknown" is not zero. ¶ Mark who was thanked, and see later what a family gave when it is your turn. ¶ Money a relative wants back is a loan, not a gift.	हर लिफ़ाफ़ा परिवार के नाम, रक़म और जिस खाते में गया उसके साथ लिखें। ¶ उपहार से ख़र्च नहीं घटता और वे शादी का बजट नहीं गिने जाते। ¶ चीज़ें और गहने उसी सूची में, मूल्य सहित या बिना। "पता नहीं" का मतलब शून्य नहीं। ¶ किसे धन्यवाद कहा, लिखें; और बाद में देखें कि किस परिवार ने क्या दिया था। ¶ जो रिश्तेदार पैसा वापस चाहते हैं वह उधार है, उपहार नहीं।
+guide_family	Who gave what, and settling up	किसने क्या दिया, और हिसाब चुकाना
+guide_family_steps	Money from the family for the wedding is a contribution. Note what was promised and what arrived. ¶ If somebody paid a bill from their own pocket, enter it as paid by that person. The app knows they are owed. ¶ Pay them back under reimbursements, or note that they don't want it back. ¶ With both families in one book, the settlement shows who owes whom, with every line it comes from.	शादी के लिए परिवार का पैसा योगदान है। क्या कहा था और क्या आया, दोनों लिखें। ¶ किसी ने बिल अपनी जेब से चुकाया तो "उसने चुकाया" लिखें। ऐप जानता है कि उसका पैसा बाक़ी है। ¶ उसे "वापसी" में चुकाएँ, या लिखें कि उसे वापस नहीं चाहिए। ¶ दोनों परिवार एक हिसाब में हों तो निपटान दिखाता है कि कौन किसे कितना देगा, हर पंक्ति के साथ।
+guide_mahr	Mahr stays private	महर निजी रहता है
+guide_mahr_steps	Mahr has a page of its own. It isn't in the budget, in expenses or in any shared report. ¶ Note the prompt and the deferred part, in money or in gold. ¶ Each payment is noted there, and what is still due is worked out. ¶ Before the page opens, the phone's own lock is asked for. ¶ The app gives no ruling. Your scholar or lawyer knows what applies to you.	महर का अपना पेज है। वह न बजट में है, न ख़र्च में, न किसी साझा रिपोर्ट में। ¶ तुरंत देने वाला (मुअज्जल) और बाद में देने वाला (मुवज्जल) हिस्सा लिखें, पैसे या सोने में। ¶ हर भुगतान वहीं लिखा जाता है और बाक़ी निकाला जाता है। ¶ पेज खुलने से पहले फ़ोन का अपना लॉक पूछा जाता है। ¶ ऐप कोई फ़तवा या फ़ैसला नहीं देता। आप पर क्या लागू है, आपके आलिम या वकील जानते हैं।
+guide_backup	Backups and a new phone	बैकअप और नया फ़ोन
+guide_backup_steps	Save a backup with a password of your own. Write the password down; nobody can recover it. ¶ Keep the file somewhere else than on this phone: on a computer, a memory stick or in your own cloud. ¶ Switch on automatic backups into a folder of your choice. ¶ On a new phone install WedLedger, choose "Restore a backup", pick the file and type the password. ¶ You see what is in it before anything is replaced, and you can go back afterwards.	अपने पासवर्ड से बैकअप सहेजें। पासवर्ड लिखकर रखें; उसे कोई नहीं लौटा सकता। ¶ फ़ाइल इस फ़ोन से अलग रखें: कंप्यूटर, पेन ड्राइव या अपने क्लाउड में। ¶ अपने चुने फ़ोल्डर में अपने आप बैकअप चालू करें। ¶ नए फ़ोन पर WedLedger लगाएँ, "बैकअप वापस लाएँ" चुनें, फ़ाइल चुनें और पासवर्ड लिखें। ¶ बदलने से पहले दिखता है कि उसमें क्या है, और बाद में लौट भी सकते हैं।
+aes_256_passphrase_archive	AES-256 with your password	आपके पासवर्ड से AES-256
+backup_with_password	Encrypted backup	एन्क्रिप्टेड बैकअप

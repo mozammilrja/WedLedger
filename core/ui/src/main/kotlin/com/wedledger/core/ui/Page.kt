@@ -47,10 +47,12 @@ import java.time.LocalDate
 import kotlinx.coroutines.flow.StateFlow
 
 /** What the frame of the app offers to every screen. */
-class Shell(val switchLanguage: () -> Unit, val switchTheme: () -> Unit, /** A short message at the bottom, with an optional way back. */ val say: (text: String, action: String?, onAction: () -> Unit) -> Unit) { fun say(text: String) = say(text, null) {} }
-val LocalShell = staticCompositionLocalOf { Shell({}, {}, { _, _, _ -> }) }
+class Shell(val switchLanguage: () -> Unit, val switchTheme: () -> Unit, val showAmounts: () -> Unit = {}, /** A short message at the bottom, with an optional way back. */ val say: (text: String, action: String?, onAction: () -> Unit) -> Unit) { fun say(text: String) = say(text, null) {} }
+val LocalShell = staticCompositionLocalOf { Shell({}, {}, {}, { _, _, _ -> }) }
 /** The phone's notifications, as far as screens have to know about them. */
-class Notifications(val allowed: () -> Boolean, val test: () -> Unit, /** Sets the next alarm again after something changed. */ val refresh: () -> Unit, val settings: () -> Unit)
+class Notifications(val allowed: () -> Boolean, val test: () -> Unit, /** Sets the next alarm again after something changed. */ val refresh: () -> Unit, val settings: () -> Unit, /** What Android makes of each kind of reminder. */ val channels: () -> List<Bell> = { emptyList() }, val channel: (String) -> Unit = {})
+/** One of Android's notification channels: its text and how loud the user let it be, from 0 (off) to 4 (loud). */
+class Bell(val id: String, val name: Int, val level: Int)
 val LocalNotifications = staticCompositionLocalOf { Notifications({ true }, {}, {}, {}) }
 val LocalHub = staticCompositionLocalOf<Hub> { error("no hub") }
 
@@ -112,6 +114,7 @@ private fun Header(scr: Scr, title: String?, state: String?, back: (() -> Unit)?
 fun HeaderButtons() = Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
     val shell = LocalShell.current; val say = t(R.string.switch_language)
     Box(Modifier.heightIn(min = 48.dp).clip(Radius.pill).background(Wl.color.card).border(1.dp, Wl.color.hairline, Radius.pill).clickable(role = Role.Button, onClick = shell.switchLanguage).semantics { contentDescription = say }.padding(horizontal = 12.dp), Alignment.Center) { Txt("EN / हिन्दी", Wl.type.label, maxLines = 1) }
+    if (LocalAmounts.current.hidden) RoundButton(Sym.VisibilityOff, t(R.string.show_amounts), shell.showAmounts)
     RoundButton(Sym.Contrast, t(R.string.switch_theme), shell.switchTheme)
 }
 

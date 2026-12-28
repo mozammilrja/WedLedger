@@ -84,3 +84,19 @@ fun LockScreen(lock: AppLock) {
         if (unlock.hasScreenLock) LinkText(t(R.string.forgot_pin), { unlock.screenLock(title) { lock.unlocked() } }, Modifier.padding(top = 8.dp), Tone.SOFT) else Spacer(Modifier.height(24.dp))
     }
 }
+
+/** Asks for the app's PIN before something that must not happen by accident. The same waiting times as on the lock screen apply. */
+@Composable
+fun PinSheet(title: String, lock: AppLock, onClose: () -> Unit, onRight: () -> Unit) { val scope = rememberCoroutineScope(); var pin by remember { mutableStateOf("") }; var message by remember { mutableStateOf<Int?>(null) }; var left by remember { mutableIntStateOf(0) }; var wait by remember { mutableLongStateOf(0L) }; var busy by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { wait = withContext(Dispatchers.IO) { lock.pin.waitLeft() } }; LaunchedEffect(wait > 0) { while (wait > 0) { delay(1_000); wait = withContext(Dispatchers.IO) { lock.pin.waitLeft() } } }
+    Sheet(title, onClose) { Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(16.dp), Alignment.CenterHorizontally) { Txt(t(R.string.enter_your_pin), Wl.type.body, Wl.color.soft); PinDots(pin.length, wrong = message != null)
+        Box(Modifier.heightIn(min = 24.dp).semantics { liveRegion = LiveRegionMode.Polite }) { if (wait > 0) Txt(t(R.string.try_again_in_seconds, (wait + 999) / 1000), Wl.type.body, Wl.color.bad) else message?.let { Txt(if (it == R.string.wrong_pin_tries_left) t(it, left) else t(it), Wl.type.body, Wl.color.bad, align = TextAlign.Center) } }
+        PinPad({ d -> if (!busy && pin.length < 4) { pin += d; message = null; if (pin.length == 4) { busy = true; scope.launch { when (val a = withContext(Dispatchers.Default) { lock.pin.check(pin) }) { PinLock.Answer.Right -> { onClose(); onRight() }; is PinLock.Answer.Wrong -> { message = R.string.wrong_pin_tries_left; left = a.triesLeft }; is PinLock.Answer.Wait -> { message = R.string.wrong_pin; wait = a.millis } }; pin = ""; busy = false } } } }, { pin = "" }, { pin = pin.dropLast(1) }, wait <= 0) } } }
+
+/** A field for a password. What is typed isn't kept when Android closes the page, isn't offered to the keyboard's dictionary, and is shown only on request. */
+@Composable
+fun PasswordBox(label: String, value: String, onChange: (String) -> Unit, note: String? = null, bad: Boolean = false, last: Boolean = false) { var open by remember { mutableStateOf(false) }
+    Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(4.dp)) { Caps(label)
+        androidx.compose.foundation.text.BasicTextField(value, { onChange(it.take(128)) }, Modifier.fillMaxWidth().semantics { contentDescription = label }, textStyle = Wl.type.bodyL.copy(color = Wl.color.text), singleLine = true, cursorBrush = androidx.compose.ui.graphics.SolidColor(Wl.color.primary), visualTransformation = if (open) androidx.compose.ui.text.input.VisualTransformation.None else androidx.compose.ui.text.input.PasswordVisualTransformation(),
+            keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(autoCorrectEnabled = false, keyboardType = androidx.compose.ui.text.input.KeyboardType.Password, imeAction = if (last) androidx.compose.ui.text.input.ImeAction.Done else androidx.compose.ui.text.input.ImeAction.Next)) { inner -> Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(Radius.field).background(if (LocalOnCard.current) Wl.color.low else Wl.color.card).border(1.dp, if (bad) Wl.color.bad else Wl.color.hairline, Radius.field).padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) { Box(Modifier.weight(1f)) { inner() }; Box(Modifier.size(48.dp).clip(CircleShape).clickable(role = Role.Button) { open = !open }, Alignment.Center) { Icon(if (open) Sym.VisibilityOff else Sym.Visibility, 20.dp, Wl.color.soft, label = t(if (open) R.string.hide_password else R.string.show_password)) } } }
+        if (note != null) Txt(note, Wl.type.label, if (bad) Wl.color.bad else Wl.color.soft) } }

@@ -63,11 +63,15 @@ class Reminders @Inject constructor(@ApplicationContext private val context: Con
     private fun phoneLanguage() = if (context.resources.configuration.locales[0]?.language == "hi") Lang.HI else Lang.EN
     private fun texts(lang: Lang?): Resources = if (lang == null) context.resources else context.createConfigurationContext(Configuration(context.resources.configuration).apply { setLocale(Locale.forLanguageTag(if (lang == Lang.HI) "hi-IN" else "en-IN")) }).resources
 
+    private class Kind(val id: String, val name: Int, val high: Boolean)
+    private val kinds = listOf(Kind(PAYMENTS, R.string.payments_due, true), Kind(TASKS, R.string.tasks, false), Kind(CUES, R.string.wedding_day_cues, true), Kind(OTHER, R.string.budget_and_backup, false))
     fun channels(r: Resources = context.resources) { val m = context.getSystemService(NotificationManager::class.java)
-        for ((id, name, high) in listOf(Triple(PAYMENTS, R.string.payments_due, true), Triple(TASKS, R.string.tasks, false), Triple(CUES, R.string.wedding_day_cues, true), Triple(OTHER, R.string.budget_and_backup, false))) m.createNotificationChannel(NotificationChannel(id, r.getString(name), if (high) NotificationManager.IMPORTANCE_HIGH else NotificationManager.IMPORTANCE_DEFAULT).apply { lockscreenVisibility = NotificationCompat.VISIBILITY_PRIVATE })
+        for (k in kinds) m.createNotificationChannel(NotificationChannel(k.id, r.getString(k.name), if (k.high) NotificationManager.IMPORTANCE_HIGH else NotificationManager.IMPORTANCE_DEFAULT).apply { lockscreenVisibility = NotificationCompat.VISIBILITY_PRIVATE })
     }
 
     /** Lets the user see that reminders arrive. */
+    /** Each kind with the volume the user gave it in Android's settings, 0 when it is switched off. */
+    fun levels(): List<Triple<String, Int, Int>> { channels(); val m = context.getSystemService(NotificationManager::class.java); return kinds.map { Triple(it.id, it.name, if (allowed) m.getNotificationChannel(it.id)?.importance ?: 0 else 0) } }
     suspend fun test() { val prefs = preferences.flow.first(); val r = texts(prefs.lang); channels(r); if (allowed) manager.notify(TEST, base(TASKS, r.getString(R.string.reminders_work), r.getString(R.string.reminders_work_note), null, null).build()) }
 
     private fun post(r: Reminder, texts: Resources, lang: Lang, many: Boolean) {

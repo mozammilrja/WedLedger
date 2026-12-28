@@ -29,6 +29,7 @@ import com.wedledger.core.designsystem.Wl
 import com.wedledger.core.model.Lang
 import com.wedledger.core.ui.*
 import com.wedledger.feature.documents.LocalExportModel
+import com.wedledger.feature.settings.LocalBackupDesk
 import java.io.File
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -54,14 +55,15 @@ class DrawScreens(private val part: Int) {
     @Test fun draw() {
         val only = System.getProperty("shots").orEmpty().split(',').filter { it.isNotBlank() }; val full = System.getProperty("full") == "true"; val dir = File(System.getProperty("shotsDir")!!).apply { mkdirs() }
         val screens = allScreens(); val mine = screens.known.filter { only.isEmpty() || it.name in only }.filterIndexed { i, _ -> i % PARTS == part }; if (mine.isEmpty()) return
-        val world = World(ApplicationProvider.getApplicationContext()); runBlocking { world.fill(); world.hub.books.first { it != null } }
+        val world = World(ApplicationProvider.getApplicationContext()); runBlocking { world.fill(); world.lock.pin.set("2580"); world.hub.books.first { it != null } }
+        val bell = Notifications({ true }, {}, {}, {}, { listOf(Bell("a", com.wedledger.core.localization.R.string.payments_due, 4), Bell("b", com.wedledger.core.localization.R.string.tasks, 3), Bell("c", com.wedledger.core.localization.R.string.budget_and_backup, 2)) })
         data class Shot(val scr: Scr, val lang: Lang, val dark: Boolean, val arg: String?)
         var now by mutableStateOf<Shot?>(null); val problems = ArrayList<String>()
         rule.setContent {
             val (scr, lang, dark, arg) = now ?: return@setContent
             key(scr, lang, dark, arg) {
-                val texts = rule.activity.texts(lang); val m = remember { world.model() }; val exports = remember { world.exports() }; val actions = remember { Actions(null, world.documents, null) }; val draft = rememberForm("draft") { mapOf("id" to "x", "one" to "Aarav", "two" to "Meera", "city" to "Lucknow, Uttar Pradesh", "mode" to "BOTH", "guests" to "350", "main" to "2027-12-14", "span" to "1", "budget" to "1500000") }
-                CompositionLocalProvider(LocalTexts provides texts, LocalConfiguration provides texts.configuration, LocalHub provides world.hub, LocalScreenModel provides m, LocalExportModel provides exports, LocalActions provides actions, LocalGo provides Go(null) { }, LocalWeddingDraft provides draft) { WedLedgerTheme(dark, lang) { Box(Modifier.fillMaxSize().background(Wl.color.surface)) { screens[scr]!!.invoke(arg) } } }
+                val texts = rule.activity.texts(lang); val m = remember { world.model() }; val exports = remember { world.exports() }; val unlock = remember { Unlock(null, world.lock) }; val actions = remember { Actions(null, world.documents, null) }; val draft = rememberForm("draft") { mapOf("id" to "x", "one" to "Aarav", "two" to "Meera", "city" to "Lucknow, Uttar Pradesh", "mode" to "BOTH", "guests" to "350", "main" to "2027-12-14", "span" to "1", "budget" to "1500000") }
+                CompositionLocalProvider(LocalTexts provides texts, LocalConfiguration provides texts.configuration, LocalHub provides world.hub, LocalScreenModel provides m, LocalExportModel provides exports, LocalBackupDesk provides world.backups, LocalNotifications provides bell, LocalUnlock provides unlock, LocalActions provides actions, LocalGo provides Go(null) { }, LocalWeddingDraft provides draft) { WedLedgerTheme(dark, lang) { Box(Modifier.fillMaxSize().background(Wl.color.surface)) { screens[scr]!!.invoke(arg) } } }
             }
         }
         var food = false; var clothes = false; var away = false; var tasks = false; var papers = false

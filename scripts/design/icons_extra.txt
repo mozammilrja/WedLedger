@@ -187,3 +187,8 @@ link
 text_snippet
 zoom_in
 zoom_out
+delete_forever
+flag
+key
+pin
+wifi_off

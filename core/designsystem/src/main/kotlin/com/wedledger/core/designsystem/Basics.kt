@@ -67,7 +67,7 @@ fun Tone.ink(): Color = with(Wl.color) { when (this@ink) { Tone.PLAIN, Tone.DARK
 
 @Composable
 fun Txt(text: String, style: TextStyle = Wl.type.body, color: Color = Wl.color.text, modifier: Modifier = Modifier, maxLines: Int = Int.MAX_VALUE, align: TextAlign? = null) =
-    androidx.compose.material3.Text(text, modifier, color, style = style, maxLines = maxLines, overflow = TextOverflow.Ellipsis, textAlign = align)
+    androidx.compose.material3.Text(LocalAmounts.current.of(text), modifier, color, style = style, maxLines = maxLines, overflow = TextOverflow.Ellipsis, textAlign = align)
 
 /** Small capitals above a card or a field. Hindi has no capitals and is easier to read in the text font. */
 @Composable
@@ -213,7 +213,7 @@ fun Figure(label: String, value: String, note: String? = null, unit: String? = n
 @Composable
 fun BigValue(value: String, unit: String? = null, tone: Tone = Tone.PLAIN, modifier: Modifier = Modifier) = Row(modifier, Arrangement.spacedBy(8.dp), Alignment.Bottom) {
     val style = Wl.type.display
-    androidx.compose.foundation.text.BasicText(value, Modifier.weight(1f, fill = false).alignByBaseline(), style.copy(color = tone.ink()), maxLines = if (value.any(Char::isDigit) && ' ' !in value) 1 else 2, softWrap = ' ' in value, autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 20.sp(), maxFontSize = style.fontSize, stepSize = 1.sp()))
+    androidx.compose.foundation.text.BasicText(LocalAmounts.current.of(value), Modifier.weight(1f, fill = false).alignByBaseline(), style.copy(color = tone.ink()), maxLines = if (value.any(Char::isDigit) && ' ' !in value) 1 else 2, softWrap = ' ' in value, autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 20.sp(), maxFontSize = style.fontSize, stepSize = 1.sp()))
     if (unit != null) Txt(unit, Wl.type.titleL, Wl.color.soft, Modifier.alignByBaseline())
 }
 private fun Int.sp() = androidx.compose.ui.unit.TextUnit(toFloat(), androidx.compose.ui.unit.TextUnitType.Sp)
