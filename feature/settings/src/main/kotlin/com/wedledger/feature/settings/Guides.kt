@@ -20,7 +20,7 @@ import kotlinx.serialization.json.Json
 private enum class Guide(val icon: String, val title: Int, val steps: Int, val to: Scr) {
     BEGIN(Sym.Flag, R.string.guide_begin, R.string.guide_begin_steps, Scr.S030), SIDE(Sym.VisibilityOff, R.string.guide_side, R.string.guide_side_steps, Scr.S290), EXPENSE(Sym.ReceiptLong, R.string.guide_expense, R.string.guide_expense_steps, Scr.S081), SCAN(Sym.DocumentScanner, R.string.guide_scan, R.string.guide_scan_steps, Scr.S301),
     VENDOR(Sym.Storefront, R.string.guide_vendor, R.string.guide_vendor_steps, Scr.S116), GROCERY(Sym.ShoppingBasket, R.string.guide_grocery, R.string.guide_grocery_steps, Scr.G01), COOK(Sym.Restaurant, R.string.guide_cook, R.string.guide_cook_steps, Scr.C01), GUESTS(Sym.Group, R.string.guide_guests, R.string.guide_guests_steps, Scr.S141),
-    GIFTS(Sym.Redeem, R.string.guide_gifts, R.string.guide_gifts_steps, Scr.S221), FAMILY(Sym.Groups, R.string.guide_family, R.string.guide_family_steps, Scr.S230), MAHR(Sym.Lock, R.string.guide_mahr, R.string.guide_mahr_steps, Scr.S347), BACKUP(Sym.EnhancedEncryption, R.string.guide_backup, R.string.guide_backup_steps, Scr.S294),
+    GIFTS(Sym.Redeem, R.string.guide_gifts, R.string.guide_gifts_steps, Scr.S221), FAMILY(Sym.Groups, R.string.guide_family, R.string.guide_family_steps, Scr.S230), MAHR(Sym.Lock, R.string.guide_mahr, R.string.guide_mahr_steps, Scr.S357), BACKUP(Sym.EnhancedEncryption, R.string.guide_backup, R.string.guide_backup_steps, Scr.S294),
 }
 
 @Composable
@@ -44,6 +44,9 @@ private fun flow(p: String): String { val l = p.trim('\n').lines().map { it.trim
 private class Terms(val key: String, val name: String, val file: Int)
 private val TERMS = listOf(Terms("apache", "Apache License 2.0", com.wedledger.feature.settings.R.raw.licence_apache), Terms("ofl", "SIL Open Font License 1.1", com.wedledger.feature.settings.R.raw.licence_ofl), Terms("sqlcipher", "BSD · SQLCipher", com.wedledger.feature.settings.R.raw.licence_sqlcipher), Terms("protobuf", "BSD · Protocol Buffers", com.wedledger.feature.settings.R.raw.licence_protobuf), Terms("checker", "MIT · Checker Framework", com.wedledger.feature.settings.R.raw.licence_checker))
 
+/** Terms that their owners only publish on the web. They open in the browser and only when tapped. */
+private val ONLINE = listOf("Google ML Kit" to "https://developers.google.com/ml-kit/terms", "Android SDK" to "https://developer.android.com/studio/terms")
+
 @Composable
 internal fun About(arg: String?) { when { arg == "privacy" -> Policy(); arg == "licences" -> Libraries(); arg?.startsWith("t:") == true -> License(arg.drop(2)); else -> Versions() } }
 
@@ -61,7 +64,8 @@ private fun Policy() = Page(Scr.S300) { block { Heading(t(R.string.privacy_and_o
 @Composable
 private fun Libraries() { val go = LocalGo.current; val c = LocalContext.current; val all = remember { Json { ignoreUnknownKeys = true }.decodeFromString(Licences.serializer(), c.raw(com.wedledger.feature.settings.R.raw.licences)) }
     Page(Scr.S300) { block { Heading(t(R.string.open_source_licenses), t(R.string.libraries_n, all.libraries.size)) }; block { Rows(*TERMS.map { x -> @Composable { Line(x.name, arrow = true, onClick = { go(Scr.S300, "t:" + x.key) }) } }.toTypedArray()) }
-        block(gap = 8) { SectionTitle(t(R.string.fonts_and_icons)) }; rows(all.fonts, { "f" + it.name }) { Line(it.name, it.url, plainSub = true, value = it.licence) }; block(gap = 8) { SectionTitle(t(R.string.libraries)) }; rows(all.libraries, { it.group + it.name }) { Line(it.name, it.group + " · " + it.version, plainSub = true, value = it.licence) } } }
+        block(gap = 8) { SectionTitle(t(R.string.fonts_and_icons)) }; rows(all.fonts, { "f" + it.name }) { Line(it.name, it.url, plainSub = true, value = it.licence) }; block(gap = 8) { SectionTitle(t(R.string.libraries)) }; rows(all.libraries, { it.group + it.name }) { Line(it.name, it.group + " · " + it.version, plainSub = true, value = it.licence) }
+        block(gap = 8) { SectionTitle(t(R.string.terms_on_the_web)) }; block { val a = LocalActions.current; Rows(*ONLINE.map { (n, u) -> @Composable { Line(n, u, plainSub = true, arrow = true, onClick = { a.system(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(u))) }) } }.toTypedArray()) }; block { Txt(t(R.string.terms_on_the_web_note), Wl.type.label, Wl.color.soft) } } }
 
 @Composable
 private fun License(key: String) { val c = LocalContext.current; val x = TERMS.find { it.key == key } ?: TERMS.first(); val parts = remember(x) { c.raw(x.file).split(Regex("\n\\s*\n")).filter { it.isNotBlank() }.map(::flow).withIndex().toList() }

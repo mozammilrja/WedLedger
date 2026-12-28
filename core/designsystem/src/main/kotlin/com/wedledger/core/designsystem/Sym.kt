@@ -141,6 +141,7 @@ object Sym {
     const val Link = "\ue250"
     const val LinkOff = "\ue16f"
     const val LocalBar = "\ue540"
+    const val LocalFireDepartment = "\uef55"
     const val LocalFlorist = "\ue545"
     const val LocalGasStation = "\ue546"
     const val LocalParking = "\ue54f"

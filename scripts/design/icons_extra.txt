@@ -200,3 +200,4 @@ merge
 play_arrow
 rotate_left
 stop
+local_fire_department

@@ -93,7 +93,7 @@ fun Frame(scr: Scr, title: String? = null, state: String? = null, back: (() -> U
     val name = scr.title
     Column(Modifier.fillMaxSize().background(Wl.color.surface).semantics { paneTitle = title ?: name; testTagsAsResourceId = true; testTag = "screen-${scr.id}" }.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.widthIn(max = 560.dp).weight(1f)) {
-            Header(scr, title, state, back, close, brand); if (tabs) Rule()
+            Header(scr, title, state, back, close, brand); if (tabs) Rule(); state?.let(STEP::matchEntire)?.destructured?.let { (at, of) -> val part = at.toFloat() / of.toInt(); Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) { Meter(part to if (part >= 1f) Tone.GOOD else Tone.BAD) } }
             content(Modifier.weight(1f))
             if (bottom != null) Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).then(if (tabs) Modifier.imePadding() else Modifier.windowInsetsPadding(WindowInsets.ime.union(WindowInsets.navigationBars).only(WindowInsetsSides.Bottom)))) { Rule(); Column(Modifier.padding(vertical = 12.dp), Arrangement.spacedBy(8.dp), content = bottom) }
         }
@@ -101,6 +101,8 @@ fun Frame(scr: Scr, title: String? = null, state: String? = null, back: (() -> U
     }
 }
 
+/** "3/10": which step of how many. */
+private val STEP = Regex("""(\d+)/(\d+)""")
 @Composable
 private fun Header(scr: Scr, title: String?, state: String?, back: (() -> Unit)?, close: Boolean, brand: Boolean) = Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
     if (back != null) RoundButton(if (close) Sym.Close else Sym.ArrowBack, t(if (close) R.string.close else R.string.back), back)

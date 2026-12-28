@@ -26,15 +26,12 @@ optional	optional	वैकल्पिक
 not_chosen	Not chosen	नहीं चुना
 today	Today	आज
 saved	Saved	सहेजा गया
-undo	Undo	वापस लें
-loading	Loading	लोड हो रहा है
 yes	Yes	हाँ
 no	No	नहीं
 increase	Increase	बढ़ाएँ
 decrease	Decrease	घटाएँ
 wedding_closed	The books of this wedding are closed. You can look at everything; to change something, open them again in the wedding's settings.	इस शादी का हिसाब बंद है। आप सब देख सकते हैं; बदलने के लिए शादी की सेटिंग में इसे फिर खोलें।
 save_anyway	Save anyway	फिर भी सहेजें
-already_exists	This may already be recorded	यह शायद पहले से दर्ज है
 err_required	This is needed	यह ज़रूरी है
 err_not_a_number	This doesn't look right. Please check it.	यह सही नहीं लगता। कृपया जाँचें।
 err_not_positive	Enter more than zero	शून्य से अधिक लिखें

@@ -73,6 +73,8 @@ class ScanDesk @Inject constructor(@ApplicationContext private val context: Cont
     suspend fun again(scan: Scan, kind: ScanKind? = null, prep: List<Prep>? = null) { val s = dao.getScan(scan.weddingId, scan.id) ?: return; if (s.status == ScanStatus.POSTED) return; val r = s.reading; registry.save(s.weddingId, newId(), s.copy(status = ScanStatus.NEW, error = "", kind = kind ?: s.kind, fields = r.copy(prep = prep ?: r.prep, kindSure = if (kind != null) 100 else r.kindSure).text())); read() }
 
     /** Everything that waits, one after the other: two at once would only need twice the memory. */
+    /** Goes on with papers that were still waiting when the app was closed. */
+    suspend fun resume() { if (withContext(io) { dao.listWedding().any { w -> dao.listScan(w.id).any { it.status == ScanStatus.NEW } } }) read() }
     suspend fun work() = one.withLock { withContext(cpu) { try { while (true) { val all = dao.listWedding().flatMap { w -> dao.listScan(w.id) }.filter { it.status == ScanStatus.NEW }; val s = all.minByOrNull { it.at } ?: break; readOne(s, all.size - 1) } } finally { state.value = null } } }
 
     private suspend fun readOne(s: Scan, waiting: Int) { val from = System.nanoTime(); val old = s.reading; val given = s.kind.takeIf { old.kindSure == 100 }

@@ -18,6 +18,10 @@ class Registry @Inject constructor(private val desk: Desk) {
         val old = books.ceremony(c.id); if (old == null) dao.add(c.copy(weddingId = w, name = c.name.trim(), position = books.ceremonies.size, createdAt = now, updatedAt = now)) else dao.change(c.copy(weddingId = w, name = c.name.trim(), createdAt = old.createdAt, updatedAt = now))
         log("ceremony", c.id, if (old == null) "added" else "changed", c.name, old?.let { mapOf("date" to Format.date(it.date), "venue" to it.venue, "status" to it.status.name) }.orEmpty(), mapOf("date" to Format.date(c.date), "venue" to c.venue, "status" to c.status.name)); c.id
     }
+    /** Ceremonies from a template, with a list of what usually has to be arranged for each if wanted. Those that are in the plan already are left alone. */
+    suspend fun addCeremonies(w: String, op: String, list: List<Ceremony>, lines: List<RegisterLine> = emptyList()) = desk.write(w, op, "ceremonies") {
+        if (list.isEmpty()) refuse(Problem.REQUIRED, "ceremonies"); val there = books.ceremonies.filter { it.status != CeremonyStatus.CANCELLED && it.templateKey.isNotBlank() }.map { it.templateKey }.toSet(); val new = list.filter { it.templateKey.isBlank() || it.templateKey !in there }; new.forEachIndexed { i, c -> check(Rules.text(c.name, "name")); dao.add(c.copy(weddingId = w, name = c.name.trim(), position = books.ceremonies.size + i, createdAt = now, updatedAt = now)); log("ceremony", c.id, "added", c.name) }
+        val ids = new.map { it.id }.toSet(); for (l in lines) if (l.ceremonyId in ids) dao.add(l.copy(weddingId = w, createdAt = now, updatedAt = now)); w }
     suspend fun orderCeremonies(w: String, op: String, ids: List<String>) = desk.write(w, op, "ceremony.order") { ids.forEachIndexed { i, id -> books.ceremony(id)?.let { dao.change(it.copy(position = i, updatedAt = now)) } }; w }
     /** Only a ceremony nothing refers to can be removed. Otherwise it is cancelled and its bills stay. */
     suspend fun removeCeremony(w: String, op: String, id: String) = desk.write(w, op, "ceremony.remove") {
