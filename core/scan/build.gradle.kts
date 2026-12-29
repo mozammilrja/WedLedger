@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
 }
+
 dependencies {
     api(project(":core:data"))
     api(project(":core:reading"))

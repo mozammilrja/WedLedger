@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
 }
+
 dependencies {
     implementation(project(":core:backup"))
     implementation(project(":core:security"))

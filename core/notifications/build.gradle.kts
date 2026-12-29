@@ -3,7 +3,9 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
 }
+
 android { testOptions { unitTests.isIncludeAndroidResources = true } }
+
 dependencies {
     api(project(":core:data"))
     implementation(project(":core:localization"))

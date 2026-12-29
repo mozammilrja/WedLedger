@@ -19,4 +19,23 @@ import com.wedledger.feature.stay.stay
 import com.wedledger.feature.traditions.traditions
 import com.wedledger.feature.vendors.vendors
 
-fun allScreens() = Screens().apply { start(); home(); events(); money(); vendors(); guests(); kitchen(); shopping(); stay(); gifts(); calculators(); planning(); documents(); settings(); scan(); traditions(); checks() }
+fun allScreens() =
+    Screens().apply {
+        start()
+        home()
+        events()
+        money()
+        vendors()
+        guests()
+        kitchen()
+        shopping()
+        stay()
+        gifts()
+        calculators()
+        planning()
+        documents()
+        settings()
+        scan()
+        traditions()
+        checks()
+    }

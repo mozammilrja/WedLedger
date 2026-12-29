@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
 }
+
 dependencies {
     api(project(":core:designsystem"))
     api(project(":core:localization"))

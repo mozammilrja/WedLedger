@@ -32,11 +32,11 @@ out, missing, wrong, begun = {}, [], [], []
 # Texts that get values in code: t(R.string.name, …). They need a place for them, or the value would silently be left out.
 filled = set()
 for f in glob.glob(root + "/**/src/main/**/*.kt", recursive=True):
-    if "/build/" not in f: filled |= set(re.findall(r"\b(?:t|say)\(R\.string\.(\w+), ", open(f, encoding="utf-8").read()))
+    if "/build/" not in f: filled |= set(re.findall(r"\b(?:t|say)\(\s*R\.string\.(\w+),\s*(?=[^\s)])", open(f, encoding="utf-8").read()))
 # The other way round: t(R.string.name) without values. The gap itself would be shown on the screen.
 bare = set()
 for f in glob.glob(root + "/**/src/main/**/*.kt", recursive=True):
-    if "/build/" not in f: bare |= set(re.findall(r"\b(?:t|say|words|w|s)\(R\.string\.(\w+)\)", open(f, encoding="utf-8").read()))
+    if "/build/" not in f: bare |= set(re.findall(r"\b(?:t|say|words|w|s)\(\s*R\.string\.(\w+),?\s*\)", open(f, encoding="utf-8").read()))
 # The designs are full of example figures and people. None of them may get into the app as if it were real.
 SAMPLE = re.compile(r"[₹%]|\d|Rohan|Meera|Aarav|Kavita|Saffron|Royal|Noor|Heritage|Lucknow|Gulmohar|Lenscraft|Siddiqui|Prism|Awaiting Side", re.I)
 OK = set(open(root + "/strings/checked.txt", encoding="utf-8").read().split()) if os.path.exists(root + "/strings/checked.txt") else set()

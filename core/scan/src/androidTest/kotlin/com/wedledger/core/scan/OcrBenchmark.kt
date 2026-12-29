@@ -28,29 +28,184 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The 65 made-up documents, drawn as pictures, spoiled in different ways and read by the real text recognition. The pictures are painted, not photographed: the numbers
- * say how the whole chain copes with print, angle, shadow and noise, but not how it copes with handwriting or with a certain camera.
+ * The 65 made-up documents, drawn as pictures, spoiled in different ways and read by the real text recognition. The
+ * pictures are painted, not photographed: the numbers say how the whole chain copes with print, angle, shadow and
+ * noise, but not how it copes with handwriting or with a certain camera.
  */
 @RunWith(AndroidJUnit4::class)
 class OcrBenchmark {
-    private val context = InstrumentationRegistry.getInstrumentation().targetContext; private val out = File(InstrumentationRegistry.getInstrumentation().targetContext.filesDir, "ocr").apply { mkdirs() }; private val fonts by lazy { WlFonts(context) }; private val reader = TextReader()
-    enum class Look { SCAN, PHOTO, THERMAL }
+    private val context = InstrumentationRegistry.getInstrumentation().targetContext
+    private val out =
+        File(InstrumentationRegistry.getInstrumentation().targetContext.filesDir, "ocr").apply { mkdirs() }
+    private val fonts by lazy { WlFonts(context) }
+    private val reader = TextReader()
 
-    private fun draw(s: Sample, ink: Int = Color.BLACK, paper: Int = Color.WHITE, k: Float = 1.7f): Bitmap { val b = Bitmap.createBitmap((Sample.WIDTH * k).toInt(), (s.height * k).toInt(), Bitmap.Config.ARGB_8888); val c = Canvas(b); c.drawColor(paper); val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = ink }; for (x in s.prints) { p.typeface = if (x.bold) fonts.strong else fonts.plain; p.textSize = x.size * k; p.textAlign = if (x.end) Paint.Align.RIGHT else Paint.Align.LEFT; c.drawText(x.text, x.x * k, (x.y + x.size) * k, p) }; return b }
-    /** The sheet in its own proportions on a dark table, seen at an angle, half in shadow, with the noise of a small camera and saved as JPEG. */
-    private fun photograph(sheet: Bitmap, seed: Long): Bitmap { val r = Random(seed); val w = 1_800; val h = maxOf(500, (w * 0.82f * sheet.height / sheet.width / 0.86f).toInt()); val b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888); val c = Canvas(b); c.drawColor(Color.rgb(70 + r.nextInt(40), 55 + r.nextInt(30), 45)); fun j() = (r.nextFloat() - 0.5f) * 0.07f
-        val to = floatArrayOf((0.09f + j()) * w, (0.07f + j()) * h, (0.91f + j()) * w, (0.07f + j()) * h, (0.92f + j()) * w, (0.93f + j()) * h, (0.08f + j()) * w, (0.93f + j()) * h); val m = Matrix().apply { setPolyToPoly(floatArrayOf(0f, 0f, sheet.width.toFloat(), 0f, sheet.width.toFloat(), sheet.height.toFloat(), 0f, sheet.height.toFloat()), 0, to, 0, 4) }; c.drawBitmap(sheet, m, Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG))
-        c.drawRect(0f, 0f, w.toFloat(), h.toFloat(), Paint().apply { shader = LinearGradient(0f, 0f, w.toFloat(), h * 0.6f, Color.argb(0, 0, 0, 0), Color.argb(120, 0, 0, 0), Shader.TileMode.CLAMP) }); noise(b, r, 14); return jpeg(b, 78) }
-    private fun noise(b: Bitmap, r: Random, most: Int) { val row = IntArray(b.width); for (y in 0 until b.height) { b.getPixels(row, 0, b.width, 0, y, b.width, 1); for (x in row.indices) { val n = (r.nextGaussian() * most / 2).toInt(); val v = row[x]; row[x] = Color.rgb((Color.red(v) + n).coerceIn(0, 255), (Color.green(v) + n).coerceIn(0, 255), (Color.blue(v) + n).coerceIn(0, 255)) }; b.setPixels(row, 0, b.width, 0, y, b.width, 1) } }
-    private fun jpeg(b: Bitmap, q: Int): Bitmap = ByteArrayOutputStream().also { b.compress(Bitmap.CompressFormat.JPEG, q, it) }.toByteArray().let { BitmapFactory.decodeByteArray(it, 0, it.size) }
+    enum class Look {
+        SCAN,
+        PHOTO,
+        THERMAL,
+    }
 
-    /** Every page is written down as soon as it was read. The words are kept too: the parsers can then be measured again on a computer, without a phone. */
-    private fun run(look: Look) { val words = File(out, "words_${look.name.lowercase()}.tsv").apply { delete() }; runBlocking { reader.read(draw(Samples.ALL.first())) }; val scores = ArrayList<Score>()
-        for (s in Samples.ALL) { val picture = when (look) { Look.SCAN -> draw(s); Look.PHOTO -> photograph(draw(s), s.id.toLong()); Look.THERMAL -> draw(s, Color.rgb(128, 128, 134), Color.rgb(226, 224, 218)).also { noise(it, Random(s.id.toLong()), 16) } }
-            val from = System.nanoTime(); var edges: Quad? = null; val ready = if (look == Look.PHOTO) { edges = PaperFinder.find(Pictures.grey(picture, 480))?.quad; Pictures.flatten(picture, edges ?: Quad.FULL) } else picture; val good = Pictures.enlarge(Pictures.filter(ready, when (look) { Look.SCAN -> Filter.PLAIN; Look.PHOTO -> Filter.CLEAN; Look.THERMAL -> Filter.STRONG })); val prepared = System.nanoTime(); val page = runBlocking { reader.read(good) }; val done = System.nanoTime()
-            words.appendText("${s.id}\t${(prepared - from) / 1_000_000}\t${(done - prepared) / 1_000_000}\t${if (look != Look.PHOTO) "-" else if (edges != null) "found" else "missed"}\t${Reading(listOf(page)).text()}\n"); scores += Score.of(s, Reader.read(listOf(page), Score.TODAY)); if (s.id % 20 == 5) File(out, "${look.name.lowercase()}_${s.id}.jpg").outputStream().use { picture.compress(Bitmap.CompressFormat.JPEG, 80, it) } }
-        val text = "$look: ${Score.summary(scores)}"; android.util.Log.i("WLBENCH", text); File(out, "summary_${look.name.lowercase()}.txt").writeText(text); assertTrue(text, scores.sumOf { it.fieldsRight } >= scores.sumOf { it.fields } * 0.9) }
+    private fun draw(s: Sample, ink: Int = Color.BLACK, paper: Int = Color.WHITE, k: Float = 1.7f): Bitmap {
+        val b = Bitmap.createBitmap((Sample.WIDTH * k).toInt(), (s.height * k).toInt(), Bitmap.Config.ARGB_8888)
+        val c = Canvas(b)
+        c.drawColor(paper)
+        val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = ink }
+        for (x in s.prints) {
+            p.typeface = if (x.bold) fonts.strong else fonts.plain
+            p.textSize = x.size * k
+            p.textAlign = if (x.end) Paint.Align.RIGHT else Paint.Align.LEFT
+            c.drawText(x.text, x.x * k, (x.y + x.size) * k, p)
+        }
+        return b
+    }
+
+    /**
+     * The sheet in its own proportions on a dark table, seen at an angle, half in shadow, with the noise of a small
+     * camera and saved as JPEG.
+     */
+    private fun photograph(sheet: Bitmap, seed: Long): Bitmap {
+        val r = Random(seed)
+        val w = 1_800
+        val h = maxOf(500, (w * 0.82f * sheet.height / sheet.width / 0.86f).toInt())
+        val b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val c = Canvas(b)
+        c.drawColor(Color.rgb(70 + r.nextInt(40), 55 + r.nextInt(30), 45))
+        fun j() = (r.nextFloat() - 0.5f) * 0.07f
+        val to =
+            floatArrayOf(
+                (0.09f + j()) * w,
+                (0.07f + j()) * h,
+                (0.91f + j()) * w,
+                (0.07f + j()) * h,
+                (0.92f + j()) * w,
+                (0.93f + j()) * h,
+                (0.08f + j()) * w,
+                (0.93f + j()) * h,
+            )
+        val m =
+            Matrix().apply {
+                setPolyToPoly(
+                    floatArrayOf(
+                        0f,
+                        0f,
+                        sheet.width.toFloat(),
+                        0f,
+                        sheet.width.toFloat(),
+                        sheet.height.toFloat(),
+                        0f,
+                        sheet.height.toFloat(),
+                    ),
+                    0,
+                    to,
+                    0,
+                    4,
+                )
+            }
+        c.drawBitmap(sheet, m, Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG))
+        c.drawRect(
+            0f,
+            0f,
+            w.toFloat(),
+            h.toFloat(),
+            Paint().apply {
+                shader =
+                    LinearGradient(
+                        0f,
+                        0f,
+                        w.toFloat(),
+                        h * 0.6f,
+                        Color.argb(0, 0, 0, 0),
+                        Color.argb(120, 0, 0, 0),
+                        Shader.TileMode.CLAMP,
+                    )
+            },
+        )
+        noise(b, r, 14)
+        return jpeg(b, 78)
+    }
+
+    private fun noise(b: Bitmap, r: Random, most: Int) {
+        val row = IntArray(b.width)
+        for (y in 0 until b.height) {
+            b.getPixels(row, 0, b.width, 0, y, b.width, 1)
+            for (x in row.indices) {
+                val n = (r.nextGaussian() * most / 2).toInt()
+                val v = row[x]
+                row[x] =
+                    Color.rgb(
+                        (Color.red(v) + n).coerceIn(0, 255),
+                        (Color.green(v) + n).coerceIn(0, 255),
+                        (Color.blue(v) + n).coerceIn(0, 255),
+                    )
+            }
+            b.setPixels(row, 0, b.width, 0, y, b.width, 1)
+        }
+    }
+
+    private fun jpeg(b: Bitmap, q: Int): Bitmap =
+        ByteArrayOutputStream()
+            .also { b.compress(Bitmap.CompressFormat.JPEG, q, it) }
+            .toByteArray()
+            .let { BitmapFactory.decodeByteArray(it, 0, it.size) }
+
+    /**
+     * Every page is written down as soon as it was read. The words are kept too: the parsers can then be measured again
+     * on a computer, without a phone.
+     */
+    private fun run(look: Look) {
+        val words = File(out, "words_${look.name.lowercase()}.tsv").apply { delete() }
+        runBlocking { reader.read(draw(Samples.ALL.first())) }
+        val scores = ArrayList<Score>()
+        for (s in Samples.ALL) {
+            val picture =
+                when (look) {
+                    Look.SCAN -> draw(s)
+                    Look.PHOTO -> photograph(draw(s), s.id.toLong())
+                    Look.THERMAL ->
+                        draw(s, Color.rgb(128, 128, 134), Color.rgb(226, 224, 218)).also {
+                            noise(it, Random(s.id.toLong()), 16)
+                        }
+                }
+            val from = System.nanoTime()
+            var edges: Quad? = null
+            val ready =
+                if (look == Look.PHOTO) {
+                    edges = PaperFinder.find(Pictures.grey(picture, 480))?.quad
+                    Pictures.flatten(picture, edges ?: Quad.FULL)
+                } else picture
+            val good =
+                Pictures.enlarge(
+                    Pictures.filter(
+                        ready,
+                        when (look) {
+                            Look.SCAN -> Filter.PLAIN
+                            Look.PHOTO -> Filter.CLEAN
+                            Look.THERMAL -> Filter.STRONG
+                        },
+                    )
+                )
+            val prepared = System.nanoTime()
+            val page = runBlocking { reader.read(good) }
+            val done = System.nanoTime()
+            words.appendText(
+                "${s.id}\t${(prepared - from) / 1_000_000}\t${(done - prepared) / 1_000_000}\t${if (look != Look.PHOTO) "-" else if (edges != null) "found" else "missed"}\t${Reading(listOf(page)).text()}\n"
+            )
+            scores += Score.of(s, Reader.read(listOf(page), Score.TODAY))
+            if (s.id % 20 == 5)
+                File(out, "${look.name.lowercase()}_${s.id}.jpg").outputStream().use {
+                    picture.compress(Bitmap.CompressFormat.JPEG, 80, it)
+                }
+        }
+        val text = "$look: ${Score.summary(scores)}"
+        android.util.Log.i("WLBENCH", text)
+        File(out, "summary_${look.name.lowercase()}.txt").writeText(text)
+        assertTrue(text, scores.sumOf { it.fieldsRight } >= scores.sumOf { it.fields } * 0.9)
+    }
+
     @Test fun scan() = run(Look.SCAN)
+
     @Test fun photo() = run(Look.PHOTO)
+
     @Test fun thermal() = run(Look.THERMAL)
 }

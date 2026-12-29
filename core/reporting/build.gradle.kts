@@ -1,5 +1,7 @@
 plugins { alias(libs.plugins.android.library) }
+
 android { testOptions { unitTests.isIncludeAndroidResources = true } }
+
 dependencies {
     api(project(":core:data"))
     implementation(project(":core:designsystem"))

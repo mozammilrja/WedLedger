@@ -7,8 +7,8 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.work.Configuration
-import com.wedledger.core.common.ApplicationScope
 import com.wedledger.core.backup.Swap
+import com.wedledger.core.common.ApplicationScope
 import com.wedledger.core.common.TimeSource
 import com.wedledger.core.data.AppLock
 import com.wedledger.core.data.DocumentStore
@@ -35,19 +35,42 @@ class WedLedgerApp : Application(), Configuration.Provider {
     @Inject lateinit var time: TimeSource
     @Inject lateinit var folders: Lazy<FolderWatch>
     @Inject lateinit var scans: Lazy<ScanDesk>
-    override val workManagerConfiguration get() = Configuration.Builder().setWorkerFactory(workers).build()
+    override val workManagerConfiguration
+        get() = Configuration.Builder().setWorkerFactory(workers).build()
 
     /** A restore that was confirmed before the restart takes its place now, before anything can open the database. */
-    override fun attachBaseContext(base: Context) { super.attachBaseContext(base); Swap(base).finish() }
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(base)
+        Swap(base).finish()
+    }
 
     override fun onCreate() {
-        super.onCreate(); scope.launch { if ("ids.keep" !in preferences.flow.first().flags) documents.forgetGuestIds(time.today()) }
-        ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver { 
-            // Whatever was changed while the app was open is taken into account for the next alarm.
-            override fun onStop(owner: LifecycleOwner) { lock.left(); scope.launch { reminders.refresh() } }
-            override fun onStart(owner: LifecycleOwner) { lock.returned(); scope.launch { delay(QUIET); folders.get().look(); scans.get().resume() } } })
+        super.onCreate()
+        scope.launch { if ("ids.keep" !in preferences.flow.first().flags) documents.forgetGuestIds(time.today()) }
+        ProcessLifecycleOwner.get()
+            .lifecycle
+            .addObserver(
+                object : DefaultLifecycleObserver {
+                    // Whatever was changed while the app was open is taken into account for the next alarm.
+                    override fun onStop(owner: LifecycleOwner) {
+                        lock.left()
+                        scope.launch { reminders.refresh() }
+                    }
+
+                    override fun onStart(owner: LifecycleOwner) {
+                        lock.returned()
+                        scope.launch {
+                            delay(QUIET)
+                            folders.get().look()
+                            scans.get().resume()
+                        }
+                    }
+                }
+            )
     }
 
     /** New papers can wait until the first page stands. */
-    private companion object { const val QUIET = 2_500L }
+    private companion object {
+        const val QUIET = 2_500L
+    }
 }

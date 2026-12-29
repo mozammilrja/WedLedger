@@ -6,31 +6,91 @@ import com.wedledger.core.model.GroceryGroup
 import com.wedledger.core.model.GroceryItem
 import com.wedledger.core.model.Nature
 
-/** What a new wedding starts with. Names only: no prices, no amounts and no package sizes, because those differ from place to place. Everything can be renamed or removed. */
+/**
+ * What a new wedding starts with. Names only: no prices, no amounts and no package sizes, because those differ from
+ * place to place. Everything can be renamed or removed.
+ */
 object Catalogue {
-    private data class C(val key: String, val icon: String, val en: String, val hi: String, val parent: String? = null, val nature: Nature = Nature.OPERATIONAL)
-    private val CATEGORIES = listOf(
-        C("venue", "location_city", "Venue", "वेन्यू"), C("catering", "restaurant", "Catering", "कैटरिंग"), C("decor", "local_florist", "Decoration", "सजावट"), C("jewellery", "diamond", "Jewellery", "आभूषण"), C("attire", "checkroom", "Clothing & attire", "वस्त्र व परिधान"),
-        C("beauty", "face", "Makeup & grooming", "मेकअप व ग्रूमिंग"), C("photo", "photo_camera", "Photography", "फ़ोटोग्राफ़ी"), C("music", "music_note", "Music & lighting", "संगीत व लाइटिंग"), C("invites", "mail", "Invitations", "निमंत्रण"), C("stay", "hotel", "Accommodation", "ठहरने की व्यवस्था"),
-        C("transport", "directions_car", "Transport", "परिवहन"), C("gifts", "redeem", "Gifts & return gifts", "उपहार व रिटर्न गिफ़्ट"), C("ceremony", "celebration", "Ceremony arrangements", "रस्मों की व्यवस्था"), C("legal", "gavel", "Documents & registration", "दस्तावेज़ व पंजीकरण"), C("household", "home", "Household purchases", "गृहस्थी का सामान"),
-        C("damage", "report_problem", "Damage & penalties", "नुकसान व जुर्माना"), C("other", "category", "Other", "अन्य"), C("donation", "volunteer_activism", "Donations & charity", "दान व चैरिटी", nature = Nature.DONATION),
-        C("groceries", "shopping_basket", "Groceries", "किराना व राशन", "catering"), C("caterer", "restaurant", "Full-service caterer", "कैटरर", "catering"), C("cooking", "soup_kitchen", "Cooking labour", "रसोई मज़दूरी", "catering"), C("serving", "groups", "Serving staff", "परोसने वाले", "catering"),
-        C("equipment", "kitchen", "Equipment rental", "बर्तन व उपकरण किराया", "catering"), C("fuel", "propane_tank", "Fuel & electricity", "ईंधन व बिजली", "catering"), C("water", "water_drop", "Water & disposables", "पानी व डिस्पोज़ेबल", "catering"), C("treats", "cake", "Sweets & beverages", "मिठाई व पेय", "catering"), C("kitchen_other", "local_shipping", "Kitchen transport & other", "रसोई परिवहन व अन्य", "catering"),
+    private data class C(
+        val key: String,
+        val icon: String,
+        val en: String,
+        val hi: String,
+        val parent: String? = null,
+        val nature: Nature = Nature.OPERATIONAL,
     )
 
-    /** Ids are made from the wedding and the key, so every place in the app finds "groceries" again even after it was renamed. */
+    private val CATEGORIES =
+        listOf(
+            C("venue", "location_city", "Venue", "वेन्यू"),
+            C("catering", "restaurant", "Catering", "कैटरिंग"),
+            C("decor", "local_florist", "Decoration", "सजावट"),
+            C("jewellery", "diamond", "Jewellery", "आभूषण"),
+            C("attire", "checkroom", "Clothing & attire", "वस्त्र व परिधान"),
+            C("beauty", "face", "Makeup & grooming", "मेकअप व ग्रूमिंग"),
+            C("photo", "photo_camera", "Photography", "फ़ोटोग्राफ़ी"),
+            C("music", "music_note", "Music & lighting", "संगीत व लाइटिंग"),
+            C("invites", "mail", "Invitations", "निमंत्रण"),
+            C("stay", "hotel", "Accommodation", "ठहरने की व्यवस्था"),
+            C("transport", "directions_car", "Transport", "परिवहन"),
+            C("gifts", "redeem", "Gifts & return gifts", "उपहार व रिटर्न गिफ़्ट"),
+            C("ceremony", "celebration", "Ceremony arrangements", "रस्मों की व्यवस्था"),
+            C("legal", "gavel", "Documents & registration", "दस्तावेज़ व पंजीकरण"),
+            C("household", "home", "Household purchases", "गृहस्थी का सामान"),
+            C("damage", "report_problem", "Damage & penalties", "नुकसान व जुर्माना"),
+            C("other", "category", "Other", "अन्य"),
+            C("donation", "volunteer_activism", "Donations & charity", "दान व चैरिटी", nature = Nature.DONATION),
+            C("groceries", "shopping_basket", "Groceries", "किराना व राशन", "catering"),
+            C("caterer", "restaurant", "Full-service caterer", "कैटरर", "catering"),
+            C("cooking", "soup_kitchen", "Cooking labour", "रसोई मज़दूरी", "catering"),
+            C("serving", "groups", "Serving staff", "परोसने वाले", "catering"),
+            C("equipment", "kitchen", "Equipment rental", "बर्तन व उपकरण किराया", "catering"),
+            C("fuel", "propane_tank", "Fuel & electricity", "ईंधन व बिजली", "catering"),
+            C("water", "water_drop", "Water & disposables", "पानी व डिस्पोज़ेबल", "catering"),
+            C("treats", "cake", "Sweets & beverages", "मिठाई व पेय", "catering"),
+            C("kitchen_other", "local_shipping", "Kitchen transport & other", "रसोई परिवहन व अन्य", "catering"),
+        )
+
+    /**
+     * Ids are made from the wedding and the key, so every place in the app finds "groceries" again even after it was
+     * renamed.
+     */
     fun categoryId(weddingId: String, key: String) = "$weddingId:$key"
-    fun categories(w: String) = CATEGORIES.mapIndexed { i, c -> Category(categoryId(w, c.key), w, c.en, c.hi, c.key, c.icon, c.parent?.let { categoryId(w, it) }, c.nature, position = i) }
 
-    private val GROUPS = listOf(
-        Triple("grain", "Grains, pulses & flour", "अनाज, दाल व आटा"), Triple("spice", "Spices & dry fruits", "मसाले व मेवे"), Triple("dairy", "Dairy, paneer & khoya", "दूध, पनीर व खोया"), Triple("oil", "Oils, ghee & butter", "तेल, घी व मक्खन"), Triple("fresh", "Vegetables & fruits", "सब्ज़ी व फल"),
-        Triple("meat", "Meat, fish & eggs", "मांस, मछली व अंडे"), Triple("sweet", "Sugar, sweets & bakery", "चीनी, मिठाई व बेकरी"), Triple("drink", "Beverages, water & ice", "पेय, पानी व बर्फ़"), Triple("supply", "Disposables, cleaning & fuel", "डिस्पोज़ेबल, सफ़ाई व ईंधन"),
-    )
+    fun categories(w: String) = CATEGORIES.mapIndexed { i, c ->
+        Category(
+            categoryId(w, c.key),
+            w,
+            c.en,
+            c.hi,
+            c.key,
+            c.icon,
+            c.parent?.let { categoryId(w, it) },
+            c.nature,
+            position = i,
+        )
+    }
+
+    private val GROUPS =
+        listOf(
+            Triple("grain", "Grains, pulses & flour", "अनाज, दाल व आटा"),
+            Triple("spice", "Spices & dry fruits", "मसाले व मेवे"),
+            Triple("dairy", "Dairy, paneer & khoya", "दूध, पनीर व खोया"),
+            Triple("oil", "Oils, ghee & butter", "तेल, घी व मक्खन"),
+            Triple("fresh", "Vegetables & fruits", "सब्ज़ी व फल"),
+            Triple("meat", "Meat, fish & eggs", "मांस, मछली व अंडे"),
+            Triple("sweet", "Sugar, sweets & bakery", "चीनी, मिठाई व बेकरी"),
+            Triple("drink", "Beverages, water & ice", "पेय, पानी व बर्फ़"),
+            Triple("supply", "Disposables, cleaning & fuel", "डिस्पोज़ेबल, सफ़ाई व ईंधन"),
+        )
+
     fun groups(w: String) = GROUPS.mapIndexed { i, (k, en, hi) -> GroceryGroup("$w:g:$k", w, k, en, hi, position = i) }
 
     /** English | Hindi | other names, also as cooks write them | W, V or C for weight, volume or count */
-    private val ITEMS = mapOf(
-        "grain" to """
+    private val ITEMS =
+        mapOf(
+            "grain" to
+                """
             Basmati rice|बासमती चावल|basmati, chawal, biryani chawal, बासमती|W
             Rice|चावल|chawal, sona masoori, kolam, चाँवल|W
             Wheat flour|गेहूँ का आटा|atta, aata, gehu atta, आटा|W
@@ -53,7 +113,8 @@ object Catalogue {
             Sabudana|साबूदाना|sago, tapioca pearls|W
             Papad|पापड़|appalam|C
         """,
-        "spice" to """
+            "spice" to
+                """
             Salt|नमक|namak, tata salt|W
             Turmeric powder|हल्दी पाउडर|haldi, हल्दी|W
             Red chilli powder|लाल मिर्च पाउडर|lal mirch, mirchi powder, लाल मिर्च|W
@@ -100,7 +161,8 @@ object Catalogue {
             Dry coconut|सूखा नारियल|copra, khopra, nariyal bura, खोपरा|W
             Makhana|मखाना|fox nuts, phool makhana|W
         """,
-        "dairy" to """
+            "dairy" to
+                """
             Milk|दूध|doodh, dudh|V
             Curd|दही|dahi, yoghurt|W
             Paneer|पनीर|cottage cheese|W
@@ -110,7 +172,8 @@ object Catalogue {
             Cheese|चीज़|processed cheese|W
             Milk powder|दूध पाउडर|dairy whitener|W
         """,
-        "oil" to """
+            "oil" to
+                """
             Refined oil|रिफाइंड तेल|tel, cooking oil, sunflower oil, soyabean oil, तेल|V
             Mustard oil|सरसों का तेल|sarson tel, kachi ghani|V
             Groundnut oil|मूंगफली का तेल|peanut oil, singdana tel|V
@@ -118,7 +181,8 @@ object Catalogue {
             Vanaspati|वनस्पति घी|dalda, vanaspati ghee|W
             Butter|मक्खन|makkhan, amul butter|W
         """,
-        "fresh" to """
+            "fresh" to
+                """
             Onions|प्याज|pyaz, pyaaz, kanda, कांदा|W
             Potatoes|आलू|aloo, alu, batata|W
             Tomatoes|टमाटर|tamatar|W
@@ -157,7 +221,8 @@ object Catalogue {
             Pineapple|अनानास|ananas|C
             Betel leaves|पान के पत्ते|paan, pan patta, पान|C
         """,
-        "meat" to """
+            "meat" to
+                """
             Chicken|चिकन|murga, murgi, मुर्गा|W
             Mutton|मटन|goat meat, bakra, gosht, गोश्त|W
             Minced meat|कीमा|keema, qeema|W
@@ -165,7 +230,8 @@ object Catalogue {
             Prawns|झींगा|jhinga, shrimp|W
             Eggs|अंडे|anda, ande, अंडा|C
         """,
-        "sweet" to """
+            "sweet" to
+                """
             Sugar|चीनी|chini, shakkar, cheeni, शक्कर|W
             Jaggery|गुड़|gud, gur|W
             Bura sugar|बूरा|boora, powdered sugar|W
@@ -181,7 +247,8 @@ object Catalogue {
             Baking powder|बेकिंग पाउडर|baking soda, meetha soda, खाने का सोडा|W
             Yeast|यीस्ट|khameer, ख़मीर|W
         """,
-        "drink" to """
+            "drink" to
+                """
             Tea leaves|चाय पत्ती|chai patti, tea|W
             Coffee|कॉफ़ी|coffee powder|W
             Drinking water|पीने का पानी|pani, water jar, bisleri, पानी|V
@@ -193,7 +260,8 @@ object Catalogue {
             Ice|बर्फ़|baraf, ice block, बर्फ|W
             Ice cream|आइसक्रीम|kulfi, कुल्फ़ी|V
         """,
-        "supply" to """
+            "supply" to
+                """
             Plates|प्लेट|thali, disposable plate, pattal, पत्तल|C
             Bowls|कटोरी|donga, dona, katori, दोना|C
             Glasses|गिलास|glass, disposable glass|C
@@ -211,10 +279,27 @@ object Catalogue {
             Diesel|डीज़ल|generator diesel|V
             Matchboxes|माचिस|machis|C
         """,
-    )
+        )
+
     fun items(w: String): List<GroceryItem> = ITEMS.flatMap { (g, t) ->
-        t.trimIndent().lines().filter { it.isNotBlank() }.map { l ->
-            val (en, hi, also, d) = l.split('|'); GroceryItem("$w:i:${en.lowercase().filter { it.isLetterOrDigit() }}", w, en, hi, also, g, when (d) { "W" -> Dimension.WEIGHT; "V" -> Dimension.VOLUME; else -> Dimension.COUNT })
-        }
+        t.trimIndent()
+            .lines()
+            .filter { it.isNotBlank() }
+            .map { l ->
+                val (en, hi, also, d) = l.split('|')
+                GroceryItem(
+                    "$w:i:${en.lowercase().filter { it.isLetterOrDigit() }}",
+                    w,
+                    en,
+                    hi,
+                    also,
+                    g,
+                    when (d) {
+                        "W" -> Dimension.WEIGHT
+                        "V" -> Dimension.VOLUME
+                        else -> Dimension.COUNT
+                    },
+                )
+            }
     }
 }

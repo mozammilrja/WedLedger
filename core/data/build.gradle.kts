@@ -4,7 +4,9 @@ plugins {
     alias(libs.plugins.hilt)
     alias(libs.plugins.kotlin.serialization)
 }
+
 android { testOptions { unitTests.isIncludeAndroidResources = true } }
+
 dependencies {
     api(project(":core:finance"))
     api(project(":core:inventory"))

@@ -17,27 +17,77 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
-/** Carries out what the user does on a screen. It outlives turning the phone, so a save that has begun is finished and reported exactly once. */
+/**
+ * Carries out what the user does on a screen. It outlives turning the phone, so a save that has begun is finished and
+ * reported exactly once.
+ */
 @HiltViewModel
-class ScreenModel @Inject constructor(val hub: Hub, val ledger: Ledger, val pantry: Pantry, val registry: Registry, val setup: Setup) : ViewModel() {
-    var busy by mutableStateOf(false); private set
+class ScreenModel
+@Inject
+constructor(val hub: Hub, val ledger: Ledger, val pantry: Pantry, val registry: Registry, val setup: Setup) :
+    ViewModel() {
+    var busy by mutableStateOf(false)
+        private set
+
     /** Why the last action without a form was refused. */
     var refused by mutableStateOf<List<Issue>>(emptyList())
 
-    /** Runs [action] for the current wedding. With a [form], refusals appear at its fields and its operation id makes a double tap harmless. */
-    fun send(form: Form? = null, onDone: (String) -> Unit = {}, action: suspend (w: String, op: String) -> Outcome<String>) {
-        if (busy) return; busy = true; refused = emptyList()
+    /**
+     * Runs [action] for the current wedding. With a [form], refusals appear at its fields and its operation id makes a
+     * double tap harmless.
+     */
+    fun send(
+        form: Form? = null,
+        onDone: (String) -> Unit = {},
+        action: suspend (w: String, op: String) -> Outcome<String>,
+    ) {
+        if (busy) return
+        busy = true
+        refused = emptyList()
         viewModelScope.launch {
-            val r = try { hub.weddingId.first()?.let { action(it, form?.op ?: newId()) } ?: Outcome.Refused(Problem.NOT_FOUND) } catch (e: CancellationException) { throw e } catch (e: ArithmeticException) { Outcome.Refused(Problem.TOO_LARGE) } catch (e: Exception) { Outcome.Refused(Problem.FAILED, detail = e.javaClass.simpleName) } finally { busy = false }
-            when (r) { is Outcome.Done -> { form?.issues = emptyList(); form?.saved(); onDone(r.value) }; is Outcome.Refused -> if (form != null) form.issues = r.issues else refused = r.issues }
+            val r =
+                try {
+                    hub.weddingId.first()?.let { action(it, form?.op ?: newId()) } ?: Outcome.Refused(Problem.NOT_FOUND)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: ArithmeticException) {
+                    Outcome.Refused(Problem.TOO_LARGE)
+                } catch (e: Exception) {
+                    Outcome.Refused(Problem.FAILED, detail = e.javaClass.simpleName)
+                } finally {
+                    busy = false
+                }
+            when (r) {
+                is Outcome.Done -> {
+                    form?.issues = emptyList()
+                    form?.saved()
+                    onDone(r.value)
+                }
+                is Outcome.Refused -> if (form != null) form.issues = r.issues else refused = r.issues
+            }
         }
     }
-    fun run(action: suspend () -> Unit) { viewModelScope.launch { action() } }
+
+    fun run(action: suspend () -> Unit) {
+        viewModelScope.launch { action() }
+    }
+
     fun choose(change: (Prefs) -> Prefs) = run { hub.preferences.change(change) }
 }
+
 /** Tests that draw screens without the whole app put their own model here. */
 val LocalScreenModel = androidx.compose.runtime.staticCompositionLocalOf<ScreenModel?> { null }
+
 @Composable fun model(): ScreenModel = LocalScreenModel.current ?: hiltViewModel()
 
 /** Says why an action that has no form was refused. */
-@Composable fun ScreenModel.Refusal() { refused.forEach { com.wedledger.core.designsystem.Note(it.sentence(), com.wedledger.core.designsystem.Sym.Error, com.wedledger.core.designsystem.Tone.BAD) } }
+@Composable
+fun ScreenModel.Refusal() {
+    refused.forEach {
+        com.wedledger.core.designsystem.Note(
+            it.sentence(),
+            com.wedledger.core.designsystem.Sym.Error,
+            com.wedledger.core.designsystem.Tone.BAD,
+        )
+    }
+}

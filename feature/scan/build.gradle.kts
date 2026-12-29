@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
 }
+
 dependencies {
     implementation(project(":core:scan"))
     implementation(project(":core:camera"))
