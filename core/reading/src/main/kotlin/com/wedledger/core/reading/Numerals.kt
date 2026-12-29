@@ -137,8 +137,27 @@ object Numerals {
         val letters = s.count { !it.isDigit() && it !in ",." }
         val others = ArrayList<BigDecimal>()
         var lost = false
-        if (s.length > 4 && s.last() in LOOK && Regex("""[.,]\d\d$""").containsMatchIn(s.dropLast(1)))
-            value(s.dropLast(1).map { LOOK[it] ?: it }.joinToString(""))?.let { others += it.first }
+        if (s.length > 4 && s.last() in LOOK && Regex("""[.,]\d\d$""").containsMatchIn(s.dropLast(1))) {
+            // "1026.00O": three signs behind the point, and the last one isn't even a figure.
+            val v = value(s.dropLast(1).map { LOOK[it] ?: it }.joinToString(""))
+            if (
+                v != null &&
+                    v.second &&
+                    s.dropLast(1).endsWith(".00") &&
+                    s.last() in "Oo" &&
+                    s.dropLast(1).none { it in LOOK }
+            ) {
+                s = s.dropLast(1)
+                sure = minOf(sure, 80)
+            } else v?.let { others += it.first }
+        } else if (s.length > 4 && s.last() in "Oo" && digits >= 4)
+            // "Z89,600O"
+            parse(s.dropLast(1), c)?.let { others += listOf(it.value) + it.others }
+        else if (s.any { it == 'O' || it == 'o' })
+            // "1,57.500O.00": the same nought was read twice.
+            value(s.filter { it != 'O' && it != 'o' }.map { LOOK[it] ?: it }.joinToString(""))
+                ?.takeIf { it.second }
+                ?.let { others += it.first }
         if (letters > 0) {
             // A foreign sign in front of a well-formed number is most likely the rupee sign.
             if (
@@ -180,6 +199,9 @@ object Numerals {
                     } else others.add(v)
                 }
             }
+        // "18,0000" has a nought too many.
+        if (lost && ',' in s && Regex("""0{4,}$""").containsMatchIn(s))
+            value(s.dropLast(1))?.takeIf { it.second }?.let { others.add(it.first) }
         if (',' !in s && s.count { it == '.' } == 1 && s.substringAfter('.').length == 3) {
             BigDecimal(s).let { others.add(it) }
             sure = minOf(sure, 72)
@@ -260,6 +282,11 @@ object Numerals {
             if (
                 SIGN.matchEntire(t.trimEnd(':')) != null ||
                     t.length == 1 && !t[0].isDigit() && t[0] in LIKE_RUPEE && t != "X" ||
+                    // A single Hindi digit in front of Latin ones.
+                    t.length == 1 &&
+                        t[0] in '०'..'९' &&
+                        l.getOrNull(j)?.t?.let { n -> n.count { it in '0'..'9' } >= 4 && n.none { it in '०'..'९' } } ==
+                            true ||
                     t == "Rs:" ||
                     t == "Rs.:"
             ) {
@@ -275,7 +302,8 @@ object Numerals {
             // "1,25," and "000", or "45,000" and ".00"
             while (j < l.size) {
                 val n = l[j]
-                val close = n.x - l[j - 1].right < r.gap(w.h) * 45 / 100
+                val gap = n.x - l[j - 1].right
+                val close = gap < r.gap(w.h) * 45 / 100 || gap < r.gap(w.h) && torn(text, n.t)
                 val joins =
                     text.isNotEmpty() &&
                         (torn(text, n.t) ||
@@ -346,8 +374,12 @@ object Numerals {
         val before = t.substring(0, m.range.first).lowercase()
         val after = t.substring(m.range.last + 1).lowercase().trimEnd('.')
         return if (
-            (before.isEmpty() || before == "@" || before == "x" || before == "×" || before == "=") &&
-                (after.isEmpty() || Units.of(after) != null || after == "x" || after == "×")
+            (before.isEmpty() ||
+                before.endsWith("₹") ||
+                before == "@" ||
+                before == "x" ||
+                before == "×" ||
+                before == "=") && (after.isEmpty() || Units.of(after) != null || after == "x" || after == "×")
         )
             parse(m.value, w.sure)?.let { Num(it.value, minOf(it.sure, 92), it.money, w.t, it.others, listOf(w)) }
         else null
@@ -406,7 +438,7 @@ object Units {
                     "kg kgs kilo kilos kilogram kilograms kg. kgm किलो कि.ग्रा कि.ग्रा. किग्रा किलोग्राम केजी के.जी",
                 "GRAM" to "g gm gms gram grams gr ग्राम ग्रा ग्रा.",
                 "QUINTAL" to "qtl quintal quintals qntl क्विंटल कुंतल कुंटल",
-                "LITRE" to "l lt ltr ltrs litre litres liter liters lit लीटर ली ली. लि लि.",
+                "LITRE" to "l lt ltr ltrs itr itrs litre litres liter liters lit लीटर ली ली. लि लि.",
                 "MILLILITRE" to "ml मिली मि.ली",
                 "PIECE" to "pc pcs piece pieces nos no no. nos. each ea unit units नग पीस अदद",
                 "DOZEN" to "dz doz dozen dozens dzn दर्जन",
@@ -414,12 +446,12 @@ object Units {
                 "BOX" to "box boxes bx ctn carton डिब्बा डिब्बे पेटी",
                 "BAG" to "bag bags थैला थैली कट्टा कट्टे",
                 "SACK" to "sack sacks bori boriyan बोरी बोरियाँ बोरा",
-                "TIN" to "tin tins peepa kanastar टिन पीपा कनस्तर",
+                "TIN" to "tin tins peepa kanastar टिन टीन पीपा कनस्तर",
                 "BOTTLE" to "btl bottle bottles बोतल",
                 "CRATE" to "crate crates क्रेट",
                 "CYLINDER" to "cyl cylinder cylinders सिलेंडर सिलिंडर",
                 "CUSTOM" to
-                    "plate plates thali thalis प्लेट थाली bunch bunches गड्डी mtr meter meters metre metres मीटर day days दिन hr hrs hour hours sqft set sets सेट",
+                    "pair pairs जोड़ी plate plates thali thalis प्लेट थाली bunch bunches गड्डी mtr meter meters metre metres मीटर day days दिन hr hrs hour hours sqft sq ft feet वर्ग वर्गफुट फुट set sets सेट",
             )
             .flatMap { (k, v) -> v.split(' ').map { it to k } }
             .toMap()

@@ -219,6 +219,16 @@ class Row(val words: List<Word>, val page: Int, val tall: Int) {
         words.filter { it !in used }
     }
 
+    /** The words between wide gaps: what a table has in one of its fields. */
+    val cells: List<List<Word>> by lazy {
+        val out = ArrayList<ArrayList<Word>>()
+        for (w in words) {
+            val last = out.lastOrNull()?.last()
+            if (last == null || w.x - last.right > gap(height) * 1.2) out += arrayListOf(w) else out.last() += w
+        }
+        out
+    }
+
     /** The width of a letter's height: heights and widths are measured against different sides of the page. */
     fun gap(h: Int) = h.toLong() * tall / 1000
 
@@ -227,7 +237,8 @@ class Row(val words: List<Word>, val page: Int, val tall: Int) {
             val open = ArrayList<ArrayList<Word>>()
             // From left to right, each word joins the line whose last word stands at the same height. A page that is
             // slightly askew doesn't matter that way.
-            for (w in once(p.words.filter { it.t.isNotBlank() && it.w > 0 && it.h > 0 }).sortedBy { it.x }) {
+            val all = p.words.filter { it.t.isNotBlank() && it.w > 0 && it.h > 0 }.map(Word::own)
+            for (w in once(all).sortedBy { it.x }) {
                 val fit =
                     open
                         .filter { l ->

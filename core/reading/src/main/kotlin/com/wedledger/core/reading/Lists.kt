@@ -51,9 +51,31 @@ object Lists {
      */
     fun groceries(rows: List<Row>): List<Item> {
         var no = 0
-        return rows.flatMap(::split).mapNotNull { (r, text) -> // "2.6 tins" behind line 1 is line 2 with 6 tins.
+        // What stands above the first quantity is the heading, when nearly every other line has one.
+        val figures = rows.map { r -> r.text.any(Char::isDigit) }
+        val from = if (figures.count { it } * 10 >= rows.size * 7) figures.indexOf(true).coerceAtLeast(0) else 0
+        // Numbered lines: "1.100 kg Rice" is a hundred kilos on line 1.
+        val numbered =
+            rows
+                .drop(from)
+                .mapNotNull { Regex("""^[(\[]?(\d{1,2})[.,)\]]""").find(it.low.trim())?.groupValues?.get(1)?.toInt() }
+                .let { l -> l.size >= 3 && l.withIndex().count { (i, n) -> n == i + 1 } * 3 >= l.size * 2 }
+        val lines =
+            rows.drop(from).filterNot { r ->
+                // "For 250 guests" and "Please deliver by Friday." are no goods.
+                val units = r.words.any { isUnit(it) }
+                !units && PEOPLE.containsMatchIn(r.low) ||
+                    r.text.none(Char::isDigit) && r.words.size >= 5 && r.text.trim().last() in ".।!"
+            }
+        return lines.flatMap(::split).mapNotNull { (r, text) ->
             var t = text.latinDigits().trim()
-            val own = Regex("""^[(\[]?(\d{1,3})\s*[.)\]]""").find(t)
+            // "2.6 tins" behind line 1 is line 2 with 6 tins, but at the beginning "1.5 kg" are one and a half kilos.
+            val own =
+                Regex(
+                        if (no == 0 && !numbered) """^[(\[]?(\d{1,3})\s*[.,)\]](?!\d)"""
+                        else """^[(\[]?(\d{1,3})\s*[.,)\]]"""
+                    )
+                    .find(t)
             if (own != null && own.groupValues[1].toInt() == no + 1) {
                 no++
                 t = t.substring(own.range.last + 1).trim()
@@ -61,6 +83,15 @@ object Lists {
             grocery(t, r)
         }
     }
+
+    private val PEOPLE = Regex("""मेहमान|guests?\b|people|persons|लोगों|व्यक्तियों""")
+
+    /** "kg", but also "35kg" and "३टीन". */
+    private fun isUnit(w: Word) =
+        Units.of(w.t) != null ||
+            Regex("""[\d.,]+([\p{L}\p{M}.]+)""").matchEntire(w.t.latinDigits())?.let {
+                Units.of(it.groupValues[1]) != null
+            } == true
 
     /** 3O is 30 and s60 is 60, but 5l are five litres. */
     private fun straight(t: String) =
@@ -99,9 +130,7 @@ object Lists {
                     w.x - cur.last().right > r.gap(r.height) * 3 &&
                     cur.any { it.t.latinDigits().any(Char::isDigit) } &&
                     cur.any { it.t.any(Char::isLetter) } &&
-                    r.words
-                        .dropWhile { it !== w }
-                        .let { rest -> rest.any { it.t.any(Char::isLetter) && Units.of(it.t) == null } }
+                    r.words.dropWhile { it !== w }.let { rest -> rest.any { it.t.any(Char::isLetter) && !isUnit(it) } }
             ) {
                 parts += cur
                 cur = ArrayList()
@@ -181,8 +210,23 @@ object Lists {
         (if (Regex("""\d+,\d{3}""").matches(t)) t.replace(",", "") else t.replace(',', '.')).toBigDecimalOrNull()
 
     /** A family on each line: its name, how many people, and a telephone number if there is one. */
-    fun guests(rows: List<Row>): List<Item> = rows.mapNotNull { r ->
-        var t = r.text.latinDigits().replace(Regex("""^[(\[]?\d{1,4}\s*[.)\]]\s*"""), "")
+    fun guests(rows: List<Row>): List<Item> {
+        val head = rows.indexOfFirst { r ->
+            r.words.count { w -> w.t.lowercase().trim('.', ':', ',') in COLUMNS } >= 2 && r.numbers.isEmpty()
+        }
+        val place = rows.getOrNull(head)?.let { r -> PLACE.containsMatchIn(r.low) } == true
+        return rows.withIndex().mapNotNull { (i, r) -> if (i <= head) null else guest(r, head >= 0, place) }
+    }
+
+    private val COLUMNS =
+        "no sno s.no sr name names guest guests family city place village mobile phone contact persons person pax members adults total नाम परिवार शहर गाँव स्थान मोबाइल फोन संख्या व्यक्ति सदस्य लोग"
+            .split(' ')
+            .toSet()
+    private val PLACE = Regex("""\b(city|place|village|town|address)\b|शहर|गाँव|स्थान|पता""")
+
+    private fun guest(r: Row, table: Boolean, place: Boolean): Item? {
+        val number = Regex("""^[(\[]?\d{1,4}\s*[.)\]]\s*""")
+        var t = r.text.latinDigits().replace(number, "")
         val phone =
             Regex("""(?:\+?91[\s\-]?|0)?([6-9]\d{4}[\s\-]?\d{5})(?!\d)""")
                 .find(t)
@@ -191,27 +235,42 @@ object Lists {
                 ?.get(1)
                 ?.filter(Char::isDigit)
                 .orEmpty()
-        val n = Regex("""(?<!\d)(\d{1,3})(?!\d)""").find(t)?.also { t = t.removeRange(it.range) }?.value.orEmpty()
+        val small = Regex("""(?<!\d)(\d{1,3})(?!\d)""")
+        // In a table the running number stands in front and the number of people behind the name.
+        val all = small.findAll(t).toList()
+        val first = all.firstOrNull()?.takeIf { table && it.range.first == 0 && all.size > 1 }
+        val n = (if (table) all.lastOrNull { it !== first } else all.firstOrNull())
         val name =
-            t.replace(
+            if (place)
+                r.cells
+                    .firstOrNull { c -> c.sumOf { w -> w.t.count(Char::isLetter) } >= 3 }
+                    ?.joinToString(" ") { it.t }
+                    .orEmpty()
+                    .replace(Regex("""^[\d.)\]\s]+"""), "")
+            else
+                listOfNotNull(n, first).sortedByDescending { it.range.first }.fold(t) { a, m -> a.removeRange(m.range) }
+        val clean =
+            name
+                .replace(
                     Regex("""\b(pax|persons?|members?|people|log)\b|लोग|व्यक्ति|सदस्य""", RegexOption.IGNORE_CASE),
                     "",
                 )
                 .trim(' ', '-', '–', ':', '.', ',', '|', '(', ')')
                 .replace(Regex("""\s+"""), " ")
-        if (
-            name.count(Char::isLetter) < 3 ||
-                Regex("""guest list|मेहमान सूची|^name|^नाम|^s\.?\s?no|total|कुल""").containsMatchIn(name.lowercase())
+        return if (
+            clean.count(Char::isLetter) < 3 ||
+                Regex("""guest list|मेहमान सूची|की सूची|^name|^नाम|^s\.?\s?no|total|कुल""")
+                    .containsMatchIn(clean.lowercase())
         )
             null
         else
             Item(
-                name.take(80),
-                n,
+                clean.take(80),
+                n?.value.orEmpty(),
                 "",
                 phone,
                 "",
-                minOf(if (n.isEmpty()) 66 else 84, r.sure),
+                minOf(if (n == null) 66 else 84, r.sure),
                 r.page,
                 r.box,
                 false,
@@ -228,6 +287,7 @@ object Statements {
     private val OUT = listOf("withdrawal", "withdrawals", "debit", "dr", "paid out", "निकासी", "नामे")
     private val IN = listOf("deposit", "deposits", "credit", "cr", "paid in", "जमा")
     private val BAL = listOf("balance", "शेष")
+    private val ONE = listOf("amount", "राशि", "रकम")
     private val REF = Regex("""(?<![\d])(\d{12})(?!\d)|\b([A-Z]{4}[A-Z0-9]?\d{10,18})\b""")
 
     fun reference(text: String): String =
@@ -235,7 +295,7 @@ object Statements {
 
     fun read(rows: List<Row>): List<Entry> {
         val head = rows.indexOfFirst { r ->
-            listOf(OUT, IN, BAL).count { l -> r.words.any { it.t.lowercase().trim('.', '(', ')') in l } } >= 2
+            listOf(OUT, IN, BAL, ONE).count { l -> r.words.any { it.t.lowercase().trim('.', '(', ')') in l } } >= 2
         }
         fun at(l: List<String>) =
             rows
@@ -243,18 +303,31 @@ object Statements {
                 ?.words
                 ?.firstOrNull { it.t.lowercase().trim('.', '(', ')') in l }
                 ?.let { it.x + it.w / 2 }
+        // "-50,000.00" and "+84,500.00" in a single column: the sign says where the money went.
+        val single =
+            rows.getOrNull(head)?.let { r -> r.words.any { it.t.lowercase().trim('.', '(', ')') in ONE } } == true
         val xo = at(OUT)
         val xi = at(IN)
         val xb = at(BAL)
         class Raw(val row: Row, val date: LocalDate, val nums: List<Num>, var text: String)
         val raw = ArrayList<Raw>()
+        // "02 Nov" without a year is of the last year named above.
+        val year = rows.take(head + 1).flatMap { r -> Dates.all(r.text) }.maxOfOrNull { it.date }?.year
         for (r in rows.drop(head + 1)) {
-            val d = Dates.all(r.text).firstOrNull()
+            val short = year?.let { y ->
+                Regex("""^(\d{1,2})[\s\-]([\p{L}\p{M}]{3,9})(?!\s*[\d\-']{2,})""").find(r.text.latinDigits())?.let { m
+                    ->
+                    Dates.all("${m.value} $y").firstOrNull()
+                }
+            }
+            val d = Dates.all(r.text).firstOrNull() ?: short
             val nums =
                 r.numbers.filter {
-                    it.value.signum() >= 0 &&
+                    (single || it.value.signum() >= 0) &&
                         !it.percent &&
-                        (it.money || Regex("""\.\d\d$""").containsMatchIn(it.raw) || ',' in it.raw)
+                        (it.money ||
+                            Regex("""\.\d\d(\s*[cd]r\.?)?$""", RegexOption.IGNORE_CASE).containsMatchIn(it.raw) ||
+                            ',' in it.raw)
                 }
             if (d != null && d.start < 8 && nums.isNotEmpty())
                 raw +=
@@ -266,6 +339,7 @@ object Statements {
                             .filter { w -> nums.none { w in it.words } }
                             .joinToString(" ") { it.t }
                             .replace(Dates.IN_TEXT, "")
+                            .removePrefix(if (short != null) short.raw.substringBeforeLast(' ') else "")
                             .trim(),
                     )
             else if (
@@ -285,7 +359,7 @@ object Statements {
             val balance =
                 if (n.size >= 2 || xb != null && n.size == 1 && abs((n[0].x + n[0].right) / 2 - xb) < 700) n.last()
                 else null
-            val moved = (if (balance != null) n.dropLast(1) else n).filter { it.value.signum() > 0 }
+            val moved = (if (balance != null) n.dropLast(1) else n).filter { it.value.signum() != 0 }
             val m = moved.lastOrNull()
             if (m == null) {
                 balance?.let { last = it.value }
@@ -297,16 +371,20 @@ object Statements {
             val byBalance =
                 if (b != null && before != null) {
                     val v =
-                        (listOf(m.value) + m.others).firstOrNull {
-                            (before - it - b).abs() < BigDecimal.ONE || (before + it - b).abs() < BigDecimal.ONE
-                        }
+                        (listOf(m.value) + m.others)
+                            .map { it.abs() }
+                            .firstOrNull {
+                                (before - it - b).abs() < BigDecimal.ONE || (before + it - b).abs() < BigDecimal.ONE
+                            }
                     v?.let { it to ((before - it - b).abs() < BigDecimal.ONE) }
                 } else null
             val goes =
                 byBalance?.second
-                    ?: if (m.side.isNotEmpty()) m.side == "dr"
+                    ?: if (m.value.signum() < 0) true
+                    else if (single && m.raw.trim().startsWith("+")) false
+                    else if (m.side.isNotEmpty()) m.side == "dr"
                     else if (xo != null && xi != null) abs(mid - xo) < abs(mid - xi) else null
-            val v = (byBalance?.first ?: m.value).stripTrailingZeros().toPlainString()
+            val v = (byBalance?.first ?: m.value.abs()).stripTrailingZeros().toPlainString()
             val sure = if (byBalance != null) 97 else if (goes != null) minOf(80, m.sure) else 45
             out +=
                 Entry(

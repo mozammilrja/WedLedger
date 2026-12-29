@@ -49,10 +49,26 @@ object Slips {
             "postbank",
         )
 
-    internal fun vpa(rows: List<Row>): Found? = rows.firstNotNullOfOrNull { r ->
-        VPA.find(r.text.replace(" @", "@").replace("@ ", "@"))?.let { m ->
-            val v = m.groupValues[1].lowercase()
-            Found("vpa", v, minOf(if (v.substringAfter('@') in BANKED) 94 else 70, r.sure + 10), r.page, r.box, r.text)
+    private val sender = Regex("""^\s*(?:from|debited from|paid by)\s*:""", RegexOption.IGNORE_CASE)
+    private val recipient = Regex("""^\s*(?:to|paid to|payee)\s*:""", RegexOption.IGNORE_CASE)
+
+    internal fun vpa(rows: List<Row>): Found? {
+        var senderSection = false
+        return rows.firstNotNullOfOrNull { r ->
+            if (sender.containsMatchIn(r.text)) senderSection = true
+            if (recipient.containsMatchIn(r.text)) senderSection = false
+            if (senderSection) return@firstNotNullOfOrNull null
+            VPA.find(r.text.replace(" @", "@").replace("@ ", "@"))?.let { m ->
+                val v = m.groupValues[1].lowercase()
+                Found(
+                    "vpa",
+                    v,
+                    minOf(if (v.substringAfter('@') in BANKED) 94 else 70, r.sure + 10),
+                    r.page,
+                    r.box,
+                    r.text,
+                )
+            }
         }
     }
 
@@ -101,12 +117,12 @@ object Slips {
     private val WAITING = listOf("pending", "processing", "in progress", "लंबित")
     private val TO =
         Regex(
-            """^(?:paid to|sent to|payment to|money sent to|to|payee|banking name|को भुगतान|प्राप्तकर्ता)\s*[:\-]?\s*(.*)$""",
+            """^(?:paid to|paying to|sent to|payment to|money sent to|to|payee|banking name|इन्हें भुगतान किया गया|इन्हें भुगतान|भुगतान किया गया|को भुगतान|प्राप्तकर्ता|पाने वाला)(?![\p{L}\p{M}])\s*[:\-]?\s*(.*)$""",
             RegexOption.IGNORE_CASE,
         )
     private val UTR =
         Regex(
-            """(?:upi\s*(?:transaction|txn|ref(?:erence)?)?\s*(?:id|no|number)?|utr(?:\s*(?:no|number))?|ref(?:erence)?\s*(?:no|number|id)?|यूटीआर)\s*[.:#\-]*\s*(\d[\d ]{10,14}\d)""",
+            """(?:upi\s*(?:transaction|txn|ref(?:erence)?)?\s*(?:id|no|number)?|utr(?:\s*(?:no|number))?|ref(?:erence)?\s*(?:no|number|id)?|यूटीआर|यूपीआई\s*(?:संदर्भ|आईडी)?\s*(?:संख्या|नं)?|संदर्भ\s*(?:संख्या|नं)?)\s*[.:#\-]*\s*(\d[\d ]{10,14}\d)""",
             RegexOption.IGNORE_CASE,
         )
 
@@ -127,8 +143,12 @@ object Slips {
             big.filter { (r, n) -> n.money || n.words.maxOf { it.h } >= tall * 0.8 }
                 .filter { (_, n) -> n.raw.count(Char::isDigit) < 10 }
         val best = amounts.maxByOrNull { (r, n) -> n.words.maxOf { it.h } * (if (n.money) 1.5 else 1.0) }
-        best?.let { (r, n) ->
-            val same = amounts.count { it.second.value.compareTo(n.value) == 0 } > 1
+        // Some screens show the sum in words too. That tells a rupee sign from a 2 or a 7.
+        val worded = Worded.find(rows)
+        best?.let { (r, x) ->
+            val said = Worded.confirms(worded, x)
+            val n = if (said != null && said.compareTo(x.value) != 0) x.with(said, 90) else x
+            val same = said != null || amounts.count { it.second.value.compareTo(n.value) == 0 } > 1
             val options =
                 (n.others + amounts.map { it.second.value })
                     .filter { it.compareTo(n.value) != 0 }
@@ -156,7 +176,7 @@ object Slips {
             ?: rows
                 .withIndex()
                 .firstNotNullOfOrNull { (i, r) ->
-                    if (Regex("""upi|utr|ref|transaction""").containsMatchIn(r.low))
+                    if (Regex("""upi|utr|ref|transaction|यूपीआई|यूटीआर|संदर्भ""").containsMatchIn(r.low))
                         (listOf(r) + listOfNotNull(rows.getOrNull(i + 1))).firstNotNullOfOrNull { x ->
                             Regex("""(?<!\d)\d{12}(?!\d)""").find(x.low.replace(" ", ""))?.let { x to it.value }
                         }
@@ -169,7 +189,7 @@ object Slips {
             rows
                 .withIndex()
                 .firstNotNullOfOrNull { (i, r) ->
-                    if (Regex("""upi|utr|ref|transaction""").containsMatchIn(r.low))
+                    if (Regex("""upi|utr|ref|transaction|यूपीआई|यूटीआर|संदर्भ""").containsMatchIn(r.low))
                         (listOf(r) + listOfNotNull(rows.getOrNull(i + 1))).firstNotNullOfOrNull { x ->
                             Regex("""(?<!\d)\d{10,14}(?!\d)""").find(x.low.replace(" ", ""))?.let { x to it.value }
                         }
@@ -186,8 +206,12 @@ object Slips {
                     else
                         rows
                             .getOrNull(i + 1)
-                            ?.takeIf { x -> x.text.count(Char::isLetter) >= 3 && '@' !in x.text && x.numbers.isEmpty() }
-                            ?.let { it to it.text }
+                            ?.let { x ->
+                                // The amount may stand in the same line.
+                                val used = x.numbers.flatMap { it.words }.toSet()
+                                x to x.words.filter { it !in used }.joinToString(" ") { it.t }
+                            }
+                            ?.takeIf { (_, t) -> t.count(Char::isLetter) >= 3 && '@' !in t }
                 }
             }
             ?.let { (r, n) ->
@@ -241,27 +265,33 @@ object Slips {
     fun receipt(rows: List<Row>, today: LocalDate): List<Found> {
         val b = Bills.read(rows, today)
         val out =
-            b.found.filter { it.key in setOf("vendor", "gstin", "invoice", "date", "phone", "vpa") }.toMutableList()
+            b.found
+                .filter { it.key in setOf("vendor", "gstin", "invoice", "date", "phone", "vpa", "open") }
+                .toMutableList()
         val total = b.found.find { it.key == "total" }
+        // What is still to be paid isn't what was received.
+        val rest = Regex("""balance|(?<!\p{L})(due|बाकी|बाक़ी|बकाया|शेष)(?!\p{L})""")
         val nums =
             rows
-                .filter { Dates.all(it.text).isEmpty() }
+                .filter { Dates.all(it.text).isEmpty() && !rest.containsMatchIn(it.low) }
                 .flatMap { r ->
                     r.numbers
                         .filter { it.value.signum() > 0 && !it.percent && it.raw.count(Char::isDigit) < 10 }
                         .map { r to it }
                 }
-        val n = nums.filter { it.second.money }.maxByOrNull { it.second.value } ?: nums.maxByOrNull { it.second.value }
-        val words = rows.firstNotNullOfOrNull { r ->
-            if (r.low.contains("rupees") || r.low.contains("रुपये") || r.low.contains("रुपए"))
-                Spoken.number(
-                        r.low.substringAfter("rupees").substringAfter("रुपये").substringAfter("रुपए").ifBlank {
-                            r.low.substringBefore("rupees")
-                        }
-                    )
-                    ?.let { r to it }
-            else null
-        }
+        val worded = Worded.find(rows.filter { !rest.containsMatchIn(it.low) })
+        val words =
+            worded.firstOrNull { w ->
+                nums.any { (_, x) -> (listOf(x.value) + x.others).any { it.compareTo(w.second) == 0 } }
+            } ?: worded.firstOrNull()
+        val got = Regex("""received|amount|राशि|प्राप्त|रकम|sum""")
+        val n =
+            words?.let { w ->
+                nums.firstOrNull { (_, x) -> (listOf(x.value) + x.others).any { it.compareTo(w.second) == 0 } }
+            }
+                ?: nums.filter { it.second.money && got.containsMatchIn(it.first.low) }.maxByOrNull { it.second.value }
+                ?: nums.filter { it.second.money }.maxByOrNull { it.second.value }
+                ?: nums.maxByOrNull { it.second.value }
         // Figures and words saying the same is as good as it gets.
         if (n != null || words != null || total != null) {
             val spoken = words?.second
@@ -370,9 +400,14 @@ object Slips {
         val names = text - wish
         val from =
             text.withIndex().firstNotNullOfOrNull { (i, r) ->
-                Regex("""(?:from|by|से|की ओर से)\s*[:\-]\s*(.{3,})""", RegexOption.IGNORE_CASE).find(r.text)?.let {
-                    r to it.groupValues[1]
-                }
+                Regex(
+                        """(?:from|by|से|की ओर से|भेंटकर्ता|शुभेच्छु|प्रेषक)\s*[:\-]\s*(.{3,})""",
+                        RegexOption.IGNORE_CASE,
+                    )
+                    .find(r.text)
+                    ?.let {
+                        r to it.groupValues[1]
+                    }
                     ?: if (Regex("""(from|wishes|compliments)\s*[:\-]?$""").containsMatchIn(r.low.trim()))
                         text.getOrNull(i + 1)?.let { it to it.text }
                     else null
@@ -412,6 +447,11 @@ object Slips {
                         it.text,
                     )
             }
+        rows
+            .firstNotNullOfOrNull { r -> Dates.all(r.text).firstOrNull()?.let { r to it } }
+            ?.let { (r, d) ->
+                out += Found("date", d.date.toString(), minOf(80, d.sure, r.sure + 8), r.page, r.box, d.raw)
+            }
         wish.firstOrNull()?.let {
             out += Found("note", it.text.take(120), minOf(78, it.sure), it.page, it.box, it.text)
         }
@@ -424,15 +464,90 @@ object Slips {
             RegexOption.IGNORE_CASE,
         )
 
+    private val WHOLE =
+        Regex(
+            """total\s+(hire\s+)?(charges?|amount|rent|price|fee|cost|sum|consideration)|agreed (price|amount|sum)|कुल\s+(राशि|रकम|किराया|खर्च|मूल्य)|तय\s+(राशि|रकम)"""
+        )
+    private val GIVEN = Regex("""advance|has paid|have paid|paid today|deposit of|token|अग्रिम|पेशगी|बयाना""")
+    private val LEFT = Regex("""balance|remaining|rest of the|शेष|बाकी|बकाया""")
+
+    /**
+     * The sum behind a word in running text: "The balance of Rs. 3,00,000/- is to be paid". It may stand at the
+     * beginning of the next line.
+     */
+    private fun said(rows: List<Row>, label: Regex, not: Regex?): Pair<Row, Num>? {
+        for ((i, r) in rows.withIndex()) {
+            val m = label.find(r.low) ?: continue
+            if (not?.containsMatchIn(r.low) == true) continue
+            val at = r.low.substring(0, m.range.first).count { it == ' ' }
+            fun good(n: Num) =
+                !n.percent &&
+                    n.value >= BigDecimal(100) &&
+                    (n.money || n.value >= BigDecimal(1_000)) &&
+                    n.words.isNotEmpty()
+            r.numbers
+                .firstOrNull { n -> good(n) && r.words.indexOf(n.words.first()).let { it < 0 || it > at } }
+                ?.let {
+                    return r to it
+                }
+            val next = rows.getOrNull(i + 1)?.takeIf { it.page == r.page } ?: continue
+            next.numbers
+                .firstOrNull { n -> good(n) && n.money && next.words.indexOf(n.words.first()) in 0..4 }
+                ?.let {
+                    return next to it
+                }
+        }
+        return null
+    }
+
     /** An offer or an agreement: with whom, how much altogether, and the parts in which it is to be paid. */
-    fun agreement(rows: List<Row>, today: LocalDate): Bills.Result {
+    fun agreement(rows: List<Row>, today: LocalDate, contract: Boolean = false): Bills.Result {
         val b = Bills.read(rows, today)
         val out = b.found.filter { it.key !in setOf("paid", "open") }.toMutableList()
+        val worded = Worded.find(rows)
+        val whole = said(rows, WHOLE, null)
+        if (whole != null && (out.none { it.key == "total" } || out.first { it.key == "total" }.sure < 80)) {
+            val (r, n) = whole
+            val v = Worded.confirms(worded, n)
+            out.removeAll { it.key == "total" }
+            out +=
+                Found(
+                    "total",
+                    (v ?: n.value).stripTrailingZeros().toPlainString(),
+                    if (v != null) 95 else minOf(76, n.sure),
+                    r.page,
+                    n.box,
+                    n.raw,
+                    (n.others + n.value)
+                        .filter { it.compareTo(v ?: n.value) != 0 }
+                        .map { it.stripTrailingZeros().toPlainString() },
+                )
+        }
+        // An agreement says in whole sentences what was paid already.
+        if (contract) {
+            val paid = said(rows, GIVEN, LEFT)
+            val open = said(rows, LEFT, null)
+            for ((k, x) in listOf("paid" to paid, "open" to open)) x?.let { (r, n) ->
+                out +=
+                    Found(
+                        k,
+                        n.plain,
+                        minOf(76, n.sure),
+                        r.page,
+                        n.box,
+                        n.raw,
+                        n.others.map { it.stripTrailingZeros().toPlainString() },
+                    )
+            }
+            if (paid != null && open != null) Bills.balance(out, whole?.second, paid.second, open.second, false)
+        }
+        val until = Regex("""valid|holds? (until|till)|वैध|मान्य""")
         rows
             .firstNotNullOfOrNull { r ->
-                if (Regex("""valid|वैध|मान्य""").containsMatchIn(r.low))
-                    Dates.all(r.text).firstOrNull()?.let { r to it }
-                else null
+                until.find(r.low)?.let { m ->
+                    val l = Dates.all(r.text)
+                    (l.firstOrNull { it.start > m.range.first } ?: l.firstOrNull())?.let { r to it }
+                }
             }
             ?.let { (r, d) ->
                 out += Found("valid", d.date.toString(), minOf(d.sure, r.sure + 8), r.page, r.box, d.raw)

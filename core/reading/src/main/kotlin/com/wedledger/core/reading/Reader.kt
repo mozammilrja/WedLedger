@@ -33,7 +33,7 @@ object Reader {
                 ScanKind.CLOTHING_BILL,
                 ScanKind.HANDWRITTEN -> Bills.read(rows, today)
                 ScanKind.QUOTATION,
-                ScanKind.CONTRACT -> Slips.agreement(rows, today)
+                ScanKind.CONTRACT -> Slips.agreement(rows, today, k == ScanKind.CONTRACT)
                 else -> null
             }
         val found =

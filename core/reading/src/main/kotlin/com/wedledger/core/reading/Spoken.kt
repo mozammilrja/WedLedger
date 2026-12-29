@@ -105,6 +105,28 @@ data class Spoken(
          */
         fun number(text: String): BigDecimal? = run(words(text), 0)?.first
 
+        /**
+         * The longest number written in words, however many other words stand around it. Figures don't count. A word
+         * with one wrong letter is still understood, because the result only confirms what stands there in figures.
+         */
+        fun inWords(text: String): BigDecimal? {
+            val w = words(text.latinDigits().replace(Regex("""\d[\d,.:/\-]*"""), " | ")).map(::known)
+            var best: Pair<BigDecimal, Int>? = null
+            var i = 0
+            while (i < w.size) {
+                val n = run(w, i)
+                if (n != null && n.second > (best?.second ?: 0)) best = n
+                i += n?.second ?: 1
+            }
+            return best?.takeIf { it.second >= 2 }?.first
+        }
+
+        private fun known(x: String): String {
+            if (x.length < 4 || x in SMALL || x in SCALE || x in FIXED || x in PART) return x
+            val near = (SMALL.keys + SCALE.keys).filter { it.length >= 4 && Names.distance(it, x) <= 1 }
+            return if (near.map { SMALL[it] ?: SCALE[it] }.distinct().size == 1) near.first() else x
+        }
+
         private fun words(t: String) =
             t.lowercase()
                 .latinDigits()

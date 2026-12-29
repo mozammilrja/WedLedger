@@ -1,6 +1,7 @@
 package com.wedledger.core.reading
 
 import com.wedledger.core.model.ScanKind
+import com.wedledger.core.model.latinDigits
 
 /** Decides from its words what sort of document lies there. The user sees the guess and can change it. */
 object Kinds {
@@ -18,7 +19,7 @@ object Kinds {
                 ScanKind.CLOTHING_BILL to
                     "3:saree|3:sarees|3:lehenga|3:sherwani|2:suit|2:suits|2:fabric|2:boutique|2:tailor|2:tailors|2:textile|2:textiles|2:garments|2:kurta|2:stitching|2:dupatta|2:fashion|3:साड़ी|3:लहंगा|3:शेरवानी|2:कपड़ा|2:सिलाई|2:वस्त्र",
                 ScanKind.QUOTATION to
-                    "5:quotation|4:estimate|4:quote|4:proforma|3:valid until|3:valid till|2:validity|4:कोटेशन|4:अनुमानित|3:दरपत्रक",
+                    "5:quotation|4:estimate|4:quote|4:proforma|3:valid until|3:valid till|2:validity|3:rates valid|3:our price|3:package price|3:price holds|2:early booking|4:कोटेशन|4:अनुमानित|3:दरपत्रक",
                 ScanKind.CONTRACT to
                     "4:agreement|3:terms and conditions|3:hereby|3:party of the|3:first party|3:second party|3:cancellation|2:witness|2:booking terms|2:force majeure|4:अनुबंध|4:करारनामा|3:शर्तें|2:पक्ष",
                 ScanKind.PAYMENT_RECEIPT to
@@ -32,9 +33,9 @@ object Kinds {
                 ScanKind.GIFT_ENVELOPE to
                     "4:with best compliments|4:best wishes from|4:shagun|3:best wishes|3:with love|3:blessings|3:congratulations|4:शगुन|4:शुभकामनाओं सहित|3:शुभकामनाएँ|3:आशीर्वाद|3:सप्रेम|3:भेंट",
                 ScanKind.GUEST_LIST to
-                    "5:guest list|4:list of guests|3:guests|2:invitees|2:adults|2:rsvp status|5:मेहमान सूची|4:अतिथि सूची|3:मेहमान",
+                    "5:guest list|4:list of guests|3:guests|4:कितने लोग|3:आने वालों|2:invitees|2:adults|2:rsvp status|5:मेहमान सूची|4:अतिथि सूची|3:मेहमान",
                 ScanKind.GROCERY_LIST to
-                    "4:saman list|4:grocery list|4:halwai list|3:halwai|3:ration|2:required|4:सामान की सूची|4:सामान सूची|4:सामान|3:हलवाई|3:राशन",
+                    "4:saman list|4:grocery list|4:halwai list|3:halwai|3:ration|2:required|4:सामान की सूची|4:सामान सूची|4:सामान|3:हलवाई|3:राशन|3:सामग्री|2:सूची|2:पूजन",
                 ScanKind.GROCERY_BILL to
                     "4:kirana|4:grocery|3:provision store|3:provision|3:general store|3:traders|2:wholesale|2:mandi|4:किराना|3:जनरल स्टोर|2:थोक|2:मंडी",
             )
@@ -92,6 +93,19 @@ object Kinds {
             if (bill > 0 || sums >= food / 2 + 1) add(ScanKind.GROCERY_BILL, 2 + minOf(food, 4))
             else add(ScanKind.GROCERY_LIST, 3 + minOf(food, 4))
         }
+        // Names with a sum below them and no kilo or litre anywhere: somebody wrote down what was spent.
+        val sum = rows.any { r ->
+            Regex("""(^|\s)(total|कुल|जोड़|टोटल)""").containsMatchIn(r.low) && r.numbers.isNotEmpty()
+        }
+        val units = rows.count { r ->
+            r.numbers.isNotEmpty() &&
+                r.words.any { w -> Units.of(w.t.latinDigits().dropWhile { !it.isLetter() }) != null }
+        }
+        val spent =
+            " खर्च " in all || " ख़र्च " in all || " kharch " in all || " kharcha " in all || " expenses " in all
+        val other = listOf(ScanKind.QUOTATION, ScanKind.GUEST_LIST, ScanKind.CONTRACT).any { (points[it] ?: 0) >= 3 }
+        if (bill == 0 && sum && units == 0 && priced >= 2 && !other && (food >= 2 || spent))
+            add(ScanKind.HANDWRITTEN, if (spent) 12 else 6)
         if (bill > 0)
             for (k in
                 listOf(

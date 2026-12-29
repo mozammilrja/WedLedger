@@ -16,6 +16,7 @@ import com.wedledger.core.reading.PaperFinder
 import com.wedledger.core.reading.Quad
 import com.wedledger.core.reading.Reader
 import com.wedledger.core.reading.Reading
+import com.wedledger.core.testing.Holdout
 import com.wedledger.core.testing.Sample
 import com.wedledger.core.testing.Samples
 import com.wedledger.core.testing.Score
@@ -41,9 +42,15 @@ class OcrBenchmark {
         File(InstrumentationRegistry.getInstrumentation().targetContext.filesDir, "ocr").apply { mkdirs() }
     private val fonts by lazy { WlFonts(context) }
     private val reader = TextReader()
-    private val unseen = InstrumentationRegistry.getArguments().getString("set") == "unseen"
-    private val samples = if (unseen) Unseen.ALL else Samples.ALL
-    private val mark = if (unseen) "unseen_" else ""
+    private val corpus = InstrumentationRegistry.getArguments().getString("set")
+    private val samples =
+        when (corpus) {
+            "holdout" -> Holdout.ALL
+            "unseen" -> Unseen.ALL
+            null -> Samples.ALL
+            else -> error("Unknown OCR corpus $corpus")
+        }
+    private val mark = corpus?.let { "${it}_" }.orEmpty()
 
     enum class Look {
         SCAN,
@@ -206,7 +213,7 @@ class OcrBenchmark {
         android.util.Log.i("WLBENCH", text)
         File(out, "${mark}summary_${look.name.lowercase()}.txt").writeText(text)
         // Nothing is demanded of the unseen ones: what comes out is the result.
-        if (!unseen) assertTrue(text, scores.sumOf { it.fieldsRight } >= scores.sumOf { it.fields } * 0.9)
+        if (corpus == null) assertTrue(text, scores.sumOf { it.fieldsRight } >= scores.sumOf { it.fields } * 0.9)
     }
 
     @Test fun scan() = run(Look.SCAN)
