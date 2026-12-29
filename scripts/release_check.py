@@ -33,18 +33,20 @@ for n in dex:
 resources = b"".join(z.read(n) for n in names if n.endswith(("resources.arsc", "resources.pb")))
 
 # 1. Classes that only tests and the verification build have. R8 renames classes, the mapping knows what they were.
-TEST_ONLY = ["TestDoor", "TestRunner", "Theatre", "PaperLedger", "OcrBenchmark", "BigDataTest", "Robolectric", "org/junit", "androidx/test/", "com/wedledger/core/testing", "com/wedledger/app/World"]
+TEST_ONLY = ["TestDoor", "TestRunner", "Theatre", "PaperLedger", "OcrBenchmark", "BigDataTest", "Robolectric", "Lorg/robolectric/", "org/junit", "androidx/test/", "com/wedledger/core/testing", "com/wedledger/app/World"]
 for w in TEST_ONLY:
-    hits = [t for t in texts if w in t]
+    # Tink's shaded protobuf Android class probes this name with Class.forName.
+    # A real class also has a DEX descriptor or an R8 mapping entry, both checked here.
+    hits = [t for t in texts if w in t and t != "org.robolectric.Robolectric"]
     if hits:
         bad.append(f"test code: {w} ({hits[0][:80]})")
 kept = [l for l in mapping.split("\n") if l and not l.startswith((" ", "#"))]
-for w in ["com.wedledger.core.testing.", "com.wedledger.app.TestDoor", "com.wedledger.app.World", "com.wedledger.app.Theatre"]:
+for w in ["org.robolectric.", "org.junit.", "androidx.test.", "com.wedledger.core.testing.", "com.wedledger.app.TestDoor", "com.wedledger.app.World", "com.wedledger.app.Theatre"]:
     if any(l.startswith(w) for l in kept):
         bad.append(f"test code in the mapping: {w}")
 
 # 2. The made-up wedding of the tests, by words that appear nowhere else.
-MADE_UP = ["Saffron Caterers", "Royal Marquee", "Noor Floral", "Gulmohar", "Large & Larger", "Agarwal Traders", "Zaveri Heritage", "Shree Balaji Provision", "427519663412", "lamp-river-seven"]
+MADE_UP = ["Saffron Caterers", "Royal Marquee", "Noor Floral", "Gulmohar", "Large & Larger", "Agarwal Traders", "Zaveri Heritage", "Shree Balaji Provision", "427519663412", "lamp-river-seven", "Riverbend Vegetables", "marigoldlights@upi", "KHUSHBAGH SUPERMART"]
 for w in MADE_UP:
     if any(w in t for t in texts) or w.encode() in resources or w.encode("utf-16-le") in resources:
         bad.append(f"made-up data: {w}")

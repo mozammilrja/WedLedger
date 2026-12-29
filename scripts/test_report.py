@@ -2,9 +2,17 @@
 """Adds up JUnit results of all modules and lists failures. Usage: python3 -I scripts/test_report.py [repo root]"""
 import glob, os, sys, xml.etree.ElementTree as E
 root = sys.argv[1] if len(sys.argv) > 1 else os.getcwd(); total = bad = skip = 0
-for mod in sorted({p.split("/build/")[0] for p in glob.glob(root + "/**/build/test-results/*/*.xml", recursive=True)}):
+directories = [os.path.join(root, d) for d in sys.argv[2:]] or glob.glob(root + "/**/build/test-results/*", recursive=True)
+files = {}
+for directory in directories:
+    reports = glob.glob(directory + "/*.xml")
+    if not reports and len(sys.argv) > 2:
+        print("No test reports in", directory)
+        bad += 1
+    files.setdefault(directory.split("/build/")[0], []).extend(reports)
+for mod in sorted(files):
     t = f = k = 0; s = 0.0
-    for p in glob.glob(mod + "/build/test-results/*/*.xml"):
+    for p in files[mod]:
         r = E.parse(p).getroot(); t += int(r.get("tests")); f += int(r.get("failures")) + int(r.get("errors")); k += int(r.get("skipped")); s += float(r.get("time"))
         for c in r.iter("testcase"):
             for x in list(c.findall("failure")) + list(c.findall("error")):

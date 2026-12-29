@@ -7,7 +7,7 @@ WedLedger runs on phones with Android 12 or newer. It needs no account, no inter
 | File | What it is for |
 |---|---|
 | `WedLedger-1.0.0-release-unsigned.apk` | The finished app. Android only installs it after it has been signed, see below. |
-| `WedLedger-1.0.0-release.aab` | The same app for Google Play. It has to be signed too. |
+| `WedLedger-1.0.0-release-unsigned.aab` | The same app for Google Play. It has to be signed too. |
 | `WedLedger-1.0.0-debug.apk` | The same screens and functions, signed with Android's public test key. Good for trying it out on your own phone, not for passing on. It is installed as a separate app ("com.wedledger.app.debug"), so it never touches the data of the real one. |
 | `SHA256SUMS` | Checksums of all files. |
 

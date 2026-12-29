@@ -2,8 +2,11 @@
 # Builds everything that is handed over, looks into the finished files, and writes their checksums: scripts/release.sh
 # The files land in release/ (not in git). Without release-keystore.properties (docs/INSTALL.md) the release stays unsigned; no key is ever made here.
 set -eu
+export JAVA_HOME="${JAVA_HOME:-$HOME/Android/jdk}"
+export PATH="$JAVA_HOME/bin:$PATH"
 cd "$(dirname "$0")/.."
-sdk="${ANDROID_HOME:-$(sed -n 's/^sdk.dir=//p' local.properties)}"
+sdk="${ANDROID_HOME:-$(sed -n 's/^sdk.dir=//p' local.properties 2>/dev/null || true)}"
+sdk="${sdk:-$HOME/Android/sdk}"
 tools="$(ls -d "$sdk"/build-tools/* | sort -V | tail -1)"
 version="$(sed -n 's/^ *versionName = "\(.*\)"/\1/p' app/build.gradle.kts | head -1)"
 out=release
@@ -32,7 +35,8 @@ echo "== looking into the finished files"
 python3 -I scripts/manifest_check.py "$tools/aapt2" "$out/$name-release$suffix.apk"
 python3 -I scripts/release_check.py "$out/$name-release$suffix.apk" "$out/$name-mapping.txt"
 python3 -I scripts/release_check.py "$out/$name-release$suffix.aab" "$out/$name-mapping.txt"
-"$tools/zipalign" -c -P 16 4 "$out/$name-release$suffix.apk" && echo "aligned for 16 KB pages"
+"$tools/zipalign" -c -P 16 4 "$out/$name-release$suffix.apk"
+echo "aligned for 16 KB pages"
 if [ -n "$suffix" ]; then echo "not signed: docs/INSTALL.md says how the owner signs it"; else "$tools/apksigner" verify --print-certs "$out/$name-release.apk"; fi
 
 (cd "$out" && find . -type f ! -name SHA256SUMS -printf '%P\n' | sort | xargs sha256sum > SHA256SUMS && sha256sum --quiet -c SHA256SUMS && echo "== checksums written")
