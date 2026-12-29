@@ -20,7 +20,8 @@ import com.google.firebase.messaging.RemoteMessage
 import com.google.firebase.perf.FirebasePerformance
 import com.wedledger.app.MainActivity
 import com.wedledger.core.designsystem.*
-import com.wedledger.core.model.Lang
+import com.wedledger.core.localization.R
+import com.wedledger.core.ui.LocalTexts
 import com.wedledger.core.ui.SwitchLine
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -63,8 +64,8 @@ class AnnouncementService : FirebaseMessagingService() {
 
 @Composable
 internal fun ServiceChoices() {
-    val hi = LocalLang.current == Lang.HI
-    fun tr(en: String, hindi: String) = if (hi) hindi else en
+    val say = LocalTexts.current
+    fun words(id: Int) = say.getString(id)
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val fcm = remember { FirebaseMessaging.getInstance() }
@@ -118,14 +119,11 @@ internal fun ServiceChoices() {
     }
     if (issue)
         Note(
-            tr(
-                "Could not finish. Check connectivity and notification permissions, then retry.",
-                "काम पूरा नहीं हुआ। कनेक्शन और सूचना की अनुमति जाँचकर फिर कोशिश करें।",
-            ),
+            words(R.string.could_not_finish_check_connectivity_and),
             tone = Tone.WARN,
         )
     SwitchLine(
-        tr("WedLedger announcements", "WedLedger की घोषणाएँ"),
+        words(R.string.wedledger_announcements),
         enabled,
         { allow ->
             if (
@@ -137,49 +135,38 @@ internal fun ServiceChoices() {
                 prompt.launch(Manifest.permission.POST_NOTIFICATIONS)
             else announcements(allow)
         },
-        tr(
-            "Register this installation with Firebase Messaging for public updates. Local reminders work separately.",
-            "सार्वजनिक अपडेट के लिए इस फ़ोन को Firebase Messaging में दर्ज करें। स्थानीय रिमाइंडर अलग काम करते हैं।",
-        ),
+        words(R.string.register_this_installation_with_firebase),
         enabled = !busy,
     )
     if (disabledRemotely && !busy)
         MainButton(
-            tr("Retry removing device registration", "फ़ोन का पंजीकरण हटाने की फिर कोशिश करें"),
+            words(R.string.retry_removing_device_registration),
             { announcements(false) },
             kind = Kind.OUTLINE,
         )
     SwitchLine(
-        tr("Performance monitoring", "ऐप की गति की जाँच"),
+        words(R.string.performance_monitoring),
         perf,
         { allowed ->
             performance.setPerformanceCollectionEnabled(allowed)
             perf = performance.isPerformanceCollectionEnabled
         },
-        tr(
-            "Share app timing, device information and an installation identifier with Firebase on this phone.",
-            "इस फ़ोन पर ऐप का समय, डिवाइस की जानकारी और इंस्टॉलेशन की पहचान Firebase से साझा करें।",
-        ),
+        words(R.string.share_app_timing_device_information_and_an),
         enabled = !busy,
     )
     Rule()
-    Txt(tr("Crash reports", "क्रैश रिपोर्ट"), Wl.type.title)
+    Txt(words(R.string.crash_reports), Wl.type.title)
     if (unsent) {
-        Txt(
-            tr(
-                "Crashlytics has saved crash reports on this phone. Sending shares crash details, stack traces, device information and an installation identifier once.",
-                "Crashlytics की क्रैश रिपोर्ट इस फ़ोन पर हैं। भेजने पर क्रैश की जानकारी, स्टैक ट्रेस, डिवाइस की जानकारी और इंस्टॉलेशन की पहचान एक बार साझा होगी।",
-            )
-        )
+        Txt(words(R.string.crashlytics_has_saved_crash_reports_on_this))
         MainButton(
-            tr("Send saved reports once", "सहेजी रिपोर्ट एक बार भेजें"),
+            words(R.string.send_saved_reports_once),
             {
                 crashes.sendUnsentReports()
                 unsent = false
             },
         )
         MainButton(
-            tr("Discard reports", "रिपोर्ट मिटाएँ"),
+            words(R.string.discard_reports),
             {
                 crashes.deleteUnsentReports()
                 unsent = false
@@ -188,16 +175,13 @@ internal fun ServiceChoices() {
         )
     } else
         Txt(
-            tr(
-                "Automatic uploads are off. No saved reports to send.",
-                "रिपोर्ट अपने आप नहीं भेजी जाती। भेजने के लिए कोई सहेजी रिपोर्ट नहीं है।",
-            ),
+            words(R.string.automatic_uploads_are_off_no_saved_reports_to),
             Wl.type.body,
             Wl.color.soft,
         )
     Rule()
     MainButton(
-        tr("Check app attestation", "ऐप का सत्यापन जाँचें"),
+        words(R.string.check_app_attestation),
         {
             run {
                 attested = false
@@ -210,5 +194,5 @@ internal fun ServiceChoices() {
         kind = Kind.OUTLINE,
         busy = busy,
     )
-    if (attested) Note(tr("App Check token available.", "App Check टोकन उपलब्ध है।"), tone = Tone.GOOD)
+    if (attested) Note(words(R.string.app_check_token_available), tone = Tone.GOOD)
 }

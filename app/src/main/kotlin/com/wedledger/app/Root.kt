@@ -15,6 +15,7 @@ import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -100,6 +101,8 @@ fun Root(
         LocalShell provides shell,
         LocalAccountEntry provides { location -> com.wedledger.app.cloud.AccountEntry(location) },
         LocalNotifications provides bell,
+        LocalCloudPages provides com.wedledger.app.cloud.HAS_CLOUD,
+        LocalStanding provides com.wedledger.app.cloud.standing(hub.weddingId.collectAsState(null).value),
         LocalUnlock provides remember { Unlock(activity, lock) },
         LocalActions provides remember { Actions(activity, documents, lock) },
     ) {

@@ -27,6 +27,7 @@ internal fun retry(e: Throwable, attempt: Int): Failure {
     val code = causes.filterIsInstance<FirebaseFirestoreException>().firstOrNull()?.code
     val backoff = (60_000L shl attempt.coerceIn(0, 8)).coerceAtMost(6 * 3_600_000L)
     return when {
+        causes.any { it is Unfinished } -> Failure("offline", 60_000)
         causes.any { it is Diverged } || code == Code.ABORTED -> Failure("conflict", 0)
         causes.any { it is UnsafeRecord || it is android.database.SQLException } -> Failure("review", 0)
         code == Code.RESOURCE_EXHAUSTED -> Failure("quota", maxOf(3_600_000, backoff))
@@ -39,6 +40,17 @@ internal fun retry(e: Throwable, attempt: Int): Failure {
             Failure("offline", backoff)
         else -> Failure("failed", backoff)
     }
+}
+
+/** Both sides of a ledger since they last agreed, each record as it was last. */
+internal class Comparison(
+    val link: Link,
+    val revision: Long,
+    val there: Map<RowKey, Delta>,
+    val here: Map<RowKey, Delta>,
+) {
+    /** Records that were changed on both sides, to something different. The history only grows and never clashes. */
+    val clashes = here.keys.filter { it.table != "audit" && it in there && there[it]?.data != here[it]?.data }
 }
 
 internal object Sync {
@@ -153,6 +165,55 @@ internal object Sync {
             refresh()
         }
     }
+
+    /** What changed in the cloud and here since both last agreed. */
+    suspend fun compare(l: Link): Comparison {
+        checkAccount(l.uid)
+        val before = journal.arrived(l)
+        val (revision, rows) = store(l.uid).since(l.project, l.revision)
+        val there = (before + rows).associateBy { RowKey(it.table, it.key) }
+        return Comparison(l, revision, there, journal.waiting(l))
+    }
+
+    /**
+     * Joins both sides. Of the records changed on both, [mine] stay as they are on this phone. From then on this phone
+     * is the one that writes.
+     */
+    suspend fun settle(c: Comparison, mine: Set<RowKey>) {
+        mutex.withLock {
+            checkAccount(c.link.uid)
+            val remote = store(c.link.uid)
+            if (remote.head(c.link.project).getLong("revision") != c.revision) throw Unfinished()
+            journal.merge(c.link, c.revision, c.there, mine, dropOwn = false)
+            remote.handoff(link(c.link))
+        }
+        run(c.link.uid, c.link.project, manual = true)
+    }
+
+    /** Takes the ledger as it is in the cloud. What was changed here and never sent is given up. */
+    suspend fun takeCloud(l: Link) {
+        mutex.withLock {
+            val c = compare(l)
+            // A record changed here alone goes back to how it last was in the cloud, or away if it never was there.
+            val open = c.here.keys - c.there.keys
+            val back = LinkedHashMap<RowKey, Delta>()
+            open.filter { it.table != "audit" }.forEach { back[it] = Delta(it.table, it.key, null) }
+            if (back.isNotEmpty())
+                for (d in store(l.uid).since(l.project, 0).second) RowKey(d.table, d.key).let {
+                    if (it in back) back[it] = d
+                }
+            journal.merge(l, c.revision, back + c.there, emptySet(), dropOwn = true)
+        }
+        run(l.uid, l.project, manual = true)
+    }
+
+    /** This phone becomes the one that writes. Only possible while both sides agree. */
+    suspend fun writeHere(l: Link) {
+        mutex.withLock { store(l.uid).handoff(l) }
+        run(l.uid, l.project, manual = true)
+    }
+
+    private suspend fun link(l: Link) = journal.links(l.uid).first { it.project == l.project }
 
     private suspend fun sync(initial: Link): Boolean {
         val remote = store(initial.uid)

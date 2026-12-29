@@ -383,7 +383,7 @@ private fun Look() {
     val dark = Wl.color.dark
     val a = LocalActions.current
     Page(Scr.S289) {
-        block { Figure(t(R.string.monochrome_precision_surface), p.theme.label(), t(R.string.theme_note)) }
+        block { Figure(t(R.string.look_name), p.theme.label(), t(R.string.theme_note)) }
         block {
             val tile: @Composable (ThemeChoice, Modifier) -> Unit = { x, mod ->
                 val look = if (x == ThemeChoice.SYSTEM) dark else x == ThemeChoice.DARK

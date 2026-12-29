@@ -1303,7 +1303,8 @@ private fun PayMahr(arg: String?) {
                 t(R.string.cash_gold_and_silver_proof),
                 x.open(part).andGold(x.openGold(part), lang),
                 t(R.string.mahr_pay_note),
-                unit = t(R.string.still_open),
+                tag = t(R.string.still_open),
+                tagTone = Tone.WARN,
             )
         }
         block { ClosedNote() }

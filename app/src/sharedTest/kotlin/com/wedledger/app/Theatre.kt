@@ -36,6 +36,11 @@ class Theatre(
     private val outside: Boolean = false,
     /** Skips animations: the clock is moved a few frames instead of until everything stands still. */
     private val quick: Boolean = false,
+    /** What else has to stand around a screen, such as a made-up cloud. */
+    private val around: @androidx.compose.runtime.Composable (@androidx.compose.runtime.Composable () -> Unit) -> Unit =
+        {
+            it()
+        },
 ) {
     val screens = allScreens()
     val went = ArrayList<At>()
@@ -144,7 +149,7 @@ class Theatre(
                                 Box(Modifier.fillMaxSize().background(Wl.color.surface)) { screens[scr]!!.invoke(arg) }
                             }
                         }
-                    if (shape == null) content() else DeviceConfigurationOverride(shape) { content() }
+                    around { if (shape == null) content() else DeviceConfigurationOverride(shape) { content() } }
                 }
             }
         }
@@ -160,7 +165,11 @@ class Theatre(
         turn++
         now = Shot(scr, lang, dark, arg)
         settle()
-        Thread.sleep(if (quick) 25 else if (world.isPapers(scr.name) || world.isScan(scr.name)) 300 else 60)
+        // Improving a picture takes a moment on this computer.
+        Thread.sleep(
+            if (quick) 25
+            else if (scr == Scr.S304) 2_000 else if (world.isPapers(scr.name) || world.isScan(scr.name)) 300 else 60
+        )
         settle()
     }
 

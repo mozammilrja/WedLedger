@@ -28,6 +28,12 @@ internal data class Delta(val table: String, val key: String, val data: Map<Stri
     fun fields() = mapOf("table" to table, "key" to key, "deleted" to (data == null), "data" to data.orEmpty())
 }
 
+/** The name of a row across all phones. */
+internal data class RowKey(val table: String, val key: String)
+
+/** One step of the syncing that is over: how many rows went up or came down. */
+internal data class Passed(val revision: Long, val sent: Boolean, val rows: Int, val at: Long)
+
 internal data class Batch(val id: String, val base: Long, val complete: Boolean, val rows: List<Delta>)
 
 internal class Diverged : Exception()
@@ -89,9 +95,17 @@ internal class Journal(private val db: WedLedgerDatabase, val device: String) {
 
     private fun key(t: String) = if (t == "settings") "name" else "id"
 
+    /**
+     * What a row is called in the cloud. The history is numbered by each phone on its own, so there its number is made
+     * from the moment it was written; otherwise two phones would give the same number to different entries.
+     */
+    private fun name(t: String, prefix: String) =
+        if (t == "audit") "($prefix`at`*4096+$prefix`id`%4096)" else "$prefix`${key(t)}`"
+
     private fun payload(t: String, prefix: String) =
         columns.getValue(t).keys.joinToString(",", "json_object(", ")") {
-            val value = if (t == "documents" && it == "text") "''" else "$prefix`$it`"
+            val value =
+                if (t == "documents" && it == "text") "''" else if (it == key(t)) name(t, prefix) else "$prefix`$it`"
             "'$it',$value"
         }
 
@@ -113,6 +127,12 @@ internal class Journal(private val db: WedLedgerDatabase, val device: String) {
             )
             execSQL("CREATE TABLE IF NOT EXISTS wl_history(p TEXT,rev INTEGER,direction TEXT,n INTEGER,at INTEGER)")
             execSQL("CREATE TABLE IF NOT EXISTS wl_audit(p TEXT,remote TEXT,local INTEGER,PRIMARY KEY(p,remote))")
+            // A backup of another phone brings its links along. They say nothing about this one.
+            for (t in listOf("wl_out", "wl_in", "wl_history", "wl_audit")) runSql(
+                "DELETE FROM $t WHERE p IN (SELECT project FROM wl_link WHERE device<>?)",
+                device,
+            )
+            runSql("DELETE FROM wl_link WHERE device<>?", device)
             for (t in tables) {
                 columns[t] =
                     query("PRAGMA table_info(`$t`)").use { c ->
@@ -126,7 +146,7 @@ internal class Journal(private val db: WedLedgerDatabase, val device: String) {
                         """CREATE TRIGGER IF NOT EXISTS wl_${t}_$event AFTER $event ON `$t`
                     WHEN EXISTS(SELECT 1 FROM wl_link WHERE w=$row.$w AND muted=0)
                     BEGIN INSERT INTO wl_out(p,t,k,d)
-                    SELECT project,'$t',CAST($row.`${key(t)}` AS TEXT),$body FROM wl_link WHERE w=$row.$w;
+                    SELECT project,'$t',CAST(${name(t, "$row.")} AS TEXT),$body FROM wl_link WHERE w=$row.$w;
                     END"""
                     )
                 }
@@ -170,7 +190,7 @@ internal class Journal(private val db: WedLedgerDatabase, val device: String) {
         if (!restoring)
             for (t in tables) {
                 runSql(
-                    """INSERT INTO wl_out(p,t,k,d) SELECT ?,'$t',CAST(`${key(t)}` AS TEXT),${payload(t,"")}
+                    """INSERT INTO wl_out(p,t,k,d) SELECT ?,'$t',CAST(${name(t, "")} AS TEXT),${payload(t,"")}
                 FROM `$t` WHERE ${scope(t)}=? ORDER BY rowid""",
                     project,
                     wedding,
@@ -198,10 +218,67 @@ internal class Journal(private val db: WedLedgerDatabase, val device: String) {
     suspend fun history(l: Link) = transaction {
         rows("SELECT rev,direction,n,at FROM wl_history WHERE p=? ORDER BY rev DESC LIMIT 30", l.project).use { c ->
             buildList {
-                while (c.moveToNext()) add(
-                    "${c.getLong(0)} · ${c.getString(1)} ${c.getInt(2)} · ${java.util.Date(c.getLong(3))}"
-                )
+                while (c.moveToNext()) add(Passed(c.getLong(0), c.getString(1) == "↑", c.getInt(2), c.getLong(3)))
             }
+        }
+    }
+
+    /** What came from the cloud so far without being complete, and what waits here, each row as it was last. */
+    suspend fun arrived(l: Link): List<Delta> = transaction {
+        rows("SELECT t,k,d FROM wl_in WHERE p=? ORDER BY seq", l.project).use { c ->
+            buildList { while (c.moveToNext()) add(c.delta()) }
+        }
+    }
+
+    suspend fun waiting(l: Link): Map<RowKey, Delta> = transaction { out(l.project) }
+
+    private fun SupportSQLiteDatabase.out(p: String): Map<RowKey, Delta> =
+        rows("SELECT t,k,d FROM wl_out WHERE p=? ORDER BY seq", p).use { c ->
+            buildMap { while (c.moveToNext()) c.delta().let { put(RowKey(it.table, it.key), it) } }
+        }
+
+    /**
+     * Brings two phones back together. Everything of [there] is taken in, except the rows in [mine], which stay as they
+     * are here and are sent again. With [dropOwn] nothing of this phone is sent any more. If the books don't add up
+     * afterwards, nothing of it has happened.
+     */
+    suspend fun merge(l: Link, revision: Long, there: Map<RowKey, Delta>, mine: Set<RowKey>, dropOwn: Boolean) =
+        transaction {
+            val p = l.project
+            if (!exists("SELECT 1 FROM wl_link WHERE project=? AND uid=? AND rev=?", p, l.uid, l.revision))
+                throw Diverged()
+            val own = if (dropOwn) emptyMap() else out(p)
+            runSql("UPDATE wl_link SET muted=1 WHERE project=?", p)
+            execSQL("PRAGMA defer_foreign_keys=ON")
+            for ((k, d) in there) {
+                d.data?.let { check(l, d, it) }
+                if (k !in own || k !in mine) applyRow(l, d)
+            }
+            runSql("DELETE FROM wl_in WHERE p=?", p)
+            runSql("DELETE FROM wl_out WHERE p=?", p)
+            for ((k, d) in own) if (k !in there || k in mine)
+                runSql("INSERT INTO wl_out(p,t,k,d) VALUES(?,?,?,?)", p, d.table, d.key, d.data?.let(::json))
+            prove(l)
+            runSql(
+                """UPDATE wl_link SET rev=?,muted=0,stamp=?,state='pending',next=0,failures=0,
+                flight=NULL,until_seq=NULL,boundary=NULL WHERE project=?""",
+                revision,
+                System.currentTimeMillis(),
+                p,
+            )
+            runSql("INSERT INTO wl_history VALUES(?,?,?,?,?)", p, revision, "↓", there.size, System.currentTimeMillis())
+        }
+
+    /** Rows refer to each other, and the sums of money and stock agree. Otherwise the whole transaction is undone. */
+    private suspend fun SupportSQLiteDatabase.prove(l: Link) {
+        if (exists("PRAGMA foreign_key_check")) throw UnsafeRecord()
+        val dao = db.records()
+        dao.getWedding(l.wedding)?.let { w ->
+            if (
+                !Books(dao.money(w), LocalDate.now()).isSound ||
+                    !Kitchen(dao.kitchen(w.id), w.mode, LocalDate.now()).isSound
+            )
+                throw UnsafeRecord()
         }
     }
 
@@ -288,24 +365,8 @@ internal class Journal(private val db: WedLedgerDatabase, val device: String) {
             throw Diverged()
         for (d in b.rows) {
             val t = d.table
-            val schema = columns[t] ?: throw UnsafeRecord()
-            d.data?.let { data ->
-                if (
-                    schema.keys != data.keys ||
-                        data[scope(t)] != l.wedding ||
-                        data[key(t)].toString() != d.key ||
-                        schema.any { (k, type) ->
-                            data[k]?.let { if (type == "INTEGER") it !is Long else it !is String } == true
-                        }
-                )
-                    throw UnsafeRecord()
-                if (
-                    t == "documents" &&
-                        (!Regex("[A-Za-z0-9_-]{1,80}\\.[A-Za-z0-9]{1,8}").matches(data["fileName"].toString()) ||
-                            data["text"] != "")
-                )
-                    throw UnsafeRecord()
-            }
+            if (t !in columns) throw UnsafeRecord()
+            d.data?.let { check(l, d, it) }
             runSql("INSERT INTO wl_in(p,t,k,d) VALUES(?,?,?,?)", p, t, d.key, d.data?.let(::json))
         }
         if (b.complete) {
@@ -314,19 +375,35 @@ internal class Journal(private val db: WedLedgerDatabase, val device: String) {
             rows("SELECT t,k,d FROM wl_in WHERE p=? ORDER BY seq", p).use { c ->
                 while (c.moveToNext()) applyRow(l, c.delta())
             }
-            if (exists("PRAGMA foreign_key_check")) throw UnsafeRecord()
-            val dao = db.records()
-            dao.getWedding(l.wedding)?.let { w ->
-                if (
-                    !Books(dao.money(w), LocalDate.now()).isSound ||
-                        !Kitchen(dao.kitchen(w.id), w.mode, LocalDate.now()).isSound
-                )
-                    throw UnsafeRecord()
-            }
+            prove(l)
             runSql("DELETE FROM wl_in WHERE p=?", p)
         }
         advance(l, b, false)
     }
+
+    /** A row from the cloud has every column in its right type, and belongs to this wedding. */
+    private fun check(l: Link, d: Delta, data: Map<String, Any?>) {
+        val t = d.table
+        val schema = columns[t] ?: throw UnsafeRecord()
+        if (
+            schema.keys != data.keys ||
+                data[scope(t)] != l.wedding ||
+                data[key(t)].toString() != d.key ||
+                schema.any { (k, type) ->
+                    data[k]?.let { if (type == "INTEGER") it !is Long else it !is String } == true
+                }
+        )
+            throw UnsafeRecord()
+        if (
+            t == "documents" &&
+                (!Regex("[A-Za-z0-9_-]{1,80}\\.[A-Za-z0-9]{1,8}").matches(data["fileName"].toString()) ||
+                    data["text"] != "")
+        )
+            throw UnsafeRecord()
+    }
+
+    private fun SupportSQLiteDatabase.known(l: Link, d: Delta) =
+        exists("SELECT 1 FROM `${d.table}` WHERE `${key(d.table)}`=? AND `${scope(d.table)}`=?", d.key, l.wedding)
 
     private fun SupportSQLiteDatabase.applyRow(l: Link, d: Delta) {
         val t = d.table
@@ -347,7 +424,8 @@ internal class Journal(private val db: WedLedgerDatabase, val device: String) {
             runSql("DELETE FROM `$t` WHERE $condition", d.key, l.wedding)
             return
         }
-        val fields = columns.getValue(t).keys
+        // What was read on a paper stays on the phone that read it.
+        val fields = columns.getValue(t).keys - if (t == "documents" && known(l, d)) setOf("text") else emptySet()
         if (exists("SELECT 1 FROM `$t` WHERE $condition", d.key, l.wedding)) {
             if (t == "operations") throw Diverged()
             runSql(

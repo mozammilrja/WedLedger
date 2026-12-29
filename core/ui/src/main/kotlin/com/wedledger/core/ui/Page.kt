@@ -249,7 +249,17 @@ private fun Header(title: String?, state: String?, back: (() -> Unit)?, close: B
         if (back != null)
             RoundButton(if (close) Sym.Close else Sym.ArrowBack, t(if (close) R.string.close else R.string.back), back)
         if (brand) BrandEmblem(32.dp)
-        Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) {
+        val go = LocalGo.current
+        val cloud = brand && LocalCloudPages.current
+        Column(
+            Modifier.weight(1f)
+                .then(
+                    if (cloud)
+                        Modifier.heightIn(min = 48.dp).clip(Radius.small).clickable(role = Role.Button) { go(Scr.SY01) }
+                    else Modifier
+                ),
+            Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
+        ) {
             if (title != null) Txt(title, Wl.type.headlineS, maxLines = 2)
             if (brand) {
                 val now = LocalStanding.current

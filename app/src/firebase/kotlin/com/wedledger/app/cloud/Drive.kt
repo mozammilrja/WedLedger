@@ -25,7 +25,6 @@ import com.wedledger.core.backup.Step
 import com.wedledger.core.backup.Trouble
 import com.wedledger.core.designsystem.*
 import com.wedledger.core.localization.R
-import com.wedledger.core.model.Lang
 import com.wedledger.core.security.BackupCrypto
 import com.wedledger.core.ui.*
 import com.wedledger.feature.settings.BackupModel
@@ -235,10 +234,7 @@ fun DrivePanel() {
     val uid = user?.uid
     val email = user?.googleEmail()
     if (auth == null || client?.isLocal == true || uid == null || email.isNullOrBlank()) {
-        Note(
-            if (Wl.lang == Lang.HI) "निजी Drive बैकअप के लिए अपने खाते से Google जोड़ें। स्थानीय बैकअप हमेशा उपलब्ध है।"
-            else "Link Google to your account to use private Drive backups. Local backups are always available."
-        )
+        Note(t(R.string.link_google_to_your_account_to_use_private_drive))
         return
     }
     key(uid, email) {
@@ -252,8 +248,8 @@ private fun DriveFiles(desk: BackupDesk, email: String, current: () -> Boolean) 
     val context = LocalContext.current
     val actions = LocalActions.current
     val scope = rememberCoroutineScope()
-    val hi = Wl.lang == Lang.HI
-    fun words(en: String, hindi: String) = if (hi) hindi else en
+    val say = LocalTexts.current
+    fun words(id: Int) = say.getString(id)
     val texts = LocalTexts.current
     val client = remember(context) { DriveIdentity.getAuthorizationClient(context) }
     var drive by remember { mutableStateOf<DriveStore?>(null) }
@@ -282,13 +278,10 @@ private fun DriveFiles(desk: BackupDesk, email: String, current: () -> Boolean) 
                     drive = null
                     page = null
                     selected = null
-                    words("Reconnect Google Drive.", "Google Drive फिर जोड़ें।")
+                    words(R.string.reconnect_google_drive)
                 }
                 e is DriveResponse && e.status in setOf(403, 429, 507) ->
-                    words(
-                        "Check Drive access and space, then try again later.",
-                        "Drive की अनुमति और खाली जगह जाँचें, फिर बाद में कोशिश करें।",
-                    )
+                    words(R.string.check_drive_access_and_space_then_try_again)
                 e is BadBackup || e is BackupCrypto.CantOpen || e is BackupCrypto.NotABackup ->
                     texts.getString(
                         when (Trouble.of(e)) {
@@ -301,11 +294,7 @@ private fun DriveFiles(desk: BackupDesk, email: String, current: () -> Boolean) 
                             else -> R.string.backup_damaged
                         }
                     )
-                else ->
-                    words(
-                        "Could not confirm the transfer. Refresh Drive before retrying. Local records are unchanged.",
-                        "फ़ाइल भेजने या पाने की पुष्टि नहीं हुई। फिर कोशिश करने से पहले Drive सूची ताज़ा करें। स्थानीय रिकॉर्ड सुरक्षित हैं।",
-                    )
+                else -> words(R.string.could_not_confirm_the_transfer_refresh_drive)
             }
     }
 
@@ -343,7 +332,7 @@ private fun DriveFiles(desk: BackupDesk, email: String, current: () -> Boolean) 
                 } catch (e: Exception) {
                     failed(e)
                 }
-            } else message = words("Drive access cancelled.", "Drive की अनुमति रद्द हुई।")
+            } else message = words(R.string.drive_access_cancelled)
         }
     fun authorize() {
         busy = true
@@ -369,11 +358,7 @@ private fun DriveFiles(desk: BackupDesk, email: String, current: () -> Boolean) 
             } catch (e: Exception) {
                 busy = false
                 if (e is CancellationException) throw e
-                message =
-                    words(
-                        "Drive access failed. Check the linked Google account and Play services.",
-                        "Drive नहीं जुड़ा। जुड़े हुए Google खाते और Play सेवाओं को जाँचें।",
-                    )
+                message = words(R.string.drive_access_failed_check_the_linked_google)
             }
         }
     }
@@ -384,19 +369,11 @@ private fun DriveFiles(desk: BackupDesk, email: String, current: () -> Boolean) 
     val staged = preview
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Txt(email, Wl.type.labelL)
-        if (busy)
-            Note(
-                words("Keep this panel open while the transfer finishes.", "फ़ाइल भेजने या पाने तक यह पैनल खुला रखें।")
-            )
+        if (busy) Note(words(R.string.keep_this_panel_open_while_the_transfer_finishes))
         message?.let { Note(it) }
         if (remote == null) {
-            Note(
-                words(
-                    "Allow access to WedLedger’s private folder only. Copies use your Drive space and are separate from family sharing.",
-                    "सिर्फ़ WedLedger के निजी फ़ोल्डर की अनुमति दें। कॉपियाँ आपके Drive में जगह लेती हैं और परिवार से साझा नहीं होतीं।",
-                )
-            )
-            MainButton(words("Connect Drive", "Drive जोड़ें"), ::authorize, enabled = canStart)
+            Note(words(R.string.allow_access_to_wedledgers_private_folder_only))
+            MainButton(words(R.string.connect_drive), ::authorize, enabled = canStart)
         } else if (staged != null) {
             DrivePreview(staged, desk, current) {
                 desk.backups.discard()
@@ -404,7 +381,7 @@ private fun DriveFiles(desk: BackupDesk, email: String, current: () -> Boolean) 
             }
         } else {
             if (chosen == null) {
-                Txt(words("Back up all local weddings", "सभी स्थानीय शादियों का बैकअप लें"), Wl.type.title)
+                Txt(words(R.string.back_up_all_local_weddings), Wl.type.title)
                 Note(t(R.string.password_cant_be_found), Sym.Key, Tone.WARN)
                 SwitchLine(t(R.string.with_photos_and_papers), papers, { papers = it }, enabled = !busy)
             } else {
@@ -429,8 +406,7 @@ private fun DriveFiles(desk: BackupDesk, email: String, current: () -> Boolean) 
                     )
             }
             MainButton(
-                if (chosen == null) words("Encrypt and upload", "एन्क्रिप्ट करके भेजें")
-                else t(R.string.read_and_check),
+                if (chosen == null) words(R.string.encrypt_and_upload) else t(R.string.read_and_check),
                 {
                     val password = one.toCharArray()
                     val include = papers
@@ -462,7 +438,7 @@ private fun DriveFiles(desk: BackupDesk, email: String, current: () -> Boolean) 
                                 }
                             if (report != null) {
                                 message =
-                                    words("Encrypted backup uploaded.", "एन्क्रिप्ट किया हुआ बैकअप भेजा गया।") +
+                                    words(R.string.encrypted_backup_uploaded) +
                                         if (report > 0) " " + texts.say(R.string.papers_missing, report) else ""
                                 page = withContext(Dispatchers.IO) { remote.list() }
                             }
@@ -479,12 +455,11 @@ private fun DriveFiles(desk: BackupDesk, email: String, current: () -> Boolean) 
             if (chosen == null) {
                 val list = page
                 SmallButton(
-                    words("Refresh backups", "बैकअप सूची ताज़ा करें"),
+                    words(R.string.refresh_backups),
                     { runTransfer { page = withContext(Dispatchers.IO) { remote.list() } } },
                     enabled = canStart,
                 )
-                if (list != null && list.copies.isEmpty())
-                    Txt(words("No backups on this page.", "इस पृष्ठ पर कोई बैकअप नहीं है।"))
+                if (list != null && list.copies.isEmpty()) Txt(words(R.string.no_backups_on_this_page))
                 list?.copies?.forEach { copy ->
                     CopyLine(copy) {
                         if (canStart) {
@@ -497,7 +472,7 @@ private fun DriveFiles(desk: BackupDesk, email: String, current: () -> Boolean) 
                 }
                 list?.next?.let { next ->
                     SmallButton(
-                        words("Older backups", "पुराने बैकअप"),
+                        words(R.string.older_backups),
                         { runTransfer { page = withContext(Dispatchers.IO) { remote.list(next) } } },
                         enabled = canStart,
                     )
@@ -505,11 +480,8 @@ private fun DriveFiles(desk: BackupDesk, email: String, current: () -> Boolean) 
             } else {
                 val remove =
                     rememberAsk(
-                        words("Delete this backup?", "यह बैकअप हटाएँ?"),
-                        words(
-                            "This permanently erases only this Drive copy. It cannot be recovered.",
-                            "सिर्फ़ यह Drive कॉपी हमेशा के लिए हटेगी। इसे वापस नहीं ला सकते।",
-                        ),
+                        words(R.string.delete_this_backup),
+                        words(R.string.this_permanently_erases_only_this_drive_copy_it),
                         t(R.string.delete),
                         true,
                     ) {

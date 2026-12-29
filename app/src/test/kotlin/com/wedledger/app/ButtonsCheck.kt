@@ -58,7 +58,9 @@ abstract class Pressing(private val part: Int) {
         val only = System.getProperty("shots").orEmpty().split(',').filter { it.isNotBlank() }
         val stage = Theatre(rule, outside = true, quick = true)
         val mine =
-            stage.screens.known.filter { only.isEmpty() || it.name in only }.filterIndexed { i, _ -> i % PARTS == part }
+            stage.screens.known
+                .filter { !it.cloud && (only.isEmpty() || it.name in only) }
+                .filterIndexed { i, _ -> i % PARTS == part }
         val out = ArrayList<String>()
         var pressed = 0
         val app = shadowOf(rule.activity)

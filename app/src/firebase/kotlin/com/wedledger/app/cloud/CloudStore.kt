@@ -1,6 +1,7 @@
 package com.wedledger.app.cloud
 
 import com.google.firebase.firestore.*
+import java.util.Locale
 import kotlinx.coroutines.tasks.await
 
 internal fun stamp() = FieldValue.serverTimestamp()
@@ -11,6 +12,9 @@ internal fun checkAccount(uid: String) {
 }
 
 internal class SessionRequired : Exception()
+
+/** Another phone is just sending. What is there now would be half of a change. */
+internal class Unfinished : Exception()
 
 internal class CloudStore(private val store: FirebaseFirestore, val uid: String, val writer: String) {
     fun ref(pid: String) = store.collection("projects").document(pid)
@@ -165,6 +169,27 @@ internal class CloudStore(private val store: FirebaseFirestore, val uid: String,
         journal.receive(journal.links(uid).first { it.project == p }, first)
     }
 
+    /** Every change since [revision], oldest first, up to a point where the books were complete. */
+    suspend fun since(p: String, revision: Long): Pair<Long, List<Delta>> {
+        val target = head(p).getLong("revision")!!
+        if (target < revision) throw Diverged()
+        val all = ArrayList<Delta>()
+        var at = revision
+        var complete = true
+        while (at < target) {
+            val ops = page(p, at)
+            if (ops.isEmpty()) throw Diverged()
+            for (op in ops) {
+                val b = load(op, at)
+                all += b.rows
+                at++
+                complete = b.complete
+            }
+        }
+        if (!complete) throw Unfinished()
+        return at to all
+    }
+
     private suspend fun purge(query: Query) {
         while (true) {
             checkAccount(uid)
@@ -181,7 +206,7 @@ internal class CloudStore(private val store: FirebaseFirestore, val uid: String,
         if (!h.exists()) return
         require(h.getString("owner") == uid)
         if (h.getBoolean("deleting") != true) root.update(mapOf("deleting" to true, "updatedAt" to stamp())).await()
-        for (name in listOf("members", "shared")) purge(root.collection(name))
+        for (name in listOf("invites", "members", "shared")) purge(root.collection(name))
         while (true) {
             val ops = root.collection("operations").limit(30).get(Source.SERVER).await().documents
             if (ops.isEmpty()) break
@@ -202,6 +227,9 @@ internal class CloudStore(private val store: FirebaseFirestore, val uid: String,
         }
         val user = store.collection("users").document(uid)
         purge(user.collection("joined"))
+        authOrNull()?.currentUser?.email?.lowercase(Locale.ROOT)?.let {
+            purge(store.collectionGroup("invites").whereEqualTo("email", it))
+        }
         purge(store.collectionGroup("shared").whereEqualTo("author", uid))
         purge(store.collectionGroup("members").whereEqualTo("uid", uid))
         checkAccount(uid)

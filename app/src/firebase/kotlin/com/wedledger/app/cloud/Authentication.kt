@@ -9,14 +9,14 @@ import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialCancellationException
 import androidx.credentials.exceptions.GetCredentialException
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.firebase.FirebaseNetworkException
 import com.google.firebase.FirebaseTooManyRequestsException
 import com.google.firebase.auth.*
+import com.wedledger.core.localization.R
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -56,64 +56,41 @@ internal enum class AccountAction {
     DELETE,
 }
 
-internal enum class Feedback(val en: String, val hi: String, val problem: Boolean = false) {
-    VERIFY("Check your email for the verification link.", "पुष्टि का लिंक अपने ईमेल में देखें।"),
-    NEED_VERIFY("Please open the verification link first.", "पहले ईमेल में पुष्टि का लिंक खोलें।", true),
-    VERIFY_FAILED(
-        "Your account exists. Try sending the verification email again.",
-        "खाता बन गया। पुष्टि का ईमेल फिर भेजें।",
-        true,
-    ),
-    VERIFIED("Email verified.", "ईमेल की पुष्टि हो गई।"),
-    RESET(
-        "If this email has an account, use the link in your inbox to set a new password.",
-        "अगर इस ईमेल से खाता है, तो ईमेल में मिले लिंक से नया पासवर्ड बनाएँ।",
-    ),
-    LINKED("Sign-in method linked.", "साइन इन का तरीका जुड़ गया।"),
-    CHANGED("Password changed.", "पासवर्ड बदल गया।"),
-    SIGNED_OUT("Signed out. You can keep working locally.", "साइन आउट हो गया। आप इस फ़ोन पर काम जारी रख सकते हैं।"),
-    DELETED(
-        "Cloud account deleted. Your local records are still on this phone.",
-        "क्लाउड खाता मिट गया। स्थानीय रिकॉर्ड फ़ोन पर हैं।",
-    ),
-    INCOMPLETE(
-        "Deletion stopped. Some cloud data may already be gone. Sign in with the same account and retry deletion.",
-        "खाता पूरी तरह नहीं मिटा। कुछ क्लाउड डेटा मिट चुका हो सकता है। उसी खाते से साइन इन करके फिर कोशिश करें।",
-        true,
-    ),
-    EXPIRED("Your session expired. Sign in again.", "सत्र समाप्त हुआ। फिर साइन इन करें।", true),
-    DISABLED(
-        "This account is disabled. Your local data is still available.",
-        "यह खाता बंद है। स्थानीय डेटा अब भी उपलब्ध है।",
-        true,
-    ),
-    COLLISION(
-        "This sign-in method belongs to another account. Sign in with the original method. No records were merged.",
-        "यह तरीका दूसरे खाते से जुड़ा है। पहले वाले तरीके से साइन इन करें। कोई रिकॉर्ड नहीं मिलाया गया।",
-        true,
-    ),
-    PASSWORD(
-        "Use a stronger password that meets the project policy.",
-        "खाते की शर्तों के अनुसार मज़बूत पासवर्ड चुनें।",
-        true,
-    ),
-    INVALID("Check your sign-in details and try again.", "साइन इन की जानकारी जाँचकर फिर कोशिश करें।", true),
-    RETRY("Too many attempts. Please try again later.", "बहुत ज़्यादा कोशिशें हुईं। कुछ समय बाद फिर कोशिश करें।", true),
-    OFFLINE(
-        "Cannot connect. Keep working locally and retry when online.",
-        "कनेक्शन नहीं है। फ़ोन पर काम जारी रखें और ऑनलाइन होने पर फिर कोशिश करें।",
-        true,
-    ),
-    GOOGLE(
-        "Google sign-in is unavailable. Check Google Play services and account settings.",
-        "Google साइन इन उपलब्ध नहीं है। Google Play सेवाएँ और खाता जाँचें।",
-        true,
-    ),
-    ERROR(
-        "Could not finish the request. Your local records are safe.",
-        "अनुरोध पूरा नहीं हुआ। आपके स्थानीय रिकॉर्ड सुरक्षित हैं।",
-        true,
-    ),
+internal enum class Feedback(val text: Int, val problem: Boolean = false) {
+    VERIFY(R.string.cloud_verify),
+    NEED_VERIFY(R.string.cloud_need_verify, true),
+    VERIFY_FAILED(R.string.cloud_verify_failed, true),
+    VERIFIED(R.string.cloud_verified),
+    RESET(R.string.cloud_reset),
+    LINKED(R.string.cloud_linked),
+    CHANGED(R.string.cloud_changed),
+    SIGNED_OUT(R.string.cloud_signed_out),
+    DELETED(R.string.cloud_deleted),
+    INCOMPLETE(R.string.cloud_incomplete, true),
+    EXPIRED(R.string.cloud_expired, true),
+    DISABLED(R.string.cloud_disabled, true),
+    COLLISION(R.string.cloud_collision, true),
+    PASSWORD(R.string.cloud_password, true),
+    INVALID(R.string.cloud_invalid, true),
+    RETRY(R.string.cloud_retry, true),
+    OFFLINE(R.string.cloud_offline, true),
+    GOOGLE(R.string.cloud_google, true),
+    ERROR(R.string.cloud_error, true),
+    SENT(R.string.cloud_sent),
+    WITHDRAWN(R.string.cloud_withdrawn),
+    ROLE_CHANGED(R.string.cloud_role_changed),
+    REMOVED(R.string.cloud_removed),
+    JOINED(R.string.cloud_joined),
+    LEFT(R.string.cloud_left),
+    POSTED(R.string.cloud_posted),
+    SETTLED(R.string.cloud_settled),
+    RESTORED(R.string.cloud_restored),
+    DETACHED(R.string.cloud_detached),
+    DENIED(R.string.cloud_denied, true),
+    QUOTA(R.string.cloud_quota, true),
+    BUSY(R.string.cloud_busy, true),
+    UNSOUND(R.string.cloud_unsound, true),
+    CONFLICT(R.string.cloud_conflict, true),
 }
 
 internal fun feedbackFor(error: Exception) =
@@ -167,7 +144,8 @@ private suspend fun clearGoogleSession(context: Context) {
     }
 }
 
-internal class AccountModel : ViewModel() {
+/** Signing in and out and everything about the account itself. */
+internal class Accounts(private val scope: CoroutineScope) {
     private val auth = authOrNull()
     private val state = MutableStateFlow(AccountUi(auth?.currentUser?.identity()))
     val ui = state.asStateFlow()
@@ -179,7 +157,7 @@ internal class AccountModel : ViewModel() {
         auth?.addAuthStateListener(listener)
     }
 
-    override fun onCleared() {
+    fun close() {
         auth?.removeAuthStateListener(listener)
     }
 
@@ -202,7 +180,7 @@ internal class AccountModel : ViewModel() {
         val expected = state.value.user?.uid
         val app = context.applicationContext
         state.value = state.value.copy(busy = true, feedback = null)
-        viewModelScope.launch {
+        scope.launch {
             var deleting = false
             fun user() = checkNotNull(firebase.currentUser).also { check(it.uid == expected) }
             suspend fun confirm() {

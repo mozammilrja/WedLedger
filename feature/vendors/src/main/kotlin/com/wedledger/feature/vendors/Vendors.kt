@@ -863,6 +863,7 @@ private fun Compare(subject: String?) {
                                 q.vendor?.name.orEmpty(),
                                 Wl.type.label,
                                 if (q == choice) Wl.color.primary else Wl.color.text,
+                                Modifier.padding(end = 8.dp),
                                 maxLines = 2,
                             )
                         }

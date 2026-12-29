@@ -35,7 +35,19 @@ import org.junit.Test
  * looks for what a person would notice: text that is cut off, and buttons that are too small to hit. The same class
  * runs on a phone, there with its own graphics.
  */
-abstract class Drawing(private val part: Int) {
+abstract class Drawing(private val part: Int, private val parts: Int = PARTS, private val mark: String = "$part") {
+    /** The pages of the edition with an account are drawn by a test of their own, which brings a made-up cloud. */
+    protected open fun isMine(s: Scr) = !s.cloud
+
+    /** The states in which a screen is drawn: a name for the file and what the screen is opened with. */
+    protected open fun scenes(world: World, s: Scr): Map<String, String?> =
+        mapOf("" to world.argument(s.name)) + world.more(s.name)
+
+    protected open fun before(s: Scr, scene: String) = Unit
+
+    @androidx.compose.runtime.Composable
+    protected open fun Around(content: @androidx.compose.runtime.Composable () -> Unit) = content()
+
     /** On this computer options are system properties, on a phone they are arguments of the test run. */
     private fun option(name: String) =
         System.getProperty(name)
@@ -78,9 +90,12 @@ abstract class Drawing(private val part: Int) {
                 )
                 .reduce { a, b -> a then b }
         val mine =
-            allScreens().known.filter { only.isEmpty() || it.name in only }.filterIndexed { i, _ -> i % PARTS == part }
+            allScreens()
+                .known
+                .filter { isMine(it) && (only.isEmpty() || it.name in only) }
+                .filterIndexed { i, _ -> i % parts == part }
         if (mine.isEmpty()) return
-        val stage = Theatre(rule, shape)
+        val stage = Theatre(rule, shape) { Around(it) }
         val world = stage.world
         val problems = ArrayList<String>()
         val looks = ArrayList<String>()
@@ -91,7 +106,8 @@ abstract class Drawing(private val part: Int) {
             val name = "${scr.id}_${lang.name.lowercase()}_${if (dark) "dark" else "light"}"
             try {
                 stage.prepare(scr.name)
-                for ((more, arg) in mapOf("" to world.argument(scr.name)) + world.more(scr.name)) {
+                for ((more, arg) in scenes(world, scr)) {
+                    before(scr, more)
                     val file = if (more.isEmpty()) name else "${scr.id}-${more}_${name.substringAfter('_')}"
                     stage.show(scr, lang, dark, arg)
                     // The first search builds its index off the UI thread, after Compose can already be idle.
@@ -125,10 +141,10 @@ abstract class Drawing(private val part: Int) {
             }
         }
         stage.close()
-        File(dir, "problems_$part.txt").writeText(problems.joinToString("\n"))
+        File(dir, "problems_$mark.txt").writeText(problems.joinToString("\n"))
         if (looks.isNotEmpty()) {
-            File(dir, "looks_$part.tsv").writeText(looks.joinToString("\n"))
-            File(dir, "changes_$part.txt").writeText(changes.joinToString("\n"))
+            File(dir, "looks_$mark.tsv").writeText(looks.joinToString("\n"))
+            File(dir, "changes_$mark.txt").writeText(changes.joinToString("\n"))
         }
         assertTrue(problems.joinToString("\n", "\n"), problems.none { x -> KNOWN.none { it in x } })
     }

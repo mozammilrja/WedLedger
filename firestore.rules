@@ -55,6 +55,16 @@ service cloud.firestore {
       allow list: if verified() && page(50) && resource.data.uid == request.auth.uid;
     }
 
+    // An invitation is found by the person whose verified address it was written to, and by nobody else.
+    match /{path=**}/invites/{id} {
+      allow list: if verified() && page(50) && resource.data.email == request.auth.token.email.lower();
+    }
+    // Whoever deletes their account has to find and remove what they posted in other people's projects.
+    match /{path=**}/shared/{id} {
+      allow list: if verified() && page(50) && resource.data.author == request.auth.uid;
+      allow delete: if verified() && resource.data.author == request.auth.uid;
+    }
+
     // BEGIN GENERATED ROW SCHEMAS
     // Schema checked by node firebase-tests/row-schema.mjs --check
     function allowedTable(t) {
@@ -1287,18 +1297,53 @@ service cloud.firestore {
         }
       }
 
+      function grant(d) {
+        return d.role in ['admin','finance','grocery','catering','guest','contributor','viewer']
+            && family(d.family) && d.event is string && d.event.size() <= 128
+            && d.modules is list && d.modules.size() > 0 && d.modules.size() <= 6
+            && d.modules.toSet().size() == d.modules.size() && d.modules.hasOnly(modules());
+      }
+      function invitePath(id) {
+        return /databases/$(database)/documents/projects/$(pid)/invites/$(id);
+      }
+
+      match /invites/{id} {
+        function mine(d) {
+          return d.email == request.auth.token.email.lower();
+        }
+        function validInvite(d) {
+          return d.keys().hasOnly(['email','from','role','family','event','modules','at'])
+              && text(d.email,254) && d.email == d.email.lower() && d.email.matches('[^@ ]+@[^@ ]+[.][^@ ]+')
+              && !mine(d) && d.from == request.auth.token.email && d.at == request.time && grant(d);
+        }
+        allow get: if verified() && (owner(pid) || mine(resource.data));
+        allow list: if owner(pid) && page(50);
+        allow create: if activeOwner() && uuid(id) && validInvite(request.resource.data);
+        allow delete: if verified() && (owner(pid) || mine(resource.data));
+      }
+
       match /members/{uid} {
-        function validMember(d) {
-          return d.keys().hasOnly(['uid','role','family','event','modules','updatedAt'])
-              && text(uid,128) && d.uid == uid && d.uid != request.auth.uid && d.updatedAt == request.time
-              && d.role in ['admin','finance','grocery','catering','guest','contributor','viewer']
-              && family(d.family) && d.event is string && d.event.size() <= 128
-              && d.modules is list && d.modules.size() > 0 && d.modules.size() <= 6
-              && d.modules.toSet().size() == d.modules.size() && d.modules.hasOnly(modules());
+        function named(d) {
+          return text(uid,128) && d.uid == uid && d.updatedAt == request.time && grant(d);
+        }
+        // The invited person takes exactly what was offered, and the invitation is used up in the same commit.
+        function joins(d) {
+          let i = get(invitePath(d.invite)).data;
+          return d.keys().hasOnly(['uid','role','family','event','modules','updatedAt','email','from','invite'])
+              && self(uid) && !owner(pid) && named(d) && uuid(d.invite)
+              && i.email == request.auth.token.email.lower() && d.email == i.email && d.from == i.from
+              && d.role == i.role && d.family == i.family && d.event == i.event && d.modules == i.modules
+              && !existsAfter(invitePath(d.invite)) && !getAfter(projectPath(pid)).data.deleting;
         }
         allow get: if self(uid) || owner(pid);
         allow list: if owner(pid) && page(200);
-        allow create, update: if activeOwner() && validMember(request.resource.data);
+        allow create: if (activeOwner() && uid != request.auth.uid && named(request.resource.data)
+                          && request.resource.data.keys().hasOnly(['uid','role','family','event','modules','updatedAt']))
+                      || joins(request.resource.data);
+        allow update: if (activeOwner() && uid != request.auth.uid && named(request.resource.data)
+                          && request.resource.data.diff(resource.data).affectedKeys()
+                               .hasOnly(['role','family','event','modules','updatedAt']))
+                      || joins(request.resource.data);
         allow delete: if self(uid) || owner(pid);
       }
 

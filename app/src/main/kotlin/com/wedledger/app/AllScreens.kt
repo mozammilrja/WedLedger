@@ -1,5 +1,6 @@
 package com.wedledger.app
 
+import com.wedledger.app.cloud.cloud
 import com.wedledger.core.ui.Screens
 import com.wedledger.feature.calculators.calculators
 import com.wedledger.feature.checks.checks
@@ -38,4 +39,5 @@ fun allScreens() =
         scan()
         traditions()
         checks()
+        cloud()
     }

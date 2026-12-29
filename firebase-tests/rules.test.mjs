@@ -20,6 +20,25 @@ const person = () => {
   const uid = actor();
   return {uid, db:user(uid)};
 };
+// Somebody with an address. Firebase keeps what was typed, so capitals may come along.
+const relative = (verified = true) => {
+  const uid = actor(), typed = 'Aunt.'+newId().slice(0,8)+'@Example.in';
+  return {uid, typed, email:typed.toLowerCase(), db:suite.authenticatedContext(uid,{email:typed,email_verified:verified}).firestore()};
+};
+const invite = (db,pid,id) => doc(project(db,pid),'invites',id);
+const offer = (from,email,options={}) => ({email,from,role:'viewer',family:'bride',event:'',modules:['events'],at:now(),...options});
+const joining = (m,id,from,options={}) => ({uid:m.uid,role:'viewer',family:'bride',event:'',modules:['events'],email:m.email,from,invite:id,updatedAt:now(),...options});
+async function hosting() {
+  const o=relative(), writer=newId(), pid=o.uid+'_'+newId();
+  await setDoc(project(o.db,pid),init(o.uid,writer));
+  return {...o,writer,pid};
+}
+function join(m,pid,id,from,options={}) {
+  const batch=writeBatch(m.db);
+  batch.set(member(m.db,pid,m.uid),joining(m,id,from,options));
+  batch.delete(invite(m.db,pid,id));
+  return batch.commit();
+}
 const project = (db, pid) => doc(db,'projects',pid);
 const op = (db, pid, id) => doc(project(db,pid),'operations',id);
 const row = (db,pid,id,i) => doc(op(db,pid,id),'rows',String(i));
@@ -268,7 +287,8 @@ test('membership discovery returns only the requesting UID in bounded collection
   assert.equal(result.size,1); assert.equal(result.docs[0].id,m.uid);
   await assertFails(list(query(collectionGroup(m.db,'rows'),limit(10))));
   await assertFails(list(query(collectionGroup(p.db,'operations'),limit(10))));
-  await assertFails(list(query(collectionGroup(m.db,'shared'),where('author','==',m.uid),limit(10))));
+  await assertFails(list(query(collectionGroup(m.db,'shared'),limit(10))));
+  await assertFails(list(query(collectionGroup(m.db,'shared'),where('author','==',p.uid),limit(10))));
 });
 
 test('joined bookmarks are private, require current membership and never confer access',async()=>{
@@ -324,3 +344,78 @@ for (const [role,module] of combos) {
     await assertFails(publish());
   });
 }
+
+test('only the owner writes invitations, to a plain address, with a valid grant and no lies about the sender',async()=>{
+  const p=await hosting(), m=relative(), stranger=relative(), id=newId();
+  for(const bad of [{email:m.typed},{email:'nobody'},{email:'a b@example.in'},{email:p.email},{from:'other@example.in'},{role:'owner'},
+    {family:'all'},{modules:[]},{modules:['private']},{at:0},{title:'Aarav & Meera'}])
+    await assertFails(setDoc(invite(p.db,p.pid,newId()),offer(p.typed,m.email,bad)));
+  await assertFails(setDoc(invite(p.db,p.pid,'first'),offer(p.typed,m.email)));
+  await assertFails(setDoc(invite(stranger.db,p.pid,newId()),offer(stranger.typed,m.email)));
+  await setDoc(invite(p.db,p.pid,id),offer(p.typed,m.email));
+  await assertFails(updateDoc(invite(p.db,p.pid,id),{role:'admin'}));
+  await assertFails(updateDoc(invite(m.db,p.pid,id),{role:'admin'}));
+  assert.equal((await list(query(collection(project(p.db,p.pid),'invites'),limit(50)))).size,1);
+});
+
+test('an invitation is found by its verified addressee alone',async()=>{
+  const p=await hosting(), m=relative(), stranger=relative(), id=newId();
+  await setDoc(invite(p.db,p.pid,id),offer(p.typed,m.email));
+  const all=db=>collectionGroup(db,'invites');
+  const found=await list(query(all(m.db),where('email','==',m.email),limit(50)));
+  assert.equal(found.size,1); assert.equal(found.docs[0].get('from'),p.typed);
+  await assertFails(list(query(all(m.db),limit(50))));
+  await assertFails(list(query(all(m.db),where('email','==',m.email),limit(51))));
+  await assertFails(list(query(all(stranger.db),where('email','==',m.email),limit(50))));
+  await assertFails(read(invite(stranger.db,p.pid,id)));
+  const unverified=suite.authenticatedContext(m.uid,{email:m.typed,email_verified:false}).firestore();
+  await assertFails(list(query(all(unverified),where('email','==',m.email),limit(50))));
+  await assertFails(deleteDoc(invite(stranger.db,p.pid,id)));
+  await deleteDoc(invite(m.db,p.pid,id));
+});
+
+test('joining takes exactly what was offered, once',async()=>{
+  const p=await hosting(), m=relative(), stranger=relative(), id=newId();
+  await setDoc(invite(p.db,p.pid,id),offer(p.typed,m.email));
+  for(const more of [{role:'admin'},{family:'both'},{event:'x'},{modules:['events','finance']},{email:stranger.email},{from:m.typed},{uid:stranger.uid},{invite:newId()}])
+    await assertFails(join(m,p.pid,id,p.typed,more));
+  await assertFails(join(stranger,p.pid,id,p.typed));
+  // Without using up the invitation in the same commit nobody gets in.
+  await assertFails(setDoc(member(m.db,p.pid,m.uid),joining(m,id,p.typed)));
+  await join(m,p.pid,id,p.typed);
+  assert.equal((await read(member(m.db,p.pid,m.uid))).get('role'),'viewer');
+  assert.equal((await read(project(m.db,p.pid))).exists(),true);
+  await assertFails(updateDoc(member(m.db,p.pid,m.uid),{role:'admin',updatedAt:now()}));
+  await assertFails(join(m,p.pid,id,p.typed));
+  // The owner changes the role, but not who it is; and takes the membership away.
+  await updateDoc(member(p.db,p.pid,m.uid),{role:'contributor',updatedAt:now()});
+  await assertFails(updateDoc(member(p.db,p.pid,m.uid),{email:stranger.email,updatedAt:now()}));
+  await deleteDoc(member(p.db,p.pid,m.uid));
+  await assertFails(read(project(m.db,p.pid)));
+  await assertFails(join(m,p.pid,id,p.typed));
+});
+
+test('an invitation withdrawn, or of a project being deleted, opens nothing',async()=>{
+  const p=await hosting(), m=relative(), first=newId(), second=newId();
+  await setDoc(invite(p.db,p.pid,first),offer(p.typed,m.email));
+  await deleteDoc(invite(p.db,p.pid,first));
+  await assertFails(join(m,p.pid,first,p.typed));
+  await setDoc(invite(p.db,p.pid,second),offer(p.typed,m.email));
+  await updateDoc(project(p.db,p.pid),{deleting:true,updatedAt:now()});
+  await assertFails(join(m,p.pid,second,p.typed));
+  await assertFails(setDoc(invite(p.db,p.pid,newId()),offer(p.typed,m.email)));
+  await deleteDoc(invite(p.db,p.pid,second));
+});
+
+test('people leaving find and remove their own posts, and no others',async()=>{
+  const p=await create(), m=person(), own=newId(), other=newId();
+  await setDoc(member(p.db,p.pid,m.uid),grant(m.uid,{role:'finance'}));
+  await setDoc(shared(m.db,p.pid,own),message(m.uid));
+  await setDoc(shared(p.db,p.pid,other),message(p.uid));
+  await deleteDoc(member(p.db,p.pid,m.uid));
+  const mine=await list(query(collectionGroup(m.db,'shared'),where('author','==',m.uid),limit(50)));
+  assert.equal(mine.size,1);
+  await assertFails(deleteDoc(shared(m.db,p.pid,other)));
+  await deleteDoc(shared(m.db,p.pid,own));
+  assert.equal((await read(shared(p.db,p.pid,own))).exists(),false);
+});

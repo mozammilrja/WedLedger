@@ -1,0 +1,234 @@
+allow_access_to_wedledgers_private_folder_only	Allow access to WedLedger’s private folder only. Copies use your Drive space and are separate from family sharing.	सिर्फ़ WedLedger के निजी फ़ोल्डर की अनुमति दें। कॉपियाँ आपके Drive में जगह लेती हैं और परिवार से साझा नहीं होतीं।
+app_check_token_available	App Check token available.	App Check टोकन उपलब्ध है।
+automatic_uploads_are_off_no_saved_reports_to	Automatic uploads are off. No saved reports to send.	रिपोर्ट अपने आप नहीं भेजी जाती। भेजने के लिए कोई सहेजी रिपोर्ट नहीं है।
+back_up_all_local_weddings	Back up all local weddings	सभी स्थानीय शादियों का बैकअप लें
+check_app_attestation	Check app attestation	ऐप का सत्यापन जाँचें
+check_drive_access_and_space_then_try_again	Check Drive access and space, then try again later.	Drive की अनुमति और खाली जगह जाँचें, फिर बाद में कोशिश करें।
+connect_drive	Connect Drive	Drive जोड़ें
+could_not_access_the_profile_try_again	Could not access the profile. Try again.	प्रोफ़ाइल नहीं खुली। फिर कोशिश करें।
+could_not_confirm_the_transfer_refresh_drive	Could not confirm the transfer. Refresh Drive before retrying. Local records are unchanged.	फ़ाइल भेजने या पाने की पुष्टि नहीं हुई। फिर कोशिश करने से पहले Drive सूची ताज़ा करें। स्थानीय रिकॉर्ड सुरक्षित हैं।
+could_not_finish_check_connectivity_and	Could not finish. Check connectivity and notification permissions, then retry.	काम पूरा नहीं हुआ। कनेक्शन और सूचना की अनुमति जाँचकर फिर कोशिश करें।
+crash_reports	Crash reports	क्रैश रिपोर्ट
+crashlytics_has_saved_crash_reports_on_this	Crashlytics has saved crash reports on this phone. Sending shares crash details, stack traces, device information and an installation identifier once.	Crashlytics की क्रैश रिपोर्ट इस फ़ोन पर हैं। भेजने पर क्रैश की जानकारी, स्टैक ट्रेस, डिवाइस की जानकारी और इंस्टॉलेशन की पहचान एक बार साझा होगी।
+delete_this_backup	Delete this backup?	यह बैकअप हटाएँ?
+discard_reports	Discard reports	रिपोर्ट मिटाएँ
+drive_access_cancelled	Drive access cancelled.	Drive की अनुमति रद्द हुई।
+drive_access_failed_check_the_linked_google	Drive access failed. Check the linked Google account and Play services.	Drive नहीं जुड़ा। जुड़े हुए Google खाते और Play सेवाओं को जाँचें।
+encrypt_and_upload	Encrypt and upload	एन्क्रिप्ट करके भेजें
+encrypted_backup_uploaded	Encrypted backup uploaded.	एन्क्रिप्ट किया हुआ बैकअप भेजा गया।
+guest_on_this_phone	Guest on this phone	इस फ़ोन पर अतिथि
+keep_this_panel_open_while_the_transfer_finishes	Keep this panel open while the transfer finishes.	फ़ाइल भेजने या पाने तक यह पैनल खुला रखें।
+link_google_to_your_account_to_use_private_drive	Link Google to your account to use private Drive backups. Local backups are always available.	निजी Drive बैकअप के लिए अपने खाते से Google जोड़ें। स्थानीय बैकअप हमेशा उपलब्ध है।
+no_backups_on_this_page	No backups on this page.	इस पृष्ठ पर कोई बैकअप नहीं है।
+older_backups	Older backups	पुराने बैकअप
+performance_monitoring	Performance monitoring	ऐप की गति की जाँच
+reconnect_google_drive	Reconnect Google Drive.	Google Drive फिर जोड़ें।
+refresh_backups	Refresh backups	बैकअप सूची ताज़ा करें
+register_this_installation_with_firebase	Register this installation with Firebase Messaging for public updates. Local reminders work separately.	सार्वजनिक अपडेट के लिए इस फ़ोन को Firebase Messaging में दर्ज करें। स्थानीय रिमाइंडर अलग काम करते हैं।
+retry_removing_device_registration	Retry removing device registration	फ़ोन का पंजीकरण हटाने की फिर कोशिश करें
+return_to_guest_mode	Return to guest mode	अतिथि के रूप में जारी रखें
+save_name	Save name	नाम सहेजें
+send_saved_reports_once	Send saved reports once	सहेजी रिपोर्ट एक बार भेजें
+share_app_timing_device_information_and_an	Share app timing, device information and an installation identifier with Firebase on this phone.	इस फ़ोन पर ऐप का समय, डिवाइस की जानकारी और इंस्टॉलेशन की पहचान Firebase से साझा करें।
+this_name_stays_on_this_phone_removing_it_keeps	This name stays on this phone. Removing it keeps your wedding records.	यह नाम सिर्फ़ इस फ़ोन पर रहेगा। नाम हटाने से शादी के रिकॉर्ड नहीं मिटेंगे।
+this_permanently_erases_only_this_drive_copy_it	This permanently erases only this Drive copy. It cannot be recovered.	सिर्फ़ यह Drive कॉपी हमेशा के लिए हटेगी। इसे वापस नहीं ला सकते।
+wedledger_announcements	WedLedger announcements	WedLedger की घोषणाएँ
+your_name	Your name	आपका नाम
+cloud_verify	Check your email for the verification link.	पुष्टि का लिंक अपने ईमेल में देखें।
+cloud_need_verify	Please open the verification link first.	पहले ईमेल में पुष्टि का लिंक खोलें।
+cloud_verify_failed	Your account exists. Try sending the verification email again.	खाता बन गया। पुष्टि का ईमेल फिर भेजें।
+cloud_verified	Email verified.	ईमेल की पुष्टि हो गई।
+cloud_reset	If this email has an account, use the link in your inbox to set a new password.	अगर इस ईमेल से खाता है, तो ईमेल में मिले लिंक से नया पासवर्ड बनाएँ।
+cloud_linked	Sign-in method linked.	साइन इन का तरीका जुड़ गया।
+cloud_changed	Password changed.	पासवर्ड बदल गया।
+cloud_signed_out	Signed out. You can keep working locally.	साइन आउट हो गया। आप इस फ़ोन पर काम जारी रख सकते हैं।
+cloud_deleted	Cloud account deleted. Your local records are still on this phone.	क्लाउड खाता मिट गया। स्थानीय रिकॉर्ड फ़ोन पर हैं।
+cloud_incomplete	Deletion stopped. Some cloud data may already be gone. Sign in with the same account and retry deletion.	खाता पूरी तरह नहीं मिटा। कुछ क्लाउड डेटा मिट चुका हो सकता है। उसी खाते से साइन इन करके फिर कोशिश करें।
+cloud_expired	Your session expired. Sign in again.	सत्र समाप्त हुआ। फिर साइन इन करें।
+cloud_disabled	This account is disabled. Your local data is still available.	यह खाता बंद है। स्थानीय डेटा अब भी उपलब्ध है।
+cloud_collision	This sign-in method belongs to another account. Sign in with the original method. No records were merged.	यह तरीका दूसरे खाते से जुड़ा है। पहले वाले तरीके से साइन इन करें। कोई रिकॉर्ड नहीं मिलाया गया।
+cloud_password	Use a stronger password that meets the project policy.	खाते की शर्तों के अनुसार मज़बूत पासवर्ड चुनें।
+cloud_invalid	Check your sign-in details and try again.	साइन इन की जानकारी जाँचकर फिर कोशिश करें।
+cloud_retry	Too many attempts. Please try again later.	बहुत ज़्यादा कोशिशें हुईं। कुछ समय बाद फिर कोशिश करें।
+cloud_offline	Cannot connect. Keep working locally and retry when online.	कनेक्शन नहीं है। फ़ोन पर काम जारी रखें और ऑनलाइन होने पर फिर कोशिश करें।
+cloud_google	Google sign-in is unavailable. Check Google Play services and account settings.	Google साइन इन उपलब्ध नहीं है। Google Play सेवाएँ और खाता जाँचें।
+cloud_error	Could not finish the request. Your local records are safe.	अनुरोध पूरा नहीं हुआ। आपके स्थानीय रिकॉर्ड सुरक्षित हैं।
+cloud_sent	The invitation is written down. Tell them to sign in with that address.	न्योता लिख दिया गया। उनसे कहें कि इसी पते से साइन इन करें।
+cloud_withdrawn	The invitation is withdrawn.	न्योता वापस ले लिया गया।
+cloud_role_changed	Changed. It counts from now on.	बदल गया। अब से यही लागू है।
+cloud_removed	Removed. This person sees nothing any more.	हटा दिया गया। अब यह व्यक्ति कुछ नहीं देख सकता।
+cloud_joined	You are in. What the family writes to you appears here.	आप जुड़ गए। परिवार जो लिखेगा, यहाँ दिखेगा।
+cloud_left	You have left this family.	आपने यह परिवार छोड़ दिया।
+cloud_posted	Sent to the family.	परिवार को भेज दिया गया।
+cloud_settled	Both sides are joined again.	दोनों ओर फिर एक हो गई हैं।
+cloud_restored	The ledger is on this phone now. Photos and papers stay on the phone where they were added.	हिसाब अब इस फ़ोन पर है। फ़ोटो और काग़ज़ उसी फ़ोन पर रहते हैं जहाँ जोड़े गए थे।
+cloud_detached	This wedding is no longer synced from this phone.	यह शादी अब इस फ़ोन से सिंक नहीं होती।
+cloud_denied	The cloud refused this. You may no longer have access.	क्लाउड ने अनुमति नहीं दी। शायद अब आपकी पहुँच नहीं है।
+cloud_quota	Today's free cloud quota is used up. Everything on this phone keeps working.	आज का मुफ़्त क्लाउड कोटा ख़त्म हो गया। इस फ़ोन पर सब चलता रहेगा।
+cloud_busy	Another phone is sending right now. Try again in a minute.	दूसरा फ़ोन अभी भेज रहा है। एक मिनट बाद फिर कोशिश करें।
+cloud_unsound	Joined like this, the sums would not agree: for example, a bill would be paid twice. Choose differently, or take the ledger from the cloud.	इस तरह मिलाने पर जोड़ नहीं मिलेंगे, जैसे एक बिल दो बार चुकाया जाएगा। दूसरा विकल्प चुनें, या क्लाउड से हिसाब लें।
+cloud_conflict	Two phones changed this ledger. Look at the conflicts.	दो फ़ोन ने यह हिसाब बदला है। टकराव देखें।
+access_role	Access role	भूमिका
+account_and_security	Account & security	खाता व सुरक्षा
+add_a_password	Add a password	पासवर्ड जोड़ें
+announcements_and_diagnostics	Announcements & diagnostics	घोषणाएँ व जाँच रिपोर्ट
+at_least_8_characters	At least 8 characters	कम से कम 8 अक्षर
+backup_and_quota	Backup & quota	बैकअप व कोटा
+board_of	Family of %1$s	%1$s का परिवार
+bring_here	Bring here	यहाँ लाएँ
+change_password	Change password	पासवर्ड बदलें
+changes_waiting_n	%1$d change waiting|%1$d changes waiting	%1$d बदलाव बाकी
+cloud_i_agree	I have read this and want this wedding in my cloud	मैंने यह पढ़ लिया है और यह शादी अपने क्लाउड में रखना चाहता/चाहती हूँ
+cloud_not_set_up	This build isn't connected to a cloud. Everything works on this phone, and backups are files you keep yourself.	यह संस्करण किसी क्लाउड से नहीं जुड़ा है। सब कुछ इसी फ़ोन पर चलता है, और बैकअप फ़ाइलें आप ख़ुद रखते हैं।
+cloud_paused	Cloud sync is paused for everybody right now. Your changes wait safely on this phone.	अभी सबके लिए क्लाउड सिंक रुका है। आपके बदलाव इस फ़ोन पर सुरक्षित हैं।
+cloud_what_goes_up	All records of this wedding go to your account: money, guests, gifts, tasks, and also Mahr and private notes. Photos and scanned papers stay on this phone.	इस शादी के सभी रिकॉर्ड आपके खाते में जाते हैं: पैसा, मेहमान, उपहार, काम, और महर व निजी टिप्पणियाँ भी। फ़ोटो और स्कैन किए काग़ज़ इसी फ़ोन पर रहते हैं।
+cloud_who_can_read	Only you can open them there, not even invited relatives. They are encrypted on the way and in Google's data centres, but Google holds those keys: it is not end-to-end encryption.	वहाँ सिर्फ़ आप उन्हें खोल सकते हैं, बुलाए गए रिश्तेदार भी नहीं। रास्ते में और Google के डेटा सेंटर में वे एन्क्रिप्टेड हैं, पर चाबी Google के पास होती है: यह एंड-टू-एंड एन्क्रिप्शन नहीं है।
+confirm_with_google	You confirm this with your Google account.	इसकी पुष्टि आप अपने Google खाते से करेंगे।
+conflicts_n	%1$d conflict|%1$d conflicts	%1$d टकराव
+connected	Connected	जुड़ा है
+create_account_note	Keep your ledger in your own account and write to relatives from it. Without an account everything works too.	अपना हिसाब अपने खाते में रखें और वहीं से परिवार को लिखें। खाते के बिना भी सब कुछ चलता है।
+current_password	Current password	मौजूदा पासवर्ड
+daily_limit_note	Your ledger keeps working on this phone without a break. Syncing goes on by itself tomorrow. Until then you can keep an encrypted backup in your own Google Drive.	आपका हिसाब इस फ़ोन पर बिना रुके चलता रहेगा। सिंक कल अपने आप आगे बढ़ेगा। तब तक आप अपने Google Drive में एन्क्रिप्टेड बैकअप रख सकते हैं।
+daily_limit_reached	Today's cloud limit is reached	आज की क्लाउड सीमा पूरी हो गई
+delete_cloud_account	Delete cloud account	क्लाउड खाता मिटाएँ
+delete_cloud_account_note	Removes your account and every ledger you own in the cloud. The weddings on this phone stay.	आपका खाता और क्लाउड में आपके सभी हिसाब हट जाते हैं। इस फ़ोन की शादियाँ रहती हैं।
+delete_cloud_account_warning	This can't be undone. Relatives lose what you wrote to them. Weddings on this phone and separate backups stay. Make a backup first.	इसे वापस नहीं लिया जा सकता। आपने परिवार को जो लिखा, वह हट जाएगा। इस फ़ोन की शादियाँ और अलग बैकअप रहेंगे। पहले बैकअप लें।
+delete_cloud_copy	Delete the copy in the cloud	क्लाउड की कॉपी मिटाएँ
+delete_cloud_copy_note	The ledger, all invitations and everything written to the family are erased in the cloud. This phone keeps the wedding. Other phones of yours keep what they have.	क्लाउड से हिसाब, सभी न्योते और परिवार को लिखा सब कुछ मिट जाएगा। इस फ़ोन पर शादी रहेगी। आपके दूसरे फ़ोन पर जो है वह रहेगा।
+deleted_	Deleted	हटाया गया
+edit_role	Edit role	भूमिका बदलें
+edited_at_both	Here: %1$s · Cloud: %2$s	यहाँ: %1$s · क्लाउड: %2$s
+email_and_password	Email and password	ईमेल व पासवर्ड
+enter_in_the_ledger_	Enter in the ledger	हिसाब में लिखें
+families_you_take_part_in	Families you take part in	जिन परिवारों में आप जुड़े हैं
+family_	Family	परिवार
+family_board	Family board	परिवार का बोर्ड
+family_board_note	Short messages by area. Nobody but you can open the ledger itself.	विषय के अनुसार छोटे संदेश। हिसाब ख़ुद सिर्फ़ आप खोल सकते हैं।
+family_cloud_sync	Family cloud sync	परिवार का क्लाउड सिंक
+family_cloud_sync_note	Several phones of yours, and messages to relatives	आपके कई फ़ोन, और परिवार को संदेश
+family_member_email	Family member's email	रिश्तेदार का ईमेल
+family_members	Family members	परिवार के सदस्य
+for_whom_note	Who may see only one side reads only what is written for that side.	जो सिर्फ़ एक पक्ष देख सकते हैं, वे उसी पक्ष के लिए लिखा हुआ पढ़ते हैं।
+free_quota	Free for everybody	सबके लिए मुफ़्त
+free_quota_note	The cloud has a daily limit that all families share. If it is reached, syncing waits until tomorrow, and everything on this phone goes on. Nobody ever has to pay.	क्लाउड की एक दैनिक सीमा है जिसे सभी परिवार बाँटते हैं। पूरी होने पर सिंक कल तक रुकता है, और इस फ़ोन पर सब चलता रहता है। किसी को कभी पैसे नहीं देने पड़ते।
+google_account	Google account	Google खाता
+google_account_note	For signing in and for backups in your own Drive	साइन इन और आपके अपने Drive में बैकअप के लिए
+google_drive_note	A file encrypted with your password goes into a hidden folder of your own Google Drive. WedLedger sees nothing else there.	आपके पासवर्ड से एन्क्रिप्ट की गई फ़ाइल आपके अपने Google Drive के छिपे फ़ोल्डर में जाती है। WedLedger वहाँ और कुछ नहीं देखता।
+google_not_in_this_build	Not available in this build	इस संस्करण में उपलब्ध नहीं
+guest_note	Your weddings are on this phone and nowhere else. An account is only needed for several phones or for writing to relatives.	आपकी शादियाँ इसी फ़ोन पर हैं, और कहीं नहीं। खाता सिर्फ़ कई फ़ोन या परिवार को लिखने के लिए चाहिए।
+i_opened_it	I opened it	मैंने खोल लिया
+i_understand_not_undone	I understand that this can't be undone	मैं समझता/समझती हूँ कि इसे वापस नहीं लिया जा सकता
+in_one_line	In one line	एक पंक्ति में
+in_the_cloud	In the cloud	क्लाउड में
+invite_family	Invite family	परिवार को बुलाएँ
+invite_message	I have invited you to our wedding in WedLedger. Install the app, sign in with %1$s and open "Family members".	मैंने आपको WedLedger में हमारी शादी के लिए बुलाया है। ऐप इंस्टॉल करें, %1$s से साइन इन करें और "परिवार के सदस्य" खोलें।
+invited_by	%1$s invites you	%1$s आपको बुला रहे हैं
+invited_not_joined	Invited, not joined yet	बुलाए गए, अभी नहीं जुड़े
+join_	Join	जुड़ें
+join_both_sides	Join both sides	दोनों ओर मिलाएँ
+keep_mine	Keep mine	मेरा रखें
+last_sync	Last sync: %1$s	पिछला सिंक: %1$s
+leave_	Leave	छोड़ें
+leave_family	Leave this family	यह परिवार छोड़ें
+leave_family_note	You no longer see what is written here. The owner can invite you again.	आप यहाँ लिखा हुआ नहीं देख पाएँगे। मालिक आपको फिर बुला सकते हैं।
+ledger_of	Ledger, last changed %1$s	हिसाब, पिछला बदलाव %1$s
+ledger_scope	Ledger scope	किसका हिस्सा
+link_google_account	Link Google account	Google खाता जोड़ें
+look_at_conflicts	Look at the conflicts	टकराव देखें
+more_optional	More (optional)	और जानकारी (वैकल्पिक)
+name_on_this_phone	Name on this phone	इस फ़ोन पर नाम
+new_password	New password	नया पासवर्ड
+no_connection_now	No connection right now. Changes wait on this phone.	अभी कनेक्शन नहीं है। बदलाव इस फ़ोन पर रुके हैं।
+no_record_changed_twice	No record was changed on both sides. Joining keeps everything.	कोई रिकॉर्ड दोनों ओर नहीं बदला। मिलाने पर सब कुछ रहेगा।
+not_synced_yet	Not synced yet	अभी सिंक नहीं हुआ
+c_not_verified	Not verified	पुष्टि बाकी
+nothing_synced_yet	This wedding isn't synced. Its history starts when you switch syncing on.	यह शादी सिंक नहीं होती। सिंक चालू करने पर इतिहास शुरू होगा।
+nothing_written_yet	Nothing written yet	अभी कुछ नहीं लिखा
+off_until_you_switch_it_on	Everything is off until you switch it on	जब तक आप चालू न करें, सब बंद है
+only_in_your_cloud	Only in your cloud	सिर्फ़ आपके क्लाउड में
+only_on_this_phone	Only on this phone	सिर्फ़ इस फ़ोन पर
+only_one_ceremony	Only one ceremony	सिर्फ़ एक समारोह
+optional_everything_works_without	Optional. Everything works without an account.	वैकल्पिक। खाते के बिना सब कुछ चलता है।
+other_entries	Other entries	अन्य प्रविष्टियाँ
+owner_of_the_ledger	Owner · sees and writes everything	मालिक · सब देखते और लिखते हैं
+private_records	Private records	निजी रिकॉर्ड
+quota_and_drive_backup	Quota & Google Drive backup	कोटा व Google Drive बैकअप
+records_received_n	%1$d record received|%1$d records received	%1$d रिकॉर्ड आए
+recent_sync_log	Recent sync log	हाल का सिंक
+registered_email	Registered email	दर्ज ईमेल
+remove_person	Remove %1$s?	%1$s को हटाएँ?
+remove_person_note	From this moment they can't read anything of this family. What they wrote stays until you delete it.	इसी पल से वे इस परिवार का कुछ नहीं पढ़ सकेंगे। उनका लिखा तब तक रहेगा जब तक आप न मिटाएँ।
+request_account_deletion	Delete my account	मेरा खाता मिटाएँ
+reset_password_note	Enter the email of your WedLedger account. The weddings on this phone aren't touched.	अपने WedLedger खाते का ईमेल लिखें। इस फ़ोन की शादियों पर असर नहीं होगा।
+reset_your_password	Reset your password	पासवर्ड फिर से बनाएँ
+return_to_sign_in	Return to sign in	साइन इन पर लौटें
+role_admin	Co-planner	सह-आयोजक
+role_catering	Catering	कैटरिंग
+role_contributor	Helper	सहायक
+role_finance	Money	पैसा
+role_grocery	Groceries	किराना
+role_guests	Guests	मेहमान
+role_viewer	Viewer only	सिर्फ़ देखें
+send	Send	भेजें
+send_again	Send again	फिर भेजें
+send_family_invite	Send family invite	न्योता भेजें
+send_reset_link	Send reset link	रीसेट लिंक भेजें
+records_sent_n	%1$d record sent|%1$d records sent	%1$d रिकॉर्ड भेजे
+shared_family_members	Family members & board	परिवार के सदस्य व बोर्ड
+sign_in_or_create_account	Sign in or create an account	साइन इन करें या खाता बनाएँ
+sign_in_to_sync	Sign in to sync	सिंक के लिए साइन इन करें
+sign_in_to_sync_note	With an account you can use this wedding on several phones and write to relatives. It is free and optional.	खाते से आप यह शादी कई फ़ोन पर चला सकते हैं और परिवार को लिख सकते हैं। यह मुफ़्त और वैकल्पिक है।
+sign_out	Sign out	साइन आउट करें
+start_syncing	Start syncing	सिंक शुरू करें
+c_steps_n	%1$d step|%1$d steps	%1$d चरण
+still_to_be_sent	Still to be sent	भेजना बाकी
+stop_	Stop	रोकें
+stop_syncing	Stop syncing this wedding	इस शादी का सिंक रोकें
+stop_syncing_note	The wedding stays on this phone, and the copy in the cloud stays as it is now.	शादी इस फ़ोन पर रहेगी, और क्लाउड की कॉपी वैसी ही रहेगी जैसी अभी है।
+switch_	Switch	बदलें
+switch_family_account	Switch account	खाता बदलें
+switch_family_account_note	Sign in with another address. The weddings on this phone stay.	दूसरे पते से साइन इन करें। इस फ़ोन की शादियाँ रहेंगी।
+sync_auth	Sign in again	फिर साइन इन करें
+sync_auth_note	Your session has ended. Sign in again, then syncing goes on.	आपका सत्र ख़त्म हुआ। फिर साइन इन करें, सिंक आगे बढ़ेगा।
+sync_conflict	Changed on two phones	दो फ़ोन पर बदला
+sync_conflict_note	Another phone of yours changed this ledger while changes were waiting here. Nothing was overwritten. Decide which version counts.	जब यहाँ बदलाव बाकी थे, आपके दूसरे फ़ोन ने यह हिसाब बदला। कुछ भी मिटाया नहीं गया। तय करें कि कौन सा रूप सही है।
+sync_conflicts	Sync conflicts	सिंक के टकराव
+sync_denied	Refused by the cloud	क्लाउड ने मना किया
+sync_denied_note	The cloud didn't accept the changes. They wait on this phone. Check which account is signed in.	क्लाउड ने बदलाव नहीं लिए। वे इस फ़ोन पर रुके हैं। देखें कि कौन सा खाता जुड़ा है।
+sync_done	Synced	सिंक हो गया
+sync_done_note	This phone and your cloud are the same.	यह फ़ोन और आपका क्लाउड एक जैसे हैं।
+sync_failed	Didn't work	नहीं हुआ
+sync_first	First switch on syncing	पहले सिंक चालू करें
+sync_first_note	Relatives are invited to a wedding that is in your cloud.	रिश्तेदारों को उसी शादी में बुलाया जाता है जो आपके क्लाउड में है।
+sync_history	Sync history	सिंक का इतिहास
+sync_history_and_conflicts	Sync history & conflicts	सिंक का इतिहास व टकराव
+sync_now	Sync now	अभी सिंक करें
+sync_offline	No connection	कनेक्शन नहीं
+sync_quota	Daily limit reached	दैनिक सीमा पूरी
+sync_quota_note	The free limit for today is used up. Syncing goes on by itself later. Everything on this phone works.	आज की मुफ़्त सीमा पूरी हो गई। सिंक बाद में अपने आप होगा। इस फ़ोन पर सब चलता है।
+sync_reader	Another phone writes	दूसरा फ़ोन लिखता है
+sync_reader_note	Another phone of yours writes this ledger, and this one follows. So no payment is ever entered twice. You can change which phone writes.	आपका दूसरा फ़ोन यह हिसाब लिखता है और यह फ़ोन उसे देखता है। इससे कोई भुगतान दो बार नहीं चढ़ता। आप बदल सकते हैं कि कौन सा फ़ोन लिखे।
+sync_review	Doesn't fit	मेल नहीं खाता
+sync_review_note	What is in the cloud doesn't fit this ledger, so nothing was taken over. Your records here are unchanged.	क्लाउड में जो है वह इस हिसाब से मेल नहीं खाता, इसलिए कुछ नहीं लिया गया। यहाँ के रिकॉर्ड वैसे ही हैं।
+sync_waiting	Waiting to be sent	भेजना बाकी
+sync_waiting_note	Everything is saved on this phone. Changes go up by themselves when there is a connection.	सब कुछ इस फ़ोन पर सहेजा है। कनेक्शन होने पर बदलाव अपने आप जाते हैं।
+take_everything_from_the_cloud	Take everything from the cloud instead	इसके बजाय सब कुछ क्लाउड से लें
+take_everything_note	%1$d change made on this phone and never sent is given up.|%1$d changes made on this phone and never sent are given up.	इस फ़ोन पर किए गए %1$d बदलाव, जो भेजे नहीं गए, छोड़ दिए जाएँगे।
+take_from_cloud	Take it	ले लें
+this_phone	This phone	यह फ़ोन
+update_for_cloud	Update the app to go on using the cloud. Everything on this phone works as before.	क्लाउड के लिए ऐप अपडेट करें। इस फ़ोन पर सब पहले जैसा चलता है।
+use_cloud	Use cloud	क्लाउड वाला लें
+verification_link_note	We send a link to this address. Open it once, so that nobody else can use your address.	हम इस पते पर एक लिंक भेजते हैं। उसे एक बार खोलें, ताकि कोई और आपके पते का इस्तेमाल न कर सके।
+verify_first	Open the link in the email we sent to this address. After that you can sync and invite.	इस पते पर भेजे गए ईमेल का लिंक खोलें। उसके बाद आप सिंक कर सकते हैं और बुला सकते हैं।
+verify_first_title	Confirm your address	अपने पते की पुष्टि करें
+what_relatives_get	Relatives never get the ledger itself. They read and write short messages in the areas you choose here. Private Mahr is never part of it.	रिश्तेदारों को हिसाब ख़ुद कभी नहीं मिलता। वे यहाँ चुने गए विषयों में छोटे संदेश पढ़ते और लिखते हैं। निजी महर इसमें कभी नहीं होता।
+what_they_see	What they see	वे क्या देखते हैं
+withdraw	Withdraw	वापस लें
+write_here	Write here	यहाँ लिखें
+write_on_this_phone	Write on this phone from now on	अब से इस फ़ोन पर लिखें
+write_on_this_phone_note	The other phone then only follows. Changes that wait there would become a conflict, so sync it first.	फिर दूसरा फ़ोन सिर्फ़ देखेगा। वहाँ बाकी बदलाव टकराव बन जाएँगे, इसलिए पहले उसे सिंक करें।
+write_to_the_family	Write to the family	परिवार को लिखें
+you	You	आप
+you_	%1$s (you)	%1$s (आप)
+you_are_invited	You are invited	आपको बुलाया गया है
+google_drive_backup_title	Google Drive encrypted backup	Google Drive में एन्क्रिप्टेड बैकअप

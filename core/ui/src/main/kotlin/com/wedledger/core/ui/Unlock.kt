@@ -339,7 +339,7 @@ fun PasswordBox(
 ) {
     var open by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(4.dp)) {
-        Caps(label)
+        Txt(label, Wl.type.labelM, Wl.color.soft)
         androidx.compose.foundation.text.BasicTextField(
             value,
             { onChange(it.take(128)) },
