@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>209> aria='Back to Check-in Rules'
     (arrow_back)
-  label-sm mono bg:tone: SCR-210 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

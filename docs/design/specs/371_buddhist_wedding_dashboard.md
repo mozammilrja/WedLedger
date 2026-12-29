@@ -4,7 +4,8 @@ tab: Events
 <pinned>
   <link>370> aria='Back to Hindu Wedding Settlement Summary'
     (arrow_back)
-  label-sm mono bg:tone: SCR-371 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>173> aria='Back to Footwear Checklist'
     (arrow_back)
-  label-sm mono bg:tone: SCR-174 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

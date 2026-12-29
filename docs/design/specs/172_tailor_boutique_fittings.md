@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>171> aria='Back to Jeweller Orders'
     (arrow_back)
-  label-sm mono bg:tone: SCR-172 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)
@@ -15,7 +16,7 @@ tab: More
   body-md grey: Bring ceremony footwear & drape pins to every final fitting ⟂ हर अंतिम फिटिंग में समारोह के जूते व पिन साथ लाएं
 <card list>
   label-lg: Zardozi Atelier · Bride Hem & Blouse ⟂ ज़रदोज़ी एटेलियर · वधू हेम व ब्लाउज़
-  label-sm mono bg:accent: TODAY 16:30
+  label-sm mono amber bg:amber: TODAY 16:30
   body-md grey: Master Rashid · Take 3.5-inch heels for exact length ⟂ मास्टर राशिद · सटीक लंबाई हेतु 3.5-इंच हील्स लाएं
   label-lg: Bespoke Tailors · Groom Sleeve Taper ⟂ बेस्पोक टेलर्स · वर आस्तीन फिटिंग
   label-sm mono amber bg:amber: 15 NOV 11:00

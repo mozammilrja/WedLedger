@@ -4,7 +4,8 @@ tab: Scan
 <pinned>
   <link>336> aria='Back to Hindi & Hinglish Voice Parser'
     (arrow_back)
-  label-sm mono bg:tone: SCR-337 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

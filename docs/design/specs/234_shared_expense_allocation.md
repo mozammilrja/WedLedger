@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>233> aria='Back to Contribution History'
     (arrow_back)
-  label-sm mono bg:tone: SCR-234 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

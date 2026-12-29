@@ -4,7 +4,8 @@ tab: Scan
 <pinned>
   <link>305> aria='Back to Multi-Page Long Bill Stitcher'
     (arrow_back)
-  label-sm mono bg:tone: SCR-306 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

@@ -2,7 +2,8 @@
 tab: none
 
 <label-sm mono bg:tone>
-  SCR-341 · 1/10
+  <label-sm grey bg:tone>
+    Private Ledger
 OFFLINE ⟂ ऑफ़लाइन
 <button label-md>
   EN / हिन्दी

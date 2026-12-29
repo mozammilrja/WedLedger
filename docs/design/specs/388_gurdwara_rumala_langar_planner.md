@@ -4,7 +4,8 @@ tab: Events
 <pinned>
   <link>387> aria='Back to Sikh Anand Karaj Dashboard'
     (arrow_back)
-  label-sm mono bg:tone: SCR-388 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

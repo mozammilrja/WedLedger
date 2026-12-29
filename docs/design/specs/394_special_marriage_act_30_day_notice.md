@@ -4,7 +4,8 @@ tab: Events
 <pinned>
   <link>393> aria='Back to Civil and Court Marriage Dashboard'
     (arrow_back)
-  label-sm mono bg:tone: SCR-394 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

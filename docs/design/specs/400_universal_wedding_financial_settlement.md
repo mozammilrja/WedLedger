@@ -3,7 +3,8 @@ tab: Ledger
 
 <pinned>
   title-md: WedLedger
-  label-sm mono grey: SCR-400 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   <button label-md>
     EN / हिन्दी
   <button> aria='Toggle light or dark theme'

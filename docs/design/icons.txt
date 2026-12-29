@@ -1,10 +1,12 @@
 account_balance
 account_balance_wallet
+account_circle
 add
 add_circle
 add_photo_alternate
 add_shopping_cart
 add_task
+add_to_drive
 admin_panel_settings
 analytics
 apartment
@@ -95,7 +97,6 @@ hotel
 hourglass_top
 image
 import_export
-inbox
 info
 inventory
 inventory_2
@@ -172,6 +173,7 @@ style
 styler
 summarize
 swap_horiz
+sync
 sync_problem
 table_restaurant
 task_alt

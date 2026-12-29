@@ -4,7 +4,8 @@ tab: Events
 <pinned>
   <link>398> aria='Back to Multi-Tradition Dietary Matrix'
     (arrow_back)
-  label-sm mono bg:tone: SCR-399 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

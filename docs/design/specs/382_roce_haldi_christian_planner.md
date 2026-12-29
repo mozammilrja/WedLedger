@@ -4,7 +4,8 @@ tab: Events
 <pinned>
   <link>381> aria='Back to Banns and Pre-Cana Checklist'
     (arrow_back)
-  label-sm mono bg:tone: SCR-382 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

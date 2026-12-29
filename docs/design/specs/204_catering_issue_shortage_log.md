@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>203> aria='Back to Water & Ice Supply'
     (arrow_back)
-  label-sm mono bg:tone: SCR-204 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

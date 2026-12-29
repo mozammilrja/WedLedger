@@ -4,7 +4,8 @@ tab: Scan
 <pinned>
   <link>334> aria='Back to Reconciliation Summary'
     (arrow_back)
-  label-sm mono bg:tone: SCR-335 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

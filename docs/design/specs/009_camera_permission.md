@@ -3,7 +3,8 @@ tab: none
 
 <link>008> aria='Back to Offline Setup'
   (arrow_back)
-label-sm mono bg:tone: SCR-009
+<label-sm grey bg:tone>
+  Private Ledger
 button label-md: EN / हिन्दी
 <button> aria='Toggle theme'
   (contrast)

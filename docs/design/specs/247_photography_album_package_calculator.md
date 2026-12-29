@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>246> aria='Back to Floral Calculator'
     (arrow_back)
-  label-sm mono bg:tone: SCR-247 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

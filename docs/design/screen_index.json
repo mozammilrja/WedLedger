@@ -6,7 +6,8 @@
   "tab": "",
   "png": true,
   "links": [
-   "002"
+   "002",
+   "A01"
   ]
  },
  {
@@ -233,9 +234,10 @@
    "026",
    "027",
    "029",
+   "041",
    "341",
-   "347",
-   "400"
+   "400",
+   "SY01"
   ]
  },
  {
@@ -1388,7 +1390,7 @@
   "folder": "107_split_payment_calculator",
   "title": "Split Payment Calculator",
   "tab": "Ledger",
-  "png": false,
+  "png": true,
   "links": [
    "021",
    "024",
@@ -1926,7 +1928,7 @@
   "folder": "141_guests_dashboard",
   "title": "Guests Dashboard",
   "tab": "More",
-  "png": true,
+  "png": false,
   "links": [
    "021",
    "024",
@@ -2186,7 +2188,7 @@
   "folder": "157_dietary_allergy_matrix",
   "title": "Dietary & Allergy Matrix",
   "tab": "More",
-  "png": false,
+  "png": true,
   "links": [
    "021",
    "024",
@@ -6036,6 +6038,52 @@
   ]
  },
  {
+  "id": "A01",
+  "folder": "a01_auth_sign_in_guest_mode",
+  "title": "Auth Sign In & Guest Mode",
+  "tab": "",
+  "png": true,
+  "links": [
+   "007",
+   "021",
+   "A02",
+   "A03",
+   "SY01"
+  ]
+ },
+ {
+  "id": "A02",
+  "folder": "a02_create_account_verify_email",
+  "title": "Create Account & Verify Email",
+  "tab": "",
+  "png": true,
+  "links": [
+   "A01",
+   "A04"
+  ]
+ },
+ {
+  "id": "A03",
+  "folder": "a03_reset_password",
+  "title": "Reset Password",
+  "tab": "",
+  "png": true,
+  "links": [
+   "A01"
+  ]
+ },
+ {
+  "id": "A04",
+  "folder": "a04_linked_accounts_switching",
+  "title": "Linked Accounts & Switching",
+  "tab": "",
+  "png": true,
+  "links": [
+   "021",
+   "A01"
+  ]
+ },
+ {
   "id": "C01",
   "folder": "c01_halwai_bawarchi_labour_contract",
   "title": "Halwai & Bawarchi Labour Contract",
@@ -6145,6 +6193,27 @@
    "027",
    "041",
    "400"
+  ]
+ },
+ {
+  "id": "CO01",
+  "folder": "co01_invite_family_roles",
+  "title": "CO01 — Invite Family & Roles",
+  "tab": "",
+  "png": true,
+  "links": [
+   "CO02",
+   "SY01"
+  ]
+ },
+ {
+  "id": "CO02",
+  "folder": "co02_manage_members_removal",
+  "title": "CO02 — Manage Members & Removal",
+  "tab": "",
+  "png": true,
+  "links": [
+   "CO01"
   ]
  },
  {
@@ -6692,6 +6761,39 @@
    "041",
    "398",
    "400"
+  ]
+ },
+ {
+  "id": "SY01",
+  "folder": "sy01_firebase_spark_sync_status",
+  "title": "SY01 — Firebase Spark Sync Status",
+  "tab": "",
+  "png": true,
+  "links": [
+   "021",
+   "CO01",
+   "SY02",
+   "SY03"
+  ]
+ },
+ {
+  "id": "SY02",
+  "folder": "sy02_sync_history_conflicts",
+  "title": "SY02 — Sync History & Conflicts",
+  "tab": "",
+  "png": true,
+  "links": [
+   "SY01"
+  ]
+ },
+ {
+  "id": "SY03",
+  "folder": "sy03_spark_quota_drive_auth",
+  "title": "SY03 — Spark Quota & Drive Auth",
+  "tab": "",
+  "png": true,
+  "links": [
+   "SY01"
   ]
  }
 ]

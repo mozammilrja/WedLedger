@@ -3,7 +3,8 @@ tab: Overview
 
 <pinned>
   title-md: WedLedger
-  label-sm mono grey: SCR-351 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   <button label-md>
     EN / हिन्दी
   <button> aria='Toggle light or dark theme'
@@ -33,7 +34,8 @@ label-md grey bg:tone: Halal · Vegetarian ⟂ हलाल · शाकाह�
       DEFERRED
     body-md grey: Agreed: Prompt + Deferred ⟂ तय राशि: तत्काल + स्थगित
     mono-md: ₹2,51,000 + 50g
-    label-sm mono grey: SCR-357
+    <label-sm grey bg:tone>
+      Private Ledger
     <link>357 label-md bg:primary>
       Open Mahr ledger ⟂ महर बही खोलें
 h2 title-md: Ceremonies & Arrangements ⟂ समारोह और व्यवस्थाएं

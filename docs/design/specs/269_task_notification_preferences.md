@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>268> aria='Back to Completed Archive'
     (arrow_back)
-  label-sm mono bg:tone: SCR-269 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

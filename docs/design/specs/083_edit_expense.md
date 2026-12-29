@@ -4,7 +4,8 @@ tab: Ledger
 <pinned>
   <link>082> aria='Back to Expense Detail'
     (arrow_back)
-  label-sm mono bg:tone: SCR-083 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)
@@ -21,7 +22,7 @@ tab: Ledger
   label-lg: Split 50/50 across both host sides ⟂ दोनों पक्षों में 50/50 विभाजित करें
   [input checkbox checked]
 <grid2>
-  <link>082 label-lg accent>
+  <link>082 label-lg red>
     (delete)
     Delete ⟂ हटाएं
   <link>082 label-lg bg:dark>

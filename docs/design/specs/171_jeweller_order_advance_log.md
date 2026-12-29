@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>170> aria='Back to Gold Rate Tracker'
     (arrow_back)
-  label-sm mono bg:tone: SCR-171 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

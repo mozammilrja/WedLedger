@@ -4,7 +4,8 @@ tab: Scan
 <pinned>
   <link>328> aria='Back to Batch Summary & Audit Log'
     (arrow_back)
-  label-sm mono bg:tone: SCR-329 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

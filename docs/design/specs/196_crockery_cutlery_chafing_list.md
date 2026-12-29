@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>195> aria='Back to Service Roster'
     (arrow_back)
-  label-sm mono bg:tone: SCR-196 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

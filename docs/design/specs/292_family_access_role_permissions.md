@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>291> aria='Back to App Lock & Biometric Security'
     (arrow_back)
-  label-sm mono bg:tone: SCR-292 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

@@ -4,7 +4,8 @@ tab: Scan
 <pinned>
   <link>315> aria='Back to OCR Confidence & Bounding Overlay'
     (arrow_back)
-  label-sm mono bg:tone: SCR-316 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

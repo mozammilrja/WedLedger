@@ -4,7 +4,8 @@ tab: Events
 <pinned>
   <link>394> aria='Back to Special Marriage Act 30-Day Notice'
     (arrow_back)
-  label-sm mono bg:tone: SCR-395 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

@@ -4,7 +4,8 @@ tab: Scan
 <pinned>
   <link>325> aria='Back to Batch Progress & Error Recovery'
     (arrow_back)
-  label-sm mono bg:tone: SCR-326 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

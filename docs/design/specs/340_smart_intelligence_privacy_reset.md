@@ -4,7 +4,8 @@ tab: Scan
 <pinned>
   <link>339> aria='Back to Auto-Tagging & Vendor Learning Rules'
     (arrow_back)
-  label-sm mono bg:tone: SCR-340 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)
@@ -18,7 +19,7 @@ tab: Scan
   label-lg: Clear Voice & OCR Cache ⟂ वॉइस व OCR कैश साफ़ करें
   label-sm mono amber: 18.4 MB
   label-lg: Reset Learned Vendor Rules ⟂ सीखे गए नियम रीसेट करें
-  label-sm mono accent: RESET
+  label-sm mono blue: RESET
 <link>301 label-lg bg:primary>
   (qr_code_scanner)
   Return to Smart Scan Hub ⟂ स्मार्ट स्कैन हब पर लौटें

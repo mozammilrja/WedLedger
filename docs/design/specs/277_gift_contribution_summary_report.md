@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>276> aria='Back to Cash vs Digital Report'
     (arrow_back)
-  label-sm mono bg:tone: SCR-277 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

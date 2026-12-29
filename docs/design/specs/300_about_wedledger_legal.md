@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>299> aria='Back to Help, Support & User Guide'
     (arrow_back)
-  label-sm mono bg:tone: SCR-300 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

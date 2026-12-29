@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>021> aria='Back to Home Dashboard'
     (arrow_back)
-  label-sm mono bg:tone: SCR-256 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)
@@ -15,7 +16,7 @@ tab: More
 <card list>
   <link>259>
     label-lg: Confirm Pandit / Qazi / Officiant Timing ⟂ पंडित / काज़ी / पुरोहित समय पुष्टि
-    label-sm mono bg:accent: TODAY
+    label-sm mono amber bg:amber: TODAY
   <link>257>
     label-lg: Ceremony-Wise Task Checklist ⟂ समारोह-वार कार्य सूची
     mono-md: 14 open

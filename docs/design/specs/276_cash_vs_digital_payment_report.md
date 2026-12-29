@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>275> aria='Back to Vendor GST Report'
     (arrow_back)
-  label-sm mono bg:tone: SCR-276 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

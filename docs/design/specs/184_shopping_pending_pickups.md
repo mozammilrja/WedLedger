@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>183> aria='Back to Dry Cleaning Log'
     (arrow_back)
-  label-sm mono bg:tone: SCR-184 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)
@@ -15,7 +16,7 @@ tab: More
   body-md grey: Assigned to family runners · Carry receipt & balance payment ⟂ पारिवारिक सदस्यों को आवंटित · रसीद व शेष भुगतान साथ रखें
 <card list>
   label-lg: Heritage Jewels · Kundan Choker ⟂ हेरिटेज ज्वेल्स · कुंदन चोकर
-  label-sm mono bg:accent: DUE 18 NOV
+  label-sm mono amber bg:amber: DUE 18 NOV
   body-md grey: Runner: Uncle R. Sharma · Bal ₹1,45,000 · Closes 20:00 ⟂ प्रतिनिधि: चाचा आर. शर्मा · शेष ₹1,45,000 · बंद 20:00
   label-lg: Zardozi Atelier · Main Ensemble ⟂ ज़रदोज़ी एटेलियर · मुख्य पोशाक
   label-sm mono amber bg:amber: DUE 19 NOV

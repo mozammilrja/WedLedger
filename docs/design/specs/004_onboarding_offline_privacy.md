@@ -3,7 +3,8 @@ tab: none
 
 <link>003> aria='Back to Financial Management'
   (arrow_back)
-label-sm mono bg:tone: SCR-004 · 3/3
+<label-sm grey bg:tone>
+  Private Ledger
 button label-md: EN / हिन्दी
 <button> aria='Toggle theme'
   (contrast)

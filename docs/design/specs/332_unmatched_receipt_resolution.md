@@ -4,7 +4,8 @@ tab: Scan
 <pinned>
   <link>331> aria='Back to UPI UTR & Bank Reconciliation'
     (arrow_back)
-  label-sm mono bg:tone: SCR-332 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)
@@ -21,7 +22,7 @@ tab: Scan
   label-sm mono amber: CASH
   label-lg: ₹9,500 · Sweet Box Packaging ⟂ ₹9,500 · मिठाई बॉक्स पैकेजिंग
   label-sm mono grey: Create New Expense
-  label-sm mono accent: NEW
+  label-sm mono blue: NEW
 <link>333 label-lg bg:primary>
   (history)
   View Smart Scan Audit History ⟂ स्मार्ट स्कैन ऑडिट इतिहास देखें

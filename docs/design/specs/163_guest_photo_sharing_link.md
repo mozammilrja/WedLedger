@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>162> aria='Back to Thank-You Notes'
     (arrow_back)
-  label-sm mono bg:tone: SCR-163 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

@@ -4,7 +4,8 @@ tab: Scan
 <pinned>
   <link>322> aria='Back to Approved Scan Posting & Ledger Sync'
     (arrow_back)
-  label-sm mono bg:tone: SCR-323 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

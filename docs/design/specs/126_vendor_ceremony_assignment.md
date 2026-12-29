@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>116> aria='Back to Vendors'
     (arrow_back)
-  label-sm mono bg:tone: SCR-126 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)
@@ -25,7 +26,7 @@ tab: More
   label-sm mono grey: 14 DEC · GRAND PAVILION · 10:30
   label-sm bg:tone: Saffron Catering
   label-sm bg:tone: Lenscraft Studio
-  label-sm bg:accent: Valet Needed
+  label-sm amber bg:amber: Valet Needed
 <link>127 label-lg bg:primary>
   (checklist)
   Review Deliverables ⟂ डिलीवरेबल्स जांचें

@@ -4,7 +4,8 @@ tab: Scan
 <pinned>
   <link>318> aria='Back to Low-Confidence Field Highlighting'
     (arrow_back)
-  label-sm mono bg:tone: SCR-319 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

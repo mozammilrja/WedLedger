@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>293> aria='Back to Offline Storage & Cache Manager'
     (arrow_back)
-  label-sm mono bg:tone: SCR-294 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

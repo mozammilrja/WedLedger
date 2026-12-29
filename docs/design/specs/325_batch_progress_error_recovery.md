@@ -4,7 +4,8 @@ tab: Scan
 <pinned>
   <link>324> aria='Back to Multi-Bill Bulk Upload & OCR'
     (arrow_back)
-  label-sm mono bg:tone: SCR-325 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

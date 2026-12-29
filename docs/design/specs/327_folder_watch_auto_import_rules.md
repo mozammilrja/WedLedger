@@ -4,7 +4,8 @@ tab: Scan
 <pinned>
   <link>326> aria='Back to Batch Review & Bulk Approval'
     (arrow_back)
-  label-sm mono bg:tone: SCR-327 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

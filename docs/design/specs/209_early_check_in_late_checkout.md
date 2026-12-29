@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>208> aria='Back to Room Assignment'
     (arrow_back)
-  label-sm mono bg:tone: SCR-209 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

@@ -4,7 +4,8 @@ tab: Scan
 <pinned>
   <link>313> aria='Back to Vendor Name & GSTIN Extractor'
     (arrow_back)
-  label-sm mono bg:tone: SCR-314 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

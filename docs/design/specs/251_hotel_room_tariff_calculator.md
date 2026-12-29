@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>250> aria='Back to Travel Fleet Calculator'
     (arrow_back)
-  label-sm mono bg:tone: SCR-251 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

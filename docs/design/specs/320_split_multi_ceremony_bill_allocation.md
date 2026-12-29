@@ -4,7 +4,8 @@ tab: Scan
 <pinned>
   <link>319> aria='Back to Auto-Category & Ceremony Tagging'
     (arrow_back)
-  label-sm mono bg:tone: SCR-320 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

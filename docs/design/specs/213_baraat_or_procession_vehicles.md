@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>212> aria='Back to Wedding Fleet'
     (arrow_back)
-  label-sm mono bg:tone: SCR-213 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

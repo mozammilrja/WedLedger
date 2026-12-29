@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>184> aria='Back to Pending Pickups'
     (arrow_back)
-  label-sm mono bg:tone: SCR-185 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

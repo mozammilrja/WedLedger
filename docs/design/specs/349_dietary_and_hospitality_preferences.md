@@ -3,7 +3,8 @@ tab: none
 
 <link>348> aria='Back to Expense Categories'
   (arrow_back)
-label-sm mono bg:tone: SCR-349 · 9/10
+<label-sm grey bg:tone>
+  Private Ledger
 button label-md: EN / हिन्दी
 <button> aria='Toggle theme'
   (contrast)

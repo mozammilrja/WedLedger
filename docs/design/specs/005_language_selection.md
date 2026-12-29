@@ -3,7 +3,8 @@ tab: none
 
 <link>004> aria='Back to Offline Privacy'
   (arrow_back)
-label-sm mono bg:tone: SCR-005
+<label-sm grey bg:tone>
+  Private Ledger
 <button> aria='Toggle theme'
   (contrast)
 h1 display-m: Select language · भाषा चुनें

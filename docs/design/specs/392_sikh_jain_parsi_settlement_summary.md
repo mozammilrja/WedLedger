@@ -4,7 +4,8 @@ tab: Events
 <pinned>
   <link>391> aria='Back to Parsi Lagan and Baug Planner'
     (arrow_back)
-  label-sm mono bg:tone: SCR-392 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

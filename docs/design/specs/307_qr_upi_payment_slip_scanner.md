@@ -4,7 +4,8 @@ tab: Scan
 <pinned>
   <link>306> aria='Back to Gallery & PDF Import Picker'
     (arrow_back)
-  label-sm mono bg:tone: SCR-307 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

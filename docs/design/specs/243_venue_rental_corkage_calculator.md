@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>242> aria='Back to Jewellery GST Calculator'
     (arrow_back)
-  label-sm mono bg:tone: SCR-243 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

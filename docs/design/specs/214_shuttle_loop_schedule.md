@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>213> aria='Back to Procession Vehicles'
     (arrow_back)
-  label-sm mono bg:tone: SCR-214 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

@@ -3,7 +3,8 @@ tab: none
 
 <link>349> aria='Back to Dietary Preferences'
   (arrow_back)
-label-sm mono bg:tone: SCR-350 · 10/10
+<label-sm grey bg:tone>
+  Private Ledger
 button label-md: EN / हिन्दी
 <button> aria='Toggle theme'
   (contrast)

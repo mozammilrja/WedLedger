@@ -4,7 +4,8 @@ tab: Scan
 <pinned>
   <link>311> aria='Back to Handwritten Hindi Note OCR'
     (arrow_back)
-  label-sm mono bg:tone: SCR-312 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

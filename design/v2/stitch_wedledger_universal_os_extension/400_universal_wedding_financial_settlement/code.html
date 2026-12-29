@@ -1,0 +1,344 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>400 — Universal Wedding Financial Settlement | WedLedger</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'royal-burgundy': '#722F46',
+        'champagne-gold': '#C5A572',
+        'silk-ivory': '#FBF7F0',
+        'royal-emerald': '#174D43',
+        'blush-rose': '#E9CCD0',
+        'midnight-plum': '#211A25',
+        'accent': '#C5A572',
+        'success': '#174D43',
+        'on-success': '#FFFFFF',
+        'success-container': '#E2F2ED',
+        'on-success-container': '#0B2E27',
+        'warning': '#8F5600',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FCEFD8',
+        'on-warning-container': '#4D2C00',
+        'info': '#2A4E6C',
+        'on-info': '#FFFFFF',
+        'info-container': '#E4EEF7',
+        'on-info-container': '#163047',
+        'light-primary': '#561930',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#722F46',
+        'light-on-primary-container': '#FFEBF0',
+        'light-secondary': '#174D43',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D6EFE8',
+        'light-on-secondary-container': '#0C332C',
+        'light-tertiary': '#5A4319',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F6E7CE',
+        'light-on-tertiary-container': '#3B2804',
+        'light-error': '#A61B2B',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDE8EA',
+        'light-on-error-container': '#6E0B17',
+        'light-background': '#FBF7F0',
+        'light-on-background': '#211A25',
+        'light-surface': '#FBF7F0',
+        'light-surface-dim': '#ECE4D8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F1E7',
+        'light-surface-container': '#F1E9DC',
+        'light-surface-container-high': '#EAE0D0',
+        'light-surface-container-highest': '#E2D6C4',
+        'light-on-surface': '#211A25',
+        'light-surface-variant': '#F2E2E5',
+        'light-on-surface-variant': '#524346',
+        'light-outline': '#7D6B6F',
+        'light-outline-variant': '#DECED1',
+        'light-inverse-surface': '#2B2230',
+        'light-inverse-on-surface': '#FBF7F0',
+        'light-inverse-primary': '#F3B6C6',
+        'dark-primary': '#E4C28C',
+        'dark-on-primary': '#211A25',
+        'dark-primary-container': '#722F46',
+        'dark-on-primary-container': '#FFEBF0',
+        'dark-secondary': '#9CD1C4',
+        'dark-on-secondary': '#00382F',
+        'dark-secondary-container': '#174D43',
+        'dark-on-secondary-container': '#D6EFE8',
+        'dark-tertiary': '#F3B6C6',
+        'dark-on-tertiary': '#421123',
+        'dark-tertiary-container': '#561930',
+        'dark-on-tertiary-container': '#FFEBF0',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#8C1523',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#17111B',
+        'dark-on-background': '#FBF7F0',
+        'dark-surface': '#17111B',
+        'dark-surface-dim': '#120C16',
+        'dark-surface-bright': '#332A38',
+        'dark-surface-container-lowest': '#120C16',
+        'dark-surface-container-low': '#211A25',
+        'dark-surface-container': '#29212E',
+        'dark-surface-container-high': '#332A38',
+        'dark-surface-container-highest': '#3E3444',
+        'dark-on-surface': '#FBF7F0',
+        'dark-surface-variant': '#3D2F35',
+        'dark-on-surface-variant': '#DCCAD0',
+        'dark-outline': '#A49297',
+        'dark-outline-variant': '#463943',
+        'dark-inverse-surface': '#FBF7F0',
+        'dark-inverse-on-surface': '#211A25',
+        'dark-inverse-primary': '#722F46',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['21px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.15px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '15px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col justify-between pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Destination App Shell Header -->
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-accent" aria-hidden="true"></span>
+        <div class="flex flex-col">
+          <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">WedLedger</span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>Private Ledger</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs">
+        <button id="langToggle" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md shadow-sm">
+          <span data-design-text-token="label-md">EN / हिन्दी</span>
+        </button>
+        <button id="themeToggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light or dark theme" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant shadow-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">contrast</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Settlement Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+      <section class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-lg" data-i18n="pageTitle">
+          Universal Settlement
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md" data-i18n="pageSub">
+          Centralized ledger with strict separation of operational costs, donations, gifts, deposits, and obligations.
+        </p>
+      </section>
+
+      <!-- Duplicate Prevention & Audit Status -->
+      <div class="rounded-md bg-success-container text-on-success-container p-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md" data-i18n="dupCheck">0 duplicate entries · Reconciled</span>
+        </div>
+        <span class="font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">100%</span>
+      </div>
+
+      <!-- Segregated Financial Buckets -->
+      <section class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant divide-y divide-light-outline-variant dark:divide-dark-outline-variant shadow-sm">
+        <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md" data-i18n="bOp">Operational Expenses</span>
+            <span class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md" data-i18n="bOpSub">Venues, catering, officiants</span>
+          </div>
+          <span class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-md">₹16,40,000</span>
+        </div>
+
+        <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md" data-i18n="bDep">Refundable Deposits</span>
+            <span class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md" data-i18n="bDepSub">Recoverable venue &amp; decor holds</span>
+          </div>
+          <span class="font-mono text-mono-md tabular-nums text-light-tertiary dark:text-dark-tertiary" data-design-text-token="mono-md">₹1,25,000</span>
+        </div>
+
+        <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md" data-i18n="bDon">Religious Donations &amp; Dana</span>
+            <span class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md" data-i18n="bDonSub">Temple, Vihara, Church, Gurdwara</span>
+          </div>
+          <span class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-md">₹35,000</span>
+        </div>
+
+        <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md" data-i18n="bGift">Voluntary Gifts &amp; Family</span>
+            <span class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md" data-i18n="bGiftSub">Independently classified</span>
+          </div>
+          <span class="font-mono text-mono-md tabular-nums text-success" data-design-text-token="mono-md">₹3,10,000</span>
+        </div>
+
+        <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-label-lg text-light-primary dark:text-dark-primary" aria-hidden="true">lock</span>
+              <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md" data-i18n="bMahr">Private Obligations (Mahr)</span>
+            </div>
+            <span class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md" data-i18n="bMahrSub">Hidden from shared family exports</span>
+          </div>
+          <span class="font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-md">PRIVATE</span>
+        </div>
+      </section>
+
+      <!-- Shared Report Privacy Control -->
+      <section class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md" data-i18n="exportTitle">Shared Settlement Report</span>
+            <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md" data-i18n="exportSub">Religion, denomination &amp; Mahr excluded by default.</span>
+          </div>
+        </div>
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg" data-i18n="exportBtn">Generate privacy-safe summary</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- Shared Destination Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-20 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-sm grid grid-cols-5 gap-gutter-xs">
+      <a href="../351-muslim-wedding-dashboard/MuslimWeddingDashboard.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm" data-i18n="navOverview">Overview</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_note</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm" data-i18n="navCeremonies">Ceremonies</span>
+      </a>
+      <a href="#" aria-current="page" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-primary dark:text-dark-primary">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">account_balance_wallet</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm" data-i18n="navLedger">Ledger</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">document_scanner</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm" data-i18n="navScan">Scan</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">tune</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm" data-i18n="navSettings">Settings</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const dict = {
+        en: {
+          pageTitle: 'Universal Settlement',
+          pageSub: 'Centralized ledger with strict separation of operational costs, donations, gifts, deposits, and obligations.',
+          dupCheck: '0 duplicate entries · Reconciled',
+          bOp: 'Operational Expenses', bOpSub: 'Venues, catering, officiants',
+          bDep: 'Refundable Deposits', bDepSub: 'Recoverable venue & decor holds',
+          bDon: 'Religious Donations & Dana', bDonSub: 'Temple, Vihara, Church, Gurdwara',
+          bGift: 'Voluntary Gifts & Family', bGiftSub: 'Independently classified',
+          bMahr: 'Private Obligations (Mahr)', bMahrSub: 'Hidden from shared family exports',
+          exportTitle: 'Shared Settlement Report',
+          exportSub: 'Religion, denomination & Mahr excluded by default.',
+          exportBtn: 'Generate privacy-safe summary',
+          navOverview: 'Overview', navCeremonies: 'Ceremonies', navLedger: 'Ledger', navScan: 'Scan', navSettings: 'Settings'
+        },
+        hi: {
+          pageTitle: 'सार्वभौमिक निपटान',
+          pageSub: 'संचालन खर्च, दान, उपहार, जमा और दायित्वों के स्पष्ट विभाजन के साथ केंद्रीकृत बही।',
+          dupCheck: '0 दोहरी प्रविष्टियाँ · मिलान पूर्ण',
+          bOp: 'संचालन व्यय', bOpSub: 'स्थल, खानपान, पुरोहित/क़ाज़ी',
+          bDep: 'वापसी योग्य जमा', bDepSub: 'स्थल और सजावट सुरक्षा राशि',
+          bDon: 'धार्मिक दान', bDonSub: 'मंदिर, विहार, चर्च, गुरुद्वारा',
+          bGift: 'स्वैच्छिक उपहार और परिवार', bGiftSub: 'स्वतंत्र रूप से वर्गीकृत',
+          bMahr: 'निजी दायित्व (महर)', bMahrSub: 'साझा निर्यात से छिपा हुआ',
+          exportTitle: 'साझा निपटान रिपोर्ट',
+          exportSub: 'धर्म, संप्रदाय और महर डिफ़ॉल्ट रूप से बाहर।',
+          exportBtn: 'गोपनीयता-सुरक्षित सारांश बनाएं',
+          navOverview: 'सारांश', navCeremonies: 'समारोह', navLedger: 'बही', navScan: 'स्कैन', navSettings: 'सेटिंग्स'
+        }
+      };
+      let lang = 'en';
+      document.getElementById('langToggle').addEventListener('click', function () {
+        lang = lang === 'en' ? 'hi' : 'en';
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          const k = el.getAttribute('data-i18n');
+          if (dict[lang][k]) el.textContent = dict[lang][k];
+        });
+      });
+      document.getElementById('themeToggle').addEventListener('click', function () {
+        document.documentElement.classList.toggle('dark');
+      });
+    })();
+  </script>
+
+
+</body></html>

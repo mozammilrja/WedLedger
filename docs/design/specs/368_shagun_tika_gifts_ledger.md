@@ -4,7 +4,8 @@ tab: Events
 <pinned>
   <link>367> aria='Back to Pandit & Muhurat Scheduler'
     (arrow_back)
-  label-sm mono bg:tone: SCR-368 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

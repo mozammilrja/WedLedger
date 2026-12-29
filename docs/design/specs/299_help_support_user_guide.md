@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>298> aria='Back to Notification & Alert Channels'
     (arrow_back)
-  label-sm mono bg:tone: SCR-299 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

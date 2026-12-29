@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>243> aria='Back to Venue Calculator'
     (arrow_back)
-  label-sm mono bg:tone: SCR-244 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

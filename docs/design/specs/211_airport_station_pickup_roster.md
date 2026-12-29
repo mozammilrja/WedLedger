@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>210> aria='Back to Welcome Kit'
     (arrow_back)
-  label-sm mono bg:tone: SCR-211 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)
@@ -19,7 +20,7 @@ body-md grey: 18 arrivals scheduled · Flight & train numbers synced with driver
   label-sm mono bg:tone: ASSIGNED
   label-lg: DEL T1 · Flight 6E-512 (2 Pax) ⟂ DEL T1 · फ्लाइट 6E-512 (2 यात्री)
   label-sm mono grey: 19:10 · Sedan · Unassigned
-  label-sm mono bg:accent: NEEDS CAR
+  label-sm mono amber bg:amber: NEEDS CAR
 <link>212 label-lg bg:primary>
   (directions_car)
   Assign Driver from Wedding Fleet ⟂ वेडिंग फ्लीट से ड्राइवर चुनें

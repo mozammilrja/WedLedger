@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>182> aria='Back to Budget vs Actual'
     (arrow_back)
-  label-sm mono bg:tone: SCR-183 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

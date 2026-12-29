@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>153> aria='Back to Copy Editor'
     (arrow_back)
-  label-sm mono bg:tone: SCR-154 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

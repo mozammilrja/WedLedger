@@ -3,7 +3,8 @@ tab: none
 
 <link>027> aria='Back to Weddings'
   (arrow_back)
-label-sm mono bg:tone: SCR-040
+<label-sm grey bg:tone>
+  Private Ledger
 button label-md: EN / हिन्दी
 <button> aria='Toggle theme'
   (contrast)

@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>154> aria='Back to Dispatch'
     (arrow_back)
-  label-sm mono bg:tone: SCR-155 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

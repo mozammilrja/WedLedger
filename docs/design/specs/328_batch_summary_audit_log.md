@@ -4,7 +4,8 @@ tab: Scan
 <pinned>
   <link>327> aria='Back to Folder Watch & Auto-Import Rules'
     (arrow_back)
-  label-sm mono bg:tone: SCR-328 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

@@ -3,7 +3,8 @@ tab: none
 
 <link>016> aria='Back to Security Preferences'
   (arrow_back)
-label-sm mono bg:tone: SCR-017
+<label-sm grey bg:tone>
+  Private Ledger
 button label-md: EN / हिन्दी
 <button> aria='Toggle theme'
   (contrast)

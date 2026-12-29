@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>254> aria='Back to EMI Calculator'
     (arrow_back)
-  label-sm mono bg:tone: SCR-255 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

@@ -4,7 +4,8 @@ tab: Events
 <pinned>
   <link>383> aria='Back to Choir, Liturgy and Hymn Planner'
     (arrow_back)
-  label-sm mono bg:tone: SCR-384 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

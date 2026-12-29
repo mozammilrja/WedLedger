@@ -3,7 +3,8 @@ tab: none
 
 <link>011> aria='Back to Notification Permission'
   (arrow_back)
-label-sm mono bg:tone: SCR-012
+<label-sm grey bg:tone>
+  Private Ledger
 button label-md: EN / हिन्दी
 <button> aria='Toggle theme'
   (contrast)

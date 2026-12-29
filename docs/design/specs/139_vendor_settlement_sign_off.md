@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>138> aria='Back to Tip Log'
     (arrow_back)
-  label-sm mono bg:tone: SCR-139 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

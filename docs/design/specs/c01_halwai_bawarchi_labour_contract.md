@@ -4,7 +4,8 @@ tab: Events
 <pinned>
   <link>../grocery/G30.html> aria='Back'
     (arrow_back)
-  label-sm mono bg:tone: C01 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

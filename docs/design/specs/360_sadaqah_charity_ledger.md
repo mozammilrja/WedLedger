@@ -4,7 +4,8 @@ tab: Events
 <pinned>
   <link>359> aria='Back to Mahr Payment & Gold Valuation'
     (arrow_back)
-  label-sm mono bg:tone: SCR-360 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

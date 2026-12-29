@@ -4,7 +4,8 @@ tab: Ledger
 <pinned>
   <link>G17.html> aria='Back'
     (arrow_back)
-  label-sm mono bg:tone: G18 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

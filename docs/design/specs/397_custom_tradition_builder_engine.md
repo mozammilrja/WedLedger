@@ -4,7 +4,8 @@ tab: Events
 <pinned>
   <link>396> aria='Back to Secular Vows and Ring Exchange'
     (arrow_back)
-  label-sm mono bg:tone: SCR-397 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>144> aria='Back to Profile'
     (arrow_back)
-  label-sm mono bg:tone: SCR-145 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

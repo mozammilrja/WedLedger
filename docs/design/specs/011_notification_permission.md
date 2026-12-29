@@ -3,7 +3,8 @@ tab: none
 
 <link>010> aria='Back to Microphone Permission'
   (arrow_back)
-label-sm mono bg:tone: SCR-011
+<label-sm grey bg:tone>
+  Private Ledger
 button label-md: EN / हिन्दी
 <button> aria='Toggle theme'
   (contrast)

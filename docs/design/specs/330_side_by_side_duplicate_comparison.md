@@ -4,7 +4,8 @@ tab: Scan
 <pinned>
   <link>329> aria='Back to Duplicate Expense Detector'
     (arrow_back)
-  label-sm mono bg:tone: SCR-330 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

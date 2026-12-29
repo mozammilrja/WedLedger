@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>290> aria='Back to Wedding Side & Privacy Mode'
     (arrow_back)
-  label-sm mono bg:tone: SCR-291 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

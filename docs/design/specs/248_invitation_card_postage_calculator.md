@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>247> aria='Back to Photography Calculator'
     (arrow_back)
-  label-sm mono bg:tone: SCR-248 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

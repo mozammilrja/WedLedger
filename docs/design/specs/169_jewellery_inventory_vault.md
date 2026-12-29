@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>168> aria='Back to Groom Attire'
     (arrow_back)
-  label-sm mono bg:tone: SCR-169 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

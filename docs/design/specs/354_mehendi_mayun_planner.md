@@ -4,7 +4,8 @@ tab: Events
 <pinned>
   <link>353> aria='Back to Walima Reception Planner'
     (arrow_back)
-  label-sm mono bg:tone: SCR-354 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

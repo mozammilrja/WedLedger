@@ -3,7 +3,8 @@ tab: none
 
 <link>021> aria='Close quick actions'
   (close)
-label-sm mono bg:tone: SCR-024
+<label-sm grey bg:tone>
+  Private Ledger
 button label-md: EN / हिन्दी
 <button> aria='Toggle theme'
   (contrast)

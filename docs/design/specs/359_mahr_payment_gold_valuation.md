@@ -4,7 +4,8 @@ tab: Events
 <pinned>
   <link>358> aria='Back to Mahr Prompt & Deferred Tracker'
     (arrow_back)
-  label-sm mono bg:tone: SCR-359 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

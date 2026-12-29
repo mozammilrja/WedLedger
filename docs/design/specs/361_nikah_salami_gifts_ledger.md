@@ -4,7 +4,8 @@ tab: Events
 <pinned>
   <link>360> aria='Back to Sadaqah & Charity Ledger'
     (arrow_back)
-  label-sm mono bg:tone: SCR-361 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

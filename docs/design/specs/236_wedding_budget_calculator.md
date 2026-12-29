@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>235> aria='Back to Family Settlement'
     (arrow_back)
-  label-sm mono bg:tone: SCR-236 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

@@ -4,7 +4,8 @@ tab: Events
 <pinned>
   <link>390> aria='Back to Jain Wedding and Sattvic Feast'
     (arrow_back)
-  label-sm mono bg:tone: SCR-391 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

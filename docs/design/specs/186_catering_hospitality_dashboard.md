@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>185> aria='Back to Shopping Summary'
     (arrow_back)
-  label-sm mono bg:tone: SCR-186 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

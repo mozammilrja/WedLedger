@@ -5,7 +5,8 @@ tab: none
   <link>351> aria='Back to Muslim Wedding Dashboard'
     (arrow_back)
   title-md: Mahr Overview ⟂ महर सारांश
-  label-sm mono grey: SCR-357 · PRIVATE
+  <label-sm grey bg:tone>
+    Private Ledger
   <button label-md>
     EN / हिन्दी
   <button> aria='Toggle theme'

@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>295> aria='Back to Cloud Sync & Drive Backup'
     (arrow_back)
-  label-sm mono bg:tone: SCR-296 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

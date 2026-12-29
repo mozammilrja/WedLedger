@@ -4,7 +4,8 @@ tab: Events
 <pinned>
   <link>379> aria='Back to Christian Wedding Dashboard'
     (arrow_back)
-  label-sm mono bg:tone: SCR-380 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

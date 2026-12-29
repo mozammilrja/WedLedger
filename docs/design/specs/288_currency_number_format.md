@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>287> aria='Back to Language Settings'
     (arrow_back)
-  label-sm mono bg:tone: SCR-288 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

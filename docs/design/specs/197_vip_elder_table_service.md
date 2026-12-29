@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>196> aria='Back to Serviceware'
     (arrow_back)
-  label-sm mono bg:tone: SCR-197 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

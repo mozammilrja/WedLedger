@@ -4,14 +4,15 @@ tab: Ledger
 <pinned>
   <link>064> aria='Back to Variance'
     (arrow_back)
-  label-sm mono bg:tone: SCR-088 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)
 <card>
   label-sm mono caps grey: Overrun to Offset ⟂ समायोजित करने योग्य अधिक खर्च
   label-sm mono amber bg:amber: RECOVERABLE ⟂ पुनः प्राप्त योग्य
-  display accent: ₹65,000
+  display blue: ₹65,000
   body-md grey: 3 offline adjustments can fully absorb this overrun ⟂ 3 ऑफ़लाइन समायोजन इस अधिक खर्च को पूरा कर सकते हैं
 <card list>
   label-lg: Switch Print Invites to Digital ⟂ प्रिंट आमंत्रण को डिजिटल करें

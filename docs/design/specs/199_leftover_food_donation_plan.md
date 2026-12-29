@@ -4,7 +4,8 @@ tab: More
 <pinned>
   <link>198> aria='Back to Crew Meals'
     (arrow_back)
-  label-sm mono bg:tone: SCR-199 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)

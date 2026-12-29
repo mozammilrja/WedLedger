@@ -4,7 +4,8 @@ tab: Scan
 <pinned>
   <link>316> aria='Back to Intelligent Review & Correction Queue'
     (arrow_back)
-  label-sm mono bg:tone: SCR-317 · OFFLINE
+  <label-sm grey bg:tone>
+    Private Ledger
   button label-md: EN / हिन्दी
   <button> aria='Toggle theme'
     (contrast)
