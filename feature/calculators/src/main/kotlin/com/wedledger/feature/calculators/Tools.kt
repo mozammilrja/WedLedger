@@ -913,7 +913,8 @@ private fun Loan(arg: String?) {
                             f.bp("r") ?: 0,
                             (f.int("n") ?: 1).coerceIn(1, 600),
                         )
-                    }.getOrDefault(emptyList())
+                    }
+                        .getOrDefault(emptyList())
                     rows(l, { "m" + it.number }) { x ->
                         Line(
                             t(R.string.month_n, x.number),

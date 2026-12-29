@@ -227,7 +227,13 @@ class Actions(private val context: Context?, val documents: DocumentStore?, priv
 val LocalActions = staticCompositionLocalOf { Actions(null, null, null) }
 
 @Composable
-fun DocumentLine(d: Document, onOpen: () -> Unit) =
+fun DocumentLine(d: Document, onOpen: () -> Unit) {
+    val store = LocalActions.current.documents
+    val missing by
+        produceState(false, d.fileName, store) {
+            if (store != null)
+                value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { !store.file(d).isFile }
+        }
     Line(
         d.title,
         listOf(
@@ -239,8 +245,12 @@ fun DocumentLine(d: Document, onOpen: () -> Unit) =
         icon = Actions.icon(d),
         iconTone = Tone.SOFT,
         onClick = onOpen,
-        trailing = { Icon(Sym.Verified, 16.dp, Wl.color.good, label = t(R.string.stored_encrypted)) },
+        trailing = {
+            if (missing) Tag(if (LocalLang.current == Lang.HI) "फ़ाइल नहीं है" else "File unavailable", Tone.WARN)
+            else Icon(Sym.Verified, 16.dp, Wl.color.good, label = t(R.string.stored_encrypted))
+        },
     )
+}
 
 /**
  * Hands one paper, decrypted while it is read, to the app the user chose. Other apps can't look for papers here: each

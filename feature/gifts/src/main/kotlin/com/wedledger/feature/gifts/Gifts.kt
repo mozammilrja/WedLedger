@@ -125,11 +125,11 @@ private fun Board() {
             Beside(gap = 12.dp, align = Alignment.Top) {
                 Panel(Modifier.weight(1f), { go(Scr.S223) }) {
                     Caps(t(R.string.gifts_given))
-                    Txt(rs(out.sumMoney { it.value ?: Money.ZERO }), Wl.type.titleL)
+                    Txt(rs(out.sumMoney { it.value ?: Money.ZERO }), Wl.type.headlineS)
                 }
                 Panel(Modifier.weight(1f), { go(Scr.S222, "unknown") }) {
                     Caps(t(R.string.value_unknown))
-                    Txt(t(R.string.items_n, unknown), Wl.type.titleL)
+                    Txt(t(R.string.items_n, unknown), Wl.type.headlineS)
                 }
             }
         }

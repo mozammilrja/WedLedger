@@ -38,6 +38,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.error
@@ -189,7 +190,7 @@ object IndianGrouping : VisualTransformation {
 private fun Boxed(label: String?, issue: Issue?, modifier: Modifier = Modifier, content: @Composable () -> Unit) =
     Column(modifier, Arrangement.spacedBy(4.dp)) {
         if (label != null) {
-            if (LocalOnCard.current) Caps(label) else Txt(label, Wl.type.label, Wl.color.soft)
+            Txt(label, Wl.type.labelM, Wl.color.soft)
         }
         content()
         if (issue != null) Txt(issue.sentence(), Wl.type.label, Wl.color.bad)
@@ -234,7 +235,10 @@ fun Form.Text(
                 if (message != null) error(message)
             },
             enabled,
-            textStyle = Wl.type.bodyL.copy(color = if (enabled) Wl.color.text else Wl.color.soft),
+            textStyle =
+                (if (look === IndianGrouping) Wl.type.mono else Wl.type.bodyL).copy(
+                    color = if (enabled) Wl.color.text else Wl.color.soft
+                ),
             singleLine = lines == 1,
             minLines = lines,
             maxLines = if (lines == 1) 1 else 12,
@@ -252,7 +256,8 @@ fun Form.Text(
                 Arrangement.spacedBy(6.dp),
                 if (lines == 1) Alignment.CenterVertically else Alignment.Top,
             ) {
-                if (before != null) Txt(before, Wl.type.bodyL, Wl.color.soft)
+                if (before != null)
+                    Txt(before, if (look === IndianGrouping) Wl.type.mono else Wl.type.bodyL, Wl.color.soft)
                 Box(Modifier.weight(1f)) {
                     if (this@Text[key].isEmpty())
                         Txt(hint, Wl.type.bodyL, Wl.color.soft, maxLines = if (lines == 1) 1 else 6)
@@ -574,7 +579,11 @@ fun SwitchLine(
     Row(
         Modifier.fillMaxWidth()
             .heightIn(min = 48.dp)
-            .clickable(enabled, role = Role.Switch) { onChange(!on) }
+            .clickable(
+                enabled,
+                role = Role.Switch,
+                onClick = felt(if (on) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn) { onChange(!on) },
+            )
             .semantics(true) {
                 this[androidx.compose.ui.semantics.SemanticsProperties.ToggleableState] =
                     if (on) androidx.compose.ui.state.ToggleableState.On
@@ -627,7 +636,8 @@ fun CheckLine(
         Modifier.fillMaxWidth()
             .heightIn(min = 48.dp)
             .then(
-                if (onOpen == null) Modifier.toggleable(on, enabled, Role.Checkbox, onValueChange = onChange)
+                if (onOpen == null)
+                    Modifier.toggleable(on, enabled, Role.Checkbox, onValueChange = feltChange(onChange))
                 else Modifier
             )
             .padding(end = 12.dp),
@@ -638,7 +648,7 @@ fun CheckLine(
         Box(
             (if (onOpen == null) Modifier
                 else
-                    Modifier.toggleable(on, enabled, Role.Checkbox, onValueChange = onChange).semantics {
+                    Modifier.toggleable(on, enabled, Role.Checkbox, onValueChange = feltChange(onChange)).semantics {
                         contentDescription = title
                     })
                 .padding(14.dp),

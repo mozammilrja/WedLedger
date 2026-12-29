@@ -26,7 +26,7 @@ backup_saved	Saved, read back and compared	सहेजा, वापस पढ�
 backup_saved_note	Weddings: %1$d · photos and papers: %2$d	शादियाँ: %1$d · फ़ोटो व काग़ज़: %2$d
 backup_too_large	This file is too large to be a backup of this app.	यह फ़ाइल इस ऐप का बैकअप होने के लिए बहुत बड़ी है।
 backup_without_papers	Photos and papers were left out of this backup. After restoring they are missing.	इस बैकअप में फ़ोटो और काग़ज़ नहीं हैं। वापस लाने पर वे नहीं होंगे।
-backup_wrong_sums	The sums in this backup don't add up, so it isn't taken. Nothing was changed.	इस बैकअप के जोड़ नहीं मिलते, इसलिए नहीं लिया गया। कुछ बदला नहीं।
+backup_wrong_sums	Some sums in this backup don't agree. The file itself is complete and undamaged, so you can still use it; the app then shows what to check.	इस बैकअप के कुछ जोड़ आपस में नहीं मिलते। फ़ाइल पूरी और सही है, इसलिए आप इसे ले सकते हैं; फिर ऐप दिखाएगा कि क्या जाँचना है।
 backups_in_it	Backups in it	उसमें बैकअप
 backups_n	%1$d backup|%1$d backups	%1$d बैकअप
 before_the_last_restore	How it was before the last restore	पिछली वापसी से पहले की स्थिति
@@ -239,3 +239,4 @@ aes_256_passphrase_archive	AES-256 with your password	आपके पासव�
 backup_with_password	Encrypted backup	एन्क्रिप्टेड बैकअप
 terms_on_the_web	Terms on the web	वेब पर शर्तें
 terms_on_the_web_note	These two are published only by Google itself. A tap opens your browser; WedLedger has no internet access of its own.	ये दोनों सिर्फ़ गूगल ख़ुद प्रकाशित करता है। छूने पर आपका ब्राउज़र खुलता है; वेडलेजर के पास अपना इंटरनेट नहीं है।
+saved_with_wrong_sums	Saved as it is. But some sums in your books don't agree; the app shows what to check.	जैसा है वैसा सहेजा गया। पर आपके हिसाब के कुछ जोड़ आपस में नहीं मिलते; ऐप दिखाता है कि क्या जाँचना है।

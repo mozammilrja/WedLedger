@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- No INTERNET permission: the app can't send anything anywhere. Libraries that ask for it are overruled here. -->
-    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
     <!-- Asked for by libraries, but never used: no work runs in the foreground, and fingerprints go through the newer permission. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove" />
     <uses-permission android:name="android.permission.USE_FINGERPRINT" tools:node="remove" />
@@ -29,7 +26,8 @@
         android:localeConfig="@xml/locales_config"
         android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
-        android:theme="@style/Theme.WedLedger.Start">
+        android:theme="@style/Theme.WedLedger.Start"
+        tools:targetApi="33">
 
         <activity
             android:name=".MainActivity"
@@ -58,11 +56,6 @@
         </receiver>
         <receiver android:name="com.wedledger.core.notifications.ReminderActions" android:exported="false" />
 
-        <!-- The library that reads text on papers would count its use for Google. Without these parts it has nowhere to put such a count; reading works the same. -->
-        <service android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery" tools:node="remove" />
-        <service android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService" tools:node="remove" />
-        <receiver android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver" tools:node="remove" />
-        <activity android:name="com.google.android.gms.common.api.GoogleApiActivity" tools:node="remove" />
         <service android:name="androidx.work.impl.foreground.SystemForegroundService" tools:node="remove" />
 
         <!-- WorkManager starts only when it is needed, with the app's own worker factory. -->

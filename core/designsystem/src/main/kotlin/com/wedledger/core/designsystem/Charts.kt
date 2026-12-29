@@ -30,11 +30,11 @@ import androidx.compose.ui.unit.dp
  * Charts in one ink. Names and figures always stand beside the marks as text, so nothing has to be told apart by colour. Red means "over the limit" and nothing else.
  */
 
-/** Three steps of one grey, checked for lightness and for contrast with the card in both themes (at least 3 : 1). */
+/** Three harmonious Royal Ivory & Midnight Celebration chart tones (at least 3 : 1 against the card in both themes). */
 val WlColors.steps: List<Color>
     get() =
-        if (dark) listOf(Color(0xFFF4F4F5), Color(0xFFA1A1AA), Color(0xFF71717A))
-        else listOf(Color(0xFF141416), Color(0xFF5C5C66), Color(0xFF8E8E99))
+        if (dark) listOf(Color(0xFFE4C28C), Color(0xFF9CD1C4), Color(0xFFD2879F))
+        else listOf(Color(0xFF561930), Color(0xFF174D43), Color(0xFF9E7B44))
 
 /** The key to a part of [Parts], in the row that names it. */
 @Composable fun Swatch(step: Int) = Box(Modifier.size(10.dp).background(Wl.color.steps[step % 3], Radius.small))

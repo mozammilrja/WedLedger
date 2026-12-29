@@ -57,7 +57,8 @@ class TraditionsTest {
         assertEquals(LocalDate.of(2027, 12, 15), c.date)
         assertNull(
             "no day is made up",
-            Traditions.ceremony(Traditions.rite("walima")!!, w.copy(startDate = null, endDate = null), "muslim", 0).date,
+            Traditions.ceremony(Traditions.rite("walima")!!, w.copy(startDate = null, endDate = null), "muslim", 0)
+                .date,
         )
         assertNull(c.budget)
     }

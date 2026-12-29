@@ -7,6 +7,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.AndroidComposeTestRule
+import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.platform.app.InstrumentationRegistry
 import com.wedledger.core.data.kitchen
@@ -273,6 +274,63 @@ class Robot(private val rule: AndroidComposeTestRule<*, MainActivity>) {
             lock().unlocked()
         }
         return this
+    }
+
+    /** The made-up wedding with all its papers, copied into the app's own encrypted database and folders. */
+    fun madeUp(): World {
+        val w = World(app)
+        behind {
+            w.fill()
+            w.planning()
+            w.travel()
+            w.shopping()
+            w.kitchen()
+            w.papers()
+            w.scanned()
+            w.faiths()
+        }
+        copy(w.db.openHelper.readableDatabase, door.database().openHelper.writableDatabase)
+        for (f in w.documents.folder.listFiles().orEmpty()) w.secure.open(f).use {
+            door.files().write(it, File(door.documents().folder, f.name))
+        }
+        behind { hub().choose("demo") }
+        until("the made-up wedding") { books.wedding.id == "demo" }
+        return w
+    }
+
+    /** Row by row from one database into the other. */
+    private fun copy(from: SupportSQLiteDatabase, to: SupportSQLiteDatabase) {
+        val tables =
+            from
+                .query(
+                    "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'android_%' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE 'room_%'"
+                )
+                .use { c -> buildList { while (c.moveToNext()) add(c.getString(0)) } }
+        to.execSQL("PRAGMA foreign_keys=OFF")
+        to.beginTransaction()
+        try {
+            for (t in tables) from.query("SELECT * FROM `$t`").use { c ->
+                val cols = c.columnNames
+                val sql =
+                    "INSERT OR REPLACE INTO `$t` (${cols.joinToString { "`$it`" }}) VALUES (${cols.joinToString { "?" }})"
+                while (c.moveToNext()) to.execSQL(
+                    sql,
+                    Array<Any?>(cols.size) { i ->
+                        when (c.getType(i)) {
+                            android.database.Cursor.FIELD_TYPE_NULL -> null
+                            android.database.Cursor.FIELD_TYPE_INTEGER -> c.getLong(i)
+                            android.database.Cursor.FIELD_TYPE_FLOAT -> c.getDouble(i)
+                            else -> c.getString(i)
+                        }
+                    },
+                )
+            }
+            to.setTransactionSuccessful()
+        } finally {
+            to.endTransaction()
+            to.execSQL("PRAGMA foreign_keys=ON")
+        }
+        door.database().invalidationTracker.refreshAsync()
     }
 
     /** A wedding made with the app's own first pages. */

@@ -67,7 +67,7 @@ class SearchTest {
             day,
         )
 
-    private fun find(q: String, p: Papers? = null) = Search.find(q, books, null, null, null, null, p)
+    private fun find(q: String, p: Papers? = null) = Search.over(books, null, null, null, null, p).find(q)
 
     @Test
     fun `names come before notes that only mention the word`() {

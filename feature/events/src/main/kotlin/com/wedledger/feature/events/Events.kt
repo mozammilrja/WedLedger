@@ -21,27 +21,27 @@ fun Screens.events() {
     screen(Scr.S042) { CeremonyList() }
     screen(Scr.S043) { a -> CeremonyForm(Scr.S043, a) }
     screen(Scr.S045) { a -> CeremonyForm(Scr.S045, a) }
-    screen(Scr.S044) { of(Scr.S044, it) { b, c -> Detail(b, c) } }
-    screen(Scr.S046) { of(Scr.S046, it) { b, c -> RunSheet(b, c) } }
-    screen(Scr.S047) { of(Scr.S047, it) { b, c -> BudgetSplit(b, c) } }
-    screen(Scr.S048) { of(Scr.S048, it) { b, c -> Bills(b, c) } }
-    screen(Scr.S049) { of(Scr.S049, it) { b, c -> Checklist(b, c) } }
-    screen(Scr.S050) { of(Scr.S050, it) { b, c -> Vendors(b, c) } }
-    screen(Scr.S051) { of(Scr.S051, it) { b, c -> Guests(b, c) } }
-    screen(Scr.S052) { of(Scr.S052, it) { b, c -> Tasks(b, c) } }
-    screen(Scr.S053) { of(Scr.S053, it) { b, c -> Venue(b, c) } }
-    screen(Scr.S054) { of(Scr.S054, it) { b, c -> Materials(b, c) } }
-    screen(Scr.S055) { of(Scr.S055, it) { b, c -> Papers(b, c) } }
-    screen(Scr.S056) { of(Scr.S056, it) { b, c -> Gallery(b, c) } }
-    screen(Scr.S057) { of(Scr.S057, it) { b, c -> PaymentStatus(b, c) } }
-    screen(Scr.S058) { of(Scr.S058, it) { b, c -> Complete(b, c) } }
-    screen(Scr.S060) { of(Scr.S060, it) { b, c -> Report(b, c) } }
+    screen(Scr.S044) { WithCeremony(Scr.S044, it) { b, c -> Detail(b, c) } }
+    screen(Scr.S046) { WithCeremony(Scr.S046, it) { b, c -> RunSheet(b, c) } }
+    screen(Scr.S047) { WithCeremony(Scr.S047, it) { b, c -> BudgetSplit(b, c) } }
+    screen(Scr.S048) { WithCeremony(Scr.S048, it) { b, c -> Bills(b, c) } }
+    screen(Scr.S049) { WithCeremony(Scr.S049, it) { b, c -> Checklist(b, c) } }
+    screen(Scr.S050) { WithCeremony(Scr.S050, it) { b, c -> Vendors(b, c) } }
+    screen(Scr.S051) { WithCeremony(Scr.S051, it) { b, c -> Guests(b, c) } }
+    screen(Scr.S052) { WithCeremony(Scr.S052, it) { b, c -> Tasks(b, c) } }
+    screen(Scr.S053) { WithCeremony(Scr.S053, it) { b, c -> Venue(b, c) } }
+    screen(Scr.S054) { WithCeremony(Scr.S054, it) { b, c -> Materials(b, c) } }
+    screen(Scr.S055) { WithCeremony(Scr.S055, it) { b, c -> Papers(b, c) } }
+    screen(Scr.S056) { WithCeremony(Scr.S056, it) { b, c -> Gallery(b, c) } }
+    screen(Scr.S057) { WithCeremony(Scr.S057, it) { b, c -> PaymentStatus(b, c) } }
+    screen(Scr.S058) { WithCeremony(Scr.S058, it) { b, c -> Complete(b, c) } }
+    screen(Scr.S060) { WithCeremony(Scr.S060, it) { b, c -> Report(b, c) } }
     screen(Scr.TIMELINE) { MasterTimeline() }
 }
 
 /** The ceremony a screen is about. Opened without one, for example from a search, it takes the next ceremony. */
 @Composable
-private fun of(scr: Scr, id: String?, content: @Composable (Books, Ceremony) -> Unit) {
+private fun WithCeremony(scr: Scr, id: String?, content: @Composable (Books, Ceremony) -> Unit) {
     val b = books() ?: return Loading(scr)
     val go = LocalGo.current
     val c =
@@ -729,7 +729,9 @@ private fun Venue(b: Books, c: Ceremony) {
     val v = vendorsOf(b, c).find { it.trade.contains("venue", true) || it.trade.contains("वेन्यू") }
     Page(
         Scr.S053,
-        bottom = { MainButton(t(R.string.edit_ceremony), { go(Scr.S045, c.id) }, icon = Sym.Edit, kind = Kind.OUTLINE) },
+        bottom = {
+            MainButton(t(R.string.edit_ceremony), { go(Scr.S045, c.id) }, icon = Sym.Edit, kind = Kind.OUTLINE)
+        },
     ) {
         block {
             Panel {

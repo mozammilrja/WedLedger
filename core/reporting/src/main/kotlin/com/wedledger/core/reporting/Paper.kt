@@ -4,6 +4,7 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
+import android.graphics.text.LineBreaker
 import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
@@ -83,7 +84,7 @@ class Paper(
             .setIncludePad(false)
             .setMaxLines(lines)
             .setEllipsize(TextUtils.TruncateAt.END)
-            .setBreakStrategy(Layout.BREAK_STRATEGY_HIGH_QUALITY)
+            .setBreakStrategy(LineBreaker.BREAK_STRATEGY_HIGH_QUALITY)
             .build()
 
     private fun Canvas.at(x: Float, y: Float, l: StaticLayout) {

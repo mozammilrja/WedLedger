@@ -32,6 +32,10 @@ class TestClock(var day: LocalDate = LocalDate.of(2026, 12, 28)) : TimeSource {
  * emulator.
  */
 class Phone(val clock: TestClock = TestClock()) {
+    init {
+        Desk.thorough = true
+    }
+
     val db =
         Room.inMemoryDatabaseBuilder(
                 ApplicationProvider.getApplicationContext<Context>(),

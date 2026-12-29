@@ -160,7 +160,9 @@ constructor(
             emit(time.today())
             delay(60_000)
         }
-    }.distinctUntilChanged().keep(time.today())
+    }
+        .distinctUntilChanged()
+        .keep(time.today())
     val prefs: StateFlow<Prefs?> =
         preferences.flow.map<Prefs, Prefs?> { it }.stateIn(scope, SharingStarted.Eagerly, null)
     /** Null while loading; an empty list means there is no wedding yet. */

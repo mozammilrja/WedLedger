@@ -64,6 +64,7 @@ private fun Hub() {
     val late = p.lastBackupAt == 0L || p.lastBackupAt < System.currentTimeMillis() - 14 * 86_400_000L
     Page(Scr.S286, bottom = { MainButton(t(R.string.back_up_now), { go(Scr.S294) }, icon = Sym.EnhancedEncryption) }) {
         block { Figure(t(R.string.app_privacy_and_offline_vault), "WedLedger", t(R.string.settings_hub_note)) }
+        block(gap = 0) { LocalAccountEntry.current(AccountLocation.SETTINGS) }
         block(gap = 8) { SectionTitle(t(R.string.look_and_language)) }
         block {
             Rows(

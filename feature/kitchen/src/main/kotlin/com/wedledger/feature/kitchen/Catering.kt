@@ -252,7 +252,7 @@ private fun Teams() {
 /** Dishes by ceremony. Locking a menu only says it is agreed; the recipes and numbers can still be corrected. */
 @Composable
 private fun Menus() =
-    kitchen2(Scr.S188) { b, k ->
+    WithKitchen(Scr.S188) { b, k ->
         val go = LocalGo.current
         val m = model()
         val p = papers()

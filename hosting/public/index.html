@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Plan wedding costs, guests and supplies on Android. Learn how to install WedLedger, back up your records and manage optional cloud features.">
+<title>WedLedger · Wedding budgets and planning for Android</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/mark.svg">
+<link rel="alternate" hreflang="hi" href="/hi">
+</head>
+<body>
+<header>
+  <a class="brand" href="/"><img src="/mark.svg" alt="">WedLedger</a>
+  <nav aria-label="Main"><a href="#features">Features</a><a href="#backup">Backups</a><a href="#support">Help</a><a class="lang" lang="hi" href="/hi">हिन्दी</a></nav>
+</header>
+<main>
+  <div class="hero">
+    <div>
+      <div class="caption">Android 12+ · English &amp; हिन्दी</div>
+      <h1>Your wedding, down to the last rupee.</h1>
+      <p>Track bills, guest lists and supplies together. Keep planning when the venue has no signal. WedLedger is free, with no ads or subscriptions.</p>
+      <div class="buttons"><a href="#install">Installation guide</a><a href="#editions">Choose an edition</a></div>
+    </div>
+    <figure aria-label="Illustrative budget with invented figures">
+      <div class="ledger">
+        <div class="spread"><small>Sample wedding</small><span class="edition">Offline</span></div>
+        <div class="value">₹4,80,000</div>
+        <progress value="60" max="100" aria-label="60 percent of budget spent"></progress>
+        <div class="spread"><small>Expenses</small><small>of ₹8,00,000</small></div>
+        <div class="spread detail">Paid <b>₹3,60,000</b></div>
+        <div class="spread detail">Due <b>₹1,20,000</b></div>
+        <div class="spread detail">Budget left <b>₹3,20,000</b></div>
+      </div>
+    </figure>
+  </div>
+  <section id="features">
+    <h2>From the first quote to the final payment</h2>
+    <div class="features">
+      <div><span class="num">01</span><h3>Know what’s due</h3><p>Compare quotes, plan a ceremony budget and track advances, refundable deposits, payments and outstanding bills separately.</p></div>
+      <div><span class="num">02</span><h3>Plan for each guest</h3><p>Track invitations, replies, meals, rooms and arrivals. Connect the grocery list to menus, quantities, stock movements and purchases.</p></div>
+      <div><span class="num">03</span><h3>Keep the paperwork</h3><p>Scan English and Hindi bills on your phone. Check the reading before posting it. Enter unclear handwriting manually.</p></div>
+    </div>
+  </section>
+  <section id="editions" class="split">
+    <h2>Choose an edition</h2>
+    <div><p><strong>Offline.</strong> No internet permission or required account. Use the local ledger, app lock, reminders, scans and encrypted backups.</p>
+    <p><strong>Firebase.</strong> Keep the same local tools. With a configured release, sign in to connect a wedding, use your account on multiple devices or invite family to a scoped discussion. Use one designated writer for the books. Updates may wait for connectivity or available service capacity.</p>
+    <p>Both editions support English and Hindi, light and dark themes, and local use without sign-in.</p></div>
+  </section>
+  <section id="install" class="split">
+    <h2>Install on Android</h2>
+    <div><ol>
+      <li>Use a phone running Android 12 or later. Save a current encrypted backup before changing editions or replacing an installation.</li>
+      <li>Use the signed APK or tester invitation supplied by your release provider. Match the APK’s SHA-256 with the checksum from that trusted source. An unsigned APK or Android App Bundle cannot be installed directly.</li>
+      <li>Open the package on the phone. Choose your language, set up a PIN and add your first wedding or restore a backup.</li>
+    </ol><p><strong>Release information · 1.0.0</strong><br>This guide covers both Android editions. No signed public download is posted here.</p></div>
+  </section>
+  <section id="backup" class="split">
+    <h2>Back up and recover</h2>
+    <div><ol>
+      <li>Open Settings and select <strong>Back up now</strong>. Include photos and documents if needed. Choose a unique password and store it separately.</li>
+      <li>Save the <code>.wlbackup</code> file outside the phone. Keep a second independent copy. The Firebase edition can also upload an encrypted copy to the linked Google account’s private Drive folder after you grant access.</li>
+      <li>On the destination phone, choose <strong>Restore a backup</strong> or open Drive and select a copy. Enter the backup password. Check the wedding names, counts and any missing files.</li>
+      <li>Back up recent changes before you confirm replacement. Restore replaces all local weddings. You can return to the previous copy in Restore settings while it is retained.</li>
+    </ol><p>Google sign-in cannot recover a forgotten backup password. If a check fails, keep your local records and try an older copy.</p></div>
+  </section>
+  <section class="split" id="faq">
+    <h2>Common questions</h2>
+    <div>
+      <details><summary>What happens when sync stops?</summary><p>Work locally. Check pending operations when you reconnect. During a quota pause, wait before retrying. A locally recorded payment may still be pending on other devices.</p></details>
+      <details><summary>Can both families see all my records?</summary><p>Family access is optional and scoped. Inviting a relative does not open your private backup or give them the owner’s ledger. Share only what the selected members should see.</p></details>
+      <details><summary>Why is a receipt missing on a second phone?</summary><p>File information may sync without the encrypted original. Restore a backup that includes that file. Access to a family project does not grant access to a private Drive folder.</p></details>
+      <details><summary>Does a payment screenshot prove the transfer?</summary><p>No. Confirm the amount and payment status against your bank records before marking a bill paid.</p></details>
+      <details><summary>How can I remove my account?</summary><p>Use the <a href="/delete-account">account deletion guide</a> to remove cloud data, manage backups and clear local data separately.</p></details>
+    </div>
+  </section>
+  <section class="split" id="support">
+    <h2>Get support</h2>
+    <div><p>For recovery, start with the <a href="#backup">backup guide</a>. For a sign-in issue, check your email verification or use the password reset option. If the problem continues, contact the person or organization that provided your build using the support contact in your invitation or release listing.</p>
+    <p>Include the app version, edition, Android version and steps to reproduce. Leave out wedding records, screenshots with personal details, PINs, passwords and backup files.</p></div>
+  </section>
+</main>
+<footer>
+  <a class="brand" href="/"><img src="/mark.svg" alt="">WedLedger</a>
+  <nav aria-label="Policies"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/delete-account">Delete account</a><a href="#faq">FAQ</a></nav>
+</footer>
+</body>
+</html>

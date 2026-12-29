@@ -3,6 +3,7 @@ package com.wedledger.feature.home
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -11,12 +12,17 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.wedledger.core.designsystem.*
 import com.wedledger.core.finance.Books
 import com.wedledger.core.finance.Due
+import com.wedledger.core.finance.Sum
 import com.wedledger.core.localization.R
 import com.wedledger.core.model.*
 import com.wedledger.core.ui.*
@@ -59,46 +65,12 @@ private fun Dashboard() {
     val days = w.startDate?.let { ChronoUnit.DAYS.between(b.today, it) }
     if (b.expenses.isEmpty() && b.payments.isEmpty() && b.contracts.isEmpty() && b.ceremonies.isEmpty())
         return EmptyDashboard()
+    var chosen by rememberSaveable(w.id) { mutableStateOf("") }
+    val side = Side.entries.find { it.name == chosen }?.takeIf { w.mode == Mode.BOTH }
     Page(Scr.S021, back = null, brand = true) {
-        block {
-            Beside {
-                Column(Modifier.weight(1f)) {
-                    Row(
-                        Modifier.heightIn(min = 48.dp).clip(Radius.small).clickable(role = Role.Button) {
-                            go(Scr.S022)
-                        },
-                        Arrangement.spacedBy(4.dp),
-                        Alignment.CenterVertically,
-                    ) {
-                        Txt(w.title, Wl.type.headline, modifier = Modifier.weight(1f, false), maxLines = 2)
-                        Icon(Sym.ExpandMore, 18.dp, Wl.color.soft)
-                    }
-                    Small(
-                        listOf(
-                                range(w.startDate, w.endDate).takeIf { w.startDate != null } ?: t(R.string.date_open),
-                                w.city,
-                            )
-                            .filter { it.isNotBlank() }
-                            .joinToString(" · "),
-                        Wl.color.soft,
-                    )
-                }
-                if (Part.COUNTDOWN in p && days != null)
-                    Box(
-                        Modifier.heightIn(min = 48.dp)
-                            .clip(Radius.pill)
-                            .background(Wl.color.card)
-                            .border(1.dp, Wl.color.hairline, Radius.pill)
-                            .clickable(role = Role.Button) { go(Scr.S026) }
-                            .padding(horizontal = 12.dp),
-                        Alignment.Center,
-                    ) {
-                        Txt(if (days >= 0) t(R.string.days_n, days) else t(R.string.days_ago_n, -days), Wl.type.caps)
-                    }
-            }
-        }
+        block { Celebration(w, days.takeIf { Part.COUNTDOWN in p }, side) { chosen = it?.name.orEmpty() } }
         if (w.status != WeddingStatus.ACTIVE) block { ClosedNote() }
-        if (Part.BUDGET in p) block { MoneyCard(b) { go(Scr.S023) } }
+        if (Part.BUDGET in p) block { MoneyCard(b, side) { go(Scr.S023) } }
         block {
             val tiles =
                 listOf(
@@ -120,9 +92,20 @@ private fun Dashboard() {
         if (Part.CATEGORIES in p) {
             val c = b.byCategory.filter { it.sum.entries > 0 }.sortedByDescending { it.sum.actual }
             block(gap = 8) {
-                SectionTitle(t(R.string.category_breakdown), t(R.string.customize), { go(Scr.S029) }, tone = Tone.SOFT)
+                SectionTitle(
+                    t(R.string.category_breakdown),
+                    t(R.string.customize),
+                    { go(Scr.S029) },
+                    tone = Tone.BAD,
+                    editorial = true,
+                )
             }
-            if (c.isEmpty()) block { Note(t(R.string.no_expenses_yet)) }
+            val own = side?.let { b.categoriesOf(it) }
+            if (if (own != null) own.isEmpty() else c.isEmpty()) block { Note(t(R.string.no_expenses_yet)) }
+            else if (own != null)
+                rows(own, { "c" + it.first.id }) { (x, sum) ->
+                    Line(x.label(), value = rs(sum.actual), onClick = { go(Scr.S062, x.id) })
+                }
             else
                 rows(c, { "c" + it.category.id }) { x ->
                     Line(
@@ -137,7 +120,13 @@ private fun Dashboard() {
             val d = b.dues.filter { it.on != null }.take(3)
             if (d.isNotEmpty()) {
                 block(gap = 8) {
-                    SectionTitle(t(R.string.upcoming_vendor_dues), t(R.string.all), { go(Scr.S101) }, tone = Tone.SOFT)
+                    SectionTitle(
+                        t(R.string.upcoming_vendor_dues),
+                        t(R.string.all),
+                        { go(Scr.S101) },
+                        tone = Tone.BAD,
+                        editorial = true,
+                    )
                 }
                 rows(d, { "d" + (it.milestone?.id ?: it.expense!!.id) }) { x ->
                     DueLine(x, b.today) { go(Scr.S092, x.link()) }
@@ -160,40 +149,150 @@ private fun Dashboard() {
     }
 }
 
-/** "Paid" are payments matched with bills. Advances without a bill are named separately, never mixed in. */
+/** The couple, the day and the place on a picture, and below it whose part of the books is shown. */
 @Composable
-internal fun MoneyCard(b: Books, onOpen: () -> Unit) = Panel {
-    val s = b.total
-    val whole = maxOf(b.budget?.paise ?: 0, s.actual.paise).coerceAtLeast(1).toFloat()
-    val large = largeLetters()
-    if (large) Caps(t(R.string.actual_expenses))
-    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
-        if (!large) Caps(t(R.string.actual_expenses), Modifier.weight(1f))
+private fun Celebration(w: Wedding, days: Long?, side: Side?, onSide: (Side?) -> Unit) {
+    val go = LocalGo.current
+    val ivory = Color(0xFFFBF7F0)
+    val plum = Color(0xFF211A25)
+    Panel(padding = PaddingValues(0.dp), gap = 0.dp) {
+        Box(Modifier.fillMaxWidth().heightIn(min = 128.dp)) {
+            Illustration(com.wedledger.core.designsystem.R.drawable.celebration, Modifier.matchParentSize())
+            Box(
+                Modifier.matchParentSize()
+                    .background(
+                        Brush.verticalGradient(
+                            listOf(plum.copy(alpha = 0.2f), plum.copy(alpha = 0.72f), plum.copy(alpha = 0.95f))
+                        )
+                    )
+            )
+            Column(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(12.dp).padding(top = 24.dp)) {
+                Beside {
+                    Column(Modifier.weight(1f)) {
+                        Row(
+                            Modifier.heightIn(min = 48.dp).clip(Radius.small).clickable(role = Role.Button) {
+                                go(Scr.S022)
+                            },
+                            Arrangement.spacedBy(4.dp),
+                            Alignment.CenterVertically,
+                        ) {
+                            Txt(
+                                w.title,
+                                Wl.type.headline,
+                                ivory,
+                                modifier = Modifier.weight(1f, false),
+                                maxLines = 2,
+                            )
+                            Icon(Sym.ExpandMore, 16.dp, ivory)
+                        }
+                        Txt(
+                            listOf(
+                                    range(w.startDate, w.endDate).takeIf { w.startDate != null }
+                                        ?: t(R.string.date_open),
+                                    w.city,
+                                )
+                                .filter { it.isNotBlank() }
+                                .joinToString(" · "),
+                            Wl.type.label,
+                            Color(0xFFE9CCD0),
+                        )
+                    }
+                    if (days != null)
+                        Box(
+                            Modifier.heightIn(min = 48.dp).clip(Radius.pill).clickable(role = Role.Button) {
+                                go(Scr.S026)
+                            },
+                            Alignment.Center,
+                        ) {
+                            Txt(
+                                if (days >= 0) t(R.string.days_to_go_n, days) else t(R.string.days_since_n, -days),
+                                Wl.type.label,
+                                plum,
+                                Modifier.background(ivory, Radius.pill).padding(horizontal = 12.dp, vertical = 6.dp),
+                            )
+                        }
+                }
+            }
+        }
+        if (w.mode == Mode.BOTH)
+            Row(
+                Modifier.fillMaxWidth()
+                    .background(if (Wl.color.dark) Wl.color.tone else Wl.color.low)
+                    .horizontalScroll(rememberScrollState())
+                    .padding(horizontal = 12.dp),
+                Arrangement.spacedBy(8.dp),
+            ) {
+                SideChip(t(R.string.both_sides), side == null) { onSide(null) }
+                SideChip(t(R.string.grooms_side), side == Side.GROOM) { onSide(Side.GROOM) }
+                SideChip(t(R.string.brides_side), side == Side.BRIDE) { onSide(Side.BRIDE) }
+            }
+    }
+}
+
+@Composable
+private fun SideChip(text: String, on: Boolean, onClick: () -> Unit) {
+    val c = Wl.color
+    Box(
+        Modifier.heightIn(min = 48.dp).clip(Radius.pill).clickable(role = Role.Button, onClick = onClick).semantics {
+            selected = on
+        },
+        Alignment.Center,
+    ) {
+        Txt(
+            text,
+            Wl.type.label,
+            if (on) c.primary else c.text,
+            Modifier.background(if (on) c.primary.copy(alpha = 0.12f) else c.card, Radius.pill)
+                .border(1.dp, if (on) c.primary.copy(alpha = 0.35f) else c.hairline, Radius.pill)
+                .padding(horizontal = 12.dp, vertical = 6.dp),
+            maxLines = 1,
+        )
+    }
+}
+
+/**
+ * "Paid" are payments matched with bills. Advances without a bill are named separately, never mixed in. With a [side]
+ * only the bills entered for that family; the budget belongs to both, so nothing is said about what remains.
+ */
+@Composable
+internal fun MoneyCard(b: Books, side: Side? = null, onOpen: () -> Unit) = Panel {
+    val s = if (side == null) b.total else b.bySide[side] ?: Sum()
+    val whole = maxOf(b.budget?.paise ?: 0, b.total.actual.paise).coerceAtLeast(1).toFloat()
+    val over = side == null && b.remaining?.isNegative == true
+    Beside {
+        Txt(t(R.string.actual_expenses), Wl.type.labelM, Wl.color.soft, Modifier.weight(1f))
         Tag(
-            if (b.budget == null) t(R.string.no_budget_yet) else t(R.string.share_of, share(b.usedBp), rs(b.budget)),
-            if (b.remaining?.isNegative == true) Tone.BAD else Tone.PLAIN,
+            when {
+                side != null -> t(R.string.share_of_all, share(s.actual.basisPointsOf(b.total.actual)))
+                b.budget == null -> t(R.string.no_budget_yet)
+                else -> t(R.string.share_of_budget, share(b.usedBp), rs(b.budget))
+            },
+            if (over) Tone.BAD else Tone.WARN,
+            plain = true,
         )
     }
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        BigValue(rs(s.actual), modifier = Modifier.weight(1f))
-        LinkText(t(R.string.overview), onOpen)
+        BigValue(rs(s.actual), modifier = Modifier.weight(1f), style = Wl.type.displayM)
+        LinkText(t(R.string.overview) + " →", onOpen)
     }
     Meter(
-        s.paid.paise / whole to Tone.DARK,
+        s.paid.paise / whole to Tone.GOOD,
         s.due.paise / whole to Tone.ACCENT,
-        height = 8.dp,
+        height = 10.dp,
         label = t(R.string.meter_paid_due, rs(s.paid), rs(s.due)),
     )
     Stats(
-        Triple(t(R.string.paid), rs(s.paid), Tone.PLAIN),
-        Triple(t(R.string.dues), rs(s.due), if (s.due.isPositive) Tone.BAD else Tone.PLAIN),
-        Triple(
-            t(if (b.remaining?.isNegative == true) R.string.over_budget else R.string.remaining),
-            rs(b.remaining),
-            if (b.remaining?.isNegative == true) Tone.BAD else Tone.GOOD,
-        ),
+        Triple(t(R.string.paid), rs(s.paid), Tone.GOOD),
+        Triple(t(R.string.dues), rs(s.due), if (s.due.isPositive) Tone.PRIMARY else Tone.PLAIN),
+        if (side != null) Triple(t(R.string.shared_bills), rs((b.bySide[Side.SHARED] ?: Sum()).actual), Tone.PLAIN)
+        else
+            Triple(
+                t(if (over) R.string.over_budget else R.string.remaining),
+                rs(b.remaining),
+                if (over) Tone.BAD else Tone.PLAIN,
+            ),
     )
-    if (b.advanceTotal.isPositive)
+    if (b.advanceTotal.isPositive && side == null)
         Txt(t(R.string.advances_without_bill, rs(b.advanceTotal)), Wl.type.label, Wl.color.soft)
     if (!b.isSound) Note(t(R.string.books_dont_add_up), Sym.Error, Tone.BAD)
 }
@@ -244,7 +343,7 @@ private fun Switcher() {
 private fun WeddingCard(w: Wedding, on: Boolean, onOpen: () -> Unit) =
     Panel(onClick = onOpen, selected = on) {
         Beside {
-            Txt(w.title, Wl.type.titleL, modifier = Modifier.weight(1f))
+            Txt(w.title, Wl.type.headlineS, modifier = Modifier.weight(1f))
             Tag(
                 t(
                     when {
@@ -362,7 +461,7 @@ internal fun Pair2(a: @Composable (Modifier) -> Unit, b: @Composable (Modifier) 
 private fun Box4(m: Modifier, label: String, value: String, tone: Tone = Tone.PLAIN) =
     Panel(m) {
         Txt(label, Wl.type.label, Wl.color.soft)
-        Txt(value, Wl.type.headline, tone.ink())
+        Txt(value, if (value.any(Char::isDigit)) Wl.type.key else Wl.type.headline, tone.ink())
     }
 
 @Composable
@@ -482,7 +581,7 @@ private fun UpcomingDues() {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Caps(t(R.string.installments_due_n, d.size), color = Wl.color.primary)
                 Heading(t(R.string.upcoming_vendor_dues))
-                Txt(rs(d.sumMoney { it.amount }), Wl.type.headline)
+                Txt(rs(d.sumMoney { it.amount }), Wl.type.key)
             }
         }
         if (d.isEmpty())
@@ -497,7 +596,7 @@ private fun UpcomingDues() {
                         }
                         Tag(x.whenText(b.today), x.tone(b.today))
                     }
-                    Txt(rs(x.amount), Wl.type.headline)
+                    Txt(rs(x.amount), Wl.type.key)
                     SmallButton(
                         t(R.string.record_payment),
                         { go(Scr.S092, x.link()) },
@@ -673,7 +772,7 @@ private fun AllWeddings() {
                 selected = on,
             ) {
                 Beside(gap = 0.dp) {
-                    Txt(w.title, Wl.type.titleL, modifier = Modifier.weight(1f))
+                    Txt(w.title, Wl.type.headlineS, modifier = Modifier.weight(1f))
                     Tag(t(if (on) R.string.open_now else R.string.planning), if (on) Tone.GOOD else Tone.SOFT)
                 }
                 if (on && b != null) {

@@ -365,8 +365,13 @@ private fun Muslim() {
                     SmallButton(
                         customs.joinToString(" · ").ifBlank { t(R.string.regional_customs_optional) },
                         { go(Scr.S343) },
+                        compact = true,
                     )
-                    SmallButton(food.joinToString(" · ").ifBlank { t(R.string.choose_food) }, { go(Scr.S349) })
+                    SmallButton(
+                        food.joinToString(" · ").ifBlank { t(R.string.choose_food) },
+                        { go(Scr.S349) },
+                        compact = true,
+                    )
                 }
             }
         }
@@ -408,10 +413,7 @@ private fun Muslim() {
                         if (seen) x.agreed.andGold(x.agreedGoldMg, lang) else "••••••",
                     )
                 Rule()
-                Beside(gap = 0.dp) {
-                    Caps(Scr.S357.label, Modifier.weight(1f))
-                    SmallButton(t(R.string.open_mahr_ledger), { go(Scr.S357) }, kind = Kind.PRIMARY)
-                }
+                SmallButton(t(R.string.open_mahr_ledger), { go(Scr.S357) }, Modifier.align(Alignment.End), Kind.PRIMARY)
             }
         }
         if (l.isEmpty())
@@ -928,7 +930,7 @@ private fun Universal() {
 }
 
 // ---- Mahr: beside the books, and only after the phone's own lock was opened
-private val MahrOpen = mutableStateOf(0L)
+private val MahrOpen = mutableLongStateOf(0L)
 
 /** Opened for five minutes. Without a screen lock on the phone there is nothing to ask with, and the page says so. */
 @Composable

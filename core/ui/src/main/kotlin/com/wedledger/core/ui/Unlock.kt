@@ -15,6 +15,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -86,6 +87,7 @@ val LocalWeddingDraft = staticCompositionLocalOf<Form> { error("no draft") }
 
 @Composable
 fun PinDots(count: Int, of: Int = 4, wrong: Boolean = false) {
+    FeltWhen(wrong.takeIf { it }, HapticFeedbackType.Reject)
     val say = t(R.string.pin_digits_entered, count, of)
     Row(
         Modifier.clearAndSetSemantics {
@@ -125,7 +127,7 @@ fun PinPad(
                         .clip(Radius.card)
                         .background(if (tone) Wl.color.tone else Wl.color.card)
                         .then(if (tone) Modifier else Modifier.border(1.dp, Wl.color.hairline, Radius.card))
-                        .clickable(enabled, role = Role.Button, onClick = onClick)
+                        .clickable(enabled, role = Role.Button, onClick = felt(HapticFeedbackType.KeyboardTap, onClick))
                         .semantics { contentDescription = say },
                     Alignment.Center,
                 ) {

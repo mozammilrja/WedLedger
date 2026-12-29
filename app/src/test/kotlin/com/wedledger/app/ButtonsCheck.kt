@@ -73,7 +73,8 @@ abstract class Pressing(private val part: Int) {
             fun at(i: Int) = runCatching {
                 rule.onAllNodes(hasScrollToIndexAction() and hasVerticalScroll())[0].performScrollToIndex(i)
                 stage.settle()
-            }.isSuccess
+            }
+                .isSuccess
             /** Until nothing changes any more: figures arrive a moment after the page. */
             fun quiet() {
                 var was = look()

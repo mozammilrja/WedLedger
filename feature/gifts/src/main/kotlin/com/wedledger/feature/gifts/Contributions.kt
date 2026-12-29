@@ -36,7 +36,9 @@ private fun Pool() {
         bottom = {
             ButtonPair(
                 { MainButton(t(R.string.add_promise), { go(Scr.S231) }, it, Sym.BookmarkAdded, Kind.OUTLINE) },
-                { MainButton(t(R.string.money_received), { go(Scr.S232) }, it, Sym.Payments, enabled = l.isNotEmpty()) },
+                {
+                    MainButton(t(R.string.money_received), { go(Scr.S232) }, it, Sym.Payments, enabled = l.isNotEmpty())
+                },
             )
         },
     ) {
@@ -49,13 +51,13 @@ private fun Pool() {
             Beside(gap = 12.dp, align = Alignment.Top) {
                 Panel(Modifier.weight(1f)) {
                     Caps(t(R.string.committed))
-                    Txt(rs(pledged), Wl.type.titleL)
+                    Txt(rs(pledged), Wl.type.headlineS)
                 }
                 Panel(Modifier.weight(1f)) {
                     Caps(t(R.string.pending))
                     Txt(
                         rs(b.pledgedOpen),
-                        Wl.type.titleL,
+                        Wl.type.headlineS,
                         if (b.pledgedOpen.isPositive) Wl.color.warn else Wl.color.good,
                     )
                 }

@@ -514,7 +514,7 @@ internal val NOTES =
             field(Field.What.EXTRA, R.string.subject),
             field(Field.What.CEREMONY, R.string.ceremony),
         ),
-        listOf(ListState("plain", R.string.normal, Tone.SOFT), ListState("pinned", R.string.pinned, Tone.BAD)),
+        listOf(ListState("plain", R.string.normal, Tone.SOFT), ListState("pinned", R.string.pinned, Tone.PRIMARY)),
     )
 
 @Composable

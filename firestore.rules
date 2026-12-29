@@ -1,0 +1,1332 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function verified() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function self(uid) {
+      return verified() && uid == request.auth.uid;
+    }
+    function page(n) {
+      return request.query.limit != null && request.query.limit > 0 && request.query.limit <= n;
+    }
+    function text(value, maxLength) {
+      return value is string && value.size() > 0 && value.size() <= maxLength;
+    }
+    function uuid(id) {
+      return id is string && id.matches('[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}');
+    }
+    function ownNamespace(pid) {
+      let prefix = request.auth.uid + '_';
+      return pid.size() == prefix.size() + 36 && pid[0:prefix.size()] == prefix
+          && uuid(pid[prefix.size():pid.size()]);
+    }
+    function projectPath(pid) {
+      return /databases/$(database)/documents/projects/$(pid);
+    }
+    function owner(pid) {
+      return self(get(projectPath(pid)).data.owner);
+    }
+    function memberPath(pid, uid) {
+      return /databases/$(database)/documents/projects/$(pid)/members/$(uid);
+    }
+    function family(name) {
+      return name in ['both','bride','groom','own'];
+    }
+    function modules() {
+      return ['finance','grocery','catering','guests','events','tasks'];
+    }
+
+    match /users/{uid} {
+      allow get, delete: if self(uid);
+      allow create, update: if self(uid) && request.resource.data.keys().hasOnly(['uid','updatedAt'])
+                            && request.resource.data.uid == uid && request.resource.data.updatedAt == request.time;
+      match /joined/{pid} {
+        allow get, delete: if self(uid);
+        allow list: if self(uid) && page(200);
+        allow create, update: if self(uid) && request.resource.data.keys().hasOnly(['project'])
+                              && request.resource.data.project == pid
+                              && exists(memberPath(pid,uid)) && get(projectPath(pid)).data.deleting == false;
+      }
+    }
+
+    // Only the signed-in person's invitation metadata is discoverable across projects.
+    match /{path=**}/members/{uid} {
+      allow list: if verified() && page(50) && resource.data.uid == request.auth.uid;
+    }
+
+    // BEGIN GENERATED ROW SCHEMAS
+    // Schema checked by node firebase-tests/row-schema.mjs --check
+    function allowedTable(t) {
+      return t in [
+        'accounts', 'allocations', 'attendance', 'audit', 'budget_changes', 'categories', 'ceremonies',
+        'contracts', 'contribution_receipts', 'contributions', 'credits', 'deposit_ends', 'deposits', 'dishes',
+        'dispatches', 'documents', 'expense_lines', 'expense_splits', 'expenses', 'gifts', 'grocery_groups',
+        'grocery_items', 'guests', 'hotels', 'households', 'invites', 'jewellery', 'loan_repayments',
+        'loans', 'mahr', 'mahr_payments', 'members', 'metal_rates', 'milestones', 'needs',
+        'operations', 'pack_sizes', 'payments', 'purchase_lines', 'purchases', 'quote_lines', 'quotes',
+        'recipe_lines', 'refunds', 'register', 'reimbursements', 'rentals', 'reservations', 'rooms',
+        'scan_rules', 'seating_tables', 'settings', 'shopping', 'sign_offs', 'stays', 'stock_moves',
+        'stores', 'supplier_rates', 'tasks', 'transfers', 'trips', 'vehicles', 'vendors',
+        'wage_bills', 'weddings', 'workers'
+      ];
+    }
+    function row_accounts(k, d) {
+      return d.size() == 12 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['side'] is string && d['side'].size() <= 65536
+          && d['name'] is string && d['name'].size() <= 65536
+          && d['kind'] is string && d['kind'].size() <= 65536
+          && d['last4'] is string && d['last4'].size() <= 65536
+          && d['handle'] is string && d['handle'].size() <= 65536
+          && d['opening'] is int
+          && d['isDefault'] is int
+          && d['archived'] is int
+          && d['position'] is int
+          && d['createdAt'] is int;
+    }
+    function row_allocations(k, d) {
+      return d.size() == 7 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['paymentId'] is string && d['paymentId'].size() <= 65536
+          && d['expenseId'] is string && d['expenseId'].size() <= 65536
+          && d['amount'] is int
+          && d['at'] is int
+          && (d['releasedAt'] == null || (d['releasedAt'] is int));
+    }
+    function row_attendance(k, d) {
+      return d.size() == 11 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['workerId'] is string && d['workerId'].size() <= 65536
+          && d['date'] is int
+          && d['mark'] is string && d['mark'].size() <= 65536
+          && d['present'] is int
+          && d['minutes'] is int
+          && d['overtimeMinutes'] is int
+          && (d['ceremonyId'] == null || (d['ceremonyId'] is string && d['ceremonyId'].size() <= 65536))
+          && d['note'] is string && d['note'].size() <= 65536
+          && d['at'] is int;
+    }
+    function row_audit(k, d) {
+      return d.size() == 10 && d.id is int && string(d.id) == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['at'] is int
+          && d['record'] is string && d['record'].size() <= 65536
+          && d['recordId'] is string && d['recordId'].size() <= 65536
+          && d['action'] is string && d['action'].size() <= 65536
+          && d['title'] is string && d['title'].size() <= 65536
+          && d['before'] is string && d['before'].size() <= 65536
+          && d['after'] is string && d['after'].size() <= 65536
+          && d['reason'] is string && d['reason'].size() <= 65536;
+    }
+    function row_budget_changes(k, d) {
+      return d.size() == 14 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['kind'] is string && d['kind'].size() <= 65536
+          && (d['categoryId'] == null || (d['categoryId'] is string && d['categoryId'].size() <= 65536))
+          && (d['toCategoryId'] == null || (d['toCategoryId'] is string && d['toCategoryId'].size() <= 65536))
+          && (d['before'] == null || (d['before'] is int))
+          && (d['after'] == null || (d['after'] is int))
+          && d['amount'] is int
+          && d['reason'] is string && d['reason'].size() <= 65536
+          && d['requestedBy'] is string && d['requestedBy'].size() <= 65536
+          && d['decidedBy'] is string && d['decidedBy'].size() <= 65536
+          && d['status'] is string && d['status'].size() <= 65536
+          && d['at'] is int
+          && (d['decidedAt'] == null || (d['decidedAt'] is int));
+    }
+    function row_categories(k, d) {
+      return d.size() == 13 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['name'] is string && d['name'].size() <= 65536
+          && d['nameHi'] is string && d['nameHi'].size() <= 65536
+          && d['key'] is string && d['key'].size() <= 65536
+          && d['icon'] is string && d['icon'].size() <= 65536
+          && (d['parentId'] == null || (d['parentId'] is string && d['parentId'].size() <= 65536))
+          && d['nature'] is string && d['nature'].size() <= 65536
+          && (d['cap'] == null || (d['cap'] is int))
+          && d['locked'] is int
+          && (d['ceremonyId'] == null || (d['ceremonyId'] is string && d['ceremonyId'].size() <= 65536))
+          && d['archived'] is int
+          && d['position'] is int;
+    }
+    function row_ceremonies(k, d) {
+      return d.size() == 22 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['side'] is string && d['side'].size() <= 65536
+          && d['name'] is string && d['name'].size() <= 65536
+          && d['nameHi'] is string && d['nameHi'].size() <= 65536
+          && d['templateKey'] is string && d['templateKey'].size() <= 65536
+          && d['tradition'] is string && d['tradition'].size() <= 65536
+          && (d['date'] == null || (d['date'] is int))
+          && (d['startTime'] == null || (d['startTime'] is int))
+          && (d['endTime'] == null || (d['endTime'] is int))
+          && d['venue'] is string && d['venue'].size() <= 65536
+          && d['address'] is string && d['address'].size() <= 65536
+          && (d['capacity'] == null || (d['capacity'] is int))
+          && (d['guestsExpected'] == null || (d['guestsExpected'] is int))
+          && (d['guestsServed'] == null || (d['guestsServed'] is int))
+          && (d['budget'] == null || (d['budget'] is int))
+          && d['dressCode'] is string && d['dressCode'].size() <= 65536
+          && d['note'] is string && d['note'].size() <= 65536
+          && d['status'] is string && d['status'].size() <= 65536
+          && d['position'] is int
+          && d['createdAt'] is int
+          && d['updatedAt'] is int;
+    }
+    function row_contracts(k, d) {
+      return d.size() == 20 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['side'] is string && d['side'].size() <= 65536
+          && d['vendorId'] is string && d['vendorId'].size() <= 65536
+          && d['kind'] is string && d['kind'].size() <= 65536
+          && d['title'] is string && d['title'].size() <= 65536
+          && d['number'] is string && d['number'].size() <= 65536
+          && d['agreed'] is int
+          && (d['categoryId'] == null || (d['categoryId'] is string && d['categoryId'].size() <= 65536))
+          && (d['ceremonyId'] == null || (d['ceremonyId'] is string && d['ceremonyId'].size() <= 65536))
+          && d['status'] is string && d['status'].size() <= 65536
+          && (d['signedOn'] == null || (d['signedOn'] is int))
+          && d['cancellationTerms'] is string && d['cancellationTerms'].size() <= 65536
+          && d['overtimeTerms'] is string && d['overtimeTerms'].size() <= 65536
+          && d['otherTerms'] is string && d['otherTerms'].size() <= 65536
+          && d['includesHelpers'] is int
+          && (d['crewSize'] == null || (d['crewSize'] is int))
+          && (d['documentId'] == null || (d['documentId'] is string && d['documentId'].size() <= 65536))
+          && d['createdAt'] is int
+          && d['updatedAt'] is int;
+    }
+    function row_contribution_receipts(k, d) {
+      return d.size() == 9 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['contributionId'] is string && d['contributionId'].size() <= 65536
+          && d['amount'] is int
+          && d['date'] is int
+          && d['accountId'] is string && d['accountId'].size() <= 65536
+          && d['method'] is string && d['method'].size() <= 65536
+          && d['reference'] is string && d['reference'].size() <= 65536
+          && d['at'] is int;
+    }
+    function row_contributions(k, d) {
+      return d.size() == 12 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['side'] is string && d['side'].size() <= 65536
+          && d['name'] is string && d['name'].size() <= 65536
+          && (d['memberId'] == null || (d['memberId'] is string && d['memberId'].size() <= 65536))
+          && d['pledged'] is int
+          && (d['pledgedOn'] == null || (d['pledgedOn'] is int))
+          && (d['dueOn'] == null || (d['dueOn'] is int))
+          && d['purpose'] is string && d['purpose'].size() <= 65536
+          && d['note'] is string && d['note'].size() <= 65536
+          && d['cancelled'] is int
+          && d['at'] is int;
+    }
+    function row_credits(k, d) {
+      return d.size() == 8 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['expenseId'] is string && d['expenseId'].size() <= 65536
+          && d['kind'] is string && d['kind'].size() <= 65536
+          && d['amount'] is int
+          && d['date'] is int
+          && d['reason'] is string && d['reason'].size() <= 65536
+          && d['at'] is int;
+    }
+    function row_deposit_ends(k, d) {
+      return d.size() == 10 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['depositId'] is string && d['depositId'].size() <= 65536
+          && d['kind'] is string && d['kind'].size() <= 65536
+          && d['amount'] is int
+          && d['date'] is int
+          && (d['accountId'] == null || (d['accountId'] is string && d['accountId'].size() <= 65536))
+          && (d['expenseId'] == null || (d['expenseId'] is string && d['expenseId'].size() <= 65536))
+          && d['reason'] is string && d['reason'].size() <= 65536
+          && d['at'] is int;
+    }
+    function row_deposits(k, d) {
+      return d.size() == 15 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['side'] is string && d['side'].size() <= 65536
+          && d['title'] is string && d['title'].size() <= 65536
+          && d['amount'] is int
+          && d['paidOn'] is int
+          && d['accountId'] is string && d['accountId'].size() <= 65536
+          && (d['vendorId'] == null || (d['vendorId'] is string && d['vendorId'].size() <= 65536))
+          && d['method'] is string && d['method'].size() <= 65536
+          && d['reference'] is string && d['reference'].size() <= 65536
+          && (d['refundDue'] == null || (d['refundDue'] is int))
+          && (d['ceremonyId'] == null || (d['ceremonyId'] is string && d['ceremonyId'].size() <= 65536))
+          && d['note'] is string && d['note'].size() <= 65536
+          && d['status'] is string && d['status'].size() <= 65536
+          && d['at'] is int;
+    }
+    function row_dishes(k, d) {
+      return d.size() == 17 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && (d['ceremonyId'] == null || (d['ceremonyId'] is string && d['ceremonyId'].size() <= 65536))
+          && d['name'] is string && d['name'].size() <= 65536
+          && d['nameHi'] is string && d['nameHi'].size() <= 65536
+          && d['meal'] is string && d['meal'].size() <= 65536
+          && d['course'] is string && d['course'].size() <= 65536
+          && d['counter'] is string && d['counter'].size() <= 65536
+          && d['diet'] is string && d['diet'].size() <= 65536
+          && d['adults'] is int
+          && d['children'] is int
+          && d['childBp'] is int
+          && d['bufferBp'] is int
+          && (d['perPlate'] == null || (d['perPlate'] is int))
+          && d['note'] is string && d['note'].size() <= 65536
+          && d['position'] is int
+          && d['at'] is int;
+    }
+    function row_dispatches(k, d) {
+      return d.size() == 8 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['householdId'] is string && d['householdId'].size() <= 65536
+          && d['channel'] is string && d['channel'].size() <= 65536
+          && d['what'] is string && d['what'].size() <= 65536
+          && d['status'] is string && d['status'].size() <= 65536
+          && (d['sentOn'] == null || (d['sentOn'] is int))
+          && d['at'] is int;
+    }
+    function row_documents(k, d) {
+      return d.size() == 16 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['side'] is string && d['side'].size() <= 65536
+          && d['kind'] is string && d['kind'].size() <= 65536
+          && d['title'] is string && d['title'].size() <= 65536
+          && d['fileName'] is string && d['fileName'].size() <= 65536
+          && d['mime'] is string && d['mime'].size() <= 65536
+          && d['bytes'] is int
+          && d['sha256'] is string && d['sha256'].size() <= 65536
+          && d['linkKind'] is string && d['linkKind'].size() <= 65536
+          && (d['linkId'] == null || (d['linkId'] is string && d['linkId'].size() <= 65536))
+          && d['folder'] is string && d['folder'].size() <= 65536
+          && d['text'] == ''
+          && d['private'] is int
+          && d['archived'] is int
+          && d['at'] is int;
+    }
+    function row_expense_lines(k, d) {
+      return d.size() == 9 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['expenseId'] is string && d['expenseId'].size() <= 65536
+          && d['name'] is string && d['name'].size() <= 65536
+          && d['quantity'] is string && d['quantity'].size() <= 65536
+          && d['unit'] is string && d['unit'].size() <= 65536
+          && (d['rate'] == null || (d['rate'] is int))
+          && d['amount'] is int
+          && d['position'] is int;
+    }
+    function row_expense_splits(k, d) {
+      return d.size() == 5 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['expenseId'] is string && d['expenseId'].size() <= 65536
+          && d['side'] is string && d['side'].size() <= 65536
+          && d['amount'] is int;
+    }
+    function row_expenses(k, d) {
+      return d.size() == 29 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['side'] is string && d['side'].size() <= 65536
+          && d['title'] is string && d['title'].size() <= 65536
+          && d['amount'] is int
+          && d['date'] is int
+          && d['categoryId'] is string && d['categoryId'].size() <= 65536
+          && (d['ceremonyId'] == null || (d['ceremonyId'] is string && d['ceremonyId'].size() <= 65536))
+          && (d['vendorId'] == null || (d['vendorId'] is string && d['vendorId'].size() <= 65536))
+          && (d['contractId'] == null || (d['contractId'] is string && d['contractId'].size() <= 65536))
+          && (d['workerId'] == null || (d['workerId'] is string && d['workerId'].size() <= 65536))
+          && d['nature'] is string && d['nature'].size() <= 65536
+          && d['source'] is string && d['source'].size() <= 65536
+          && (d['sourceId'] == null || (d['sourceId'] is string && d['sourceId'].size() <= 65536))
+          && d['invoiceNo'] is string && d['invoiceNo'].size() <= 65536
+          && (d['taxBp'] == null || (d['taxBp'] is int))
+          && (d['tax'] == null || (d['tax'] is int))
+          && d['billed'] is int
+          && (d['dueOn'] == null || (d['dueOn'] is int))
+          && d['held'] is int
+          && d['holdReason'] is string && d['holdReason'].size() <= 65536
+          && d['tags'] is string && d['tags'].size() <= 65536
+          && d['note'] is string && d['note'].size() <= 65536
+          && (d['documentId'] == null || (d['documentId'] is string && d['documentId'].size() <= 65536))
+          && d['status'] is string && d['status'].size() <= 65536
+          && (d['reversedAt'] == null || (d['reversedAt'] is int))
+          && d['reversalReason'] is string && d['reversalReason'].size() <= 65536
+          && d['createdAt'] is int
+          && d['updatedAt'] is int;
+    }
+    function row_gifts(k, d) {
+      return d.size() == 23 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['side'] is string && d['side'].size() <= 65536
+          && d['direction'] is string && d['direction'].size() <= 65536
+          && d['kind'] is string && d['kind'].size() <= 65536
+          && d['person'] is string && d['person'].size() <= 65536
+          && (d['householdId'] == null || (d['householdId'] is string && d['householdId'].size() <= 65536))
+          && (d['ceremonyId'] == null || (d['ceremonyId'] is string && d['ceremonyId'].size() <= 65536))
+          && d['occasion'] is string && d['occasion'].size() <= 65536
+          && d['item'] is string && d['item'].size() <= 65536
+          && (d['value'] == null || (d['value'] is int))
+          && (d['weightMg'] == null || (d['weightMg'] is int))
+          && (d['accountId'] == null || (d['accountId'] is string && d['accountId'].size() <= 65536))
+          && d['date'] is int
+          && d['envelopeNo'] is string && d['envelopeNo'].size() <= 65536
+          && (d['thankedOn'] == null || (d['thankedOn'] is int))
+          && d['returnGift'] is string && d['returnGift'].size() <= 65536
+          && (d['returnGivenOn'] == null || (d['returnGivenOn'] is int))
+          && (d['expenseId'] == null || (d['expenseId'] is string && d['expenseId'].size() <= 65536))
+          && (d['documentId'] == null || (d['documentId'] is string && d['documentId'].size() <= 65536))
+          && d['note'] is string && d['note'].size() <= 65536
+          && d['status'] is string && d['status'].size() <= 65536
+          && d['at'] is int;
+    }
+    function row_grocery_groups(k, d) {
+      return d.size() == 8 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['key'] is string && d['key'].size() <= 65536
+          && d['name'] is string && d['name'].size() <= 65536
+          && d['nameHi'] is string && d['nameHi'].size() <= 65536
+          && (d['cap'] == null || (d['cap'] is int))
+          && d['archived'] is int
+          && d['position'] is int;
+    }
+    function row_grocery_items(k, d) {
+      return d.size() == 12 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['name'] is string && d['name'].size() <= 65536
+          && d['nameHi'] is string && d['nameHi'].size() <= 65536
+          && d['aliases'] is string && d['aliases'].size() <= 65536
+          && d['groupKey'] is string && d['groupKey'].size() <= 65536
+          && d['dimension'] is string && d['dimension'].size() <= 65536
+          && (d['lowStock'] == null || (d['lowStock'] is int))
+          && (d['refRate'] == null || (d['refRate'] is int))
+          && (d['refUnit'] == null || (d['refUnit'] is string && d['refUnit'].size() <= 65536))
+          && d['custom'] is int
+          && d['archived'] is int;
+    }
+    function row_guests(k, d) {
+      return d.size() == 9 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['householdId'] is string && d['householdId'].size() <= 65536
+          && d['name'] is string && d['name'].size() <= 65536
+          && d['age'] is string && d['age'].size() <= 65536
+          && (d['diet'] == null || (d['diet'] is string && d['diet'].size() <= 65536))
+          && d['allergy'] is string && d['allergy'].size() <= 65536
+          && d['plusOne'] is int
+          && d['position'] is int;
+    }
+    function row_hotels(k, d) {
+      return d.size() == 12 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['side'] is string && d['side'].size() <= 65536
+          && d['name'] is string && d['name'].size() <= 65536
+          && d['address'] is string && d['address'].size() <= 65536
+          && d['phone'] is string && d['phone'].size() <= 65536
+          && (d['vendorId'] == null || (d['vendorId'] is string && d['vendorId'].size() <= 65536))
+          && (d['checkIn'] == null || (d['checkIn'] is int))
+          && (d['checkOut'] == null || (d['checkOut'] is int))
+          && d['rules'] is string && d['rules'].size() <= 65536
+          && d['note'] is string && d['note'].size() <= 65536
+          && d['at'] is int;
+    }
+    function row_households(k, d) {
+      return d.size() == 23 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['side'] is string && d['side'].size() <= 65536
+          && d['number'] is int
+          && d['name'] is string && d['name'].size() <= 65536
+          && d['circle'] is string && d['circle'].size() <= 65536
+          && d['phone'] is string && d['phone'].size() <= 65536
+          && d['email'] is string && d['email'].size() <= 65536
+          && d['city'] is string && d['city'].size() <= 65536
+          && d['address'] is string && d['address'].size() <= 65536
+          && d['seats'] is int
+          && d['vip'] is int
+          && d['elder'] is int
+          && d['wheelchair'] is int
+          && d['outstation'] is int
+          && d['language'] is string && d['language'].size() <= 65536
+          && d['hamper'] is string && d['hamper'].size() <= 65536
+          && d['hamperPlaced'] is int
+          && (d['thankedOn'] == null || (d['thankedOn'] is int))
+          && d['note'] is string && d['note'].size() <= 65536
+          && d['archived'] is int
+          && d['createdAt'] is int
+          && d['updatedAt'] is int;
+    }
+    function row_invites(k, d) {
+      return d.size() == 12 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['householdId'] is string && d['householdId'].size() <= 65536
+          && d['ceremonyId'] is string && d['ceremonyId'].size() <= 65536
+          && d['seats'] is int
+          && d['rsvp'] is string && d['rsvp'].size() <= 65536
+          && (d['attending'] == null || (d['attending'] is int))
+          && (d['answeredOn'] == null || (d['answeredOn'] is int))
+          && (d['remindedOn'] == null || (d['remindedOn'] is int))
+          && (d['tableId'] == null || (d['tableId'] is string && d['tableId'].size() <= 65536))
+          && d['arrived'] is int
+          && (d['arrivedAt'] == null || (d['arrivedAt'] is int));
+    }
+    function row_jewellery(k, d) {
+      return d.size() == 32 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['side'] is string && d['side'].size() <= 65536
+          && d['name'] is string && d['name'].size() <= 65536
+          && d['forWhom'] is string && d['forWhom'].size() <= 65536
+          && d['metal'] is string && d['metal'].size() <= 65536
+          && (d['fineness'] == null || (d['fineness'] is int))
+          && d['grossMg'] is int
+          && d['netMg'] is int
+          && (d['ratePerGram'] == null || (d['ratePerGram'] is int))
+          && d['stones'] is int
+          && d['makingMode'] is string && d['makingMode'].size() <= 65536
+          && d['making'] is int
+          && d['wastageBp'] is int
+          && d['hallmarkFee'] is int
+          && d['discount'] is int
+          && d['taxBp'] is int
+          && (d['total'] == null || (d['total'] is int))
+          && d['huid'] is string && d['huid'].size() <= 65536
+          && (d['vendorId'] == null || (d['vendorId'] is string && d['vendorId'].size() <= 65536))
+          && d['status'] is string && d['status'].size() <= 65536
+          && d['family'] is int
+          && d['custody'] is string && d['custody'].size() <= 65536
+          && d['insurer'] is string && d['insurer'].size() <= 65536
+          && d['policyNo'] is string && d['policyNo'].size() <= 65536
+          && (d['insuredFor'] == null || (d['insuredFor'] is int))
+          && (d['insuredUntil'] == null || (d['insuredUntil'] is int))
+          && (d['ceremonyId'] == null || (d['ceremonyId'] is string && d['ceremonyId'].size() <= 65536))
+          && (d['expenseId'] == null || (d['expenseId'] is string && d['expenseId'].size() <= 65536))
+          && (d['documentId'] == null || (d['documentId'] is string && d['documentId'].size() <= 65536))
+          && d['note'] is string && d['note'].size() <= 65536
+          && d['at'] is int;
+    }
+    function row_loan_repayments(k, d) {
+      return d.size() == 9 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['loanId'] is string && d['loanId'].size() <= 65536
+          && d['principal'] is int
+          && d['interest'] is int
+          && d['date'] is int
+          && d['accountId'] is string && d['accountId'].size() <= 65536
+          && d['reference'] is string && d['reference'].size() <= 65536
+          && d['at'] is int;
+    }
+    function row_loans(k, d) {
+      return d.size() == 12 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['side'] is string && d['side'].size() <= 65536
+          && d['lender'] is string && d['lender'].size() <= 65536
+          && d['principal'] is int
+          && d['rateBp'] is int
+          && d['months'] is int
+          && d['receivedOn'] is int
+          && d['accountId'] is string && d['accountId'].size() <= 65536
+          && d['note'] is string && d['note'].size() <= 65536
+          && d['status'] is string && d['status'].size() <= 65536
+          && d['at'] is int;
+    }
+    function row_mahr(k, d) {
+      return d.size() == 12 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['prompt'] is int
+          && d['deferred'] is int
+          && d['promptGoldMg'] is int
+          && d['deferredGoldMg'] is int
+          && d['otherItems'] is string && d['otherItems'].size() <= 65536
+          && (d['agreedOn'] == null || (d['agreedOn'] is int))
+          && d['deferredTerms'] is string && d['deferredTerms'].size() <= 65536
+          && d['note'] is string && d['note'].size() <= 65536
+          && (d['documentId'] == null || (d['documentId'] is string && d['documentId'].size() <= 65536))
+          && d['at'] is int;
+    }
+    function row_mahr_payments(k, d) {
+      return d.size() == 13 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['mahrId'] is string && d['mahrId'].size() <= 65536
+          && d['part'] is string && d['part'].size() <= 65536
+          && d['amount'] is int
+          && d['goldMg'] is int
+          && (d['goldRate'] == null || (d['goldRate'] is int))
+          && d['date'] is int
+          && d['method'] is string && d['method'].size() <= 65536
+          && d['reference'] is string && d['reference'].size() <= 65536
+          && d['note'] is string && d['note'].size() <= 65536
+          && d['status'] is string && d['status'].size() <= 65536
+          && d['at'] is int;
+    }
+    function row_members(k, d) {
+      return d.size() == 9 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['side'] is string && d['side'].size() <= 65536
+          && d['name'] is string && d['name'].size() <= 65536
+          && d['relation'] is string && d['relation'].size() <= 65536
+          && d['phone'] is string && d['phone'].size() <= 65536
+          && d['role'] is string && d['role'].size() <= 65536
+          && d['archived'] is int
+          && d['createdAt'] is int;
+    }
+    function row_metal_rates(k, d) {
+      return d.size() == 7 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['metal'] is string && d['metal'].size() <= 65536
+          && d['fineness'] is int
+          && d['perGram'] is int
+          && d['date'] is int
+          && d['source'] is string && d['source'].size() <= 65536;
+    }
+    function row_milestones(k, d) {
+      return d.size() == 16 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['side'] is string && d['side'].size() <= 65536
+          && d['title'] is string && d['title'].size() <= 65536
+          && d['amount'] is int
+          && (d['dueOn'] == null || (d['dueOn'] is int))
+          && (d['vendorId'] == null || (d['vendorId'] is string && d['vendorId'].size() <= 65536))
+          && (d['contractId'] == null || (d['contractId'] is string && d['contractId'].size() <= 65536))
+          && (d['expenseId'] == null || (d['expenseId'] is string && d['expenseId'].size() <= 65536))
+          && (d['categoryId'] == null || (d['categoryId'] is string && d['categoryId'].size() <= 65536))
+          && (d['ceremonyId'] == null || (d['ceremonyId'] is string && d['ceremonyId'].size() <= 65536))
+          && d['repeat'] is string && d['repeat'].size() <= 65536
+          && d['waived'] is int
+          && d['remind'] is int
+          && d['position'] is int
+          && d['createdAt'] is int;
+    }
+    function row_needs(k, d) {
+      return d.size() == 18 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['side'] is string && d['side'].size() <= 65536
+          && (d['itemId'] == null || (d['itemId'] is string && d['itemId'].size() <= 65536))
+          && d['name'] is string && d['name'].size() <= 65536
+          && (d['quantity'] == null || (d['quantity'] is int))
+          && d['entered'] is string && d['entered'].size() <= 65536
+          && (d['unit'] == null || (d['unit'] is string && d['unit'].size() <= 65536))
+          && (d['ceremonyId'] == null || (d['ceremonyId'] is string && d['ceremonyId'].size() <= 65536))
+          && d['listName'] is string && d['listName'].size() <= 65536
+          && d['source'] is string && d['source'].size() <= 65536
+          && (d['sourceId'] == null || (d['sourceId'] is string && d['sourceId'].size() <= 65536))
+          && (d['refRate'] == null || (d['refRate'] is int))
+          && d['picked'] is int
+          && d['buyer'] is string && d['buyer'].size() <= 65536
+          && d['dropped'] is int
+          && d['note'] is string && d['note'].size() <= 65536
+          && d['at'] is int;
+    }
+    function row_operations(k, d) {
+      return d.size() == 5 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['what'] is string && d['what'].size() <= 65536
+          && d['recordId'] is string && d['recordId'].size() <= 65536
+          && d['at'] is int;
+    }
+    function row_pack_sizes(k, d) {
+      return d.size() == 6 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['itemId'] is string && d['itemId'].size() <= 65536
+          && d['unit'] is string && d['unit'].size() <= 65536
+          && d['milli'] is int
+          && d['label'] is string && d['label'].size() <= 65536;
+    }
+    function row_payments(k, d) {
+      return d.size() == 29 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['side'] is string && d['side'].size() <= 65536
+          && d['amount'] is int
+          && d['date'] is int
+          && d['method'] is string && d['method'].size() <= 65536
+          && d['payee'] is string && d['payee'].size() <= 65536
+          && d['funding'] is string && d['funding'].size() <= 65536
+          && (d['accountId'] == null || (d['accountId'] is string && d['accountId'].size() <= 65536))
+          && (d['memberId'] == null || (d['memberId'] is string && d['memberId'].size() <= 65536))
+          && (d['depositId'] == null || (d['depositId'] is string && d['depositId'].size() <= 65536))
+          && (d['vendorId'] == null || (d['vendorId'] is string && d['vendorId'].size() <= 65536))
+          && (d['workerId'] == null || (d['workerId'] is string && d['workerId'].size() <= 65536))
+          && (d['milestoneId'] == null || (d['milestoneId'] is string && d['milestoneId'].size() <= 65536))
+          && (d['ceremonyId'] == null || (d['ceremonyId'] is string && d['ceremonyId'].size() <= 65536))
+          && d['reference'] is string && d['reference'].size() <= 65536
+          && d['status'] is string && d['status'].size() <= 65536
+          && (d['chequeDate'] == null || (d['chequeDate'] is int))
+          && (d['emiMonths'] == null || (d['emiMonths'] is int))
+          && (d['emiPaid'] == null || (d['emiPaid'] is int))
+          && (d['emiAmount'] == null || (d['emiAmount'] is int))
+          && d['ackBy'] is string && d['ackBy'].size() <= 65536
+          && (d['ackOn'] == null || (d['ackOn'] is int))
+          && d['note'] is string && d['note'].size() <= 65536
+          && (d['documentId'] == null || (d['documentId'] is string && d['documentId'].size() <= 65536))
+          && (d['reversedAt'] == null || (d['reversedAt'] is int))
+          && d['reversalReason'] is string && d['reversalReason'].size() <= 65536
+          && d['createdAt'] is int
+          && d['updatedAt'] is int;
+    }
+    function row_purchase_lines(k, d) {
+      return d.size() == 14 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['purchaseId'] is string && d['purchaseId'].size() <= 65536
+          && d['itemId'] is string && d['itemId'].size() <= 65536
+          && d['name'] is string && d['name'].size() <= 65536
+          && d['entered'] is string && d['entered'].size() <= 65536
+          && d['unit'] is string && d['unit'].size() <= 65536
+          && d['unitMilli'] is int
+          && d['quantity'] is int
+          && d['rate'] is int
+          && d['lineTotal'] is int
+          && d['cost'] is int
+          && (d['dueOn'] == null || (d['dueOn'] is int))
+          && d['position'] is int;
+    }
+    function row_purchases(k, d) {
+      return d.size() == 18 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['side'] is string && d['side'].size() <= 65536
+          && d['vendorId'] is string && d['vendorId'].size() <= 65536
+          && d['invoiceNo'] is string && d['invoiceNo'].size() <= 65536
+          && d['date'] is int
+          && (d['ceremonyId'] == null || (d['ceremonyId'] is string && d['ceremonyId'].size() <= 65536))
+          && d['goods'] is int
+          && d['discount'] is int
+          && d['tax'] is int
+          && d['freight'] is int
+          && d['roundOff'] is int
+          && d['total'] is int
+          && d['expenseId'] is string && d['expenseId'].size() <= 65536
+          && d['status'] is string && d['status'].size() <= 65536
+          && (d['documentId'] == null || (d['documentId'] is string && d['documentId'].size() <= 65536))
+          && d['note'] is string && d['note'].size() <= 65536
+          && d['at'] is int;
+    }
+    function row_quote_lines(k, d) {
+      return d.size() == 7 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['quoteId'] is string && d['quoteId'].size() <= 65536
+          && d['label'] is string && d['label'].size() <= 65536
+          && d['amount'] is int
+          && d['included'] is int
+          && d['position'] is int;
+    }
+    function row_quotes(k, d) {
+      return d.size() == 13 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['vendorId'] is string && d['vendorId'].size() <= 65536
+          && d['subject'] is string && d['subject'].size() <= 65536
+          && (d['categoryId'] == null || (d['categoryId'] is string && d['categoryId'].size() <= 65536))
+          && (d['ceremonyId'] == null || (d['ceremonyId'] is string && d['ceremonyId'].size() <= 65536))
+          && d['base'] is int
+          && d['taxBp'] is int
+          && d['taxIncluded'] is int
+          && (d['validTill'] == null || (d['validTill'] is int))
+          && d['status'] is string && d['status'].size() <= 65536
+          && d['note'] is string && d['note'].size() <= 65536
+          && d['createdAt'] is int;
+    }
+    function row_recipe_lines(k, d) {
+      return d.size() == 8 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['dishId'] is string && d['dishId'].size() <= 65536
+          && d['itemId'] is string && d['itemId'].size() <= 65536
+          && d['quantity'] is int
+          && d['perServings'] is int
+          && (d['cookSays'] == null || (d['cookSays'] is int))
+          && d['note'] is string && d['note'].size() <= 65536;
+    }
+    function row_refunds(k, d) {
+      return d.size() == 15 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['side'] is string && d['side'].size() <= 65536
+          && d['title'] is string && d['title'].size() <= 65536
+          && d['amount'] is int
+          && d['paymentId'] is string && d['paymentId'].size() <= 65536
+          && (d['vendorId'] == null || (d['vendorId'] is string && d['vendorId'].size() <= 65536))
+          && d['status'] is string && d['status'].size() <= 65536
+          && (d['expectedOn'] == null || (d['expectedOn'] is int))
+          && (d['receivedOn'] == null || (d['receivedOn'] is int))
+          && (d['accountId'] == null || (d['accountId'] is string && d['accountId'].size() <= 65536))
+          && d['method'] is string && d['method'].size() <= 65536
+          && d['reference'] is string && d['reference'].size() <= 65536
+          && d['note'] is string && d['note'].size() <= 65536
+          && d['at'] is int;
+    }
+    function row_register(k, d) {
+      return d.size() == 26 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['side'] is string && d['side'].size() <= 65536
+          && d['list'] is string && d['list'].size() <= 65536
+          && d['title'] is string && d['title'].size() <= 65536
+          && d['detail'] is string && d['detail'].size() <= 65536
+          && d['extra'] is string && d['extra'].size() <= 65536
+          && d['person'] is string && d['person'].size() <= 65536
+          && d['phone'] is string && d['phone'].size() <= 65536
+          && (d['ceremonyId'] == null || (d['ceremonyId'] is string && d['ceremonyId'].size() <= 65536))
+          && (d['vendorId'] == null || (d['vendorId'] is string && d['vendorId'].size() <= 65536))
+          && (d['householdId'] == null || (d['householdId'] is string && d['householdId'].size() <= 65536))
+          && (d['date'] == null || (d['date'] is int))
+          && (d['time'] == null || (d['time'] is int))
+          && (d['count'] == null || (d['count'] is int))
+          && (d['target'] == null || (d['target'] is int))
+          && d['measure'] is string && d['measure'].size() <= 65536
+          && (d['amount'] == null || (d['amount'] is int))
+          && d['state'] is string && d['state'].size() <= 65536
+          && d['done'] is int
+          && (d['expenseId'] == null || (d['expenseId'] is string && d['expenseId'].size() <= 65536))
+          && (d['documentId'] == null || (d['documentId'] is string && d['documentId'].size() <= 65536))
+          && d['templateKey'] is string && d['templateKey'].size() <= 65536
+          && d['position'] is int
+          && d['createdAt'] is int
+          && d['updatedAt'] is int;
+    }
+    function row_reimbursements(k, d) {
+      return d.size() == 9 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['memberId'] is string && d['memberId'].size() <= 65536
+          && d['amount'] is int
+          && d['date'] is int
+          && d['accountId'] is string && d['accountId'].size() <= 65536
+          && d['method'] is string && d['method'].size() <= 65536
+          && d['reference'] is string && d['reference'].size() <= 65536
+          && d['at'] is int;
+    }
+    function row_rentals(k, d) {
+      return d.size() == 18 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['side'] is string && d['side'].size() <= 65536
+          && d['name'] is string && d['name'].size() <= 65536
+          && d['kind'] is string && d['kind'].size() <= 65536
+          && d['quantity'] is int
+          && d['rate'] is int
+          && d['days'] is int
+          && (d['vendorId'] == null || (d['vendorId'] is string && d['vendorId'].size() <= 65536))
+          && (d['ceremonyId'] == null || (d['ceremonyId'] is string && d['ceremonyId'].size() <= 65536))
+          && (d['depositId'] == null || (d['depositId'] is string && d['depositId'].size() <= 65536))
+          && (d['takenOn'] == null || (d['takenOn'] is int))
+          && (d['dueBack'] == null || (d['dueBack'] is int))
+          && d['returned'] is int
+          && d['damaged'] is int
+          && (d['expenseId'] == null || (d['expenseId'] is string && d['expenseId'].size() <= 65536))
+          && d['note'] is string && d['note'].size() <= 65536
+          && d['at'] is int;
+    }
+    function row_reservations(k, d) {
+      return d.size() == 7 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['itemId'] is string && d['itemId'].size() <= 65536
+          && d['ceremonyId'] is string && d['ceremonyId'].size() <= 65536
+          && d['quantity'] is int
+          && d['status'] is string && d['status'].size() <= 65536
+          && d['at'] is int;
+    }
+    function row_rooms(k, d) {
+      return d.size() == 10 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['hotelId'] is string && d['hotelId'].size() <= 65536
+          && d['number'] is string && d['number'].size() <= 65536
+          && d['kind'] is string && d['kind'].size() <= 65536
+          && d['capacity'] is int
+          && (d['rate'] == null || (d['rate'] is int))
+          && (d['from'] == null || (d['from'] is int))
+          && (d['to'] == null || (d['to'] is int))
+          && d['position'] is int;
+    }
+    function row_scan_rules(k, d) {
+      return d.size() == 10 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['pattern'] is string && d['pattern'].size() <= 65536
+          && (d['vendorId'] == null || (d['vendorId'] is string && d['vendorId'].size() <= 65536))
+          && (d['categoryId'] == null || (d['categoryId'] is string && d['categoryId'].size() <= 65536))
+          && (d['ceremonyId'] == null || (d['ceremonyId'] is string && d['ceremonyId'].size() <= 65536))
+          && d['tags'] is string && d['tags'].size() <= 65536
+          && d['uses'] is int
+          && d['enabled'] is int
+          && d['at'] is int;
+    }
+    function row_seating_tables(k, d) {
+      return d.size() == 7 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['ceremonyId'] is string && d['ceremonyId'].size() <= 65536
+          && d['name'] is string && d['name'].size() <= 65536
+          && d['zone'] is string && d['zone'].size() <= 65536
+          && d['seats'] is int
+          && d['position'] is int;
+    }
+    function row_settings(k, d) {
+      return d.size() == 3 && d['name'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['value'] is string && d['value'].size() <= 65536;
+    }
+    function row_shopping(k, d) {
+      return d.size() == 26 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['side'] is string && d['side'].size() <= 65536
+          && d['forWhom'] is string && d['forWhom'].size() <= 65536
+          && d['section'] is string && d['section'].size() <= 65536
+          && d['name'] is string && d['name'].size() <= 65536
+          && d['detail'] is string && d['detail'].size() <= 65536
+          && d['quantity'] is int
+          && (d['ceremonyId'] == null || (d['ceremonyId'] is string && d['ceremonyId'].size() <= 65536))
+          && (d['vendorId'] == null || (d['vendorId'] is string && d['vendorId'].size() <= 65536))
+          && (d['estimate'] == null || (d['estimate'] is int))
+          && (d['price'] == null || (d['price'] is int))
+          && d['status'] is string && d['status'].size() <= 65536
+          && d['rental'] is int
+          && (d['fittingOn'] == null || (d['fittingOn'] is int))
+          && (d['readyOn'] == null || (d['readyOn'] is int))
+          && (d['returnBy'] == null || (d['returnBy'] is int))
+          && d['collected'] is int
+          && d['careState'] is string && d['careState'].size() <= 65536
+          && d['luggage'] is string && d['luggage'].size() <= 65536
+          && d['packed'] is int
+          && (d['expenseId'] == null || (d['expenseId'] is string && d['expenseId'].size() <= 65536))
+          && (d['documentId'] == null || (d['documentId'] is string && d['documentId'].size() <= 65536))
+          && d['note'] is string && d['note'].size() <= 65536
+          && d['at'] is int
+          && d['updatedAt'] is int;
+    }
+    function row_sign_offs(k, d) {
+      return d.size() == 5 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['what'] is string && d['what'].size() <= 65536
+          && d['who'] is string && d['who'].size() <= 65536
+          && d['at'] is int;
+    }
+    function row_stays(k, d) {
+      return d.size() == 13 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['roomId'] is string && d['roomId'].size() <= 65536
+          && d['householdId'] is string && d['householdId'].size() <= 65536
+          && d['people'] is int
+          && d['from'] is int
+          && d['to'] is int
+          && d['status'] is string && d['status'].size() <= 65536
+          && (d['arriveAt'] == null || (d['arriveAt'] is int))
+          && (d['leaveAt'] == null || (d['leaveAt'] is int))
+          && d['kitPlaced'] is int
+          && d['note'] is string && d['note'].size() <= 65536
+          && d['at'] is int;
+    }
+    function row_stock_moves(k, d) {
+      return d.size() == 16 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['itemId'] is string && d['itemId'].size() <= 65536
+          && d['storeId'] is string && d['storeId'].size() <= 65536
+          && d['kind'] is string && d['kind'].size() <= 65536
+          && d['quantity'] is int
+          && d['value'] is int
+          && d['date'] is int
+          && (d['lineId'] == null || (d['lineId'] is string && d['lineId'].size() <= 65536))
+          && (d['pairId'] == null || (d['pairId'] is string && d['pairId'].size() <= 65536))
+          && (d['ceremonyId'] == null || (d['ceremonyId'] is string && d['ceremonyId'].size() <= 65536))
+          && d['batch'] is string && d['batch'].size() <= 65536
+          && (d['expiry'] == null || (d['expiry'] is int))
+          && d['reason'] is string && d['reason'].size() <= 65536
+          && d['person'] is string && d['person'].size() <= 65536
+          && d['at'] is int;
+    }
+    function row_stores(k, d) {
+      return d.size() == 7 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['name'] is string && d['name'].size() <= 65536
+          && d['nameHi'] is string && d['nameHi'].size() <= 65536
+          && d['keeper'] is string && d['keeper'].size() <= 65536
+          && d['archived'] is int
+          && d['position'] is int;
+    }
+    function row_supplier_rates(k, d) {
+      return d.size() == 9 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['vendorId'] is string && d['vendorId'].size() <= 65536
+          && d['itemId'] is string && d['itemId'].size() <= 65536
+          && d['rate'] is int
+          && d['unit'] is string && d['unit'].size() <= 65536
+          && d['unitMilli'] is int
+          && d['date'] is int
+          && d['note'] is string && d['note'].size() <= 65536;
+    }
+    function row_tasks(k, d) {
+      return d.size() == 21 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['side'] is string && d['side'].size() <= 65536
+          && d['title'] is string && d['title'].size() <= 65536
+          && d['note'] is string && d['note'].size() <= 65536
+          && d['area'] is string && d['area'].size() <= 65536
+          && (d['ceremonyId'] == null || (d['ceremonyId'] is string && d['ceremonyId'].size() <= 65536))
+          && (d['memberId'] == null || (d['memberId'] is string && d['memberId'].size() <= 65536))
+          && (d['parentId'] == null || (d['parentId'] is string && d['parentId'].size() <= 65536))
+          && (d['vendorId'] == null || (d['vendorId'] is string && d['vendorId'].size() <= 65536))
+          && d['priority'] is string && d['priority'].size() <= 65536
+          && (d['dueOn'] == null || (d['dueOn'] is int))
+          && (d['dueAt'] == null || (d['dueAt'] is int))
+          && d['remind'] is int
+          && (d['snoozedUntil'] == null || (d['snoozedUntil'] is int))
+          && d['repeat'] is string && d['repeat'].size() <= 65536
+          && (d['doneAt'] == null || (d['doneAt'] is int))
+          && d['templateKey'] is string && d['templateKey'].size() <= 65536
+          && d['position'] is int
+          && d['createdAt'] is int
+          && d['updatedAt'] is int;
+    }
+    function row_transfers(k, d) {
+      return d.size() == 10 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['fromId'] is string && d['fromId'].size() <= 65536
+          && d['toId'] is string && d['toId'].size() <= 65536
+          && d['amount'] is int
+          && d['date'] is int
+          && d['reference'] is string && d['reference'].size() <= 65536
+          && d['note'] is string && d['note'].size() <= 65536
+          && d['status'] is string && d['status'].size() <= 65536
+          && d['at'] is int;
+    }
+    function row_trips(k, d) {
+      return d.size() == 18 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['side'] is string && d['side'].size() <= 65536
+          && d['kind'] is string && d['kind'].size() <= 65536
+          && (d['vehicleId'] == null || (d['vehicleId'] is string && d['vehicleId'].size() <= 65536))
+          && (d['householdId'] == null || (d['householdId'] is string && d['householdId'].size() <= 65536))
+          && d['title'] is string && d['title'].size() <= 65536
+          && d['fromPlace'] is string && d['fromPlace'].size() <= 65536
+          && d['toPlace'] is string && d['toPlace'].size() <= 65536
+          && (d['date'] == null || (d['date'] is int))
+          && (d['time'] == null || (d['time'] is int))
+          && d['people'] is int
+          && d['reference'] is string && d['reference'].size() <= 65536
+          && (d['km'] == null || (d['km'] is int))
+          && d['status'] is string && d['status'].size() <= 65536
+          && (d['ceremonyId'] == null || (d['ceremonyId'] is string && d['ceremonyId'].size() <= 65536))
+          && d['note'] is string && d['note'].size() <= 65536
+          && d['at'] is int;
+    }
+    function row_vehicles(k, d) {
+      return d.size() == 14 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['side'] is string && d['side'].size() <= 65536
+          && d['name'] is string && d['name'].size() <= 65536
+          && d['kind'] is string && d['kind'].size() <= 65536
+          && d['ownership'] is string && d['ownership'].size() <= 65536
+          && d['seats'] is int
+          && d['plate'] is string && d['plate'].size() <= 65536
+          && d['driver'] is string && d['driver'].size() <= 65536
+          && d['driverPhone'] is string && d['driverPhone'].size() <= 65536
+          && (d['vendorId'] == null || (d['vendorId'] is string && d['vendorId'].size() <= 65536))
+          && (d['perDay'] == null || (d['perDay'] is int))
+          && d['note'] is string && d['note'].size() <= 65536
+          && d['at'] is int;
+    }
+    function row_vendors(k, d) {
+      return d.size() == 23 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['side'] is string && d['side'].size() <= 65536
+          && d['kind'] is string && d['kind'].size() <= 65536
+          && d['name'] is string && d['name'].size() <= 65536
+          && d['trade'] is string && d['trade'].size() <= 65536
+          && d['contact'] is string && d['contact'].size() <= 65536
+          && d['phone'] is string && d['phone'].size() <= 65536
+          && d['altPhone'] is string && d['altPhone'].size() <= 65536
+          && d['email'] is string && d['email'].size() <= 65536
+          && d['address'] is string && d['address'].size() <= 65536
+          && d['city'] is string && d['city'].size() <= 65536
+          && d['gstin'] is string && d['gstin'].size() <= 65536
+          && d['upi'] is string && d['upi'].size() <= 65536
+          && d['stage'] is string && d['stage'].size() <= 65536
+          && (d['rating'] == null || (d['rating'] is int))
+          && d['ratingNote'] is string && d['ratingNote'].size() <= 65536
+          && (d['mobiliseHours'] == null || (d['mobiliseHours'] is int))
+          && d['note'] is string && d['note'].size() <= 65536
+          && (d['signedOffAt'] == null || (d['signedOffAt'] is int))
+          && d['archived'] is int
+          && d['createdAt'] is int
+          && d['updatedAt'] is int;
+    }
+    function row_wage_bills(k, d) {
+      return d.size() == 8 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['workerId'] is string && d['workerId'].size() <= 65536
+          && d['from'] is int
+          && d['until'] is int
+          && d['amount'] is int
+          && d['expenseId'] is string && d['expenseId'].size() <= 65536
+          && d['at'] is int;
+    }
+    function row_weddings(k, d) {
+      return d.size() == 22 && d['id'] == k
+          && d['title'] is string && d['title'].size() <= 65536
+          && d['partnerOne'] is string && d['partnerOne'].size() <= 65536
+          && d['partnerTwo'] is string && d['partnerTwo'].size() <= 65536
+          && d['mode'] is string && d['mode'].size() <= 65536
+          && (d['startDate'] == null || (d['startDate'] is int))
+          && (d['endDate'] == null || (d['endDate'] is int))
+          && d['city'] is string && d['city'].size() <= 65536
+          && d['venue'] is string && d['venue'].size() <= 65536
+          && (d['budget'] == null || (d['budget'] is int))
+          && (d['reserve'] == null || (d['reserve'] is int))
+          && d['traditions'] is string && d['traditions'].size() <= 65536
+          && d['note'] is string && d['note'].size() <= 65536
+          && (d['coverId'] == null || (d['coverId'] is string && d['coverId'].size() <= 65536))
+          && (d['guestsExpected'] == null || (d['guestsExpected'] is int))
+          && d['partnerOnePhone'] is string && d['partnerOnePhone'].size() <= 65536
+          && d['partnerTwoPhone'] is string && d['partnerTwoPhone'].size() <= 65536
+          && (d['cateringModel'] == null || (d['cateringModel'] is string && d['cateringModel'].size() <= 65536))
+          && d['status'] is string && d['status'].size() <= 65536
+          && (d['closedAt'] == null || (d['closedAt'] is int))
+          && d['createdAt'] is int
+          && d['updatedAt'] is int;
+    }
+    function row_workers(k, d) {
+      return d.size() == 15 && d['id'] == k
+          && d['weddingId'] is string && d['weddingId'].size() <= 65536
+          && d['side'] is string && d['side'].size() <= 65536
+          && d['name'] is string && d['name'].size() <= 65536
+          && d['role'] is string && d['role'].size() <= 65536
+          && d['phone'] is string && d['phone'].size() <= 65536
+          && d['headcount'] is int
+          && d['basis'] is string && d['basis'].size() <= 65536
+          && d['rate'] is int
+          && (d['halfRate'] == null || (d['halfRate'] is int))
+          && (d['overtimeRate'] == null || (d['overtimeRate'] is int))
+          && (d['contractId'] == null || (d['contractId'] is string && d['contractId'].size() <= 65536))
+          && (d['ceremonyId'] == null || (d['ceremonyId'] is string && d['ceremonyId'].size() <= 65536))
+          && d['archived'] is int
+          && d['at'] is int;
+    }
+    function group_a(t, k, d) {
+      return (t == 'accounts' && row_accounts(k, d))
+          || (t == 'allocations' && row_allocations(k, d))
+          || (t == 'attendance' && row_attendance(k, d))
+          || (t == 'audit' && row_audit(k, d));
+    }
+    function group_b(t, k, d) {
+      return (t == 'budget_changes' && row_budget_changes(k, d));
+    }
+    function group_c(t, k, d) {
+      return (t == 'categories' && row_categories(k, d))
+          || (t == 'ceremonies' && row_ceremonies(k, d))
+          || (t == 'contracts' && row_contracts(k, d))
+          || (t == 'contribution_receipts' && row_contribution_receipts(k, d))
+          || (t == 'contributions' && row_contributions(k, d))
+          || (t == 'credits' && row_credits(k, d));
+    }
+    function group_d(t, k, d) {
+      return (t == 'deposit_ends' && row_deposit_ends(k, d))
+          || (t == 'deposits' && row_deposits(k, d))
+          || (t == 'dishes' && row_dishes(k, d))
+          || (t == 'dispatches' && row_dispatches(k, d))
+          || (t == 'documents' && row_documents(k, d));
+    }
+    function group_e(t, k, d) {
+      return (t == 'expense_lines' && row_expense_lines(k, d))
+          || (t == 'expense_splits' && row_expense_splits(k, d))
+          || (t == 'expenses' && row_expenses(k, d));
+    }
+    function group_g(t, k, d) {
+      return (t == 'gifts' && row_gifts(k, d))
+          || (t == 'grocery_groups' && row_grocery_groups(k, d))
+          || (t == 'grocery_items' && row_grocery_items(k, d))
+          || (t == 'guests' && row_guests(k, d));
+    }
+    function group_h(t, k, d) {
+      return (t == 'hotels' && row_hotels(k, d))
+          || (t == 'households' && row_households(k, d));
+    }
+    function group_i(t, k, d) {
+      return (t == 'invites' && row_invites(k, d));
+    }
+    function group_j(t, k, d) {
+      return (t == 'jewellery' && row_jewellery(k, d));
+    }
+    function group_l(t, k, d) {
+      return (t == 'loan_repayments' && row_loan_repayments(k, d))
+          || (t == 'loans' && row_loans(k, d));
+    }
+    function group_m(t, k, d) {
+      return (t == 'mahr' && row_mahr(k, d))
+          || (t == 'mahr_payments' && row_mahr_payments(k, d))
+          || (t == 'members' && row_members(k, d))
+          || (t == 'metal_rates' && row_metal_rates(k, d))
+          || (t == 'milestones' && row_milestones(k, d));
+    }
+    function group_n(t, k, d) {
+      return (t == 'needs' && row_needs(k, d));
+    }
+    function group_o(t, k, d) {
+      return (t == 'operations' && row_operations(k, d));
+    }
+    function group_p(t, k, d) {
+      return (t == 'pack_sizes' && row_pack_sizes(k, d))
+          || (t == 'payments' && row_payments(k, d))
+          || (t == 'purchase_lines' && row_purchase_lines(k, d))
+          || (t == 'purchases' && row_purchases(k, d));
+    }
+    function group_q(t, k, d) {
+      return (t == 'quote_lines' && row_quote_lines(k, d))
+          || (t == 'quotes' && row_quotes(k, d));
+    }
+    function group_r(t, k, d) {
+      return (t == 'recipe_lines' && row_recipe_lines(k, d))
+          || (t == 'refunds' && row_refunds(k, d))
+          || (t == 'register' && row_register(k, d))
+          || (t == 'reimbursements' && row_reimbursements(k, d))
+          || (t == 'rentals' && row_rentals(k, d))
+          || (t == 'reservations' && row_reservations(k, d))
+          || (t == 'rooms' && row_rooms(k, d));
+    }
+    function group_s(t, k, d) {
+      return (t == 'scan_rules' && row_scan_rules(k, d))
+          || (t == 'seating_tables' && row_seating_tables(k, d))
+          || (t == 'settings' && row_settings(k, d))
+          || (t == 'shopping' && row_shopping(k, d))
+          || (t == 'sign_offs' && row_sign_offs(k, d))
+          || (t == 'stays' && row_stays(k, d))
+          || (t == 'stock_moves' && row_stock_moves(k, d))
+          || (t == 'stores' && row_stores(k, d))
+          || (t == 'supplier_rates' && row_supplier_rates(k, d));
+    }
+    function group_t(t, k, d) {
+      return (t == 'tasks' && row_tasks(k, d))
+          || (t == 'transfers' && row_transfers(k, d))
+          || (t == 'trips' && row_trips(k, d));
+    }
+    function group_v(t, k, d) {
+      return (t == 'vehicles' && row_vehicles(k, d))
+          || (t == 'vendors' && row_vendors(k, d));
+    }
+    function group_w(t, k, d) {
+      return (t == 'wage_bills' && row_wage_bills(k, d))
+          || (t == 'weddings' && row_weddings(k, d))
+          || (t == 'workers' && row_workers(k, d));
+    }
+    function validCanonicalData(t, k, d) {
+      return (t[0] == 'a' && group_a(t, k, d))
+          || (t[0] == 'b' && group_b(t, k, d))
+          || (t[0] == 'c' && group_c(t, k, d))
+          || (t[0] == 'd' && group_d(t, k, d))
+          || (t[0] == 'e' && group_e(t, k, d))
+          || (t[0] == 'g' && group_g(t, k, d))
+          || (t[0] == 'h' && group_h(t, k, d))
+          || (t[0] == 'i' && group_i(t, k, d))
+          || (t[0] == 'j' && group_j(t, k, d))
+          || (t[0] == 'l' && group_l(t, k, d))
+          || (t[0] == 'm' && group_m(t, k, d))
+          || (t[0] == 'n' && group_n(t, k, d))
+          || (t[0] == 'o' && group_o(t, k, d))
+          || (t[0] == 'p' && group_p(t, k, d))
+          || (t[0] == 'q' && group_q(t, k, d))
+          || (t[0] == 'r' && group_r(t, k, d))
+          || (t[0] == 's' && group_s(t, k, d))
+          || (t[0] == 't' && group_t(t, k, d))
+          || (t[0] == 'v' && group_v(t, k, d))
+          || (t[0] == 'w' && group_w(t, k, d));
+    }
+    // END GENERATED ROW SCHEMAS
+
+    match /projects/{pid} {
+      function validProject(d) {
+        return d.keys().hasOnly(['owner','writer','revision','deleting','updatedAt','last','complete'])
+            && d.owner == request.auth.uid && uuid(d.writer)
+            && d.revision is int && d.revision >= 0 && d.deleting is bool && d.complete is bool
+            && d.updatedAt == request.time && d.last is string;
+      }
+      function operationPath(id) {
+        return /databases/$(database)/documents/projects/$(pid)/operations/$(id);
+      }
+      function advances(before, after) {
+        return after.writer == before.writer && !after.deleting && after.revision == before.revision + 1
+            && uuid(after.last) && !exists(operationPath(after.last))
+            && getAfter(operationPath(after.last)).data.revision == after.revision
+            && getAfter(operationPath(after.last)).data.complete == after.complete;
+      }
+      function changesProject(before, after) {
+        let changed = after.diff(before).affectedKeys();
+        return !before.deleting && validProject(after)
+            && ((changed.hasOnly(['deleting','updatedAt']) && after.deleting)
+              || (changed.hasOnly(['writer','updatedAt']) && before.complete && after.writer != before.writer)
+              || advances(before, after));
+      }
+      function activeOwner() {
+        return owner(pid) && !get(projectPath(pid)).data.deleting && !getAfter(projectPath(pid)).data.deleting;
+      }
+      function erasing() {
+        return owner(pid) && get(projectPath(pid)).data.deleting;
+      }
+      allow create: if verified() && ownNamespace(pid) && validProject(request.resource.data)
+                    && request.resource.data.revision == 0 && !request.resource.data.deleting
+                    && request.resource.data.last == '' && request.resource.data.complete;
+      allow get: if verified() && (ownNamespace(pid)
+                 || (resource != null && !resource.data.deleting && exists(memberPath(pid, request.auth.uid))));
+      allow list: if verified() && page(50) && resource.data.owner == request.auth.uid;
+      allow update: if self(resource.data.owner) && changesProject(resource.data, request.resource.data);
+      allow delete: if self(resource.data.owner) && resource.data.deleting;
+
+      match /operations/{op} {
+        function validOperation(d, before, after) {
+          return d.keys().hasOnly(['author','writer','base','revision','count','complete','at'])
+              && d.author == request.auth.uid && d.writer == before.writer && d.at == request.time
+              && d.base is int && d.base == before.revision && d.revision is int
+              && d.revision == d.base + 1 && d.revision == after.revision && after.last == op
+              && d.complete == after.complete && d.count is int && d.count > 0 && d.count <= 200;
+        }
+        allow get: if owner(pid);
+        allow list: if owner(pid) && page(200);
+        allow create: if activeOwner() && uuid(op)
+                      && validOperation(request.resource.data, get(projectPath(pid)).data, getAfter(projectPath(pid)).data);
+        allow delete: if erasing();
+        match /rows/{row} {
+          function validRow(d) {
+            return d.keys().hasOnly(['table','key','deleted','data']) && text(d.key, 512) && d.deleted is bool
+                && d.data is map && d.data.size() <= 100 && d.table is string && allowedTable(d.table)
+                && (d.deleted ? d.data.size() == 0 : validCanonicalData(d.table, d.key, d.data));
+          }
+          allow get: if owner(pid);
+          allow list: if owner(pid) && page(200);
+          // Rows refer to the unique new operation in the same atomic commit.
+          allow create: if activeOwner() && !exists(operationPath(op))
+                        && getAfter(projectPath(pid)).data.last == op
+                        && row.matches('0|[1-9][0-9]{0,2}') && int(row) < getAfter(operationPath(op)).data.count
+                        && validRow(request.resource.data);
+          allow delete: if erasing();
+        }
+      }
+
+      match /members/{uid} {
+        function validMember(d) {
+          return d.keys().hasOnly(['uid','role','family','event','modules','updatedAt'])
+              && text(uid,128) && d.uid == uid && d.uid != request.auth.uid && d.updatedAt == request.time
+              && d.role in ['admin','finance','grocery','catering','guest','contributor','viewer']
+              && family(d.family) && d.event is string && d.event.size() <= 128
+              && d.modules is list && d.modules.size() > 0 && d.modules.size() <= 6
+              && d.modules.toSet().size() == d.modules.size() && d.modules.hasOnly(modules());
+        }
+        allow get: if self(uid) || owner(pid);
+        allow list: if owner(pid) && page(200);
+        allow create, update: if activeOwner() && validMember(request.resource.data);
+        allow delete: if self(uid) || owner(pid);
+      }
+
+      match /shared/{id} {
+        function mayPost(role, module) {
+          return role == 'admin' || (role in ['finance','grocery','catering'] && role == module)
+              || (role == 'guest' && module == 'guests') || (role == 'contributor' && module in ['events','tasks']);
+        }
+        function scoped(member, d, write) {
+          return d.module in member.modules && (member.family == 'both' || member.family == d.family)
+              && (member.event == '' || member.event == d.event) && (!write || mayPost(member.role, d.module));
+        }
+        function permitted(d, write) {
+          return verified() && (owner(pid) || (!get(projectPath(pid)).data.deleting
+              && scoped(get(memberPath(pid, request.auth.uid)).data, d, write)));
+        }
+        function validPost(d) {
+          return d.keys().hasOnly(['author','family','event','module','title','note','at'])
+              && d.author == request.auth.uid && d.at == request.time && family(d.family)
+              && d.module in modules() && d.event is string && d.event.size() <= 128
+              && text(d.title,160) && d.note is string && d.note.size() <= 1000;
+        }
+        allow get: if permitted(resource.data, false);
+        allow list: if page(200) && permitted(resource.data, false);
+        allow create: if verified() && !getAfter(projectPath(pid)).data.deleting
+                      && validPost(request.resource.data) && permitted(request.resource.data, true);
+        allow delete: if owner(pid);
+      }
+    }
+  }
+}

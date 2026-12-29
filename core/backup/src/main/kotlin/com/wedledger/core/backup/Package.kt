@@ -52,7 +52,6 @@ class BadBackup(val why: Why, detail: String = "") : IOException("$why $detail")
         DAMAGED,
         NEWER_VERSION,
         TOO_LARGE,
-        DOES_NOT_ADD_UP,
         NO_SPACE,
     }
 }

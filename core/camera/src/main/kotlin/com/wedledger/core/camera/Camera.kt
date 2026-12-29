@@ -103,13 +103,13 @@ fun CameraView(modifier: Modifier = Modifier, cases: List<UseCase>, onCamera: (C
         f.addListener(
             {
                 runCatching {
-                        val p = f.get()
-                        p.unbindAll()
-                        val preview = Preview.Builder().build().also { it.surfaceProvider = view.surfaceProvider }
-                        onCamera(
-                            p.bindToLifecycle(owner, CameraSelector.DEFAULT_BACK_CAMERA, preview, *cases.toTypedArray())
-                        )
-                    }
+                    val p = f.get()
+                    p.unbindAll()
+                    val preview = Preview.Builder().build().also { it.surfaceProvider = view.surfaceProvider }
+                    onCamera(
+                        p.bindToLifecycle(owner, CameraSelector.DEFAULT_BACK_CAMERA, preview, *cases.toTypedArray())
+                    )
+                }
                     .onFailure { failed = true }
             },
             ContextCompat.getMainExecutor(c),

@@ -1184,3 +1184,1264 @@ interface RecordsDao {
     /** Only when a whole wedding is erased. */
     @Query("DELETE FROM operations WHERE weddingId = :w") suspend fun forgetOperations(w: String)
 }
+
+/** Does the same as [dao] and notes which tables were written to, so that only those have to be read again. */
+class WatchedDao(private val dao: RecordsDao) : RecordsDao by dao {
+    private val log = ArrayList<String>()
+
+    /** How much was written so far; what [since] wants to know. */
+    val point
+        get() = log.size
+
+    fun since(point: Int): Set<String> = log.subList(point, log.size).toSet()
+
+    override suspend fun add(x: Wedding) {
+        log += "weddings"
+        dao.add(x)
+    }
+
+    override suspend fun addAllWedding(x: List<Wedding>) {
+        log += "weddings"
+        dao.addAllWedding(x)
+    }
+
+    override suspend fun change(x: Wedding): Int {
+        log += "weddings"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteWedding(id: String): Int {
+        log += "weddings"
+        return dao.deleteWedding(id)
+    }
+
+    override suspend fun add(x: Member) {
+        log += "members"
+        dao.add(x)
+    }
+
+    override suspend fun addAllMember(x: List<Member>) {
+        log += "members"
+        dao.addAllMember(x)
+    }
+
+    override suspend fun change(x: Member): Int {
+        log += "members"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteMember(w: String, id: String): Int {
+        log += "members"
+        return dao.deleteMember(w, id)
+    }
+
+    override suspend fun add(x: Account) {
+        log += "accounts"
+        dao.add(x)
+    }
+
+    override suspend fun addAllAccount(x: List<Account>) {
+        log += "accounts"
+        dao.addAllAccount(x)
+    }
+
+    override suspend fun change(x: Account): Int {
+        log += "accounts"
+        return dao.change(x)
+    }
+
+    override suspend fun add(x: Ceremony) {
+        log += "ceremonies"
+        dao.add(x)
+    }
+
+    override suspend fun addAllCeremony(x: List<Ceremony>) {
+        log += "ceremonies"
+        dao.addAllCeremony(x)
+    }
+
+    override suspend fun change(x: Ceremony): Int {
+        log += "ceremonies"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteCeremony(w: String, id: String): Int {
+        log += "ceremonies"
+        return dao.deleteCeremony(w, id)
+    }
+
+    override suspend fun add(x: Category) {
+        log += "categories"
+        dao.add(x)
+    }
+
+    override suspend fun addAllCategory(x: List<Category>) {
+        log += "categories"
+        dao.addAllCategory(x)
+    }
+
+    override suspend fun change(x: Category): Int {
+        log += "categories"
+        return dao.change(x)
+    }
+
+    override suspend fun add(x: BudgetChange) {
+        log += "budget_changes"
+        dao.add(x)
+    }
+
+    override suspend fun addAllBudgetChange(x: List<BudgetChange>) {
+        log += "budget_changes"
+        dao.addAllBudgetChange(x)
+    }
+
+    override suspend fun change(x: BudgetChange): Int {
+        log += "budget_changes"
+        return dao.change(x)
+    }
+
+    override suspend fun add(x: Vendor) {
+        log += "vendors"
+        dao.add(x)
+    }
+
+    override suspend fun addAllVendor(x: List<Vendor>) {
+        log += "vendors"
+        dao.addAllVendor(x)
+    }
+
+    override suspend fun change(x: Vendor): Int {
+        log += "vendors"
+        return dao.change(x)
+    }
+
+    override suspend fun add(x: Quote) {
+        log += "quotes"
+        dao.add(x)
+    }
+
+    override suspend fun addAllQuote(x: List<Quote>) {
+        log += "quotes"
+        dao.addAllQuote(x)
+    }
+
+    override suspend fun change(x: Quote): Int {
+        log += "quotes"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteQuote(w: String, id: String): Int {
+        log += "quotes"
+        return dao.deleteQuote(w, id)
+    }
+
+    override suspend fun add(x: QuoteLine) {
+        log += "quote_lines"
+        dao.add(x)
+    }
+
+    override suspend fun addAllQuoteLine(x: List<QuoteLine>) {
+        log += "quote_lines"
+        dao.addAllQuoteLine(x)
+    }
+
+    override suspend fun change(x: QuoteLine): Int {
+        log += "quote_lines"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteQuoteLine(w: String, id: String): Int {
+        log += "quote_lines"
+        return dao.deleteQuoteLine(w, id)
+    }
+
+    override suspend fun add(x: Contract) {
+        log += "contracts"
+        dao.add(x)
+    }
+
+    override suspend fun addAllContract(x: List<Contract>) {
+        log += "contracts"
+        dao.addAllContract(x)
+    }
+
+    override suspend fun change(x: Contract): Int {
+        log += "contracts"
+        return dao.change(x)
+    }
+
+    override suspend fun add(x: Expense) {
+        log += "expenses"
+        dao.add(x)
+    }
+
+    override suspend fun addAllExpense(x: List<Expense>) {
+        log += "expenses"
+        dao.addAllExpense(x)
+    }
+
+    override suspend fun change(x: Expense): Int {
+        log += "expenses"
+        return dao.change(x)
+    }
+
+    override suspend fun add(x: ExpenseLine) {
+        log += "expense_lines"
+        dao.add(x)
+    }
+
+    override suspend fun addAllExpenseLine(x: List<ExpenseLine>) {
+        log += "expense_lines"
+        dao.addAllExpenseLine(x)
+    }
+
+    override suspend fun change(x: ExpenseLine): Int {
+        log += "expense_lines"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteExpenseLine(w: String, id: String): Int {
+        log += "expense_lines"
+        return dao.deleteExpenseLine(w, id)
+    }
+
+    override suspend fun add(x: ExpenseSplit) {
+        log += "expense_splits"
+        dao.add(x)
+    }
+
+    override suspend fun addAllExpenseSplit(x: List<ExpenseSplit>) {
+        log += "expense_splits"
+        dao.addAllExpenseSplit(x)
+    }
+
+    override suspend fun change(x: ExpenseSplit): Int {
+        log += "expense_splits"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteExpenseSplit(w: String, id: String): Int {
+        log += "expense_splits"
+        return dao.deleteExpenseSplit(w, id)
+    }
+
+    override suspend fun add(x: Credit) {
+        log += "credits"
+        dao.add(x)
+    }
+
+    override suspend fun addAllCredit(x: List<Credit>) {
+        log += "credits"
+        dao.addAllCredit(x)
+    }
+
+    override suspend fun change(x: Credit): Int {
+        log += "credits"
+        return dao.change(x)
+    }
+
+    override suspend fun add(x: Milestone) {
+        log += "milestones"
+        dao.add(x)
+    }
+
+    override suspend fun addAllMilestone(x: List<Milestone>) {
+        log += "milestones"
+        dao.addAllMilestone(x)
+    }
+
+    override suspend fun change(x: Milestone): Int {
+        log += "milestones"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteMilestone(w: String, id: String): Int {
+        log += "milestones"
+        return dao.deleteMilestone(w, id)
+    }
+
+    override suspend fun add(x: Payment) {
+        log += "payments"
+        dao.add(x)
+    }
+
+    override suspend fun addAllPayment(x: List<Payment>) {
+        log += "payments"
+        dao.addAllPayment(x)
+    }
+
+    override suspend fun change(x: Payment): Int {
+        log += "payments"
+        return dao.change(x)
+    }
+
+    override suspend fun add(x: Allocation) {
+        log += "allocations"
+        dao.add(x)
+    }
+
+    override suspend fun addAllAllocation(x: List<Allocation>) {
+        log += "allocations"
+        dao.addAllAllocation(x)
+    }
+
+    override suspend fun change(x: Allocation): Int {
+        log += "allocations"
+        return dao.change(x)
+    }
+
+    override suspend fun add(x: Refund) {
+        log += "refunds"
+        dao.add(x)
+    }
+
+    override suspend fun addAllRefund(x: List<Refund>) {
+        log += "refunds"
+        dao.addAllRefund(x)
+    }
+
+    override suspend fun change(x: Refund): Int {
+        log += "refunds"
+        return dao.change(x)
+    }
+
+    override suspend fun add(x: Deposit) {
+        log += "deposits"
+        dao.add(x)
+    }
+
+    override suspend fun addAllDeposit(x: List<Deposit>) {
+        log += "deposits"
+        dao.addAllDeposit(x)
+    }
+
+    override suspend fun change(x: Deposit): Int {
+        log += "deposits"
+        return dao.change(x)
+    }
+
+    override suspend fun add(x: DepositClose) {
+        log += "deposit_ends"
+        dao.add(x)
+    }
+
+    override suspend fun addAllDepositClose(x: List<DepositClose>) {
+        log += "deposit_ends"
+        dao.addAllDepositClose(x)
+    }
+
+    override suspend fun change(x: DepositClose): Int {
+        log += "deposit_ends"
+        return dao.change(x)
+    }
+
+    override suspend fun add(x: Transfer) {
+        log += "transfers"
+        dao.add(x)
+    }
+
+    override suspend fun addAllTransfer(x: List<Transfer>) {
+        log += "transfers"
+        dao.addAllTransfer(x)
+    }
+
+    override suspend fun change(x: Transfer): Int {
+        log += "transfers"
+        return dao.change(x)
+    }
+
+    override suspend fun add(x: Loan) {
+        log += "loans"
+        dao.add(x)
+    }
+
+    override suspend fun addAllLoan(x: List<Loan>) {
+        log += "loans"
+        dao.addAllLoan(x)
+    }
+
+    override suspend fun change(x: Loan): Int {
+        log += "loans"
+        return dao.change(x)
+    }
+
+    override suspend fun add(x: LoanRepayment) {
+        log += "loan_repayments"
+        dao.add(x)
+    }
+
+    override suspend fun addAllLoanRepayment(x: List<LoanRepayment>) {
+        log += "loan_repayments"
+        dao.addAllLoanRepayment(x)
+    }
+
+    override suspend fun change(x: LoanRepayment): Int {
+        log += "loan_repayments"
+        return dao.change(x)
+    }
+
+    override suspend fun add(x: Reimbursement) {
+        log += "reimbursements"
+        dao.add(x)
+    }
+
+    override suspend fun addAllReimbursement(x: List<Reimbursement>) {
+        log += "reimbursements"
+        dao.addAllReimbursement(x)
+    }
+
+    override suspend fun change(x: Reimbursement): Int {
+        log += "reimbursements"
+        return dao.change(x)
+    }
+
+    override suspend fun add(x: Contribution) {
+        log += "contributions"
+        dao.add(x)
+    }
+
+    override suspend fun addAllContribution(x: List<Contribution>) {
+        log += "contributions"
+        dao.addAllContribution(x)
+    }
+
+    override suspend fun change(x: Contribution): Int {
+        log += "contributions"
+        return dao.change(x)
+    }
+
+    override suspend fun add(x: ContributionReceipt) {
+        log += "contribution_receipts"
+        dao.add(x)
+    }
+
+    override suspend fun addAllContributionReceipt(x: List<ContributionReceipt>) {
+        log += "contribution_receipts"
+        dao.addAllContributionReceipt(x)
+    }
+
+    override suspend fun change(x: ContributionReceipt): Int {
+        log += "contribution_receipts"
+        return dao.change(x)
+    }
+
+    override suspend fun add(x: Gift) {
+        log += "gifts"
+        dao.add(x)
+    }
+
+    override suspend fun addAllGift(x: List<Gift>) {
+        log += "gifts"
+        dao.addAllGift(x)
+    }
+
+    override suspend fun change(x: Gift): Int {
+        log += "gifts"
+        return dao.change(x)
+    }
+
+    override suspend fun add(x: Mahr) {
+        log += "mahr"
+        dao.add(x)
+    }
+
+    override suspend fun addAllMahr(x: List<Mahr>) {
+        log += "mahr"
+        dao.addAllMahr(x)
+    }
+
+    override suspend fun change(x: Mahr): Int {
+        log += "mahr"
+        return dao.change(x)
+    }
+
+    override suspend fun add(x: MahrPayment) {
+        log += "mahr_payments"
+        dao.add(x)
+    }
+
+    override suspend fun addAllMahrPayment(x: List<MahrPayment>) {
+        log += "mahr_payments"
+        dao.addAllMahrPayment(x)
+    }
+
+    override suspend fun change(x: MahrPayment): Int {
+        log += "mahr_payments"
+        return dao.change(x)
+    }
+
+    override suspend fun add(x: Operation) {
+        log += "operations"
+        dao.add(x)
+    }
+
+    override suspend fun addAllOperation(x: List<Operation>) {
+        log += "operations"
+        dao.addAllOperation(x)
+    }
+
+    override suspend fun change(x: Operation): Int {
+        log += "operations"
+        return dao.change(x)
+    }
+
+    override suspend fun add(x: AuditEntry): Long {
+        log += "audit"
+        return dao.add(x)
+    }
+
+    override suspend fun addAllAuditEntry(x: List<AuditEntry>) {
+        log += "audit"
+        dao.addAllAuditEntry(x)
+    }
+
+    override suspend fun change(x: AuditEntry): Int {
+        log += "audit"
+        return dao.change(x)
+    }
+
+    override suspend fun add(x: GroceryItem) {
+        log += "grocery_items"
+        dao.add(x)
+    }
+
+    override suspend fun addAllGroceryItem(x: List<GroceryItem>) {
+        log += "grocery_items"
+        dao.addAllGroceryItem(x)
+    }
+
+    override suspend fun change(x: GroceryItem): Int {
+        log += "grocery_items"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteGroceryItem(w: String, id: String): Int {
+        log += "grocery_items"
+        return dao.deleteGroceryItem(w, id)
+    }
+
+    override suspend fun add(x: PackSize) {
+        log += "pack_sizes"
+        dao.add(x)
+    }
+
+    override suspend fun addAllPackSize(x: List<PackSize>) {
+        log += "pack_sizes"
+        dao.addAllPackSize(x)
+    }
+
+    override suspend fun change(x: PackSize): Int {
+        log += "pack_sizes"
+        return dao.change(x)
+    }
+
+    override suspend fun deletePackSize(w: String, id: String): Int {
+        log += "pack_sizes"
+        return dao.deletePackSize(w, id)
+    }
+
+    override suspend fun add(x: GroceryGroup) {
+        log += "grocery_groups"
+        dao.add(x)
+    }
+
+    override suspend fun addAllGroceryGroup(x: List<GroceryGroup>) {
+        log += "grocery_groups"
+        dao.addAllGroceryGroup(x)
+    }
+
+    override suspend fun change(x: GroceryGroup): Int {
+        log += "grocery_groups"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteGroceryGroup(w: String, id: String): Int {
+        log += "grocery_groups"
+        return dao.deleteGroceryGroup(w, id)
+    }
+
+    override suspend fun add(x: Store) {
+        log += "stores"
+        dao.add(x)
+    }
+
+    override suspend fun addAllStore(x: List<Store>) {
+        log += "stores"
+        dao.addAllStore(x)
+    }
+
+    override suspend fun change(x: Store): Int {
+        log += "stores"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteStore(w: String, id: String): Int {
+        log += "stores"
+        return dao.deleteStore(w, id)
+    }
+
+    override suspend fun add(x: Need) {
+        log += "needs"
+        dao.add(x)
+    }
+
+    override suspend fun addAllNeed(x: List<Need>) {
+        log += "needs"
+        dao.addAllNeed(x)
+    }
+
+    override suspend fun change(x: Need): Int {
+        log += "needs"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteNeed(w: String, id: String): Int {
+        log += "needs"
+        return dao.deleteNeed(w, id)
+    }
+
+    override suspend fun add(x: Purchase) {
+        log += "purchases"
+        dao.add(x)
+    }
+
+    override suspend fun addAllPurchase(x: List<Purchase>) {
+        log += "purchases"
+        dao.addAllPurchase(x)
+    }
+
+    override suspend fun change(x: Purchase): Int {
+        log += "purchases"
+        return dao.change(x)
+    }
+
+    override suspend fun add(x: PurchaseLine) {
+        log += "purchase_lines"
+        dao.add(x)
+    }
+
+    override suspend fun addAllPurchaseLine(x: List<PurchaseLine>) {
+        log += "purchase_lines"
+        dao.addAllPurchaseLine(x)
+    }
+
+    override suspend fun change(x: PurchaseLine): Int {
+        log += "purchase_lines"
+        return dao.change(x)
+    }
+
+    override suspend fun add(x: StockMove) {
+        log += "stock_moves"
+        dao.add(x)
+    }
+
+    override suspend fun addAllStockMove(x: List<StockMove>) {
+        log += "stock_moves"
+        dao.addAllStockMove(x)
+    }
+
+    override suspend fun change(x: StockMove): Int {
+        log += "stock_moves"
+        return dao.change(x)
+    }
+
+    override suspend fun add(x: Reservation) {
+        log += "reservations"
+        dao.add(x)
+    }
+
+    override suspend fun addAllReservation(x: List<Reservation>) {
+        log += "reservations"
+        dao.addAllReservation(x)
+    }
+
+    override suspend fun change(x: Reservation): Int {
+        log += "reservations"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteReservation(w: String, id: String): Int {
+        log += "reservations"
+        return dao.deleteReservation(w, id)
+    }
+
+    override suspend fun add(x: SupplierRate) {
+        log += "supplier_rates"
+        dao.add(x)
+    }
+
+    override suspend fun addAllSupplierRate(x: List<SupplierRate>) {
+        log += "supplier_rates"
+        dao.addAllSupplierRate(x)
+    }
+
+    override suspend fun change(x: SupplierRate): Int {
+        log += "supplier_rates"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteSupplierRate(w: String, id: String): Int {
+        log += "supplier_rates"
+        return dao.deleteSupplierRate(w, id)
+    }
+
+    override suspend fun add(x: Worker) {
+        log += "workers"
+        dao.add(x)
+    }
+
+    override suspend fun addAllWorker(x: List<Worker>) {
+        log += "workers"
+        dao.addAllWorker(x)
+    }
+
+    override suspend fun change(x: Worker): Int {
+        log += "workers"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteWorker(w: String, id: String): Int {
+        log += "workers"
+        return dao.deleteWorker(w, id)
+    }
+
+    override suspend fun add(x: Attendance) {
+        log += "attendance"
+        dao.add(x)
+    }
+
+    override suspend fun addAllAttendance(x: List<Attendance>) {
+        log += "attendance"
+        dao.addAllAttendance(x)
+    }
+
+    override suspend fun change(x: Attendance): Int {
+        log += "attendance"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteAttendance(w: String, id: String): Int {
+        log += "attendance"
+        return dao.deleteAttendance(w, id)
+    }
+
+    override suspend fun add(x: WageBill) {
+        log += "wage_bills"
+        dao.add(x)
+    }
+
+    override suspend fun addAllWageBill(x: List<WageBill>) {
+        log += "wage_bills"
+        dao.addAllWageBill(x)
+    }
+
+    override suspend fun change(x: WageBill): Int {
+        log += "wage_bills"
+        return dao.change(x)
+    }
+
+    override suspend fun add(x: Rental) {
+        log += "rentals"
+        dao.add(x)
+    }
+
+    override suspend fun addAllRental(x: List<Rental>) {
+        log += "rentals"
+        dao.addAllRental(x)
+    }
+
+    override suspend fun change(x: Rental): Int {
+        log += "rentals"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteRental(w: String, id: String): Int {
+        log += "rentals"
+        return dao.deleteRental(w, id)
+    }
+
+    override suspend fun add(x: Dish) {
+        log += "dishes"
+        dao.add(x)
+    }
+
+    override suspend fun addAllDish(x: List<Dish>) {
+        log += "dishes"
+        dao.addAllDish(x)
+    }
+
+    override suspend fun change(x: Dish): Int {
+        log += "dishes"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteDish(w: String, id: String): Int {
+        log += "dishes"
+        return dao.deleteDish(w, id)
+    }
+
+    override suspend fun add(x: RecipeLine) {
+        log += "recipe_lines"
+        dao.add(x)
+    }
+
+    override suspend fun addAllRecipeLine(x: List<RecipeLine>) {
+        log += "recipe_lines"
+        dao.addAllRecipeLine(x)
+    }
+
+    override suspend fun change(x: RecipeLine): Int {
+        log += "recipe_lines"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteRecipeLine(w: String, id: String): Int {
+        log += "recipe_lines"
+        return dao.deleteRecipeLine(w, id)
+    }
+
+    override suspend fun add(x: Household) {
+        log += "households"
+        dao.add(x)
+    }
+
+    override suspend fun addAllHousehold(x: List<Household>) {
+        log += "households"
+        dao.addAllHousehold(x)
+    }
+
+    override suspend fun change(x: Household): Int {
+        log += "households"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteHousehold(w: String, id: String): Int {
+        log += "households"
+        return dao.deleteHousehold(w, id)
+    }
+
+    override suspend fun add(x: Guest) {
+        log += "guests"
+        dao.add(x)
+    }
+
+    override suspend fun addAllGuest(x: List<Guest>) {
+        log += "guests"
+        dao.addAllGuest(x)
+    }
+
+    override suspend fun change(x: Guest): Int {
+        log += "guests"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteGuest(w: String, id: String): Int {
+        log += "guests"
+        return dao.deleteGuest(w, id)
+    }
+
+    override suspend fun add(x: Invite) {
+        log += "invites"
+        dao.add(x)
+    }
+
+    override suspend fun addAllInvite(x: List<Invite>) {
+        log += "invites"
+        dao.addAllInvite(x)
+    }
+
+    override suspend fun change(x: Invite): Int {
+        log += "invites"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteInvite(w: String, id: String): Int {
+        log += "invites"
+        return dao.deleteInvite(w, id)
+    }
+
+    override suspend fun add(x: SeatingTable) {
+        log += "seating_tables"
+        dao.add(x)
+    }
+
+    override suspend fun addAllSeatingTable(x: List<SeatingTable>) {
+        log += "seating_tables"
+        dao.addAllSeatingTable(x)
+    }
+
+    override suspend fun change(x: SeatingTable): Int {
+        log += "seating_tables"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteSeatingTable(w: String, id: String): Int {
+        log += "seating_tables"
+        return dao.deleteSeatingTable(w, id)
+    }
+
+    override suspend fun add(x: Dispatch) {
+        log += "dispatches"
+        dao.add(x)
+    }
+
+    override suspend fun addAllDispatch(x: List<Dispatch>) {
+        log += "dispatches"
+        dao.addAllDispatch(x)
+    }
+
+    override suspend fun change(x: Dispatch): Int {
+        log += "dispatches"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteDispatch(w: String, id: String): Int {
+        log += "dispatches"
+        return dao.deleteDispatch(w, id)
+    }
+
+    override suspend fun add(x: ShoppingItem) {
+        log += "shopping"
+        dao.add(x)
+    }
+
+    override suspend fun addAllShoppingItem(x: List<ShoppingItem>) {
+        log += "shopping"
+        dao.addAllShoppingItem(x)
+    }
+
+    override suspend fun change(x: ShoppingItem): Int {
+        log += "shopping"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteShoppingItem(w: String, id: String): Int {
+        log += "shopping"
+        return dao.deleteShoppingItem(w, id)
+    }
+
+    override suspend fun add(x: Jewellery) {
+        log += "jewellery"
+        dao.add(x)
+    }
+
+    override suspend fun addAllJewellery(x: List<Jewellery>) {
+        log += "jewellery"
+        dao.addAllJewellery(x)
+    }
+
+    override suspend fun change(x: Jewellery): Int {
+        log += "jewellery"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteJewellery(w: String, id: String): Int {
+        log += "jewellery"
+        return dao.deleteJewellery(w, id)
+    }
+
+    override suspend fun add(x: MetalRate) {
+        log += "metal_rates"
+        dao.add(x)
+    }
+
+    override suspend fun addAllMetalRate(x: List<MetalRate>) {
+        log += "metal_rates"
+        dao.addAllMetalRate(x)
+    }
+
+    override suspend fun change(x: MetalRate): Int {
+        log += "metal_rates"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteMetalRate(w: String, id: String): Int {
+        log += "metal_rates"
+        return dao.deleteMetalRate(w, id)
+    }
+
+    override suspend fun add(x: Hotel) {
+        log += "hotels"
+        dao.add(x)
+    }
+
+    override suspend fun addAllHotel(x: List<Hotel>) {
+        log += "hotels"
+        dao.addAllHotel(x)
+    }
+
+    override suspend fun change(x: Hotel): Int {
+        log += "hotels"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteHotel(w: String, id: String): Int {
+        log += "hotels"
+        return dao.deleteHotel(w, id)
+    }
+
+    override suspend fun add(x: Room) {
+        log += "rooms"
+        dao.add(x)
+    }
+
+    override suspend fun addAllRoom(x: List<Room>) {
+        log += "rooms"
+        dao.addAllRoom(x)
+    }
+
+    override suspend fun change(x: Room): Int {
+        log += "rooms"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteRoom(w: String, id: String): Int {
+        log += "rooms"
+        return dao.deleteRoom(w, id)
+    }
+
+    override suspend fun add(x: Stay) {
+        log += "stays"
+        dao.add(x)
+    }
+
+    override suspend fun addAllStay(x: List<Stay>) {
+        log += "stays"
+        dao.addAllStay(x)
+    }
+
+    override suspend fun change(x: Stay): Int {
+        log += "stays"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteStay(w: String, id: String): Int {
+        log += "stays"
+        return dao.deleteStay(w, id)
+    }
+
+    override suspend fun add(x: Vehicle) {
+        log += "vehicles"
+        dao.add(x)
+    }
+
+    override suspend fun addAllVehicle(x: List<Vehicle>) {
+        log += "vehicles"
+        dao.addAllVehicle(x)
+    }
+
+    override suspend fun change(x: Vehicle): Int {
+        log += "vehicles"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteVehicle(w: String, id: String): Int {
+        log += "vehicles"
+        return dao.deleteVehicle(w, id)
+    }
+
+    override suspend fun add(x: Trip) {
+        log += "trips"
+        dao.add(x)
+    }
+
+    override suspend fun addAllTrip(x: List<Trip>) {
+        log += "trips"
+        dao.addAllTrip(x)
+    }
+
+    override suspend fun change(x: Trip): Int {
+        log += "trips"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteTrip(w: String, id: String): Int {
+        log += "trips"
+        return dao.deleteTrip(w, id)
+    }
+
+    override suspend fun add(x: Task) {
+        log += "tasks"
+        dao.add(x)
+    }
+
+    override suspend fun addAllTask(x: List<Task>) {
+        log += "tasks"
+        dao.addAllTask(x)
+    }
+
+    override suspend fun change(x: Task): Int {
+        log += "tasks"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteTask(w: String, id: String): Int {
+        log += "tasks"
+        return dao.deleteTask(w, id)
+    }
+
+    override suspend fun add(x: RegisterLine) {
+        log += "register"
+        dao.add(x)
+    }
+
+    override suspend fun addAllRegisterLine(x: List<RegisterLine>) {
+        log += "register"
+        dao.addAllRegisterLine(x)
+    }
+
+    override suspend fun change(x: RegisterLine): Int {
+        log += "register"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteRegisterLine(w: String, id: String): Int {
+        log += "register"
+        return dao.deleteRegisterLine(w, id)
+    }
+
+    override suspend fun add(x: Document) {
+        log += "documents"
+        dao.add(x)
+    }
+
+    override suspend fun addAllDocument(x: List<Document>) {
+        log += "documents"
+        dao.addAllDocument(x)
+    }
+
+    override suspend fun change(x: Document): Int {
+        log += "documents"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteDocument(w: String, id: String): Int {
+        log += "documents"
+        return dao.deleteDocument(w, id)
+    }
+
+    override suspend fun add(x: Scan) {
+        log += "scans"
+        dao.add(x)
+    }
+
+    override suspend fun addAllScan(x: List<Scan>) {
+        log += "scans"
+        dao.addAllScan(x)
+    }
+
+    override suspend fun change(x: Scan): Int {
+        log += "scans"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteScan(w: String, id: String): Int {
+        log += "scans"
+        return dao.deleteScan(w, id)
+    }
+
+    override suspend fun add(x: ScanRule) {
+        log += "scan_rules"
+        dao.add(x)
+    }
+
+    override suspend fun addAllScanRule(x: List<ScanRule>) {
+        log += "scan_rules"
+        dao.addAllScanRule(x)
+    }
+
+    override suspend fun change(x: ScanRule): Int {
+        log += "scan_rules"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteScanRule(w: String, id: String): Int {
+        log += "scan_rules"
+        return dao.deleteScanRule(w, id)
+    }
+
+    override suspend fun add(x: SignOff) {
+        log += "sign_offs"
+        dao.add(x)
+    }
+
+    override suspend fun addAllSignOff(x: List<SignOff>) {
+        log += "sign_offs"
+        dao.addAllSignOff(x)
+    }
+
+    override suspend fun change(x: SignOff): Int {
+        log += "sign_offs"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteSignOff(w: String, id: String): Int {
+        log += "sign_offs"
+        return dao.deleteSignOff(w, id)
+    }
+
+    override suspend fun add(x: Setting) {
+        log += "settings"
+        dao.add(x)
+    }
+
+    override suspend fun addAllSetting(x: List<Setting>) {
+        log += "settings"
+        dao.addAllSetting(x)
+    }
+
+    override suspend fun change(x: Setting): Int {
+        log += "settings"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteSetting(w: String, name: String): Int {
+        log += "settings"
+        return dao.deleteSetting(w, name)
+    }
+
+    override suspend fun add(x: SavedTemplate) {
+        log += "templates"
+        dao.add(x)
+    }
+
+    override suspend fun addAllSavedTemplate(x: List<SavedTemplate>) {
+        log += "templates"
+        dao.addAllSavedTemplate(x)
+    }
+
+    override suspend fun change(x: SavedTemplate): Int {
+        log += "templates"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteSavedTemplate(id: String): Int {
+        log += "templates"
+        return dao.deleteSavedTemplate(id)
+    }
+
+    override suspend fun add(x: BackupRecord) {
+        log += "backups"
+        dao.add(x)
+    }
+
+    override suspend fun addAllBackupRecord(x: List<BackupRecord>) {
+        log += "backups"
+        dao.addAllBackupRecord(x)
+    }
+
+    override suspend fun change(x: BackupRecord): Int {
+        log += "backups"
+        return dao.change(x)
+    }
+
+    override suspend fun deleteBackupRecord(id: String): Int {
+        log += "backups"
+        return dao.deleteBackupRecord(id)
+    }
+
+    override suspend fun forgetOperations(w: String) {
+        log += "operations"
+        dao.forgetOperations(w)
+    }
+}

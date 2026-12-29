@@ -151,6 +151,8 @@ constructor(
         }
     }
 
+    // Asked by [allowed]; Android's checker can't follow that.
+    @android.annotation.SuppressLint("MissingPermission")
     suspend fun test() {
         val prefs = preferences.flow.first()
         val r = texts(prefs.lang)

@@ -49,7 +49,6 @@ private fun Trouble.text() =
         Trouble.DAMAGED -> R.string.backup_damaged
         Trouble.NEWER_VERSION -> R.string.backup_newer
         Trouble.TOO_LARGE -> R.string.backup_too_large
-        Trouble.DOES_NOT_ADD_UP -> R.string.backup_wrong_sums
         Trouble.NO_SPACE -> R.string.backup_no_space
         Trouble.FILE -> R.string.backup_file_trouble
         Trouble.OTHER -> R.string.backup_other_trouble
@@ -121,6 +120,7 @@ internal fun Progress(desk: BackupDesk, mine: Set<Job>, onAgain: (() -> Unit)? =
                         )
                         if (s.manifest.missing.isNotEmpty())
                             Txt(t(R.string.papers_missing, s.manifest.missing.size), Wl.type.body, Wl.color.onGoodBox)
+                        if (!s.addsUp) Txt(t(R.string.saved_with_wrong_sums), Wl.type.body, Wl.color.onGoodBox)
                     }
             is Step.Checked ->
                 if (Job.CHECK in mine)
@@ -235,6 +235,7 @@ internal fun Saving() {
                 tone = if (p.lastBackupAt == 0L) Tone.WARN else Tone.PLAIN,
             )
         }
+        block(gap = 0) { LocalAccountEntry.current(AccountLocation.BACKUP) }
         block { Progress(desk, setOf(Job.SAVE)) }
         if (lost) block { Note(t(R.string.password_lost_on_the_way), Sym.Warning, Tone.WARN) }
         block {
@@ -453,7 +454,7 @@ internal fun Restoring() {
                 )
         },
     ) {
-        if (ready != null) preview(desk, ready.manifest)
+        if (ready != null) preview(desk, ready.manifest, ready.addsUp)
         else {
             block {
                 Figure(
@@ -526,10 +527,16 @@ internal fun Restoring() {
 }
 
 /** What is in the backup beside what is on the phone now. */
-private fun PageScope.preview(desk: BackupDesk, m: Manifest) {
+private fun PageScope.preview(desk: BackupDesk, m: Manifest, addsUp: Boolean) {
     block {
-        Figure(t(R.string.checked_and_ready), moment(m.createdAt), t(R.string.nothing_changed_yet), tone = Tone.GOOD)
+        Figure(
+            t(R.string.checked_and_ready),
+            moment(m.createdAt),
+            t(R.string.nothing_changed_yet),
+            tone = if (addsUp) Tone.GOOD else Tone.WARN,
+        )
     }
+    if (!addsUp) block { Note(t(R.string.backup_wrong_sums), Sym.Error, Tone.BAD) }
     block(gap = 8) { SectionTitle(t(R.string.weddings)) }
     rows(m.weddings.withIndex().toList(), { "w${it.index}" }) { (_, w) ->
         Line(w.title, w.start?.let { s -> runCatching { java.time.LocalDate.parse(s) }.getOrNull() }?.let { day(it) })

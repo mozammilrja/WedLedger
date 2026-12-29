@@ -45,7 +45,7 @@ private fun Nothing(scr: Scr, purpose: String) {
 /** A cook's list that was photographed. It becomes what the kitchen needs, and never an expense. */
 @Composable
 internal fun ListReview(arg: String?) =
-    kitchen2(Scr.G07) { b, k ->
+    WithKitchen(Scr.G07) { b, k ->
         val go = LocalGo.current
         val m = model()
         val shell = LocalShell.current

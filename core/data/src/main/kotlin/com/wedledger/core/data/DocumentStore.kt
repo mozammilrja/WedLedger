@@ -192,9 +192,9 @@ constructor(
             val key = "${d.fileName}:$side:$page"
             small.get(key)
                 ?: runCatching {
-                        if (d.mime == "application/pdf") pdf(d, side, page)
-                        else if (d.mime.startsWith("image/")) photo({ open(d) }, side) else null
-                    }
+                    if (d.mime == "application/pdf") pdf(d, side, page)
+                    else if (d.mime.startsWith("image/")) photo({ open(d) }, side) else null
+                }
                     .getOrNull()
                     ?.also { if (side <= 600) small.put(key, it) }
         }

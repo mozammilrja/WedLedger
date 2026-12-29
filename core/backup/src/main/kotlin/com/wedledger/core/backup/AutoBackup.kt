@@ -73,16 +73,16 @@ constructor(
 
     fun folderName(): String? = folder?.let { u ->
         runCatching {
-                resolver
-                    .query(
-                        DocumentsContract.buildDocumentUriUsingTree(u, DocumentsContract.getTreeDocumentId(u)),
-                        arrayOf(DocumentsContract.Document.COLUMN_DISPLAY_NAME),
-                        null,
-                        null,
-                        null,
-                    )
-                    ?.use { if (it.moveToFirst()) it.getString(0) else null }
-            }
+            resolver
+                .query(
+                    DocumentsContract.buildDocumentUriUsingTree(u, DocumentsContract.getTreeDocumentId(u)),
+                    arrayOf(DocumentsContract.Document.COLUMN_DISPLAY_NAME),
+                    null,
+                    null,
+                    null,
+                )
+                ?.use { if (it.moveToFirst()) it.getString(0) else null }
+        }
             .getOrNull()
     }
 

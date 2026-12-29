@@ -53,7 +53,7 @@ private fun TripKind.label() =
 /** Who arrives when, and who fetches them. [arg]: a family. */
 @Composable
 private fun Pickups(arg: String?) =
-    lodging(Scr.S211) { b, x, g ->
+    WithStays(Scr.S211) { b, x, g ->
         val m = model()
         val a = LocalActions.current
         var open by rememberSaveable {
@@ -298,7 +298,7 @@ private fun TripSheet(
 
 @Composable
 private fun Fleet() =
-    lodging(Scr.S212) { b, x, _ ->
+    WithStays(Scr.S212) { b, x, _ ->
         val m = model()
         val a = LocalActions.current
         var open by rememberSaveable { mutableStateOf<String?>(null) }

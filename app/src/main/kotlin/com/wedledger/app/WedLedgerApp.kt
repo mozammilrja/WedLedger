@@ -26,6 +26,7 @@ import kotlinx.coroutines.launch
 
 @HiltAndroidApp
 class WedLedgerApp : Application(), Configuration.Provider {
+    @Inject lateinit var database: com.wedledger.core.database.WedLedgerDatabase
     @Inject lateinit var lock: AppLock
     @Inject lateinit var workers: HiltWorkerFactory
     @Inject lateinit var reminders: Reminders
@@ -46,6 +47,7 @@ class WedLedgerApp : Application(), Configuration.Provider {
 
     override fun onCreate() {
         super.onCreate()
+        com.wedledger.app.cloud.startEdition(this, database, scope)
         scope.launch { if ("ids.keep" !in preferences.flow.first().flags) documents.forgetGuestIds(time.today()) }
         ProcessLifecycleOwner.get()
             .lifecycle

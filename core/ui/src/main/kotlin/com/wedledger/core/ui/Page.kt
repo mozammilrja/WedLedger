@@ -24,6 +24,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -59,6 +60,26 @@ class Shell(
     fun say(text: String) = say(text, null) {}
 }
 
+enum class AccountLocation {
+    WELCOME,
+    SETTINGS,
+    BACKUP,
+}
+
+val LocalAccountEntry = staticCompositionLocalOf<@Composable (AccountLocation) -> Unit> { {} }
+
+/** How the books stand towards a cloud. The offline edition knows only the first. */
+enum class Standing(val label: Int, val tone: Tone) {
+    LOCAL(R.string.private_offline, Tone.GOOD),
+    SYNCED(R.string.synced_private, Tone.GOOD),
+    WAITING(R.string.waiting_to_sync, Tone.WARN),
+    TROUBLE(R.string.sync_needs_you, Tone.BAD),
+}
+
+val LocalStanding = staticCompositionLocalOf { Standing.LOCAL }
+
+/** Whether this edition has pages for an account, for syncing and for a shared ledger. */
+val LocalCloudPages = staticCompositionLocalOf { false }
 val LocalShell = staticCompositionLocalOf { Shell({}, {}, {}, { _, _, _ -> }) }
 
 /** The phone's notifications, as far as screens have to know about them. */
@@ -128,14 +149,14 @@ class PageScope internal constructor(private val list: LazyListScope) {
 }
 
 /**
- * The frame of every screen: the header with the screen's number, the language and theme buttons, the scrolling
- * content, and below it either the five tabs or the page's own main action. [state] is the word next to the number.
+ * The header shows the [title], or a small badge: how far a guided path is ("2/3" in [state]), otherwise that these
+ * books are private. The main action and the tabs sit below the scrolling content.
  */
 @Composable
 fun Page(
     scr: Scr,
     title: String? = null,
-    state: String? = t(R.string.offline),
+    state: String? = null,
     back: (() -> Unit)? = LocalGo.current::back,
     close: Boolean = false,
     /** With the red dot and the app's name, on the screens a tab opens. */
@@ -171,6 +192,7 @@ fun Frame(
     content: @Composable (Modifier) -> Unit,
 ) {
     val name = scr.title
+    FeltWhen(model().refusals.takeIf { it > 0 }, HapticFeedbackType.Reject)
     Column(
         Modifier.fillMaxSize()
             .background(Wl.color.surface)
@@ -183,7 +205,7 @@ fun Frame(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Column(Modifier.widthIn(max = 560.dp).weight(1f)) {
-            LimitedLetters(1.3f) { Header(scr, title, state, back, close, brand) }
+            LimitedLetters(1.3f) { Header(title, state, back, close, brand) }
             if (tabs) Rule()
             state?.let(STEP::matchEntire)?.destructured?.let { (at, of) ->
                 if (of.toInt() > 3) {
@@ -218,7 +240,7 @@ fun Frame(
 private val STEP = Regex("""(\d+)/(\d+)""")
 
 @Composable
-private fun Header(scr: Scr, title: String?, state: String?, back: (() -> Unit)?, close: Boolean, brand: Boolean) =
+private fun Header(title: String?, state: String?, back: (() -> Unit)?, close: Boolean, brand: Boolean) =
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
         Arrangement.spacedBy(8.dp),
@@ -226,28 +248,24 @@ private fun Header(scr: Scr, title: String?, state: String?, back: (() -> Unit)?
     ) {
         if (back != null)
             RoundButton(if (close) Sym.Close else Sym.ArrowBack, t(if (close) R.string.close else R.string.back), back)
-        if (brand) Box(Modifier.size(10.dp).background(Wl.color.accent, Radius.pill))
-        if (title != null)
-            Column(Modifier.weight(1f)) {
-                Txt(title, Wl.type.title, maxLines = 2)
-                Txt(
-                    listOfNotNull(scr.label, state?.uppercase(java.util.Locale.ROOT)).joinToString(" · "),
-                    Wl.type.caps,
-                    Wl.color.soft,
-                    maxLines = 1,
+        if (brand) BrandEmblem(32.dp)
+        Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) {
+            if (title != null) Txt(title, Wl.type.headlineS, maxLines = 2)
+            if (brand) {
+                val now = LocalStanding.current
+                Row(Modifier, Arrangement.spacedBy(5.dp), Alignment.CenterVertically) {
+                    Box(Modifier.size(6.dp).background(now.tone.ink(), Radius.pill))
+                    Txt(t(now.label), Wl.type.label, now.tone.ink(), maxLines = 1)
+                }
+            } else if (state != null) {
+                val step = STEP.matchEntire(state)?.destructured
+                Tag(
+                    if (step == null) state else step.let { (at, of) -> t(R.string.step_n_of_m, at, of) },
+                    if (step == null) Tone.PLAIN else Tone.WARN,
+                    plain = true,
                 )
-            }
-        else
-            Box(Modifier.weight(1f)) {
-                Txt(
-                    listOfNotNull(scr.label, state?.uppercase(java.util.Locale.ROOT))
-                        .joinToString(if (largeLetters()) "\n" else " · "),
-                    Wl.type.caps,
-                    modifier =
-                        Modifier.background(Wl.color.tone, Radius.pill).padding(horizontal = 8.dp, vertical = 2.dp),
-                    maxLines = 2,
-                )
-            }
+            } else if (title == null) StatusPill(t(R.string.private_ledger))
+        }
         HeaderButtons()
     }
 
@@ -266,7 +284,7 @@ fun HeaderButtons() =
                 .padding(horizontal = 12.dp),
             Alignment.Center,
         ) {
-            Txt("EN / हिन्दी", Wl.type.label, maxLines = 1)
+            Txt("EN / हिन्दी", Wl.type.labelM, maxLines = 1)
         }
         if (LocalAmounts.current.hidden) RoundButton(Sym.VisibilityOff, t(R.string.show_amounts), shell.showAmounts)
         RoundButton(Sym.Contrast, t(R.string.switch_theme), shell.switchTheme)
@@ -296,11 +314,11 @@ private fun TabBar(now: Tab) {
                             .heightIn(min = 56.dp)
                             .clickable(role = Role.Tab) { go.tab(x) }
                             .semantics(true) { this[androidx.compose.ui.semantics.SemanticsProperties.Selected] = on }
-                            .padding(vertical = 8.dp),
+                            .padding(vertical = 4.dp),
                         Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
                         Alignment.CenterHorizontally,
                     ) {
-                        Icon(x.icon, 16.dp, ink, on)
+                        Icon(x.icon, 16.dp, ink)
                         Txt(t(names[i]), Wl.type.tab, ink, maxLines = 1)
                     }
                 }

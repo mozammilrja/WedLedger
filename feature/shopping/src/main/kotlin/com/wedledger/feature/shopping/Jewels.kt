@@ -51,7 +51,7 @@ internal val Jewellery.live
 
 @Composable
 private fun Vault() =
-    shop(Scr.S169) { b, x ->
+    WithThings(Scr.S169) { b, x ->
         val m = model()
         var open by rememberSaveable { mutableStateOf<String?>(null) }
         val l = x.jewellery.sortedWith(compareBy({ !it.live }, { it.family }, { it.name }))
@@ -207,18 +207,18 @@ internal fun JewelSheet(b: Books, x: Things, old: Jewellery?, id: String, m: Scr
             if (rate == null || net == null || net == 0L) null
             else
                 runCatching {
-                        JewelMath.price(
-                            net,
-                            rate,
-                            mode,
-                            f.number("making")?.movePointRight(2)?.toLong() ?: 0,
-                            f.bp("waste") ?: 0,
-                            f.moneyOrZero("stones") ?: Money.ZERO,
-                            f.moneyOrZero("hall") ?: Money.ZERO,
-                            f.moneyOrZero("less") ?: Money.ZERO,
-                            f.bp("tax") ?: 0,
-                        )
-                    }
+                    JewelMath.price(
+                        net,
+                        rate,
+                        mode,
+                        f.number("making")?.movePointRight(2)?.toLong() ?: 0,
+                        f.bp("waste") ?: 0,
+                        f.moneyOrZero("stones") ?: Money.ZERO,
+                        f.moneyOrZero("hall") ?: Money.ZERO,
+                        f.moneyOrZero("less") ?: Money.ZERO,
+                        f.bp("tax") ?: 0,
+                    )
+                }
                     .getOrNull()
         }
     Sheet(t(if (old == null) R.string.add_jewellery else R.string.edit), onClose, scroll = false) {
@@ -478,7 +478,7 @@ internal fun JewelSheet(b: Books, x: Things, old: Jewellery?, id: String, m: Scr
 /** Prices the family wrote down. The app never fetches any, so each one carries its day. */
 @Composable
 private fun MetalRates() =
-    shop(Scr.S170) { b, x ->
+    WithThings(Scr.S170) { b, x ->
         val m = model()
         var add by rememberSaveable { mutableStateOf(false) }
         val newest =
@@ -626,7 +626,7 @@ private fun MetalRates() =
 
 @Composable
 private fun Orders() =
-    shop(Scr.S171) { b, x ->
+    WithThings(Scr.S171) { b, x ->
         val go = LocalGo.current
         val m = model()
         var open by rememberSaveable { mutableStateOf<String?>(null) }
@@ -709,7 +709,7 @@ private fun Orders() =
 
 @Composable
 private fun Custody() =
-    shop(Scr.S178) { b, x ->
+    WithThings(Scr.S178) { b, x ->
         val m = model()
         var policy by rememberSaveable { mutableStateOf(false) }
         val l = x.jewellery.filter { it.live && it.status != ShoppingStatus.TO_BUY }

@@ -41,7 +41,7 @@ def follow(code, module, seen):
 result = {}
 for s, (module, rel, line, code) in screens.items():
     seen = {}; text = "\n".join(follow(code, module, seen)); own = set(re.findall(FRAMES, code)) | {s}
-    first = next((n for n in re.findall(r"\b([A-Z]\w+)\(", code) if any(p[0] == module for p in parts.get(n, []))), None); at = next(((p[1], p[2]) for p in parts.get(first, []) if p[0] == module), (rel, line)) if first else (rel, line)
+    first = next((n for n in re.findall(r"\b((?!With[A-Z])[A-Z]\w+)\(", code) if any(p[0] == module for p in parts.get(n, []))), None); at = next(((p[1], p[2]) for p in parts.get(first, []) if p[0] == module), (rel, line)) if first else (rel, line)
     result[s] = dict(id=names[s][0], slug=names[s][1], name=names[s][2], module=module, file=at[0], line=at[1], function=first, reads=sorted(set(re.findall(r"\b(books|kitchen|guests|plans|things|papers|prefs|weddings|scanner|backupDesk)\(\)", text))), changes=sorted(set(re.findall(r"\bm\s*\.\s*(?:ledger|pantry|registry|setup|hub)\s*\.\s*(\w+)\(", text))), to=sorted((set(re.findall(r"\bScr\.(\w+)", text)) & set(screens)) - own))
 todo = ["S001"]; ok = set()
 while todo:

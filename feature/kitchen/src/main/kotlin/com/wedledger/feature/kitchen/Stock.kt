@@ -44,7 +44,7 @@ private fun inStockOptions(k: Kitchen, storeId: String?) =
 
 @Composable
 private fun StockBoard() =
-    kitchen2(Scr.G21) { b, k ->
+    WithKitchen(Scr.G21) { b, k ->
         val go = LocalGo.current
         val m = model()
         val f = rememberForm("stock") { mapOf("s" to "", "low" to "0") }
@@ -351,7 +351,7 @@ private fun StoresSheet(b: Books, k: Kitchen, m: ScreenModel, onClose: () -> Uni
  */
 @Composable
 private fun IssueToKitchen(arg: String?) =
-    kitchen2(Scr.G22) { b, k ->
+    WithKitchen(Scr.G22) { b, k ->
         val go = LocalGo.current
         val m = model()
         val shell = LocalShell.current
@@ -483,7 +483,7 @@ private fun IssueToKitchen(arg: String?) =
 
 @Composable
 private fun MoveStock() =
-    kitchen2(Scr.G23) { b, k ->
+    WithKitchen(Scr.G23) { b, k ->
         val m = model()
         val l = k.moves.filter { it.kind == MoveKind.TRANSFER_OUT }
         val stores = k.stores.filter { !it.archived }
@@ -713,7 +713,7 @@ private fun TakeSheet(b: Books, k: Kitchen, kinds: List<MoveKind>, title: String
 
 @Composable
 private fun Waste() =
-    kitchen2(Scr.G25) { b, k ->
+    WithKitchen(Scr.G25) { b, k ->
         val m = model()
         val l = k.moves.filter { it.kind == MoveKind.WASTED || it.kind == MoveKind.DAMAGED }
         var add by rememberSaveable { mutableStateOf(false) }
@@ -743,7 +743,7 @@ private fun Waste() =
 
 @Composable
 private fun Leftovers() =
-    kitchen2(Scr.G26) { b, k ->
+    WithKitchen(Scr.G26) { b, k ->
         val go = LocalGo.current
         val m = model()
         var give by rememberSaveable { mutableStateOf(false) }
@@ -762,7 +762,9 @@ private fun Leftovers() =
                             Kind.OUTLINE,
                         )
                     },
-                    { MainButton(title, { give = true }, it, Sym.VolunteerActivism, enabled = k.stockValue.isPositive) },
+                    {
+                        MainButton(title, { give = true }, it, Sym.VolunteerActivism, enabled = k.stockValue.isPositive)
+                    },
                 )
             },
         ) {
@@ -812,7 +814,7 @@ private fun Leftovers() =
 
 @Composable
 private fun Report() =
-    kitchen2(Scr.G29) { b, k ->
+    WithKitchen(Scr.G29) { b, k ->
         val go = LocalGo.current
         val gross = b.groceryGross()
         val net = b.groceryNet()
@@ -908,7 +910,7 @@ private fun Report() =
 /** Nothing is closed silently: everything still open is named, and whoever signs is written down. */
 @Composable
 private fun CloseBooks() =
-    kitchen2(Scr.G30) { b, k ->
+    WithKitchen(Scr.G30) { b, k ->
         val go = LocalGo.current
         val m = model()
         val p = papers()

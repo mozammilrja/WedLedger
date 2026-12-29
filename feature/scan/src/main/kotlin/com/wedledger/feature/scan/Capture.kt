@@ -789,19 +789,19 @@ private fun Import(arg: String?) {
         remember(uris) {
             uris.associateWith { u ->
                 runCatching {
-                        c.contentResolver
-                            .query(
-                                u,
-                                arrayOf(
-                                    android.provider.OpenableColumns.DISPLAY_NAME,
-                                    android.provider.OpenableColumns.SIZE,
-                                ),
-                                null,
-                                null,
-                                null,
-                            )
-                            ?.use { if (it.moveToFirst()) (it.getString(0) ?: "") to it.getLong(1) else null }
-                    }
+                    c.contentResolver
+                        .query(
+                            u,
+                            arrayOf(
+                                android.provider.OpenableColumns.DISPLAY_NAME,
+                                android.provider.OpenableColumns.SIZE,
+                            ),
+                            null,
+                            null,
+                            null,
+                        )
+                        ?.use { if (it.moveToFirst()) (it.getString(0) ?: "") to it.getLong(1) else null }
+                }
                     .getOrNull()
             }
         }

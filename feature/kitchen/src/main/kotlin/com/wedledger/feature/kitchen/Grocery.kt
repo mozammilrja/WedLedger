@@ -39,7 +39,7 @@ fun Screens.kitchen() {
 
 /** Everything a grocery screen needs, or the frame while it loads. */
 @Composable
-internal fun kitchen2(scr: Scr, content: @Composable (Books, Kitchen) -> Unit) {
+internal fun WithKitchen(scr: Scr, content: @Composable (Books, Kitchen) -> Unit) {
     val b = books() ?: return Loading(scr)
     val k = kitchen() ?: return Loading(scr)
     content(b, k)
@@ -63,7 +63,7 @@ internal fun unitOptions(d: Dimension, packages: Boolean = true) =
 
 @Composable
 private fun Dashboard() =
-    kitchen2(Scr.G01) { b, k ->
+    WithKitchen(Scr.G01) { b, k ->
         val go = LocalGo.current
         val gross = b.groceryGross()
         val due = b.byVendor.filter { it.vendor.kind == VendorKind.SUPPLIER }.sumMoney { it.billDue }
@@ -176,7 +176,7 @@ private fun Dashboard() =
 /** [arg]: g: one group. */
 @Composable
 private fun Items(arg: String?) =
-    kitchen2(Scr.G02) { _, k ->
+    WithKitchen(Scr.G02) { _, k ->
         val go = LocalGo.current
         val f = rememberForm("items") { mapOf("g" to (arg?.takeIf { it.startsWith("g:") }?.drop(2) ?: "")) }
         val q = f["q"].trim().lowercase()
@@ -249,7 +249,7 @@ private fun Items(arg: String?) =
 
 @Composable
 private fun Groups() =
-    kitchen2(Scr.G03) { _, k ->
+    WithKitchen(Scr.G03) { _, k ->
         val go = LocalGo.current
         val m = model()
         val l = k.records.groups.filter { !it.archived }.sortedBy { it.position }
@@ -322,7 +322,7 @@ private fun Groups() =
 /** [arg]: the item to change, or n: a name to begin with. */
 @Composable
 private fun ItemForm(arg: String?) =
-    kitchen2(Scr.G04) { b, k ->
+    WithKitchen(Scr.G04) { b, k ->
         val go = LocalGo.current
         val m = model()
         val old = k.item(arg)
@@ -520,7 +520,7 @@ internal fun PackSheet(
 
 @Composable
 private fun ItemDetail(id: String?) =
-    kitchen2(Scr.G05) { b, k ->
+    WithKitchen(Scr.G05) { b, k ->
         val go = LocalGo.current
         val x = k.line(id) ?: k.inStock.firstOrNull() ?: k.byItem.first()
         val i = x.item
@@ -718,7 +718,7 @@ private fun ListCamera() {
 
 @Composable
 private fun Needs() =
-    kitchen2(Scr.G08) { b, k ->
+    WithKitchen(Scr.G08) { b, k ->
         val go = LocalGo.current
         val m = model()
         var add by rememberSaveable { mutableStateOf<String?>(null) }
@@ -888,7 +888,7 @@ private fun NeedSheet(b: Books, k: Kitchen, id: String, m: ScreenModel, onClose:
 
 @Composable
 private fun Shopping() =
-    kitchen2(Scr.G09) { b, k ->
+    WithKitchen(Scr.G09) { b, k ->
         val go = LocalGo.current
         val m = model()
         val l = k.needs.sortedWith(compareBy({ it.picked }, { k.item(it.itemId)?.groupKey }, { it.name }))
@@ -1024,7 +1024,7 @@ private val PER_PLATE =
 
 @Composable
 private fun Quantities() =
-    kitchen2(Scr.G10) { b, k ->
+    WithKitchen(Scr.G10) { b, k ->
         val go = LocalGo.current
         val m = model()
         val shell = LocalShell.current
@@ -1128,7 +1128,7 @@ private fun Quantities() =
 
 @Composable
 private fun Budget() =
-    kitchen2(Scr.G11) { b, k ->
+    WithKitchen(Scr.G11) { b, k ->
         val m = model()
         val shell = LocalShell.current
         val saved = t(R.string.saved)

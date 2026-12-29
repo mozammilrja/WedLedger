@@ -240,7 +240,9 @@ sealed interface Finding {
  * Records that belong only to the other family are left out, depending on the wedding's [Mode]. What the other family
  * paid on a *shared* bill still lowers what is due on it.
  */
-class Books(private val all: MoneyRecords, val today: LocalDate) {
+class Books(val records: MoneyRecords, val today: LocalDate) {
+    private val all = records
+
     /** For comparing a period that was signed off with what it was before. */
     fun upTo(d: LocalDate): Set<Any> = all.upTo(d)
 
@@ -412,6 +414,14 @@ class Books(private val all: MoneyRecords, val today: LocalDate) {
     }
 
     fun ceremonyLine(id: String?) = byCeremony.find { it.ceremony?.id == id }
+
+    /** What was entered for one family alone. Shared bills are in neither part. */
+    fun categoriesOf(s: Side): List<Pair<Category, Sum>> =
+        expenses
+            .filter { it.side == s }
+            .groupBy { rootOf(it.categoryId) }
+            .mapNotNull { (c, l) -> c?.let { it to sumOf(l) } }
+            .sortedByDescending { it.second.actual }
 
     val bySide: Map<Side, Sum> by lazy { expenses.groupBy { it.side }.mapValues { sumOf(it.value) } }
 
@@ -831,7 +841,9 @@ class Books(private val all: MoneyRecords, val today: LocalDate) {
             Proof(
                 "deposits",
                 deposits.filter { it.deposit.status == EntryStatus.ACTIVE }.sumMoney { it.deposit.amount },
-                deposits.filter { it.deposit.status == EntryStatus.ACTIVE }.sumMoney { it.held + it.returned + it.kept },
+                deposits
+                    .filter { it.deposit.status == EntryStatus.ACTIVE }
+                    .sumMoney { it.held + it.returned + it.kept },
             ),
         )
     }

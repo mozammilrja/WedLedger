@@ -30,12 +30,17 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -43,8 +48,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -69,6 +76,8 @@ enum class Tone {
     INFO,
     DARK,
     ACCENT,
+    /** The colour of the house, for figures that matter without being wrong. */
+    PRIMARY,
 }
 
 @Composable
@@ -82,7 +91,8 @@ fun Tone.ink(): Color =
             Tone.WARN -> warn
             Tone.BAD -> bad
             Tone.INFO -> info
-            Tone.ACCENT -> if (dark) primary else accent
+            Tone.ACCENT -> tertiary
+            Tone.PRIMARY -> primary
         }
     }
 
@@ -161,6 +171,17 @@ fun Caps(text: String, modifier: Modifier = Modifier, color: Color = Wl.color.so
         maxLines,
     )
 
+/** A quiet line in the colour of the house above an editorial heading. */
+@Composable
+fun Overline(text: String, modifier: Modifier = Modifier, align: TextAlign? = null) =
+    Txt(
+        if (Wl.lang == Lang.EN) text.uppercase(java.util.Locale.ROOT) else text,
+        Wl.type.overline,
+        Wl.color.primary,
+        modifier,
+        align = align,
+    )
+
 /** The small monospaced line under a title: dates, places, numbers. */
 @Composable
 fun Small(
@@ -231,8 +252,43 @@ fun Icon(
     )
 }
 
+/** Two linked rings under an arch of leaves. It stands for no single faith. */
 @Composable
-fun Tag(text: String, tone: Tone = Tone.SOFT, modifier: Modifier = Modifier) {
+fun BrandEmblem(size: Dp, modifier: Modifier = Modifier) =
+    androidx.compose.foundation.Image(
+        androidx.compose.ui.res.painterResource(R.drawable.brand_emblem),
+        null,
+        modifier.size(size).clip(CircleShape).border(1.dp, Wl.color.gold, CircleShape),
+        contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+    )
+
+/** One of the design's own pictures. They only decorate, so a screen reader passes over them. */
+@Composable
+fun Illustration(id: Int, modifier: Modifier = Modifier) =
+    androidx.compose.foundation.Image(
+        androidx.compose.ui.res.painterResource(id),
+        null,
+        modifier,
+        contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+    )
+
+/** The small badge in a header that says how things stand: a green dot and a few words. */
+@Composable
+fun StatusPill(text: String, modifier: Modifier = Modifier, tone: Tone = Tone.GOOD) =
+    Row(
+        modifier
+            .background(if (Wl.color.dark) Wl.color.tone else Wl.color.low, Radius.pill)
+            .border(1.dp, Wl.color.hairline, Radius.pill)
+            .padding(horizontal = 12.dp, vertical = 4.dp),
+        Arrangement.spacedBy(6.dp),
+        Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(6.dp).background(tone.ink(), CircleShape))
+        Txt(text, Wl.type.label, Wl.color.soft, maxLines = 1)
+    }
+
+@Composable
+fun Tag(text: String, tone: Tone = Tone.SOFT, modifier: Modifier = Modifier, plain: Boolean = false) {
     val c = Wl.color
     val (box, ink) =
         when (tone) {
@@ -241,22 +297,23 @@ fun Tag(text: String, tone: Tone = Tone.SOFT, modifier: Modifier = Modifier) {
             Tone.BAD -> c.badBox to c.onBadBox
             Tone.INFO -> c.infoBox to c.onInfoBox
             Tone.DARK -> c.inverse to c.onInverse
-            Tone.ACCENT -> c.accent to Color.White
+            Tone.ACCENT -> c.warnBox to c.onWarnBox
+            Tone.PRIMARY -> c.primary to c.onPrimary
             Tone.PLAIN -> c.tone to c.text
             Tone.SOFT -> c.tone to c.soft
         }
     Txt(
-        if (Wl.lang == Lang.EN) text.uppercase(java.util.Locale.ROOT) else text,
-        Wl.type.caps,
+        if (Wl.lang == Lang.EN && !plain) text.uppercase(java.util.Locale.ROOT) else text,
+        if (plain || Wl.lang == Lang.HI) Wl.type.label else Wl.type.caps,
         ink,
-        modifier.background(box, Radius.pill).padding(horizontal = 8.dp, vertical = 2.dp),
+        modifier.background(box, Radius.pill).padding(horizontal = if (plain) 12.dp else 8.dp, vertical = 3.dp),
         maxLines = 2,
     )
 }
 
 /**
- * A white card with a hairline. With [onClick] the whole card is a button; [selected] draws the red edge of a chosen
- * option.
+ * A warm elevated card with a hairline. With [onClick] the whole card is a button; [selected] draws the primary edge of
+ * a chosen option.
  */
 @Composable
 fun Panel(
@@ -267,6 +324,7 @@ fun Panel(
     shape: Shape = Radius.card,
     padding: PaddingValues = PaddingValues(16.dp),
     gap: Dp = 8.dp,
+    edge: Color? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val c = Wl.color
@@ -279,12 +337,18 @@ fun Panel(
             Tone.INFO -> c.infoBox
             else -> c.low
         }
+    val elevation = if (tone == null && !c.dark) 2.dp else 0.dp
     Column(
         modifier
             .fillMaxWidth()
+            .then(
+                if (elevation > 0.dp)
+                    Modifier.shadow(elevation, shape, ambientColor = Color(0x14211A25), spotColor = Color(0x14211A25))
+                else Modifier
+            )
             .clip(shape)
             .background(box)
-            .border(BorderStroke(if (selected) 2.dp else 1.dp, if (selected) c.primary else c.hairline), shape)
+            .border(BorderStroke(if (selected) 2.dp else 1.dp, if (selected) c.primary else edge ?: c.hairline), shape)
             .then(
                 if (onClick != null)
                     Modifier.clickable(role = Role.Button, onClick = onClick)
@@ -498,7 +562,7 @@ fun MainButton(
         when (kind) {
             Kind.PRIMARY -> c.onPrimary
             Kind.DARK -> c.onInverse
-            Kind.DANGER -> Tone.ACCENT.ink()
+            Kind.DANGER -> c.bad
             else -> c.text
         }
     val edge =
@@ -561,6 +625,39 @@ fun RoundButton(
         Icon(icon, 16.dp, ink)
     }
 
+/** A tap that is felt under the finger, as strong as the phone's own settings allow. */
+@Composable
+fun felt(kind: HapticFeedbackType, action: () -> Unit): () -> Unit {
+    val phone = LocalHapticFeedback.current
+    return {
+        phone.performHapticFeedback(kind)
+        action()
+    }
+}
+
+/** The same for something that is switched on or off. */
+@Composable
+fun feltChange(change: (Boolean) -> Unit): (Boolean) -> Unit {
+    val phone = LocalHapticFeedback.current
+    return {
+        phone.performHapticFeedback(if (it) HapticFeedbackType.ToggleOn else HapticFeedbackType.ToggleOff)
+        change(it)
+    }
+}
+
+/** Lets the phone be felt each time [what] becomes something new, for example why an entry was refused. */
+@Composable
+fun FeltWhen(what: Any?, kind: HapticFeedbackType) {
+    val phone = LocalHapticFeedback.current
+    var last by remember { mutableStateOf(what) }
+    LaunchedEffect(what) {
+        if (what != last) {
+            last = what
+            if (what != null) phone.performHapticFeedback(kind)
+        }
+    }
+}
+
 @Composable
 fun Chip(
     text: String,
@@ -572,7 +669,11 @@ fun Chip(
 ) {
     val c = Wl.color
     val box by
-        animateColorAsState(if (on) (if (primary) c.primary else c.inverse) else c.card, tween(100), label = "chip")
+        animateColorAsState(
+            if (on) (if (primary) c.primary else c.inverse) else c.card,
+            tween(150, easing = androidx.compose.animation.core.CubicBezierEasing(0.2f, 0f, 0f, 1f)),
+            label = "chip",
+        )
     val ink = if (on) (if (primary) c.onPrimary else c.onInverse) else c.text
     Row(
         modifier
@@ -587,7 +688,7 @@ fun Chip(
         Alignment.CenterVertically,
     ) {
         if (icon != null) Icon(icon, 16.dp, ink)
-        Txt(text, Wl.type.label, ink)
+        Txt(text, Wl.type.labelM, ink)
     }
 }
 
@@ -596,7 +697,7 @@ fun Chip(
 fun Chips(modifier: Modifier = Modifier, content: @Composable () -> Unit) =
     FlowRow(modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) { content() }
 
-/** A small button inside a card or row; the touch area is 48 dp high even where it looks smaller. */
+/** A small button inside a card or row. [compact] looks like a badge, but is still tapped within 48 dp. */
 @Composable
 fun SmallButton(
     text: String,
@@ -605,6 +706,7 @@ fun SmallButton(
     kind: Kind = Kind.QUIET,
     icon: String? = null,
     enabled: Boolean = true,
+    compact: Boolean = false,
 ) {
     val c = Wl.color
     val box =
@@ -619,30 +721,32 @@ fun SmallButton(
         when (kind) {
             Kind.PRIMARY -> c.onPrimary
             Kind.DARK -> c.onInverse
-            Kind.DANGER -> Tone.ACCENT.ink()
+            Kind.DANGER -> c.bad
             else -> c.text
         }
+    val pill =
+        Modifier.background(box, Radius.pill)
+            .then(
+                if (compact || kind == Kind.OUTLINE || kind == Kind.DANGER)
+                    Modifier.border(1.dp, c.hairline, Radius.pill)
+                else Modifier
+            )
     Box(
         modifier
             .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+            .alpha(if (enabled) 1f else 0.45f)
             .clip(Radius.pill)
-            .clickable(enabled, role = Role.Button, onClick = onClick)
-            .alpha(if (enabled) 1f else 0.45f),
+            .then(if (compact) Modifier else pill)
+            .clickable(enabled, role = Role.Button, onClick = onClick),
         Alignment.Center,
     ) {
         Row(
-            Modifier.clip(Radius.pill)
-                .background(box)
-                .then(
-                    if (kind == Kind.OUTLINE || kind == Kind.DANGER) Modifier.border(1.dp, c.hairline, Radius.pill)
-                    else Modifier
-                )
-                .padding(horizontal = 12.dp, vertical = 8.dp),
+            (if (compact) pill else Modifier).padding(horizontal = 12.dp, vertical = if (compact) 6.dp else 8.dp),
             Arrangement.spacedBy(4.dp),
             Alignment.CenterVertically,
         ) {
             if (icon != null) Icon(icon, 16.dp, ink)
-            Txt(text, Wl.type.label, ink)
+            Txt(text, Wl.type.labelM, ink)
         }
     }
 }
@@ -657,7 +761,7 @@ fun LinkText(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, t
             .padding(horizontal = 4.dp),
         Alignment.Center,
     ) {
-        Txt(text, Wl.type.label, if (tone == Tone.BAD) Wl.color.primary else tone.ink())
+        Txt(text, Wl.type.labelM, if (tone == Tone.BAD) Wl.color.primary else tone.ink())
     }
 
 /** The title of a page: small capitals and a large line, with room for a button on the right. */
@@ -673,7 +777,7 @@ fun Heading(
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
         Column(Modifier.weight(1f), Arrangement.spacedBy(4.dp)) {
             if (caps != null) Caps(caps)
-            Txt(title, if (small) Wl.type.titleL else Wl.type.displayM, modifier = Modifier.semantics { heading() })
+            Txt(title, if (small) Wl.type.headlineS else Wl.type.displayM, modifier = Modifier.semantics { heading() })
             if (note != null) Txt(note, Wl.type.body, Wl.color.soft)
         }
         trailing?.invoke()
@@ -686,13 +790,15 @@ fun SectionTitle(
     onAction: () -> Unit = {},
     caps: Boolean = true,
     tone: Tone = Tone.BAD,
+    editorial: Boolean = false,
 ) =
     Row(
         Modifier.fillMaxWidth().heightIn(min = if (action != null) 48.dp else 24.dp),
         Arrangement.SpaceBetween,
         Alignment.CenterVertically,
     ) {
-        if (caps) Caps(text, Modifier.weight(1f).semantics { heading() })
+        if (editorial) Txt(text, Wl.type.headlineS, modifier = Modifier.weight(1f).semantics { heading() })
+        else if (caps) Caps(text, Modifier.weight(1f).semantics { heading() })
         else Txt(text, Wl.type.title, modifier = Modifier.weight(1f).semantics { heading() })
         if (action != null) LinkText(action, onAction, tone = tone)
     }
@@ -711,7 +817,7 @@ fun Figure(
     modifier: Modifier = Modifier,
     more: (@Composable ColumnScope.() -> Unit)? = null,
 ) =
-    Panel(modifier, onClick) {
+    Panel(modifier, onClick, edge = if (tone == Tone.ACCENT) Wl.color.gold else null) {
         if (tag != null && largeLetters()) {
             Caps(label)
             Tag(tag, tagTone)
@@ -727,22 +833,27 @@ fun Figure(
 
 /** Large figures get smaller before they would be cut off: ten crore on a narrow phone still fits. */
 @Composable
-fun BigValue(value: String, unit: String? = null, tone: Tone = Tone.PLAIN, modifier: Modifier = Modifier) {
+fun BigValue(
+    value: String,
+    unit: String? = null,
+    tone: Tone = Tone.PLAIN,
+    modifier: Modifier = Modifier,
+    style: TextStyle = Wl.type.display,
+) {
     if (unit != null && largeLetters())
         Column(modifier) {
-            BigText(value, tone, Modifier)
+            BigText(value, tone, style, Modifier)
             Txt(unit, Wl.type.titleL, Wl.color.soft)
         }
     else
         Row(modifier, Arrangement.spacedBy(8.dp), Alignment.Bottom) {
-            BigText(value, tone, Modifier.weight(1f, fill = false).alignByBaseline())
+            BigText(value, tone, style, Modifier.weight(1f, fill = false).alignByBaseline())
             if (unit != null) Txt(unit, Wl.type.titleL, Wl.color.soft, Modifier.alignByBaseline())
         }
 }
 
 @Composable
-private fun BigText(value: String, tone: Tone, modifier: Modifier) {
-    val style = Wl.type.display
+private fun BigText(value: String, tone: Tone, style: TextStyle, modifier: Modifier) {
     androidx.compose.foundation.text.BasicText(
         LocalAmounts.current.of(value),
         modifier,
@@ -794,7 +905,7 @@ fun Rule(modifier: Modifier = Modifier) = Box(modifier.fillMaxWidth().height(1.d
 fun Meter(vararg parts: Pair<Float, Tone>, modifier: Modifier = Modifier, height: Dp = 6.dp, label: String? = null) {
     val back = Wl.color.tone
     val inks = parts.map {
-        if (it.second == Tone.ACCENT) Wl.color.accent
+        if (it.second == Tone.ACCENT) Wl.color.gold
         else if (it.second == Tone.BAD) Wl.color.primary else it.second.ink()
     }
     androidx.compose.foundation.Canvas(

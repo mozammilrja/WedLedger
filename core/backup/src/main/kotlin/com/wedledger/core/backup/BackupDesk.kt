@@ -26,7 +26,6 @@ enum class Trouble {
     DAMAGED,
     NEWER_VERSION,
     TOO_LARGE,
-    DOES_NOT_ADD_UP,
     NO_SPACE,
     FILE,
     OTHER;
@@ -65,7 +64,8 @@ sealed interface Step {
     /** [of] is 0 as long as it isn't known. */
     data class Working(val job: Job, val done: Int = 0, val of: Int = 0) : Step
 
-    data class Saved(val manifest: Manifest) : Step
+    /** [addsUp]: whether the sums agree in what was saved. The backup is a true copy either way. */
+    data class Saved(val manifest: Manifest, val addsUp: Boolean = true) : Step
 
     data class Ready(val staged: Staged) : Step
 
@@ -126,10 +126,14 @@ constructor(
         }
 
     fun save(to: Uri, password: CharArray, withDocuments: Boolean) =
-        begin(Job.SAVE) { p -> Step.Saved(password.used { backups.writeTo(to, it, withDocuments, progress = p) }) }
+        begin(Job.SAVE) { p ->
+            Step.Saved(password.used { backups.writeTo(to, it, withDocuments, progress = p) }, backups.addsUp())
+        }
 
     fun saveToFolder(password: CharArray, withDocuments: Boolean) =
-        begin(Job.SAVE) { p -> Step.Saved(password.used { auto.save(it, withDocuments, progress = p) }) }
+        begin(Job.SAVE) { p ->
+            Step.Saved(password.used { auto.save(it, withDocuments, progress = p) }, backups.addsUp())
+        }
 
     /** Reads and checks a backup and gets everything ready. Nothing on this phone changes until [accept]. */
     fun read(from: Uri, password: CharArray) =

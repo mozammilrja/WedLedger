@@ -119,3 +119,5 @@ delete_one_note	“%1$s” is deleted with all its bills, guests and papers. Thi
 type_its_name	Type its name: %1$s	इसका नाम लिखें: %1$s
 delete_for_good	Delete for good	हमेशा के लिए हटाएँ
 no_backup_file	This file is no WedLedger backup. Nothing was changed.	यह फ़ाइल वेडलेजर का बैकअप नहीं है। कुछ नहीं बदला।
+no_entries_logged_yet	No entries yet	अभी कोई प्रविष्टि नहीं
+your_wedding_keepsake	Your wedding keepsake	आपकी शादी की यादगार बही

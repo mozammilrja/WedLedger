@@ -131,7 +131,7 @@ internal fun dateTone(d: LocalDate, today: LocalDate) =
     }
 
 @Composable
-internal fun shop(scr: Scr, content: @Composable (Books, Things) -> Unit) {
+internal fun WithThings(scr: Scr, content: @Composable (Books, Things) -> Unit) {
     val b = books() ?: return Loading(scr)
     val x = things() ?: return Loading(scr)
     content(b, x)
@@ -139,7 +139,7 @@ internal fun shop(scr: Scr, content: @Composable (Books, Things) -> Unit) {
 
 @Composable
 private fun Board() =
-    shop(Scr.S166) { b, x ->
+    WithThings(Scr.S166) { b, x ->
         val go = LocalGo.current
         val l = b.shopLines()
         val actual = l.sumMoney { it.sum.actual }
@@ -686,7 +686,7 @@ internal fun ItemLine(b: Books, i: ShoppingItem, sub: String? = null, onClick: (
 
 @Composable
 private fun Attire(scr: Scr, bride: Boolean) =
-    shop(scr) { b, x ->
+    WithThings(scr) { b, x ->
         val m = model()
         val edit = rememberItems(b, x, m) { it.copy(forWhom = if (bride) ForWhom.BRIDE else ForWhom.GROOM) }
         val l =
@@ -739,7 +739,7 @@ private val FITTINGS =
 
 @Composable
 private fun Fittings() =
-    shop(Scr.S172) { b, x ->
+    WithThings(Scr.S172) { b, x ->
         val m = model()
         val edit = rememberItems(b, x, m)
         val own =
@@ -781,7 +781,7 @@ private fun Fittings() =
 
 @Composable
 private fun Accessories() =
-    shop(Scr.S173) { b, x ->
+    WithThings(Scr.S173) { b, x ->
         val m = model()
         val edit = rememberItems(b, x, m) { it.copy(section = ShoppingSection.FOOTWEAR) }
         val l =
@@ -823,7 +823,7 @@ private fun Accessories() =
 
 @Composable
 private fun Cosmetics() =
-    shop(Scr.S174) { b, x ->
+    WithThings(Scr.S174) { b, x ->
         val m = model()
         val edit = rememberItems(b, x, m) { it.copy(section = ShoppingSection.COSMETIC) }
         val l = x.shopping.filter { it.live && it.section == ShoppingSection.COSMETIC }
@@ -883,7 +883,7 @@ private val TRUNKS =
 
 @Composable
 private fun Trunks() =
-    shop(Scr.S175) { b, x ->
+    WithThings(Scr.S175) { b, x ->
         val m = model()
         val edit = rememberItems(b, x, m)
         val loose =
@@ -920,7 +920,7 @@ private fun Trunks() =
 /** Who wears what at which ceremony. */
 @Composable
 private fun OutfitMap() =
-    shop(Scr.S176) { b, x ->
+    WithThings(Scr.S176) { b, x ->
         val go = LocalGo.current
         val m = model()
         val l = b.ceremonies.filter { it.status != CeremonyStatus.CANCELLED }
@@ -1037,7 +1037,7 @@ private fun OutfitMap() =
 /** What renting saved. The retail price is only a comparison and never part of the costs. */
 @Composable
 private fun Rentals() =
-    shop(Scr.S177) { b, x ->
+    WithThings(Scr.S177) { b, x ->
         val go = LocalGo.current
         val m = model()
         val edit = rememberItems(b, x, m) { it.copy(rental = true, section = ShoppingSection.ACCESSORY) }
@@ -1090,7 +1090,7 @@ private fun Rentals() =
 
 @Composable
 private fun FamilyGifts() =
-    shop(Scr.S179) { b, x ->
+    WithThings(Scr.S179) { b, x ->
         val m = model()
         val edit = rememberItems(b, x, m) { it.copy(section = ShoppingSection.GIFTING, forWhom = ForWhom.FAMILY) }
         val l = x.shopping.filter { it.live && it.section == ShoppingSection.GIFTING }.sortedBy { it.packed }
@@ -1131,7 +1131,7 @@ private fun FamilyGifts() =
 
 @Composable
 private fun ReturnDates() =
-    shop(Scr.S180) { b, x ->
+    WithThings(Scr.S180) { b, x ->
         val m = model()
         val edit = rememberItems(b, x, m)
         val all = x.shopping.filter { !it.rental && it.returnBy != null && it.expenseId != null }
@@ -1184,7 +1184,7 @@ private fun ReturnDates() =
 
 @Composable
 private fun BillVault() =
-    shop(Scr.S181) { b, _ ->
+    WithThings(Scr.S181) { b, _ ->
         val go = LocalGo.current
         val p = papers()
         val keys = SHOP_KEYS.map { Catalogue.categoryId(b.wedding.id, it) }
@@ -1236,7 +1236,7 @@ private fun BillVault() =
 
 @Composable
 private fun AgainstBudget() =
-    shop(Scr.S182) { b, _ ->
+    WithThings(Scr.S182) { b, _ ->
         val go = LocalGo.current
         val l = b.shopLines().filter { it.cap != null || it.sum.actual.isPositive || it.committed.isPositive }
         val capped = l.filter { it.cap != null }
@@ -1345,7 +1345,7 @@ private val ERRANDS =
 
 @Composable
 private fun Pickups() =
-    shop(Scr.S184) { b, x ->
+    WithThings(Scr.S184) { b, x ->
         val m = model()
         val edit = rememberItems(b, x, m)
         val own =
@@ -1408,7 +1408,7 @@ private fun Pickups() =
 
 @Composable
 private fun Summary() =
-    shop(Scr.S185) { b, x ->
+    WithThings(Scr.S185) { b, x ->
         val go = LocalGo.current
         val l = b.shopLines()
         val live = x.shopping.filter { it.live }

@@ -72,7 +72,7 @@ class Sample(
     }
 }
 
-private class Paper(val title: String, val kind: ScanKind, val script: Script) {
+internal class Paper(val title: String, val kind: ScanKind, val script: Script) {
     val prints = ArrayList<Print>()
     val facts = LinkedHashMap<String, String>()
     val items = ArrayList<Triple<String, String, String>>()

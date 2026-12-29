@@ -57,7 +57,8 @@ private fun supplierOptions(b: Books) =
             Option(
                 v.id,
                 v.name,
-                b.vendorLine(v.id)?.billDue?.takeIf { it.isPositive }?.let { t(R.string.due_amount, rs(it)) } ?: v.trade,
+                b.vendorLine(v.id)?.billDue?.takeIf { it.isPositive }?.let { t(R.string.due_amount, rs(it)) }
+                    ?: v.trade,
             )
         } + b.vendors.filter { !it.archived && it.kind == VendorKind.VENDOR }.map { Option(it.id, it.name, it.trade) }
 
@@ -72,7 +73,7 @@ private fun groceries(b: Books) = Catalogue.categoryId(b.wedding.id, "groceries"
 
 @Composable
 private fun Suppliers() =
-    kitchen2(Scr.G12) { b, _ ->
+    WithKitchen(Scr.G12) { b, _ ->
         val go = LocalGo.current
         val l = b.suppliers
         Page(
@@ -123,7 +124,7 @@ internal fun Kitchen.offers(itemId: String): List<SupplierRate> =
 
 @Composable
 private fun Rates() =
-    kitchen2(Scr.G13) { b, k ->
+    WithKitchen(Scr.G13) { b, k ->
         val go = LocalGo.current
         val m = model()
         var add by rememberSaveable { mutableStateOf(false) }
@@ -316,7 +317,7 @@ internal fun Form.pack(i: GroceryItem, n: String): Long? =
  */
 @Composable
 private fun QuickPurchase(arg: String?) =
-    kitchen2(Scr.G14) { b, k ->
+    WithKitchen(Scr.G14) { b, k ->
         val go = LocalGo.current
         val m = model()
         val shell = LocalShell.current
@@ -563,7 +564,7 @@ internal fun InvoiceForm(
     /** The photo it was read from. */
     scanId: String? = null,
 ) =
-    kitchen2(scr) { b, k ->
+    WithKitchen(scr) { b, k ->
         val go = LocalGo.current
         val m = model()
         val shell = LocalShell.current
@@ -921,7 +922,7 @@ private fun LineSheet(b: Books, k: Kitchen, f: Form, i: Int, onClose: () -> Unit
 
 @Composable
 private fun PurchaseDetail(id: String) =
-    kitchen2(Scr.G15) { b, k ->
+    WithKitchen(Scr.G15) { b, k ->
         val go = LocalGo.current
         val m = model()
         val p = k.records.purchases.find { it.id == id }
@@ -1122,7 +1123,7 @@ private fun BillCamera() {
 /** [arg]: v: one supplier. */
 @Composable
 private fun History(arg: String?) =
-    kitchen2(Scr.G18) { b, k ->
+    WithKitchen(Scr.G18) { b, k ->
         val go = LocalGo.current
         val who = arg?.takeIf { it.startsWith("v:") }?.drop(2)
         val f = rememberForm("bills$arg") { mapOf("s" to "all") }
@@ -1223,7 +1224,7 @@ private fun History(arg: String?) =
 
 @Composable
 private fun Deliveries() =
-    kitchen2(Scr.G19) { b, k ->
+    WithKitchen(Scr.G19) { b, k ->
         val go = LocalGo.current
         val m = model()
         val split =
@@ -1339,7 +1340,7 @@ private fun ShortSheet(b: Books, k: Kitchen, s: LineState, m: ScreenModel, onClo
 /** The storekeeper's check: what was billed, what was really weighed. [arg]: the line of the invoice. */
 @Composable
 private fun Receive(arg: String?) =
-    kitchen2(Scr.G20) { b, k ->
+    WithKitchen(Scr.G20) { b, k ->
         val go = LocalGo.current
         val m = model()
         var now by rememberSaveable { mutableStateOf(arg ?: k.pendingLines.firstOrNull()?.line?.id) }
@@ -1496,7 +1497,7 @@ private fun Receive(arg: String?) =
 /** Unopened goods go back: out of the store and off the bill. [arg]: p: a purchase. */
 @Composable
 private fun Returns(arg: String?) =
-    kitchen2(Scr.G24) { b, k ->
+    WithKitchen(Scr.G24) { b, k ->
         val go = LocalGo.current
         val m = model()
         val only = arg?.takeIf { it.startsWith("p:") }?.drop(2)
@@ -1645,7 +1646,7 @@ private data class Turn(
 
 @Composable
 private fun SupplierLedger(id: String?) =
-    kitchen2(Scr.G27) { b, k ->
+    WithKitchen(Scr.G27) { b, k ->
         val go = LocalGo.current
         var now by rememberSaveable { mutableStateOf(id ?: b.suppliers.firstOrNull()?.vendor?.id) }
         val v = b.vendorLine(now)
@@ -1828,7 +1829,7 @@ private fun SupplierLedger(id: String?) =
 /** Settles bills that are already in the books. A payment is never another expense. */
 @Composable
 private fun PaySupplier(id: String?) =
-    kitchen2(Scr.G28) { b, _ ->
+    WithKitchen(Scr.G28) { b, _ ->
         val go = LocalGo.current
         val m = model()
         val shell = LocalShell.current

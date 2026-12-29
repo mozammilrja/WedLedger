@@ -22,8 +22,10 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.FragmentActivity
@@ -96,6 +98,7 @@ fun Root(
         LocalConfiguration provides texts.configuration,
         LocalHub provides hub,
         LocalShell provides shell,
+        LocalAccountEntry provides { location -> com.wedledger.app.cloud.AccountEntry(location) },
         LocalNotifications provides bell,
         LocalUnlock provides remember { Unlock(activity, lock) },
         LocalActions provides remember { Actions(activity, documents, lock) },
@@ -120,16 +123,17 @@ fun Root(
                                     nav.navigate(goal)
                                 }
                             }
-                            val ease = CubicBezierEasing(0.2f, 0f, 0f, 1f)
+                            val enterEase = CubicBezierEasing(0.16f, 1f, 0.3f, 1f)
+                            val exitEase = CubicBezierEasing(0.3f, 0f, 1f, 1f)
                             NavHost(
                                 nav,
                                 At(first),
                                 enterTransition = {
-                                    slideInHorizontally(tween(200, easing = ease)) { it / 12 } + fadeIn(tween(200))
+                                    slideInHorizontally(tween(240, easing = enterEase)) { it / 12 } + fadeIn(tween(240))
                                 },
-                                exitTransition = { fadeOut(tween(100)) },
-                                popEnterTransition = { fadeIn(tween(200)) },
-                                popExitTransition = { fadeOut(tween(100)) },
+                                exitTransition = { fadeOut(tween(180, easing = exitEase)) },
+                                popEnterTransition = { fadeIn(tween(240, easing = enterEase)) },
+                                popExitTransition = { fadeOut(tween(180, easing = exitEase)) },
                             ) {
                                 composable<At> { e ->
                                     val at = e.toRoute<At>()
@@ -154,7 +158,9 @@ fun Root(
 }
 
 @Composable
-private fun Message(text: String, action: String?, onAction: () -> Unit) =
+private fun Message(text: String, action: String?, onAction: () -> Unit) {
+    val phone = LocalHapticFeedback.current
+    LaunchedEffect(text) { phone.performHapticFeedback(HapticFeedbackType.Confirm) }
     Row(
         Modifier.widthIn(max = 480.dp)
             .background(Wl.color.inverse, Radius.field)
@@ -174,3 +180,4 @@ private fun Message(text: String, action: String?, onAction: () -> Unit) =
                 Txt(action, Wl.type.labelL, Wl.color.onInverse)
             }
     }
+}

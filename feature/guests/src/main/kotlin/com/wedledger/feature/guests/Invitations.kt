@@ -195,7 +195,7 @@ private fun CardPicker() {
         block {
             Panel {
                 Caps(t(R.string.cultural_layouts))
-                Txt(t(R.string.select_card_architecture), Wl.type.titleL)
+                Txt(t(R.string.select_card_architecture), Wl.type.headlineS)
                 Txt(t(R.string.cards_note), Wl.type.body, Wl.color.soft)
             }
         }

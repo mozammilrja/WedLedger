@@ -4,6 +4,7 @@
     <string name="_continue">Continue</string>
     <string name="a_child_eats">A child eats</string>
     <string name="a_donation">A donation</string>
+    <string name="a_fresh_beginning">A Fresh Beginning</string>
     <string name="about_and_legal">About &amp; legal</string>
     <string name="about_note">An account book for Indian weddings that works without internet. No ads, no tracking, no account.</string>
     <string name="about_this_large">About this large</string>
@@ -183,6 +184,7 @@
     <string name="all_solved_note">Every line of the statement has found its place.</string>
     <string name="all_stores">All stores</string>
     <string name="all_there">All added</string>
+    <string name="all_traditions">All traditions</string>
     <string name="all_weddings">All weddings</string>
     <string name="allergies_n">%1$d allergy|%1$d allergies</string>
     <string name="allergy_hint">Allergy, if any</string>
@@ -200,6 +202,8 @@
     <string name="allow_notifications">Allow notifications</string>
     <string name="allowed_">Allowed</string>
     <string name="already_an_expense">in the ledger already</string>
+    <string name="already_have_ledger_restore">Already have a ledger? Restore a backup</string>
+    <string name="already_have_ledger_sign_in">Already have a family ledger? Sign in</string>
     <string name="already_in_the_bill">It was already paid for with the bill</string>
     <string name="already_paid_">Already paid</string>
     <string name="already_signed">It is signed</string>
@@ -218,7 +222,6 @@
     <string name="amount_on_hold">Amount On Hold</string>
     <string name="amounts_rule">With or without commas, in English or Hindi digits. It has to be more than ₹0.</string>
     <string name="and_off">And off, fixed</string>
-    <string name="android_no_account">ANDROID 12+ · NO ACCOUNT REQUIRED</string>
     <string name="android_notification_channels">Android Notification Channels</string>
     <string name="android_was_asked">Android was asked. It loads the language itself; WedLedger stays offline.</string>
     <string name="androids_own_ear">Android\'s own recognizer on this phone</string>
@@ -350,7 +353,7 @@
     <string name="backup_vendors">Backup vendors</string>
     <string name="backup_with_password">Encrypted backup</string>
     <string name="backup_without_papers">Photos and papers were left out of this backup. After restoring they are missing.</string>
-    <string name="backup_wrong_sums">The sums in this backup don\'t add up, so it isn\'t taken. Nothing was changed.</string>
+    <string name="backup_wrong_sums">Some sums in this backup don\'t agree. The file itself is complete and undamaged, so you can still use it; the app then shows what to check.</string>
     <string name="backups_in_it">Backups in it</string>
     <string name="backups_made">Backups made so far</string>
     <string name="backups_n">%1$d backup|%1$d backups</string>
@@ -388,6 +391,7 @@
     <string name="before_the_last_restore_note">Kept since %1$s. You can still go back to it.</string>
     <string name="before_the_nikah">Before the Nikah</string>
     <string name="before_time">Before %1$s</string>
+    <string name="begin_your_wedding_ledger">Begin your wedding ledger</string>
     <string name="being_loaded">Being loaded</string>
     <string name="being_made">Being made</string>
     <string name="belongs_to">Belongs to</string>
@@ -463,6 +467,7 @@
     <string name="both_books_note">Both families\' figures are kept in one place, side by side.</string>
     <string name="both_families">Both families</string>
     <string name="both_sides">Both sides</string>
+    <string name="both_sides_and_gifts">Both sides &amp; gifts</string>
     <string name="both_sides_together">Both sides</string>
     <string name="both_together">Both together</string>
     <string name="bottom_left">Bottom left</string>
@@ -1068,14 +1073,15 @@
     <string name="days">Days</string>
     <string name="days_after_main">%1$d day after the main day|%1$d days after the main day</string>
     <string name="days_ago">Days ago</string>
-    <string name="days_ago_n">%1$d DAY AGO|%1$d DAYS AGO</string>
     <string name="days_before_main">%1$d day before the main day|%1$d days before the main day</string>
     <string name="days_before_n">%1$d day before|%1$d days before</string>
     <string name="days_count">%1$d day|%1$d days</string>
     <string name="days_left">%1$d day left|%1$d days left</string>
     <string name="days_n">%1$d DAY|%1$d DAYS</string>
     <string name="days_old_n">%1$d day old|%1$d days old</string>
+    <string name="days_since_n">%1$d day ago|%1$d days ago</string>
     <string name="days_to_go">Days to go</string>
+    <string name="days_to_go_n">%1$d day to go|%1$d days to go</string>
     <string name="days_until_main_ceremony">Days Until Main Ceremony</string>
     <string name="decided">Decided</string>
     <string name="decline">Decline</string>
@@ -1131,7 +1137,7 @@
     <string name="description">Description</string>
     <string name="designed_for_all_traditions_muslim_hindu_buddhist">Designed for all traditions—Muslim, Hindu, Buddhist, Christian, Sikh, Jain, Parsi, civil, interfaith, or custom.</string>
     <string name="destination_3_day_retreat">Destination 3-Day Retreat</string>
-    <string name="detect_duplicates_before_posting_to_your_ledger">Detect duplicates before posting to your ledger</string>
+    <string name="detect_duplicates_and_separate_gifts_and_mahr_cleanly">Detect duplicates and separate gifts &amp; Mahr cleanly</string>
     <string name="devanagari_handwriting_model">Devanagari Handwriting Model</string>
     <string name="devanagari_letters">Devanagari letters</string>
     <string name="devanagari_letters_note">Hindi print; clear handwriting partly</string>
@@ -1390,6 +1396,7 @@
     <string name="events_and_ceremonies">Events &amp; Ceremonies</string>
     <string name="events_mapped">Events Mapped</string>
     <string name="every_celebration_accounted_for">Every celebration, accounted for</string>
+    <string name="every_celebration_every_tradition">Every Celebration · Every Tradition</string>
     <string name="every_day">Every day</string>
     <string name="every_list_as_a_workbook">Every list as a workbook</string>
     <string name="every_minutes">Every</string>
@@ -1464,6 +1471,7 @@
     <string name="family_gifting_sarees_and_suits">Family Gifting Sarees &amp; Suits</string>
     <string name="family_gifts_empty">Add sarees, shawls and suit lengths for the families.</string>
     <string name="family_gifts_note">%1$s in all. Tick a set once it is wrapped and labelled.</string>
+    <string name="family_ledgers">Family ledgers</string>
     <string name="family_member">Family Member Assignments</string>
     <string name="family_member_assignments">Family Member Assignments</string>
     <string name="family_name">Family name</string>
@@ -1659,7 +1667,6 @@
     <string name="generator_hire">Generator hire</string>
     <string name="generator_note">Made on this phone, without internet. Every sum is compared with the ledger first.</string>
     <string name="geometric_heritage">Geometric heritage</string>
-    <string name="get_started">Get started</string>
     <string name="ghee_">Ghee</string>
     <string name="gift">Gift</string>
     <string name="gift_budget_calculator">Gift budget calculator</string>
@@ -2492,14 +2499,14 @@
     <string name="muslim_wedding">Muslim Wedding</string>
     <string name="mutual">Mutual</string>
     <string name="n100_pct_cap_exceeded" formatted="false">100% cap exceeded</string>
-    <string name="n1_capture">1. Capture</string>
+    <string name="n1_capture_receipts_effortlessly">1. Capture Receipts Effortlessly</string>
     <string name="n1_choose_wedding_tradition">1. Choose wedding tradition</string>
     <string name="n1_min">1 min</string>
     <string name="n22k_benchmark_10g">22K rate for 10 g</string>
+    <string name="n2_bilingual_smart_reading">2. Bilingual Smart Reading</string>
     <string name="n2_log_first_expense_or_scan_bill">2. Log first expense or scan bill</string>
-    <string name="n2_understand">2. Understand</string>
     <string name="n3_day_celebration_window">3-day celebration window</string>
-    <string name="n3_validate_4_record_5_reconcile">3. Validate → 4. Record → 5. Reconcile</string>
+    <string name="n3_reconcile_with_confidence">3. Reconcile With Confidence</string>
     <string name="n48_hours_before_installment_dates">48 hours before installment dates</string>
     <string name="n5_min">5 min</string>
     <string name="n75_pct_category_warning" formatted="false">75% category warning</string>
@@ -2566,7 +2573,7 @@
     <string name="next_cue">Next: %1$s %2$s</string>
     <string name="next_due_in">Next one in %1$d day|Next one in %1$d days</string>
     <string name="next_due_today">Next one is due today</string>
-    <string name="next_financial_precision">Next: Financial precision</string>
+    <string name="next_financial_clarity">Next: Financial Clarity</string>
     <string name="next_guide">Next guide</string>
     <string name="next_milestone">Next Milestone</string>
     <string name="next_monday">Next Monday</string>
@@ -2645,6 +2652,7 @@
     <string name="no_edges_found">No edges were found. Pull the corners yourself, or take the whole picture.</string>
     <string name="no_edges_note">The whole picture is read.</string>
     <string name="no_entries">no entries</string>
+    <string name="no_entries_logged_yet">No entries yet</string>
     <string name="no_envelopes">No envelopes scanned</string>
     <string name="no_envelopes_note">Handwriting is often hard to read, so typing can be faster.</string>
     <string name="no_equipment">Nothing rented yet</string>
@@ -2971,7 +2979,6 @@
     <string name="offline_document_capture">Offline Document Capture</string>
     <string name="offline_english_and_hindi_ocr_extracts_line_items">Offline English &amp; Hindi OCR extracts line items</string>
     <string name="offline_first">Offline first</string>
-    <string name="offline_ledger_ready">OFFLINE LEDGER ENGINE READY</string>
     <string name="offline_mode_note">The ledgers, Smart Scan and the calculators all run on this phone.</string>
     <string name="offline_mode_setup">Offline mode setup</string>
     <string name="offline_report_compiler">Offline Report Compiler</string>
@@ -3529,6 +3536,7 @@
     <string name="privacy_and_reset">Privacy &amp; reset</string>
     <string name="private_">Private</string>
     <string name="private_and_offline_by_default">Private &amp; offline by default</string>
+    <string name="private_and_offline_ready">Private &amp; offline ready</string>
     <string name="private_asks_note">Ask for the phone\'s lock each time</string>
     <string name="private_gallery">Private Gallery</string>
     <string name="private_ledger">Private ledger</string>
@@ -3536,6 +3544,7 @@
     <string name="private_mahr_page">Private page about Mahr</string>
     <string name="private_no_screen_lock">Can only ask when the phone has a screen lock</string>
     <string name="private_obligations_mahr">Private Obligations (Mahr)</string>
+    <string name="private_offline">Private · Offline</string>
     <string name="private_paper">Private paper</string>
     <string name="private_paper_note">Its name is hidden in lists, and the phone\'s screen lock is asked before it opens.</string>
     <string name="private_papers_and_mahr">Private papers &amp; Mahr</string>
@@ -3986,6 +3995,7 @@
     <string name="saved">Saved</string>
     <string name="saved_">saved</string>
     <string name="saved_already">Saved already</string>
+    <string name="saved_with_wrong_sums">Saved as it is. But some sums in your books don\'t agree; the app shows what to check.</string>
     <string name="saves_against_quote">%1$s less per guest than the full-service price, %2$s in all.</string>
     <string name="saving_backup">Saving the backup…</string>
     <string name="saving_hint">Interest is only an assumption. Without it you are on the safe side.</string>
@@ -4122,11 +4132,13 @@
     <string name="share_amount">Share: %1$s</string>
     <string name="share_of">%1$s OF %2$s</string>
     <string name="share_of_all">%1$s of all spending</string>
+    <string name="share_of_budget">%1$s of %2$s</string>
     <string name="share_of_spend">%1$s of what was spent went into taxes and extra charges.</string>
     <string name="share_receipt">Share</string>
     <string name="share_terms">Share the terms</string>
     <string name="share_the_times">Send these times</string>
     <string name="shared">Shared</string>
+    <string name="shared_bills">Shared bills</string>
     <string name="shared_by_both">Shared by both families</string>
     <string name="shared_expense_allocation">Shared Expense Allocation</string>
     <string name="shared_expenses">Shared expenses</string>
@@ -4264,6 +4276,7 @@
     <string name="standby">Standby</string>
     <string name="standby_vendors">Standby Vendors</string>
     <string name="stands_alone">Stands on its own</string>
+    <string name="start_by_adding_your_first_ceremony_venue_booking_or">Start by adding your first ceremony, venue booking, or family contribution. Unknown estimates stay blank—never ₹0.</string>
     <string name="start_by_choosing_your_ceremony_traditions_scanning_your">Start by choosing your ceremony traditions, scanning your first vendor bill, or logging an advance payment.</string>
     <string name="start_over">Start over</string>
     <string name="start_reading">Start reading</string>
@@ -4293,6 +4306,7 @@
     <string name="step_blessing">Blessing by the monks</string>
     <string name="step_garlands">Exchange of garlands</string>
     <string name="step_lamp">Lamp and flowers before the Buddha</string>
+    <string name="step_n_of_m">Step %1$s of %2$s</string>
     <string name="step_panchsheel">Panchsheel, the five precepts</string>
     <string name="step_trisharana">Trisharana</string>
     <string name="step_vandana">Buddha Vandana</string>
@@ -4383,6 +4397,8 @@
     <string name="switch_theme">Switch between light and dark</string>
     <string name="switch_wedding_project">Switch wedding project</string>
     <string name="switched_off">switched off</string>
+    <string name="sync_needs_you">Sync needs you</string>
+    <string name="synced_private">Synced · Private</string>
     <string name="table">Table</string>
     <string name="table_flowers">Table flowers</string>
     <string name="tables">Tables</string>
@@ -4456,6 +4472,7 @@
     <string name="templates">Templates</string>
     <string name="templates_budget_note">Shares of your own budget as a starting point. The amounts are examples.</string>
     <string name="templates_note">Start from a tradition and change everything</string>
+    <string name="ten_and_your_own">Ten, and your own</string>
     <string name="tent_and_carpet">Tent &amp; carpet</string>
     <string name="tent_and_power">Tent, lights &amp; power</string>
     <string name="tent_hint">About 15 sq ft per seated guest, more with a stage and buffet.</string>
@@ -4814,6 +4831,7 @@
     <string name="waiting_for_review">Waiting for your check</string>
     <string name="waiting_n">%1$d waiting</string>
     <string name="waiting_to_be_read">Waiting to be read</string>
+    <string name="waiting_to_sync">Waiting to sync</string>
     <string name="waived">Waived</string>
     <string name="walima_dawat">Dawat-e-Walima</string>
     <string name="walima_note">Food, seating and invitations of the Walima</string>
@@ -4845,7 +4863,6 @@
     <string name="wedding_date_setup">Wedding date setup</string>
     <string name="wedding_day_cues">Wedding day cues</string>
     <string name="wedding_day_run_sheet">Wedding-day run sheet</string>
-    <string name="wedding_financial_operating_system">WEDDING FINANCIAL OPERATING SYSTEM</string>
     <string name="wedding_fleet_and_driver_dispatch">Wedding Fleet &amp; Driver Dispatch</string>
     <string name="wedding_milestones">Wedding milestones</string>
     <string name="wedding_profile">Wedding profile</string>
@@ -5052,6 +5069,7 @@
     <string name="your_own_templates">Your own</string>
     <string name="your_percentages">Your percentages</string>
     <string name="your_vendor">Your vendor</string>
+    <string name="your_wedding_keepsake">Your wedding keepsake</string>
     <string name="your_wedding_ledger_is_empty">Your wedding ledger is empty</string>
     <string name="your_wedding_plan_is_ready">Your wedding plan is ready</string>
     <string name="your_wedledger_vault_is_ready">Your WedLedger vault is ready</string>

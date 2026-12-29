@@ -318,7 +318,9 @@ private fun PaymentDetail(id: String?) {
         bottom =
             if (p.status == PaymentStatus.REVERSED || p.funding == Funding.DEPOSIT) null
             else
-                ({ MainButton(t(R.string.edit_payment), { go(Scr.S094, p.id) }, icon = Sym.Edit, kind = Kind.OUTLINE) }),
+                ({
+                    MainButton(t(R.string.edit_payment), { go(Scr.S094, p.id) }, icon = Sym.Edit, kind = Kind.OUTLINE)
+                }),
     ) {
         block {
             Panel {
@@ -824,7 +826,9 @@ private fun Cards() {
     val emi = l.filter { (it.emiMonths ?: 0) > (it.emiPaid ?: 0) }
     Page(
         Scr.S106,
-        bottom = { MainButton(t(R.string.emi_calculator), { go(Scr.S254) }, icon = Sym.Calculate, kind = Kind.OUTLINE) },
+        bottom = {
+            MainButton(t(R.string.emi_calculator), { go(Scr.S254) }, icon = Sym.Calculate, kind = Kind.OUTLINE)
+        },
     ) {
         block {
             Figure(

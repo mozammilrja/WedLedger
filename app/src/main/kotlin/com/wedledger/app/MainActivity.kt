@@ -80,7 +80,7 @@ class MainActivity : FragmentActivity() {
                 val clear = android.graphics.Color.TRANSPARENT
                 val s = if (dark) SystemBarStyle.dark(clear) else SystemBarStyle.light(clear, clear)
                 enableEdgeToEdge(s, s)
-                if (Build.VERSION.SDK_INT >= 29) window.isNavigationBarContrastEnforced = false
+                window.isNavigationBarContrastEnforced = false
             }
             // Totals must not be visible in the list of recent apps.
             LaunchedEffect(prefs.blockScreenshots, prefs.onboarded) {

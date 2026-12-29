@@ -6,6 +6,16 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
+    id("com.google.firebase.crashlytics") version "3.0.8" apply false
+}
+
+// No credentials, uploads or Firebase initialization are required for a local build.
+if (
+    file("src/firebaseRelease/res/values/firebase_client.xml").exists() ||
+        file("src/firebaseDebug/res/values/firebase_client.xml").exists()
+) {
+    apply(plugin = "com.google.firebase.crashlytics")
+    tasks.matching { it.name.startsWith("uploadCrashlytics") }.configureEach { enabled = false }
 }
 
 // Release signing comes from outside git (docs/RELEASE_CHECKLIST.md): an untracked release-keystore.properties with
@@ -44,6 +54,11 @@ android {
                 keyPassword = signing.getProperty("keyPassword")
             }
     }
+    flavorDimensions += "backend"
+    productFlavors {
+        create("offline") { dimension = "backend" }
+        create("firebase") { dimension = "backend" }
+    }
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
@@ -67,6 +82,13 @@ android {
         }
     }
     testBuildType = "verify"
+    listOf("firebaseDebug", "firebaseVerify").forEach { variant ->
+        sourceSets.maybeCreate(variant).apply {
+            kotlin.directories.add("src/firebaseDev/kotlin")
+            res.directories.add("src/firebaseDev/res")
+            manifest.srcFile("src/firebaseDev/AndroidManifest.xml")
+        }
+    }
     // The made-up wedding that tests and screenshots use. It is in no build of the app.
     sourceSets["test"].kotlin.directories.add("src/sharedTest/kotlin")
     sourceSets["androidTest"].kotlin.directories.add("src/sharedTest/kotlin")
@@ -79,10 +101,29 @@ android {
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
     lint {
         checkDependencies = true
+        abortOnError = true
+        // One text holds "%1$d backup|%1$d backups" and core:localization picks the form, in Hindi too.
+        disable += "PluralsCandidate"
+        // Matters of taste: extension functions, the order of parameters, typographic dashes in examples of input.
+        disable += setOf("UseKtx", "ModifierParameter", "TypographyDashes", "TypographyFractions")
+        // An app for phones. The libraries for x86 would make it 30 MB larger.
+        disable += "ChromeOsAbiSupport"
         textReport = true
         htmlReport = false
         xmlReport = false
         textOutput = file("build/reports/lint.txt")
+    }
+}
+
+androidComponents {
+    onVariants(selector().withFlavor("backend" to "firebase")) { variant ->
+        if (variant.buildType != "release") {
+            val emulator = providers.gradleProperty("useFirebaseEmulators").orNull == "true"
+            variant.buildConfigFields!!.put(
+                "FIREBASE_EMULATORS",
+                com.android.build.api.variant.BuildConfigField("boolean", emulator.toString(), null),
+            )
+        }
     }
 }
 
@@ -96,8 +137,13 @@ tasks.withType<Test>().configureEach {
     systemProperty("size", providers.gradleProperty("size").getOrElse(""))
     systemProperty("letters", providers.gradleProperty("letters").getOrElse(""))
     systemProperty("keep", providers.gradleProperty("keep").isPresent.toString())
+    systemProperty("accept", providers.gradleProperty("accept").isPresent.toString())
     systemProperty("shotsDir", rootProject.file("verification/native").path)
 }
+
+configurations.maybeCreate("firebaseDebugImplementation")
+
+configurations.maybeCreate("firebaseVerifyImplementation")
 
 dependencies {
     listOf(
@@ -124,6 +170,21 @@ dependencies {
     implementation(libs.androidx.work.runtime)
     implementation(libs.androidx.profileinstaller)
     implementation(libs.kotlinx.coroutines.android)
+
+    "firebaseImplementation"(platform("com.google.firebase:firebase-bom:35.3.0"))
+    listOf("auth", "firestore", "appcheck-playintegrity", "messaging", "config", "crashlytics", "perf").forEach {
+        "firebaseImplementation"("com.google.firebase:firebase-$it")
+    }
+    "firebaseDebugImplementation"("com.google.firebase:firebase-appcheck-debug")
+    "firebaseVerifyImplementation"("com.google.firebase:firebase-appcheck-debug")
+    "firebaseImplementation"("androidx.credentials:credentials:1.6.0")
+    "firebaseImplementation"("androidx.credentials:credentials-play-services-auth:1.6.0")
+    "firebaseImplementation"("com.google.android.libraries.identity.googleid:googleid:1.2.1")
+    "firebaseImplementation"("com.google.android.gms:play-services-auth:22.0.0")
+    "firebaseImplementation"("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.11.0")
+    "firebaseImplementation"(libs.androidx.hilt.navigation.compose)
+    "firebaseImplementation"(libs.kotlinx.serialization.json)
+    "firebaseImplementation"(libs.room.ktx)
 
     testImplementation(project(":core:testing"))
     testImplementation(libs.robolectric)

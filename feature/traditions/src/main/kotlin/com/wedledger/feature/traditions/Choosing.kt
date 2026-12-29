@@ -1223,10 +1223,10 @@ private fun Exchange() {
                     val ok =
                         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                             runCatching {
-                                    c.contentResolver.openOutputStream(u, "wt")!!.use {
-                                        it.write(TemplateFile.from(b, b.wedding.title).text().toByteArray())
-                                    }
+                                c.contentResolver.openOutputStream(u, "wt")!!.use {
+                                    it.write(TemplateFile.from(b, b.wedding.title).text().toByteArray())
                                 }
+                            }
                                 .isSuccess
                         }
                     shell.say(if (ok) saved else failed)
@@ -1239,17 +1239,17 @@ private fun Exchange() {
                     val s =
                         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                             runCatching {
-                                    c.contentResolver.openInputStream(u)!!.use { i ->
-                                        val x = ByteArray(TemplateFile.MOST + 1)
-                                        var n = 0
-                                        while (n < x.size) {
-                                            val r = i.read(x, n, x.size - n)
-                                            if (r < 0) break
-                                            n += r
-                                        }
-                                        x.decodeToString(0, n)
+                                c.contentResolver.openInputStream(u)!!.use { i ->
+                                    val x = ByteArray(TemplateFile.MOST + 1)
+                                    var n = 0
+                                    while (n < x.size) {
+                                        val r = i.read(x, n, x.size - n)
+                                        if (r < 0) break
+                                        n += r
                                     }
+                                    x.decodeToString(0, n)
                                 }
+                            }
                                 .getOrNull()
                         }
                     bad = s == null || TemplateFile.of(s) == null

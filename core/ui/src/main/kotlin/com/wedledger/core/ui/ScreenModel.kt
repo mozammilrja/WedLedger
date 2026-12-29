@@ -2,6 +2,7 @@ package com.wedledger.core.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -31,6 +32,10 @@ constructor(val hub: Hub, val ledger: Ledger, val pantry: Pantry, val registry: 
 
     /** Why the last action without a form was refused. */
     var refused by mutableStateOf<List<Issue>>(emptyList())
+
+    /** Counts the refusals, so that the page can answer each of them with a touch that is felt. */
+    var refusals by mutableIntStateOf(0)
+        private set
 
     /**
      * Runs [action] for the current wedding. With a [form], refusals appear at its fields and its operation id makes a
@@ -63,7 +68,10 @@ constructor(val hub: Hub, val ledger: Ledger, val pantry: Pantry, val registry: 
                     form?.saved()
                     onDone(r.value)
                 }
-                is Outcome.Refused -> if (form != null) form.issues = r.issues else refused = r.issues
+                is Outcome.Refused -> {
+                    if (form != null) form.issues = r.issues else refused = r.issues
+                    refusals++
+                }
             }
         }
     }

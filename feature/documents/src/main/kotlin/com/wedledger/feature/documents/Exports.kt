@@ -173,10 +173,10 @@ constructor(
             onDone(
                 withContext(io) {
                     runCatching {
-                            (context.contentResolver.openOutputStream(to, "wt") ?: error("no stream")).use { o ->
-                                documents.open(d).use { it.copyTo(o) }
-                            }
+                        (context.contentResolver.openOutputStream(to, "wt") ?: error("no stream")).use { o ->
+                            documents.open(d).use { it.copyTo(o) }
                         }
+                    }
                         .isSuccess
                 }
             )
@@ -195,52 +195,52 @@ constructor(
             val ok =
                 withContext(io) {
                     runCatching {
-                            val s = source() ?: error("no wedding")
-                            val all = langs.flatMap { l ->
-                                val texts = context.texts(l)
-                                val maker =
-                                    Reports(
-                                        s,
-                                        { id, a -> if (a.isEmpty()) texts.getString(id) else texts.say(id, *a) },
-                                        l,
-                                        Format.date(hub.today.value, l),
-                                        choice,
-                                    )
-                                ReportKind.BUNDLES.getValue("audit").map(maker::make)
-                            }
-                            check(all.all { it.isSound }) { "sums differ" }
-                            (context.contentResolver.openOutputStream(to, "wt") ?: error("no stream")).use { out ->
-                                val z = ZipOutputStream(out)
-                                fun put(n: String, b: ByteArray) {
-                                    z.putNextEntry(ZipEntry(n))
-                                    z.write(b)
-                                    z.closeEntry()
-                                }
-                                put("reports.xlsx", bytes(all, FileKind.XLSX))
-                                put("account-book.pdf", bytes(all, FileKind.PDF))
-                                val used = HashSet<String>()
-                                val b = s.books
-                                for (e in b.expenses.sortedBy { it.date }) for (d in
-                                    (s.papers!!.of("expense", e.id) + listOfNotNull(s.papers!!.document(e.documentId)))
-                                        .distinctBy { it.id }) {
-                                    val base =
-                                        listOf(e.date.toString(), b.vendor(e.vendorId)?.name ?: e.title, e.invoiceNo)
-                                            .filter { it.isNotBlank() }
-                                            .joinToString(" ")
-                                            .map { if (it.isLetterOrDigit() || it in " -_") it else '_' }
-                                            .joinToString("")
-                                            .take(80)
-                                    val end = d.fileName.substringAfterLast('.')
-                                    var n = "$base.$end"
-                                    var i = 2
-                                    while (!used.add(n.lowercase())) n = "$base ${i++}.$end"
-                                    z.putNextEntry(ZipEntry("bills/$n"))
-                                    documents.open(d).use { it.copyTo(z) }
-                                    z.closeEntry()
-                                }
-                                z.finish()
-                            }
+                        val s = source() ?: error("no wedding")
+                        val all = langs.flatMap { l ->
+                            val texts = context.texts(l)
+                            val maker =
+                                Reports(
+                                    s,
+                                    { id, a -> if (a.isEmpty()) texts.getString(id) else texts.say(id, *a) },
+                                    l,
+                                    Format.date(hub.today.value, l),
+                                    choice,
+                                )
+                            ReportKind.BUNDLES.getValue("audit").map(maker::make)
                         }
+                        check(all.all { it.isSound }) { "sums differ" }
+                        (context.contentResolver.openOutputStream(to, "wt") ?: error("no stream")).use { out ->
+                            val z = ZipOutputStream(out)
+                            fun put(n: String, b: ByteArray) {
+                                z.putNextEntry(ZipEntry(n))
+                                z.write(b)
+                                z.closeEntry()
+                            }
+                            put("reports.xlsx", bytes(all, FileKind.XLSX))
+                            put("account-book.pdf", bytes(all, FileKind.PDF))
+                            val used = HashSet<String>()
+                            val b = s.books
+                            for (e in b.expenses.sortedBy { it.date }) for (d in
+                                (s.papers!!.of("expense", e.id) + listOfNotNull(s.papers!!.document(e.documentId)))
+                                    .distinctBy { it.id }) {
+                                val base =
+                                    listOf(e.date.toString(), b.vendor(e.vendorId)?.name ?: e.title, e.invoiceNo)
+                                        .filter { it.isNotBlank() }
+                                        .joinToString(" ")
+                                        .map { if (it.isLetterOrDigit() || it in " -_") it else '_' }
+                                        .joinToString("")
+                                        .take(80)
+                                val end = d.fileName.substringAfterLast('.')
+                                var n = "$base.$end"
+                                var i = 2
+                                while (!used.add(n.lowercase())) n = "$base ${i++}.$end"
+                                z.putNextEntry(ZipEntry("bills/$n"))
+                                documents.open(d).use { it.copyTo(z) }
+                                z.closeEntry()
+                            }
+                            z.finish()
+                        }
+                    }
                         .onFailure { failed = it.javaClass.simpleName }
                         .isSuccess
                 }
@@ -283,10 +283,10 @@ constructor(
                             val e =
                                 withContext(io) {
                                     runCatching {
-                                            ParcelFileDescriptor.AutoCloseOutputStream(to).use { o ->
-                                                documents.open(d).use { it.copyTo(o) }
-                                            }
+                                        ParcelFileDescriptor.AutoCloseOutputStream(to).use { o ->
+                                            documents.open(d).use { it.copyTo(o) }
                                         }
+                                    }
                                         .exceptionOrNull()
                                 }
                             if (e == null) callback.onWriteFinished(arrayOf(PageRange.ALL_PAGES))

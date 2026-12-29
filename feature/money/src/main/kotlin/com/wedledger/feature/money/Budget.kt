@@ -856,7 +856,7 @@ private fun Revisions() {
                     value = rs(x.amount, plus = true),
                     valueTone =
                         if (x.status == Approval.DECLINED) Tone.SOFT
-                        else if (x.amount.isNegative) Tone.GOOD else Tone.BAD,
+                        else if (x.amount.isNegative) Tone.GOOD else Tone.PLAIN,
                     tag =
                         when (x.status) {
                             Approval.PENDING -> t(R.string.waiting)

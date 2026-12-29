@@ -19,6 +19,7 @@ import com.wedledger.core.reading.Reading
 import com.wedledger.core.testing.Sample
 import com.wedledger.core.testing.Samples
 import com.wedledger.core.testing.Score
+import com.wedledger.core.testing.Unseen
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.util.Random
@@ -28,9 +29,10 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The 65 made-up documents, drawn as pictures, spoiled in different ways and read by the real text recognition. The
- * pictures are painted, not photographed: the numbers say how the whole chain copes with print, angle, shadow and
- * noise, but not how it copes with handwriting or with a certain camera.
+ * Made-up documents, drawn as pictures, spoiled in different ways and read by the real text recognition. The pictures
+ * are painted, not photographed: the numbers say how the whole chain copes with print, angle, shadow and noise, but not
+ * how it copes with handwriting or with a certain camera. Without an option these are the 65 documents the reading
+ * rules were written with; "-e set unseen" takes the ones they were not.
  */
 @RunWith(AndroidJUnit4::class)
 class OcrBenchmark {
@@ -39,6 +41,9 @@ class OcrBenchmark {
         File(InstrumentationRegistry.getInstrumentation().targetContext.filesDir, "ocr").apply { mkdirs() }
     private val fonts by lazy { WlFonts(context) }
     private val reader = TextReader()
+    private val unseen = InstrumentationRegistry.getArguments().getString("set") == "unseen"
+    private val samples = if (unseen) Unseen.ALL else Samples.ALL
+    private val mark = if (unseen) "unseen_" else ""
 
     enum class Look {
         SCAN,
@@ -154,10 +159,10 @@ class OcrBenchmark {
      * on a computer, without a phone.
      */
     private fun run(look: Look) {
-        val words = File(out, "words_${look.name.lowercase()}.tsv").apply { delete() }
+        val words = File(out, "${mark}words_${look.name.lowercase()}.tsv").apply { delete() }
         runBlocking { reader.read(draw(Samples.ALL.first())) }
         val scores = ArrayList<Score>()
-        for (s in Samples.ALL) {
+        for (s in samples) {
             val picture =
                 when (look) {
                     Look.SCAN -> draw(s)
@@ -193,14 +198,15 @@ class OcrBenchmark {
             )
             scores += Score.of(s, Reader.read(listOf(page), Score.TODAY))
             if (s.id % 20 == 5)
-                File(out, "${look.name.lowercase()}_${s.id}.jpg").outputStream().use {
+                File(out, "$mark${look.name.lowercase()}_${s.id}.jpg").outputStream().use {
                     picture.compress(Bitmap.CompressFormat.JPEG, 80, it)
                 }
         }
-        val text = "$look: ${Score.summary(scores)}"
+        val text = "$mark$look: ${Score.summary(scores)}"
         android.util.Log.i("WLBENCH", text)
-        File(out, "summary_${look.name.lowercase()}.txt").writeText(text)
-        assertTrue(text, scores.sumOf { it.fieldsRight } >= scores.sumOf { it.fields } * 0.9)
+        File(out, "${mark}summary_${look.name.lowercase()}.txt").writeText(text)
+        // Nothing is demanded of the unseen ones: what comes out is the result.
+        if (!unseen) assertTrue(text, scores.sumOf { it.fieldsRight } >= scores.sumOf { it.fields } * 0.9)
     }
 
     @Test fun scan() = run(Look.SCAN)

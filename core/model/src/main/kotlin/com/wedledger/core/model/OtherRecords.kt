@@ -448,7 +448,8 @@ data class Document(
 @Entity(
     tableName = "scans",
     foreignKeys = [ForeignKey(Wedding::class, ["id"], ["weddingId"], ForeignKey.CASCADE)],
-    indices = [Index("weddingId", "id", unique = true), Index("weddingId", "status"), Index("weddingId", "fingerprint")],
+    indices =
+        [Index("weddingId", "id", unique = true), Index("weddingId", "status"), Index("weddingId", "fingerprint")],
 )
 data class Scan(
     @PrimaryKey val id: String,

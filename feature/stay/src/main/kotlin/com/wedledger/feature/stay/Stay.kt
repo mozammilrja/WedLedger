@@ -33,7 +33,7 @@ fun Screens.stay() {
 }
 
 @Composable
-internal fun lodging(scr: Scr, content: @Composable (Books, Things, GuestBook) -> Unit) {
+internal fun WithStays(scr: Scr, content: @Composable (Books, Things, GuestBook) -> Unit) {
     val b = books() ?: return Loading(scr)
     val x = things() ?: return Loading(scr)
     val g = guests() ?: return Loading(scr)
@@ -86,7 +86,7 @@ internal val StayStatus.tone
 
 @Composable
 private fun Board() =
-    lodging(Scr.S206) { b, x, g ->
+    WithStays(Scr.S206) { b, x, g ->
         val go = LocalGo.current
         val s = b.stayLine()
         val v = b.travelLine()
@@ -115,11 +115,11 @@ private fun Board() =
                 Beside(gap = 12.dp, align = Alignment.Top) {
                     Panel(Modifier.weight(1f)) {
                         Caps(t(R.string.rooms_assigned))
-                        Txt("$taken / ${x.rooms.size}", Wl.type.titleL)
+                        Txt("$taken / ${x.rooms.size}", Wl.type.headlineS)
                     }
                     Panel(Modifier.weight(1f)) {
                         Caps(t(R.string.arrivals_today))
-                        Txt(t(R.string.guests_n, today), Wl.type.titleL)
+                        Txt(t(R.string.guests_n, today), Wl.type.headlineS)
                     }
                 }
             }
@@ -175,7 +175,7 @@ private fun Board() =
 
 @Composable
 private fun Hotels() =
-    lodging(Scr.S207) { b, x, _ ->
+    WithStays(Scr.S207) { b, x, _ ->
         val go = LocalGo.current
         val m = model()
         var edit by rememberSaveable { mutableStateOf<String?>(null) }
@@ -326,7 +326,7 @@ private fun HotelSheet(b: Books, old: Hotel?, id: String, m: ScreenModel, onClos
 
 @Composable
 private fun HotelRooms(id: String) =
-    lodging(Scr.S207) { b, x, g ->
+    WithStays(Scr.S207) { b, x, g ->
         val go = LocalGo.current
         val m = model()
         val a = LocalActions.current
@@ -422,7 +422,8 @@ private fun HotelRooms(id: String) =
                                 onClick = {
                                     go(
                                         Scr.S081,
-                                        h.vendorId?.let { "v:$it" } ?: "c:" + Catalogue.categoryId(b.wedding.id, "stay"),
+                                        h.vendorId?.let { "v:$it" }
+                                            ?: "c:" + Catalogue.categoryId(b.wedding.id, "stay"),
                                     )
                                 },
                             )
@@ -585,7 +586,7 @@ private fun RoomSheet(r: Room, m: ScreenModel, onClose: () -> Unit) {
 /** [arg]: a family to find a room for. */
 @Composable
 private fun Assignments(arg: String?) =
-    lodging(Scr.S208) { b, x, g ->
+    WithStays(Scr.S208) { b, x, g ->
         val go = LocalGo.current
         val m = model()
         var open by rememberSaveable {
@@ -818,7 +819,7 @@ private val SLOTS =
 /** Whoever comes before the hotel's check-in time or stays beyond check-out is found without being entered again. */
 @Composable
 private fun ExtraHours() =
-    lodging(Scr.S209) { b, x, g ->
+    WithStays(Scr.S209) { b, x, g ->
         val go = LocalGo.current
         val out =
             x.stays.filter { s ->
@@ -890,7 +891,7 @@ private val KITS =
 
 @Composable
 private fun WelcomeKits() =
-    lodging(Scr.S210) { b, x, g ->
+    WithStays(Scr.S210) { b, x, g ->
         val m = model()
         val l = x.stays.filter { it.live && g.household(it.householdId) != null }
         var edit by rememberSaveable { mutableStateOf<String?>(null) }
@@ -933,7 +934,7 @@ private fun WelcomeKits() =
 
 @Composable
 private fun DepositsAndCheckout() =
-    lodging(Scr.S218) { b, x, g ->
+    WithStays(Scr.S218) { b, x, g ->
         val go = LocalGo.current
         val m = model()
         val ids = x.hotels.mapNotNull { it.vendorId }
@@ -1040,7 +1041,7 @@ private fun LostAndFound() {
 
 @Composable
 private fun Summary() =
-    lodging(Scr.S220) { b, x, _ ->
+    WithStays(Scr.S220) { b, x, _ ->
         val go = LocalGo.current
         val s = b.stayLine()
         val v = b.travelLine()

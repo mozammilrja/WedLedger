@@ -23,19 +23,19 @@ fun Screens.vendors() {
     screen(Scr.S116) { Dashboard() }
     screen(Scr.S117) { Directory(it) }
     screen(Scr.S118) { VendorForm(Scr.S118, it) }
-    screen(Scr.S119) { of(Scr.S119, it) { b, x -> Profile(b, x) } }
+    screen(Scr.S119) { WithVendor(Scr.S119, it) { b, x -> Profile(b, x) } }
     screen(Scr.S120) { VendorForm(Scr.S120, it) }
     screen(Scr.S121) { Quotes(it) }
     screen(Scr.S122) { Compare(it) }
-    screen(Scr.S123) { of(Scr.S123, it) { b, x -> Terms(b, x) } }
+    screen(Scr.S123) { WithVendor(Scr.S123, it) { b, x -> Terms(b, x) } }
     screen(Scr.S124) { ContractPapers() }
-    screen(Scr.S125) { of(Scr.S125, it) { b, x -> Instalments(b, x) } }
+    screen(Scr.S125) { WithVendor(Scr.S125, it) { b, x -> Instalments(b, x) } }
     onTheDay()
 }
 
 /** The vendor a screen is about; opened without one, it takes the one with the largest contract. */
 @Composable
-internal fun of(scr: Scr, id: String?, content: @Composable (Books, VendorLine) -> Unit) {
+internal fun WithVendor(scr: Scr, id: String?, content: @Composable (Books, VendorLine) -> Unit) {
     val b = books() ?: return Loading(scr)
     val go = LocalGo.current
     val x = b.vendorLine(id) ?: b.byVendor.filter { it.vendor.kind == VendorKind.VENDOR }.maxByOrNull { it.value }
@@ -997,7 +997,7 @@ private fun Terms(b: Books, x: VendorLine) {
                             else if (k.status == ContractStatus.CANCELLED) Tone.BAD else Tone.WARN,
                         )
                 }
-                Txt(v.name, Wl.type.titleL)
+                Txt(v.name, Wl.type.headlineS)
                 if (k != null) {
                     BigValue(rs(k.agreed))
                     Small(

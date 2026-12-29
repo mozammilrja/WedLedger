@@ -9,6 +9,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
@@ -99,7 +100,7 @@ internal fun HouseholdLine(g: GuestBook, h: Household, onClick: () -> Unit) {
 }
 
 @Composable
-private fun none(go: Go) =
+private fun NoGuests(go: Go) =
     Empty(
         Sym.Group,
         t(R.string.no_guests_yet),
@@ -136,7 +137,7 @@ private fun Dashboard() {
                 }
             }
         }
-        if (g.households.isEmpty()) block { none(go) }
+        if (g.households.isEmpty()) block { NoGuests(go) }
         rows(
             listOf(
                 Triple(
@@ -254,7 +255,7 @@ private fun Directory(arg: String?) {
                     action = { SmallButton(t(R.string.check), { go(Scr.S164, "doubles") }) },
                 )
             }
-        if (g.households.isEmpty()) block { none(go) }
+        if (g.households.isEmpty()) block { NoGuests(go) }
         else if (l.isEmpty())
             block {
                 Empty(
@@ -474,7 +475,7 @@ private fun Profile(id: String?) {
     val b = books() ?: return Loading(Scr.S144)
     val g = guests() ?: return Loading(Scr.S144)
     val th = things()
-    val h = g.household(id) ?: g.households.firstOrNull() ?: return Page(Scr.S144) { block { none(go) } }
+    val h = g.household(id) ?: g.households.firstOrNull() ?: return Page(Scr.S144) { block { NoGuests(go) } }
     val inv = g.invites(h)
     val r = g.answer(h)
     val stay = th?.stays?.firstOrNull { it.householdId == h.id && it.status != StayStatus.CANCELLED }
@@ -490,7 +491,7 @@ private fun Profile(id: String?) {
                     Caps(code(h) + " · " + h.side.label(), Modifier.weight(1f))
                     Tag(r.label(), r.tone())
                 }
-                Txt(h.name, Wl.type.titleL)
+                Txt(h.name, Wl.type.headlineS)
                 Txt(
                     listOfNotNull(
                             h.city.ifBlank { null },
@@ -589,7 +590,9 @@ private fun Profile(id: String?) {
                             onClick = { a.whatsApp(h.phone, "") },
                         )
                     },
-                    { Line(t(R.string.entry_pass), icon = Sym.QrCode2, arrow = true, onClick = { go(Scr.S155, h.id) }) },
+                    {
+                        Line(t(R.string.entry_pass), icon = Sym.QrCode2, arrow = true, onClick = { go(Scr.S155, h.id) })
+                    },
                 )
             }
     }
@@ -606,9 +609,17 @@ internal fun AnswerSheet(g: GuestBook, i: Invite, m: ScreenModel, onClose: () ->
         if (yes)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 val n = f.int("n") ?: i.seats
-                RoundButton(Sym.Remove, t(R.string.decrease), { if (n > 1) f["n"] = (n - 1).toString() })
+                RoundButton(
+                    Sym.Remove,
+                    t(R.string.decrease),
+                    felt(HapticFeedbackType.SegmentTick) { if (n > 1) f["n"] = (n - 1).toString() },
+                )
                 Txt(t(R.string.people_of_seats, n, i.seats), Wl.type.title)
-                RoundButton(Sym.Add, t(R.string.increase), { if (n < i.seats) f["n"] = (n + 1).toString() })
+                RoundButton(
+                    Sym.Add,
+                    t(R.string.increase),
+                    felt(HapticFeedbackType.SegmentTick) { if (n < i.seats) f["n"] = (n + 1).toString() },
+                )
             }
         f.OtherIssues()
         MainButton(
@@ -645,7 +656,7 @@ private fun Circles() {
                 unit = t(R.string.guest_groups),
             )
         }
-        if (g.households.isEmpty()) block { none(go) }
+        if (g.households.isEmpty()) block { NoGuests(go) }
         rows(sides, { it.first.name }) { (s, l) ->
             Line(
                 s.label(),
@@ -1069,7 +1080,7 @@ private fun ImportList(arg: String?) {
         block {
             Panel {
                 Caps(t(R.string.bulk_spreadsheet_import))
-                Txt(t(if (table.isEmpty()) R.string.import_title else R.string.map_csv_columns), Wl.type.titleL)
+                Txt(t(if (table.isEmpty()) R.string.import_title else R.string.map_csv_columns), Wl.type.headlineS)
                 Txt(t(R.string.import_note), Wl.type.body, Wl.color.soft)
             }
         }

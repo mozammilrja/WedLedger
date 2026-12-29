@@ -9,6 +9,7 @@ import com.wedledger.core.common.RefusedException
 import com.wedledger.core.common.TimeSource
 import com.wedledger.core.common.refuse
 import com.wedledger.core.database.RecordsDao
+import com.wedledger.core.database.WatchedDao
 import com.wedledger.core.database.WedLedgerDatabase
 import com.wedledger.core.finance.Books
 import com.wedledger.core.inventory.Kitchen
@@ -26,7 +27,7 @@ fun newId(): String = UUID.randomUUID().toString()
 /** One user action being written. Everything in it happens together or not at all. */
 class Entry
 internal constructor(
-    val dao: RecordsDao,
+    dao: RecordsDao,
     val wedding: Wedding,
     /** The books before this action, read in the same transaction. */
     val books: Books,
@@ -39,14 +40,30 @@ internal constructor(
     val today
         get() = time.today()
 
+    private val watched = WatchedDao(dao)
+    val dao: RecordsDao = watched
+
+    private var money = books.records
+    private var moneyAt = 0
     private var kitchenNow: Kitchen? = null
+    private var kitchenAt = 0
 
-    suspend fun kitchen(): Kitchen = kitchenNow ?: Kitchen(dao.kitchen(w), wedding.mode, today).also { kitchenNow = it }
+    suspend fun kitchen(): Kitchen = kitchenNow ?: freshKitchen()
 
-    /** The books as they are after what was written so far. */
-    suspend fun fresh() = Books(dao.money(dao.getWedding(w) ?: wedding), today)
+    /** The books as they are after what was written so far. What nobody wrote to is as it was read before. */
+    suspend fun fresh(): Books {
+        money = dao.money(dao.getWedding(w) ?: wedding, money, watched.since(moneyAt))
+        moneyAt = watched.point
+        if (Desk.thorough) check(money == dao.money(money.wedding)) { "written past the desk" }
+        return Books(money, today)
+    }
 
-    suspend fun freshKitchen() = Kitchen(dao.kitchen(w), wedding.mode, today).also { kitchenNow = it }
+    suspend fun freshKitchen(): Kitchen {
+        val r = dao.kitchen(w, kitchenNow?.records, watched.since(kitchenAt))
+        kitchenAt = watched.point
+        if (Desk.thorough) check(r == dao.kitchen(w)) { "written past the desk" }
+        return Kitchen(r, wedding.mode, today).also { kitchenNow = it }
+    }
 
     fun check(vararg issues: Issue?) {
         issues.filterNotNull().let { if (it.isNotEmpty()) throw RefusedException(it) }
@@ -79,7 +96,8 @@ internal constructor(
 
     private fun List<String>.lines(m: Map<String, String>) = mapNotNull { k ->
         m[k]?.let { "$k=${it.replace('\n', ' ')}" }
-    }.joinToString("\n")
+    }
+        .joinToString("\n")
 }
 
 /**
@@ -90,6 +108,11 @@ internal constructor(
 @Singleton
 class Desk @Inject constructor(private val db: WedLedgerDatabase, private val time: TimeSource) {
     private val dao = db.records()
+
+    companion object {
+        /** Tests read everything a second time and compare: the proof that no table is forgotten in [Entry.fresh]. */
+        internal var thorough = false
+    }
 
     suspend fun isNew(w: String, d: Document) = db.records().getDocument(w, d.id) == null
 
@@ -113,7 +136,7 @@ class Desk @Inject constructor(private val db: WedLedgerDatabase, private val ti
                     val id = entry.action()
                     dao.add(Operation(op, weddingId, what, id, entry.now))
                     val after = entry.fresh()
-                    if (entry.books.isSound && !after.isSound)
+                    if (!after.isSound && entry.books.isSound)
                         refuse(Problem.FAILED, detail = after.proofs.firstOrNull { p -> !p.holds }?.name.orEmpty())
                     // A period that was signed off can't change any more, whatever the action was meant to do. This is
                     // the only place that has to know about it.

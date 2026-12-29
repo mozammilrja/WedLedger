@@ -451,11 +451,20 @@ enum class Scr(val id: String, val folder: String, val title: String, val tab: T
     X06("S06", "s06_insufficient_stock_due_warning", "Insufficient Stock & Due Warning", Tab.MORE),
     X07("S07", "s07_no_search_results_offline_banner", "No Search Results & Offline Banner", Tab.MORE),
     X08("S08", "s08_backup_restore_failure_recovery", "Backup & Restore Failure Recovery", Tab.MORE),
-    TIMELINE("SUP-T01", "sup_t01_universal_ceremony_timeline_sync", "Universal Ceremony Timeline Sync", Tab.EVENTS);
+    TIMELINE("SUP-T01", "sup_t01_universal_ceremony_timeline_sync", "Universal Ceremony Timeline Sync", Tab.EVENTS),
+    A01("A01", "a01_auth_sign_in_guest_mode", "Sign In & Guest Mode", null),
+    A02("A02", "a02_create_account_verify_email", "Create Account & Verify Email", null),
+    A03("A03", "a03_reset_password", "Reset Password", null),
+    A04("A04", "a04_linked_accounts_switching", "Account & Security", null),
+    SY01("SY01", "sy01_firebase_spark_sync_status", "Family Cloud Sync", null),
+    SY02("SY02", "sy02_sync_history_conflicts", "Sync History & Conflicts", null),
+    SY03("SY03", "sy03_spark_quota_drive_auth", "Backup & Quota", null),
+    CO01("CO01", "co01_invite_family_roles", "Invite Family", null),
+    CO02("CO02", "co02_manage_members_removal", "Family Members", null);
 
-    /** As in the small label of every header: SCR-081, G15. */
-    val label
-        get() = if (id[0].isDigit()) "SCR-$id" else id
+    /** Pages of the edition with an account. The offline edition doesn't have them. */
+    val cloud
+        get() = id.startsWith("A") || id.startsWith("SY") || id.startsWith("CO")
 
     companion object {
         private val byId = entries.associateBy { it.id }

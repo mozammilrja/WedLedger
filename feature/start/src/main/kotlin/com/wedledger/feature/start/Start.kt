@@ -5,28 +5,23 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -74,79 +69,58 @@ fun Screens.start() {
 }
 
 @Composable
-private fun Mark(size: Int = 56) {
-    val ink = Wl.color.text
-    val red = Wl.color.accent
-    Canvas(Modifier.size(size.dp).semantics { contentDescription = "WedLedger" }) {
-        val k = this.size.width / 56f
-        val s = Stroke(2.5f * k, cap = StrokeCap.Round)
-        fun p(vararg n: Float) =
-            Path().apply {
-                moveTo(n[0] * k, n[1] * k)
-                lineTo(n[2] * k, n[3] * k)
-                quadraticTo(n[4] * k, n[5] * k, n[6] * k, n[7] * k)
-                lineTo(n[8] * k, n[9] * k)
-            }
-        for (c in
-            listOf(
-                p(10f, 18f, 10f, 12f, 10f, 10f, 12f, 10f, 18f, 10f),
-                p(38f, 10f, 44f, 10f, 46f, 10f, 46f, 12f, 46f, 18f),
-                p(46f, 38f, 46f, 44f, 46f, 46f, 44f, 46f, 38f, 46f),
-                p(18f, 46f, 12f, 46f, 10f, 46f, 10f, 44f, 10f, 38f),
-            )) drawPath(c, ink, style = s)
-        drawCircle(ink, 8 * k, Offset(25 * k, 28 * k), style = Stroke(2.2f * k))
-        drawCircle(red, 8 * k, Offset(33 * k, 28 * k), style = Stroke(2.2f * k))
-    }
-}
+private fun Mark(size: Int = 56) = BrandEmblem(size.dp, Modifier.semantics { contentDescription = "WedLedger" })
 
 @Composable
 private fun Splash() {
     val go = LocalGo.current
-    Frame(
-        Scr.S001,
-        bottom = {
-            MainButton(t(R.string.get_started), { go(Scr.S002) })
-            Txt(
-                t(R.string.android_no_account),
-                Wl.type.caps,
-                Wl.color.soft,
-                Modifier.fillMaxWidth(),
-                align = TextAlign.Center,
-            )
-        },
-    ) { m ->
-        Column(
-            m.fillMaxWidth().padding(16.dp),
-            Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
-            Alignment.CenterHorizontally,
-        ) {
-            Box(
-                Modifier.size(96.dp)
-                    .clip(Radius.card)
-                    .background(Wl.color.card)
-                    .border(1.dp, Wl.color.hairline, Radius.card),
-                Alignment.Center,
-            ) {
-                Mark()
-            }
-            Spacer(Modifier.height(12.dp))
+    val shell = LocalShell.current
+    val cloud = LocalCloudPages.current
+    Column(
+        Modifier.fillMaxSize()
+            .background(Wl.color.surface)
+            .safeDrawingPadding()
+            .semantics { paneTitle = Scr.S001.title }
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        Arrangement.spacedBy(24.dp, Alignment.CenterVertically),
+        Alignment.CenterHorizontally,
+    ) {
+        Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+            StatusPill(t(R.string.private_and_offline_ready), Modifier.weight(1f, false))
+            HeaderButtons()
+        }
+        Spacer(Modifier.weight(1f))
+        BrandEmblem(128.dp, Modifier.semantics { contentDescription = "WedLedger" })
+        Column(Modifier.widthIn(max = 320.dp), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally) {
             Txt("WedLedger", Wl.type.displayM)
-            Txt("Every Celebration. Every Expense.", Wl.type.title, align = TextAlign.Center)
+            Txt("Every Celebration. Every Expense.", Wl.type.titleL, Wl.color.primary, align = TextAlign.Center)
             Txt("हर समारोह, हर खर्च का हिसाब।", Wl.type.body, Wl.color.soft, align = TextAlign.Center)
-            Spacer(Modifier.height(12.dp))
-            Row(
-                Modifier.background(Wl.color.low, Radius.pill)
-                    .border(1.dp, Wl.color.hairline, Radius.pill)
-                    .padding(horizontal = 12.dp, vertical = 4.dp),
-                Arrangement.spacedBy(8.dp),
-                Alignment.CenterVertically,
-            ) {
-                Box(Modifier.size(8.dp).background(Wl.color.good, CircleShape))
-                Txt(t(R.string.offline_ledger_ready), Wl.type.caps, Wl.color.soft)
+        }
+        Panel(padding = PaddingValues(12.dp)) {
+            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), verticalAlignment = Alignment.CenterVertically) {
+                Promise(t(R.string.all_traditions), t(R.string.ten_and_your_own))
+                Box(Modifier.width(1.dp).fillMaxHeight().background(Wl.color.hairline))
+                Promise(t(R.string.family_ledgers), t(R.string.both_sides_and_gifts))
             }
+        }
+        Spacer(Modifier.weight(1f))
+        Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally) {
+            MainButton(t(R.string.begin_your_wedding_ledger), { go(Scr.S002) })
+            LinkText(
+                t(if (cloud) R.string.already_have_ledger_sign_in else R.string.already_have_ledger_restore),
+                { go(if (cloud) Scr.A01 else Scr.S296) },
+            )
         }
     }
 }
+
+@Composable
+private fun RowScope.Promise(title: String, note: String) =
+    Column(Modifier.weight(1f).padding(horizontal = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Txt(title, Wl.type.labelM, align = TextAlign.Center)
+        Txt(note, Wl.type.label, Wl.color.soft, align = TextAlign.Center)
+    }
 
 /** The bar on top of the three introduction pages. */
 @Composable
@@ -168,14 +142,20 @@ private fun Introduction() {
         Scr.S002,
         state = "1/3",
         bottom = {
-            MainButton(t(R.string.next_financial_precision), { go(Scr.S003) })
+            MainButton(t(R.string.next_financial_clarity), { go(Scr.S003) })
             MainButton(t(R.string.skip_introduction), { go(Scr.S005) }, kind = Kind.OUTLINE)
         },
     ) {
         block { Steps(1, 3) }
         block {
+            Illustration(
+                com.wedledger.core.designsystem.R.drawable.celebration,
+                Modifier.fillMaxWidth().height(144.dp).clip(Radius.card).border(1.dp, Wl.color.hairline, Radius.card),
+            )
+        }
+        block {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Caps(t(R.string.wedding_financial_operating_system), color = Wl.color.primary)
+                Overline(t(R.string.every_celebration_every_tradition))
                 Heading(
                     t(R.string.every_celebration_accounted_for),
                     note = t(R.string.designed_for_all_traditions_muslim_hindu_buddhist),
@@ -186,25 +166,28 @@ private fun Introduction() {
             Rows(
                 {
                     Line(
-                        t(R.string.n1_capture),
+                        t(R.string.n1_capture_receipts_effortlessly),
                         t(R.string.photograph_bills_receipts_or_upi_screenshots),
                         icon = Sym.DocumentScanner,
+                        iconTone = Tone.BAD,
                         plainSub = true,
                     )
                 },
                 {
                     Line(
-                        t(R.string.n2_understand),
+                        t(R.string.n2_bilingual_smart_reading),
                         t(R.string.offline_english_and_hindi_ocr_extracts_line_items),
                         icon = Sym.Psychology,
+                        iconTone = Tone.GOOD,
                         plainSub = true,
                     )
                 },
                 {
                     Line(
-                        t(R.string.n3_validate_4_record_5_reconcile),
-                        t(R.string.detect_duplicates_before_posting_to_your_ledger),
+                        t(R.string.n3_reconcile_with_confidence),
+                        t(R.string.detect_duplicates_and_separate_gifts_and_mahr_cleanly),
                         icon = Sym.FactCheck,
+                        iconTone = Tone.BAD,
                         plainSub = true,
                     )
                 },
@@ -357,6 +340,7 @@ private fun Welcome() {
                 note = t(R.string.next_well_initialize_your_offline_ledger_permissions_and),
             )
         }
+        block(gap = 0) { LocalAccountEntry.current(AccountLocation.WELCOME) }
         block {
             Rows(
                 { Line(t(R.string.language), value = if (LocalLang.current == Lang.HI) "हिन्दी" else "English") },
@@ -922,7 +906,7 @@ private fun Dates() {
                     )
                     Txt(
                         Format.monthLong(ym.monthValue, LocalLang.current) + " " + ym.year,
-                        Wl.type.titleL,
+                        Wl.type.headlineS,
                         modifier = Modifier.weight(1f),
                         align = TextAlign.Center,
                     )

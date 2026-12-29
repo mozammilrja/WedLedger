@@ -65,8 +65,8 @@ class Links(
                 .toBigDecimalOrNull()
                 ?.let {
                     runCatching {
-                            Money(it.movePointRight(2).setScale(0, java.math.RoundingMode.HALF_UP).longValueExact())
-                        }
+                        Money(it.movePointRight(2).setScale(0, java.math.RoundingMode.HALF_UP).longValueExact())
+                    }
                         .getOrNull()
                 }
                 ?.takeIf { it.isPositive }

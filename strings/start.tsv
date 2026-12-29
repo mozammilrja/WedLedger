@@ -1,6 +1,3 @@
-android_no_account	ANDROID 12+ · NO ACCOUNT REQUIRED	ANDROID 12+ · खाता ज़रूरी नहीं
-get_started	Get started	शुरू करें
-offline_ledger_ready	OFFLINE LEDGER ENGINE READY	ऑफ़लाइन बहीखाता तैयार
 on_device_encrypted_note	Bills, Mahr records and religious choices are kept strictly on your phone, encrypted with a key that never leaves it.	बिल, महर के रिकॉर्ड और धार्मिक विकल्प केवल आपके फ़ोन पर, ऐसी कुंजी से एन्क्रिप्ट होकर रहते हैं जो फ़ोन से बाहर नहीं जाती।
 backup_only_when_you_want	Backups are your own files	बैकअप आपकी अपनी फ़ाइलें हैं
 backup_only_when_you_want_note	You make an encrypted backup when you want and keep it where you want. This app has no connection to the internet.	आप जब चाहें एन्क्रिप्टेड बैकअप बनाएँ और जहाँ चाहें रखें। इस ऐप का इंटरनेट से कोई संपर्क नहीं है।
@@ -51,3 +48,11 @@ separate	Separate	अलग
 private_ledger	Private ledger	निजी खाता
 no_account_creation_no_mandatory_internet	No account, no internet, and no servers reading your family's financial records.	न खाता, न इंटरनेट, और न ही कोई सर्वर जो आपके परिवार का हिसाब पढ़े।
 photo_picker_keeps_personal_photos_private	The photo picker keeps personal photos private	फ़ोटो पिकर निजी तस्वीरें सुरक्षित रखता है
+all_traditions	All traditions	सभी परंपराएँ
+ten_and_your_own	Ten, and your own	दस, और आपकी अपनी
+family_ledgers	Family ledgers	परिवार का हिसाब
+both_sides_and_gifts	Both sides & gifts	दोनों पक्ष व उपहार
+begin_your_wedding_ledger	Begin your wedding ledger	अपनी शादी का हिसाब शुरू करें
+already_have_ledger_sign_in	Already have a family ledger? Sign in	पहले से हिसाब है? साइन इन करें
+already_have_ledger_restore	Already have a ledger? Restore a backup	पहले से हिसाब है? बैकअप वापस लाएँ
+private_and_offline_ready	Private & offline ready	निजी व ऑफ़लाइन तैयार

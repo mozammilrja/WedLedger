@@ -472,7 +472,8 @@ private fun Gate() {
                     code(h) + " · " + i.rsvp.label(),
                     tag = if (i.arrived > 0) t(R.string.inside_n, i.arrived) else null,
                     tagTone = Tone.GOOD,
-                    trailing = if (all) null else ({ SmallButton(t(R.string.let_in), { let(i) }, kind = Kind.PRIMARY) }),
+                    trailing =
+                        if (all) null else ({ SmallButton(t(R.string.let_in), { let(i) }, kind = Kind.PRIMARY) }),
                 )
             }
         if (inside.isNotEmpty()) {

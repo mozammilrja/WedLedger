@@ -57,71 +57,72 @@ data class WlColors(
     val onBadBox: Color,
     val infoBox: Color,
     val onInfoBox: Color,
+    /** The champagne of the emblem, for bars, rings and thin lines; as text it is too pale on ivory. */
+    val gold: Color = Color(0xFFC5A572),
+    /** What needs a second look without being wrong. */
+    val tertiary: Color = if (dark) Color(0xFFC5A572) else Color(0xFF5A4319),
 )
 
 private val Light =
     WlColors(
         false,
-        Color(0xFFD71921),
-        Color(0xFFAE0012),
+        Color(0xFF722F46),
+        Color(0xFF561930),
         Color.White,
-        Color(0xFFF7F7F8),
+        Color(0xFFFBF7F0),
         Color.White,
-        Color(0xFFF1F1F3),
-        Color(0xFFEAEAEF),
-        Color(0xFFE2E2E7),
-        Color(0xFF141416),
-        Color(0xFF52525B),
-        Color(0xFF71717A),
-        Color(0xFFD4D4D8),
-        Color(0xFF141416),
-        Color(0xFFF4F4F5),
-        good = Color(0xFF137333),
-        warn = Color(0xFF9A5B00),
-        bad = Color(0xFFAE0012),
-        info = Color(0xFF00598D),
-        Color(0xFFE6F4EA),
-        Color(0xFF0D5224),
-        Color(0xFFFEF3D6),
-        Color(0xFF5C3600),
-        Color(0xFFFFDAD6),
-        Color(0xFF410002),
-        Color(0xFFE8F2FF),
-        Color(0xFF003354),
+        Color(0xFFF7F1E7),
+        Color(0xFFF1E9DC),
+        Color(0xFFEAE0D0),
+        Color(0xFF211A25),
+        Color(0xFF524346),
+        Color(0xFF7D6B6F),
+        Color(0xFFDECED1),
+        Color(0xFF2B2230),
+        Color(0xFFFBF7F0),
+        good = Color(0xFF174D43),
+        warn = Color(0xFF8F5600),
+        bad = Color(0xFFA61B2B),
+        info = Color(0xFF2A4E6C),
+        Color(0xFFE2F2ED),
+        Color(0xFF0B2E27),
+        Color(0xFFFCEFD8),
+        Color(0xFF4D2C00),
+        Color(0xFFFDE8EA),
+        Color(0xFF6E0B17),
+        Color(0xFFE4EEF7),
+        Color(0xFF163047),
     )
-/**
- * The design gives green and amber text only for light surfaces. On dark ones they would be too dark to read (below 4.5
- * : 1), so they are lighter here.
- */
+/** Midnight Celebration dark palette with Champagne Gold primary and WCAG AA (>= 4.5:1) semantic inks. */
 private val Dark =
     WlColors(
         true,
-        Color(0xFFD71921),
-        Color(0xFFFF544C),
-        Color(0xFF2B0002),
-        Color(0xFF121214),
-        Color(0xFF18181B),
-        Color(0xFF18181B),
-        Color(0xFF1F1F23),
-        Color(0xFF27272C),
-        Color(0xFFF4F4F5),
-        Color(0xFFA1A1AA),
-        Color(0xFF71717A),
-        Color(0xFF2E2E34),
-        Color(0xFFF4F4F5),
-        Color(0xFF18181B),
-        good = Color(0xFF6BCB8B),
+        Color(0xFFC5A572),
+        Color(0xFFE4C28C),
+        Color(0xFF211A25),
+        Color(0xFF17111B),
+        Color(0xFF211A25),
+        Color(0xFF211A25),
+        Color(0xFF29212E),
+        Color(0xFF332A38),
+        Color(0xFFFBF7F0),
+        Color(0xFFDCCAD0),
+        Color(0xFFA49297),
+        Color(0xFF463943),
+        Color(0xFFFBF7F0),
+        Color(0xFF211A25),
+        good = Color(0xFF9CD1C4),
         warn = Color(0xFFF0B455),
-        bad = Color(0xFFFF7B73),
-        info = Color(0xFF97CBFF),
-        Color(0xFFE6F4EA),
-        Color(0xFF0D5224),
-        Color(0xFFFEF3D6),
-        Color(0xFF5C3600),
-        Color(0xFF93000A),
-        Color(0xFFFFDAD6),
-        Color(0xFF004A77),
-        Color(0xFFE8F2FF),
+        bad = Color(0xFFFF9AA2),
+        info = Color(0xFF9BC4E2),
+        Color(0xFF133A32),
+        Color(0xFFE2F2ED),
+        Color(0xFF422905),
+        Color(0xFFFCEFD8),
+        Color(0xFF5C111B),
+        Color(0xFFFDE8EA),
+        Color(0xFF173047),
+        Color(0xFFE4EEF7),
     )
 
 fun wlColors(dark: Boolean) = if (dark) Dark else Light
@@ -140,34 +141,38 @@ class WlType internal constructor(f: Faces) {
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
         )
 
-    val display = style(f.wix700, 40, 46, -0.5)
-    val displayM = style(f.wix700, 28, 34, -0.25)
-    val headlineL = style(f.wix600, 28, 34, -0.25)
-    val headline = style(f.wix600, 22, 28, -0.15)
+    val display = style(f.playfair700, 38, 44, -0.4)
+    val displayM = style(f.playfair700, 28, 34, -0.25)
+    val headlineL = style(f.playfair600, 26, 32, -0.2)
+    val headline = style(f.playfair600, 21, 28, -0.1)
+    val headlineS = style(f.playfair600, 18, 24, 0.0)
     val titleL = style(f.sans600, 18, 24, 0.0, true)
-    val title = style(f.sans600, 16, 22, 0.0, true)
-    val bodyL = style(f.sans400, 15, 22, 0.0, true)
+    val title = style(f.sans600, 15, 22, 0.0, true)
+    val bodyL = style(f.sans400, 15, 23, 0.0, true)
     val body = style(f.sans400, 14, 20, 0.0, true)
     val labelL = style(f.sans600, 14, 18, 0.1, true)
+    /** On buttons, chips and links. */
+    val labelM = style(f.sans600, 12, 16, 0.15, true)
     val label = style(f.sans500, 12, 16, 0.2, true)
-    val tab = style(f.sans500, 12, 14, 0.4)
-    val caps = style(f.mono500, 12, 14, 0.4)
-    val capsWide = style(f.mono500, 12, 14, 0.8)
-    val mono = style(f.mono600, 14, 20, 0.0)
-    val key = style(f.wix600, 22, 28, 0.0)
+    val tab = style(f.sans500, 12, 15, 0.2)
+    val caps = style(f.mono600, 12, 15, 0.2)
+    val capsWide = style(f.mono600, 12, 15, 0.6)
+    /** A quiet line of capitals above an editorial heading. */
+    val overline = style(f.sans500, 12, 15, 0.6)
+    val mono = style(f.mono600, 14, 20, 0.0, true)
+    val key = style(f.mono600, 21, 28, 0.0)
 }
 
 /** The same fonts for drawing outside of Compose, such as the pages of a report. */
 class WlFonts(context: android.content.Context) {
     private val f = Faces.of(context.resources)
-    val plain: Typeface = f.typeface(R.font.instrument_sans, 400)
-    val strong: Typeface = f.typeface(R.font.instrument_sans, 600)
+    val plain: Typeface = f.typeface(R.font.plus_jakarta_sans, 400)
+    val strong: Typeface = f.typeface(R.font.plus_jakarta_sans, 600)
 }
 
 /**
- * The bundled fonts with a fixed order of fallbacks: Instrument Sans has no ₹ and none of the Latin fonts has
- * Devanagari. Without this, both would come from whatever the phone's maker installed, and look different on every
- * phone.
+ * The bundled fonts with a fixed order of fallbacks: none of the Latin ones has Devanagari, and Spline Sans Mono has no
+ * ₹. Without this, both would come from whatever the phone's maker installed, and look different on every phone.
  */
 internal class Faces(private val r: Resources) {
     private fun font(id: Int, weight: Int) =
@@ -178,23 +183,29 @@ internal class Faces(private val r: Resources) {
 
     private fun plain(id: Int) = android.graphics.fonts.FontFamily.Builder(Font.Builder(r, id).build()).build()
 
-    private fun face(id: Int, weight: Int): FontFamily = FontFamily(typeface(id, weight))
+    private fun face(id: Int, weight: Int, serif: Boolean = false): FontFamily = FontFamily(typeface(id, weight, serif))
 
-    fun typeface(id: Int, weight: Int): Typeface =
+    fun typeface(id: Int, weight: Int, serif: Boolean = false): Typeface =
         Typeface.CustomFallbackBuilder(font(id, weight))
             .setStyle(android.graphics.fonts.FontStyle(weight, android.graphics.fonts.FontStyle.FONT_SLANT_UPRIGHT))
-            .apply { if (id == R.font.instrument_sans) addCustomFallback(font(R.font.wix_madefor_display, weight)) }
+            .apply {
+                if (id == R.font.playfair_display) {
+                    addCustomFallback(font(R.font.plus_jakarta_sans, weight))
+                    addCustomFallback(font(R.font.noto_serif_devanagari, weight))
+                }
+                // Spline Sans Mono has no ₹.
+                if (id == R.font.spline_sans_mono) addCustomFallback(font(R.font.plus_jakarta_sans, weight))
+            }
             .addCustomFallback(font(R.font.noto_sans_devanagari, weight))
-            .setSystemFallback("sans-serif")
+            .setSystemFallback(if (serif) "serif" else "sans-serif")
             .build()
 
-    val wix700 = face(R.font.wix_madefor_display, 700)
-    val wix600 = face(R.font.wix_madefor_display, 600)
-    val sans400 = face(R.font.instrument_sans, 400)
-    val sans500 = face(R.font.instrument_sans, 500)
-    val sans600 = face(R.font.instrument_sans, 600)
-    val mono500 = face(R.font.source_code_pro, 500)
-    val mono600 = face(R.font.source_code_pro, 600)
+    val playfair700 = face(R.font.playfair_display, 700, serif = true)
+    val playfair600 = face(R.font.playfair_display, 600, serif = true)
+    val sans400 = face(R.font.plus_jakarta_sans, 400)
+    val sans500 = face(R.font.plus_jakarta_sans, 500)
+    val sans600 = face(R.font.plus_jakarta_sans, 600)
+    val mono600 = face(R.font.spline_sans_mono, 600)
     val icons = FontFamily(Typeface.CustomFallbackBuilder(plain(R.font.symbols_outlined)).build())
     val iconsFilled = FontFamily(Typeface.CustomFallbackBuilder(plain(R.font.symbols_filled)).build())
 
@@ -244,10 +255,10 @@ object Wl {
 }
 
 object Radius {
-    val small = RoundedCornerShape(10.dp)
-    val field = RoundedCornerShape(12.dp)
+    val small = RoundedCornerShape(14.dp)
+    val field = RoundedCornerShape(20.dp)
     val tile = RoundedCornerShape(16.dp)
-    val card = RoundedCornerShape(20.dp)
+    val card = RoundedCornerShape(24.dp)
     val pill = RoundedCornerShape(50)
 }
 
@@ -279,7 +290,7 @@ private fun WlColors.material(): ColorScheme =
         onPrimary = onPrimary,
         primaryContainer = badBox,
         onPrimaryContainer = onBadBox,
-        inversePrimary = if (dark) Color(0xFFAE0012) else Color(0xFFFFB4AC),
+        inversePrimary = if (dark) Color(0xFF722F46) else Color(0xFFE4C28C),
         secondary = text,
         onSecondary = surface,
         secondaryContainer = high,

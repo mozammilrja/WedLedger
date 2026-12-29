@@ -95,7 +95,7 @@ class World(real: Context, val clock: FixedClock = FixedClock()) {
 
             override fun unwrap(blob: ByteArray) = blob
         }
-    private val secure = SecureFiles(SecretFile(File(context.filesDir, "demo/${newId()}"), wrapper))
+    val secure = SecureFiles(SecretFile(File(context.filesDir, "demo/${newId()}"), wrapper))
     val documents = DocumentStore(context, secure, registry, db, Dispatchers.IO)
     val lock = AppLock(context, wrapper, preferences, scope)
     val backups by lazy {
@@ -1293,7 +1293,15 @@ class World(real: Context, val clock: FixedClock = FixedClock()) {
                 .mark(
                     w,
                     op(),
-                    Attendance(op(), w, "wk1", day.minusDays(x), Mark.FULL, 6, overtimeMinutes = if (x == 1L) 90 else 0),
+                    Attendance(
+                        op(),
+                        w,
+                        "wk1",
+                        day.minusDays(x),
+                        Mark.FULL,
+                        6,
+                        overtimeMinutes = if (x == 1L) 90 else 0,
+                    ),
                 )
                 .ok()
             pantry
@@ -2276,7 +2284,9 @@ class World(real: Context, val clock: FixedClock = FixedClock()) {
                     },
                     r("officiants", "Nisha Rao") { it.copy(extra = "Witness", ceremonyId = "t-civil", state = "ok") },
                     r("officiants", "Vikram Rao") { it.copy(extra = "Witness", ceremonyId = "t-civil", state = "ok") },
-                    r("officiants", "Anita Das") { it.copy(extra = "Witness", ceremonyId = "t-civil", state = "asked") },
+                    r("officiants", "Anita Das") {
+                        it.copy(extra = "Witness", ceremonyId = "t-civil", state = "asked")
+                    },
                 ),
             )
             .ok()

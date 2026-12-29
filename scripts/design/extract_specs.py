@@ -16,7 +16,7 @@ VOID = {"br", "img", "input", "meta", "link", "hr", "path", "rect", "line", "cir
 SKIP = {"script", "style", "head"}
 SIZE = re.compile(r"\btext-(display-lg-mobile|display-lg|headline-lg|headline-md|title-lg|title-md|body-lg|body-md|label-lg|label-md|label-sm|mono-md)\b")
 SHORT = {"display-lg-mobile": "display-m", "display-lg": "display", "headline-lg": "headline-l", "headline-md": "headline"}
-SCREEN = re.compile(r"(?:^|/)(\d{3}|[gcs]\d{2}|sup-t01)-", re.I)
+SCREEN = re.compile(r"(?:^|/)(\d{3}|[agcs]\d{2}|sy\d{2}|co\d{2}|sup-t01)-", re.I)
 
 
 class Node:
@@ -229,7 +229,7 @@ def main(src, dst):
         body = find(tree.root, lambda n: n.tag == "body")
         script = " ".join(re.findall(r"<script(?![^>]*tailwind-config)[^>]*>(.*?)</script>", raw, re.S))
         en, hi = dictionaries(script)
-        sid = re.match(r"(\d{3}|[gcs]\d{2}|sup_t01)", d).group(1).upper().replace("SUP_T01", "SUP-T01")
+        sid = re.match(r"(\d{3}|[agcs]\d{2}|sy\d{2}|co\d{2}|sup_t01)", d).group(1).upper().replace("SUP_T01", "SUP-T01")
         title = plain(re.search(r"<title>(.*?)</title>", raw, re.S).group(1))
         name = re.sub(r"\s*\|\s*WedLedger.*$", "", re.sub(r"^\s*(SCR-)?(SUP-T01|\w{3})\s*[—–:·-]+\s*", "", title))
         nav = find(body, lambda n: n.tag == "nav" and "Primary" in n.attrs.get("aria-label", ""))

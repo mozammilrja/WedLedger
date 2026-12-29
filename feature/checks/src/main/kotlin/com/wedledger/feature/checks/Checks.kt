@@ -10,6 +10,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -17,6 +18,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -69,6 +71,7 @@ private fun FirstSteps() {
     val total = l.sumOf { it.count }
     Page(
         Scr.X01,
+        title = if (total == 0) t(R.string.your_wedding_keepsake) else null,
         bottom = {
             if (next != null)
                 MainButton(t(R.string.add_first_of, t(next.name)), { go(next.add, next.arg) }, icon = Sym.Add)
@@ -81,15 +84,39 @@ private fun FirstSteps() {
                 )
         },
     ) {
-        block {
-            Figure(
-                t(R.string.first_steps),
-                t(R.string.entries_n, total),
-                t(if (next == null) R.string.first_steps_done else R.string.first_steps_note),
-            ) {
-                Meter(l.count { it.count > 0 } / l.size.toFloat() to Tone.DARK)
+        if (total == 0)
+            block {
+                Panel(padding = PaddingValues(0.dp), gap = 0.dp) {
+                    Illustration(
+                        com.wedledger.core.designsystem.R.drawable.keepsake,
+                        Modifier.fillMaxWidth().height(176.dp),
+                    )
+                    Column(
+                        Modifier.fillMaxWidth().padding(16.dp),
+                        Arrangement.spacedBy(8.dp),
+                        Alignment.CenterHorizontally,
+                    ) {
+                        Overline(t(R.string.a_fresh_beginning), align = TextAlign.Center)
+                        Txt(t(R.string.no_entries_logged_yet), Wl.type.headlineL, align = TextAlign.Center)
+                        Txt(
+                            t(R.string.start_by_adding_your_first_ceremony_venue_booking_or),
+                            Wl.type.body,
+                            Wl.color.soft,
+                            align = TextAlign.Center,
+                        )
+                    }
+                }
             }
-        }
+        else
+            block {
+                Figure(
+                    t(R.string.first_steps),
+                    t(R.string.entries_n, total),
+                    t(if (next == null) R.string.first_steps_done else R.string.first_steps_note),
+                ) {
+                    Meter(l.count { it.count > 0 } / l.size.toFloat() to Tone.DARK)
+                }
+            }
         rows(l, { it.name }) { x ->
             Line(
                 t(x.name),
@@ -508,10 +535,15 @@ private fun Everywhere(start: String?) {
     val f = rememberForm("search") { mapOf("q" to (start ?: ""), "in" to "") }
     val q = f["q"].trim()
     val focus = remember { FocusRequester() }
+    val all by
+        produceState<Search?>(null, b, g, k, pl, th, p) {
+            value = withContext(Dispatchers.Default) { Search.over(b, g, k, pl, th, p) }
+        }
     val l by
-        produceState<List<Hit>?>(null, q, b, g, k, pl, th, p) {
-            if (value != null) delay(120)
-            value = withContext(Dispatchers.Default) { Search.find(q, b, g, k, pl, th, p) }
+        produceState<List<Hit>?>(null, q, all) {
+            val x = all ?: return@produceState
+            if (value != null) delay(80)
+            value = withContext(Dispatchers.Default) { x.find(q) }
         }
     val hits = l.orEmpty()
     val only = Area.entries.find { it.name == f["in"] }

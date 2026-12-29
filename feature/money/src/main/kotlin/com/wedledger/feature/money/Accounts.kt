@@ -173,7 +173,7 @@ private fun Digital() {
                     t(R.string.upi_and_bank_transfers),
                     t(R.string.digital_rail_n, l.count { it.reference.isNotBlank() }),
                 )
-                Txt(rs(l.sumMoney { it.amount }), Wl.type.headline)
+                Txt(rs(l.sumMoney { it.amount }), Wl.type.key)
             }
         }
         if (l.isEmpty())
@@ -230,7 +230,7 @@ private fun Reimbursements() {
         block {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Heading(t(R.string.pending_reimbursements), t(R.string.family_out_of_pocket))
-                Txt(rs(l.sumMoney { it.due }), Wl.type.headline)
+                Txt(rs(l.sumMoney { it.due }), Wl.type.key)
             }
         }
         if (l.isEmpty())
@@ -606,9 +606,10 @@ private fun Deposits() {
 @Composable
 private fun Pool() {
     val go = LocalGo.current
-    val b = books() ?: return Loading(Scr.S108)
+    val title = t(R.string.family_pool)
+    val b = books() ?: return Loading(Scr.S108, title)
     val l = b.contributions.filter { !it.contribution.cancelled }
-    Page(Scr.S108, bottom = { MainButton(t(R.string.add_contribution), { go(Scr.S231) }, icon = Sym.Add) }) {
+    Page(Scr.S108, title, bottom = { MainButton(t(R.string.add_contribution), { go(Scr.S231) }, icon = Sym.Add) }) {
         block {
             Figure(t(R.string.pooled_wedding_fund), rs(b.contributed), t(R.string.pool_note, l.size, rs(b.pledgedOpen)))
         }
@@ -633,11 +634,12 @@ private fun Pool() {
 @Composable
 private fun Receipts() {
     val go = LocalGo.current
-    val b = books() ?: return Loading(Scr.S109)
-    val p = papers() ?: return Loading(Scr.S109)
+    val title = t(R.string.receipt_vault)
+    val b = books() ?: return Loading(Scr.S109, title)
+    val p = papers() ?: return Loading(Scr.S109, title)
     val l = p.documents.filter { it.linkKind == "expense" || it.linkKind == "payment" }
     val without = b.expenses.filter { e -> e.documentId == null && l.none { it.linkId == e.id } }
-    Page(Scr.S109) {
+    Page(Scr.S109, title) {
         block {
             Figure(
                 t(R.string.encrypted_offline_vault),

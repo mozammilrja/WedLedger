@@ -13,6 +13,7 @@ import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.ForcedSize
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onRoot
@@ -53,6 +54,8 @@ abstract class Drawing(private val part: Int) {
 
     /** A text whose value was forgotten, or both of its forms at once. */
     private val GAP = Regex("""%\d\$[sd]|%%""")
+    /** Design codes belong in test tags and screenshot filenames only. */
+    private val SCREEN_CODE = Regex("""^(?:SCR-\d{3}|[CGS]\d{2}|SUP-T01)(?:$| · |\n)""")
     @get:Rule val rule = createAndroidComposeRule<ComponentActivity>()
 
     @Test
@@ -80,6 +83,8 @@ abstract class Drawing(private val part: Int) {
         val stage = Theatre(rule, shape)
         val world = stage.world
         val problems = ArrayList<String>()
+        val looks = ArrayList<String>()
+        val changes = ArrayList<String>()
         for (scr in mine.sortedBy { stage.order(it.name) }) for ((lang, dark) in
             if (full) listOf(Lang.EN to false, Lang.EN to true, Lang.HI to false, Lang.HI to true)
             else if (!plain) listOf(Lang.EN to false, Lang.HI to false) else listOf(Lang.EN to false)) {
@@ -89,6 +94,11 @@ abstract class Drawing(private val part: Int) {
                 for ((more, arg) in mapOf("" to world.argument(scr.name)) + world.more(scr.name)) {
                     val file = if (more.isEmpty()) name else "${scr.id}-${more}_${name.substringAfter('_')}"
                     stage.show(scr, lang, dark, arg)
+                    // The first search builds its index off the UI thread, after Compose can already be idle.
+                    if (scr == Scr.X07 && more.isEmpty())
+                        rule.waitUntil(5_000) {
+                            rule.onAllNodes(hasText("Welcome & Mehndi")).fetchSemanticsNodes().isNotEmpty()
+                        }
                     val root = rule.onAllNodes(isRoot()).fetchSemanticsNodes().last()
                     touch(root, file, problems)
                     read(
@@ -97,8 +107,18 @@ abstract class Drawing(private val part: Int) {
                         lang,
                         problems,
                     )
-                    if (plain || option("keep") == "true")
-                        save(rule.onRoot().captureToImage().asAndroidBitmap(), dir, file)
+                    if (plain || option("keep") == "true") {
+                        val picture = rule.onRoot().captureToImage().asAndroidBitmap()
+                        save(picture, dir, file)
+                        if (plain && !onPhone) {
+                            val look = Looks.of(picture)
+                            looks += "$file\t$look"
+                            Looks.change(Looks.accepted[file], look)?.let {
+                                changes += "$file: $it"
+                                if (it.visible && option("accept") != "true") problems += "$file: $it"
+                            }
+                        }
+                    }
                 }
             } catch (e: Throwable) {
                 problems += "$name: ${e.javaClass.simpleName} ${e.message?.take(160)}"
@@ -106,6 +126,10 @@ abstract class Drawing(private val part: Int) {
         }
         stage.close()
         File(dir, "problems_$part.txt").writeText(problems.joinToString("\n"))
+        if (looks.isNotEmpty()) {
+            File(dir, "looks_$part.tsv").writeText(looks.joinToString("\n"))
+            File(dir, "changes_$part.txt").writeText(changes.joinToString("\n"))
+        }
         assertTrue(problems.joinToString("\n", "\n"), problems.none { x -> KNOWN.none { it in x } })
     }
 
@@ -142,6 +166,7 @@ abstract class Drawing(private val part: Int) {
             if (words != null && n.boundsInRoot.width > 0 && n.boundsInRoot.height > 0) {
                 all += n to words
                 if (GAP.containsMatchIn(words)) out += "$where: raw text '${words.take(70)}'"
+                if (SCREEN_CODE.containsMatchIn(words)) out += "$where: visible screen code '${words.take(70)}'"
                 val x = n.positionInRoot.x
                 if (
                     (x < -1 || x + n.size.width > wide + 1) &&

@@ -39,7 +39,7 @@ fun Screens.planning() {
 }
 
 @Composable
-internal fun planned(scr: Scr, content: @Composable (Books, Plans) -> Unit) {
+internal fun WithPlans(scr: Scr, content: @Composable (Books, Plans) -> Unit) {
     val b = books() ?: return Loading(scr)
     val p = plans() ?: return Loading(scr)
     content(b, p)
@@ -110,7 +110,7 @@ internal fun TaskLine(b: Books, p: Plans, x: Task, m: ScreenModel, withArea: Boo
 
 @Composable
 private fun Board() =
-    planned(Scr.S256) { b, p ->
+    WithPlans(Scr.S256) { b, p ->
         val go = LocalGo.current
         val m = model()
         val open = p.open
@@ -180,7 +180,7 @@ private fun Board() =
 /** Tasks and checklists together, ceremony by ceremony. [arg]: one area of work. */
 @Composable
 private fun ByCeremony(arg: String?) =
-    planned(Scr.S257) { b, p ->
+    WithPlans(Scr.S257) { b, p ->
         val go = LocalGo.current
         val m = model()
         if (arg != null) {
@@ -257,7 +257,7 @@ private fun ByCeremony(arg: String?) =
 /** [arg]: t: a task to change, y: a ceremony, a: an area, w: who does it, p: the task this is a part of. */
 @Composable
 private fun TaskForm(arg: String?) =
-    planned(Scr.S258) { b, p ->
+    WithPlans(Scr.S258) { b, p ->
         val go = LocalGo.current
         val m = model()
         val shell = LocalShell.current
@@ -406,7 +406,7 @@ private fun TaskForm(arg: String?) =
 
 @Composable
 private fun TaskDetail(id: String?) =
-    planned(Scr.S259) { b, p ->
+    WithPlans(Scr.S259) { b, p ->
         val go = LocalGo.current
         val m = model()
         val a = LocalActions.current
@@ -487,7 +487,7 @@ private fun TaskDetail(id: String?) =
                                     )
                                 }
                         }
-                        Txt(x.title, Wl.type.titleL)
+                        Txt(x.title, Wl.type.headlineS)
                         if (x.note.isNotBlank()) Txt(x.note, Wl.type.body, Wl.color.soft)
                     }
                 }
@@ -614,7 +614,7 @@ private fun TaskDetail(id: String?) =
 /** [arg]: t: the task to hand over. Without one it shows who has how much to do. */
 @Composable
 private fun Assign(arg: String?) =
-    planned(Scr.S260) { b, p ->
+    WithPlans(Scr.S260) { b, p ->
         val go = LocalGo.current
         val m = model()
         val a = LocalActions.current
@@ -625,7 +625,9 @@ private fun Assign(arg: String?) =
         val free = open(null)
         Page(
             Scr.S260,
-            bottom = { MainButton(t(R.string.add_person), { go(Scr.S032) }, icon = Sym.PersonAdd, kind = Kind.OUTLINE) },
+            bottom = {
+                MainButton(t(R.string.add_person), { go(Scr.S032) }, icon = Sym.PersonAdd, kind = Kind.OUTLINE)
+            },
         ) {
             block {
                 Figure(
@@ -691,7 +693,7 @@ private fun Assign(arg: String?) =
 /** Later, or on another day. A reminder that is put off doesn't change when the work is due unless that is said too. */
 @Composable
 private fun Snooze(id: String?) =
-    planned(Scr.S265) { b, p ->
+    WithPlans(Scr.S265) { b, p ->
         val go = LocalGo.current
         val m = model()
         val shell = LocalShell.current
@@ -760,7 +762,7 @@ private fun Snooze(id: String?) =
                 block {
                     Panel {
                         Caps(t(R.string.reschedule_local_reminder))
-                        Txt(x.title, Wl.type.titleL)
+                        Txt(x.title, Wl.type.headlineS)
                         Txt(
                             x.dueOn?.let { t(R.string.due_on, day(it)) } ?: t(R.string.no_date),
                             Wl.type.body,
@@ -817,7 +819,7 @@ private fun Snooze(id: String?) =
 
 @Composable
 private fun Recurring() =
-    planned(Scr.S266) { b, p ->
+    WithPlans(Scr.S266) { b, p ->
         val go = LocalGo.current
         val m = model()
         val l = p.open.filter { it.repeat != Repeat.NONE }
@@ -872,7 +874,7 @@ private fun Recurring() =
 
 @Composable
 private fun OverdueTasks() =
-    planned(Scr.S267) { b, p ->
+    WithPlans(Scr.S267) { b, p ->
         val go = LocalGo.current
         val m = model()
         val a = LocalActions.current
@@ -927,7 +929,7 @@ private fun OverdueTasks() =
 
 @Composable
 private fun Completed() =
-    planned(Scr.S268) { b, p ->
+    WithPlans(Scr.S268) { b, p ->
         val m = model()
         val l = p.done
         var ask by rememberSaveable { mutableStateOf<String?>(null) }
@@ -981,7 +983,7 @@ private fun Completed() =
 
 @Composable
 private fun Summary() =
-    planned(Scr.S270) { b, p ->
+    WithPlans(Scr.S270) { b, p ->
         val go = LocalGo.current
         val done = p.done.size
         val all = p.top.size

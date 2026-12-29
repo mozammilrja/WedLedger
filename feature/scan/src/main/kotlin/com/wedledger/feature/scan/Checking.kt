@@ -87,16 +87,16 @@ private fun Engine() {
                 drawText("कुल राशि 48,500", 60f, 310f, p)
             }
             runCatching {
-                    val from = System.nanoTime()
-                    val r = x.reader.readTurned(b)
-                    val text = Reader.text(listOf(r.text))
-                    result =
-                        Triple(
-                            "1,25,000" in text && "Total" in text,
-                            "कुल" in text && "48,500" in text,
-                            (System.nanoTime() - from) / 1_000_000,
-                        )
-                }
+                val from = System.nanoTime()
+                val r = x.reader.readTurned(b)
+                val text = Reader.text(listOf(r.text))
+                result =
+                    Triple(
+                        "1,25,000" in text && "Total" in text,
+                        "कुल" in text && "48,500" in text,
+                        (System.nanoTime() - from) / 1_000_000,
+                    )
+            }
                 .onFailure { broken = true }
             busy = false
         }
@@ -1672,7 +1672,9 @@ private fun Confirm(o: Open) {
                     t(R.string.maybe_entered_already, twin.title, rs(twin.amount), dayMonth(twin.date)),
                     Sym.ContentCopy,
                     Tone.WARN,
-                    action = { SmallButton(t(R.string.compare), { go(Scr.S330, "${o.s.id}:${twin.kind}:${twin.id}") }) },
+                    action = {
+                        SmallButton(t(R.string.compare), { go(Scr.S330, "${o.s.id}:${twin.kind}:${twin.id}") })
+                    },
                 )
             }
         block {
@@ -1829,7 +1831,9 @@ private fun KeepPaper(o: Open) {
                                     else R.string.compare_quotes
                                 ),
                                 arrow = true,
-                                onClick = { go(if (o.s.kind == ScanKind.CONTRACT) Scr.S123 else Scr.S120, f["vendor"]) },
+                                onClick = {
+                                    go(if (o.s.kind == ScanKind.CONTRACT) Scr.S123 else Scr.S120, f["vendor"])
+                                },
                             )
                         })
                     else null,

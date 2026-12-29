@@ -593,7 +593,9 @@ private fun Giving(scr: Scr, caps: Int, note: Int, icon: String, usual: List<Int
     val hide = p.flag("giving.hidden", false)
     Page(
         scr,
-        bottom = { MainButton(t(R.string.enter_a_donation), { go(Scr.S081, "c:$root") }, icon = Sym.VolunteerActivism) },
+        bottom = {
+            MainButton(t(R.string.enter_a_donation), { go(Scr.S081, "c:$root") }, icon = Sym.VolunteerActivism)
+        },
     ) {
         block { Figure(t(caps), rs(b.donations.actual), t(note)) }
         if (l.isEmpty())

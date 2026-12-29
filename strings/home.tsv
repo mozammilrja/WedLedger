@@ -7,7 +7,6 @@ post_as_expense_note	"%1$s" is added to the expenses with %2$s. This happens onl
 post	Post	दर्ज करें
 date_open	Date still open	तारीख़ बाकी है
 days_n	%1$d DAY|%1$d DAYS	%1$d दिन
-days_ago_n	%1$d DAY AGO|%1$d DAYS AGO	%1$d दिन पहले
 dues	Dues	बकाया
 expense	Expense	खर्च
 all	All	सभी
@@ -149,3 +148,7 @@ open_the_books_again	Open the books again	हिसाब फिर खोले
 open_again_note	Everything can be changed again. This is written into the history.	सब कुछ फिर बदला जा सकेगा। यह इतिहास में दर्ज होता है।
 closed_since	Closed since %1$s	%1$s से बंद
 inr_indian_numbering	INR (₹) · Indian numbering	INR (₹) · भारतीय अंक पद्धति
+days_to_go_n	%1$d day to go|%1$d days to go	%1$d दिन शेष
+days_since_n	%1$d day ago|%1$d days ago	%1$d दिन पहले
+share_of_budget	%1$s of %2$s	%2$s का %1$s
+shared_bills	Shared bills	साझा बिल

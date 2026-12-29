@@ -22,3 +22,13 @@ __pycache__/
 /verification/reports/
 /verification/avd/
 /verification/phone/
+
+# Per-application Firebase client configuration, CLI state and local emulator output
+google-services.json
+**/res/values/firebase_client.xml
+.firebaserc
+.firebase/
+firebase-debug*.log
+*-debug.log
+firebase-tests/node_modules/
+service-account*.json

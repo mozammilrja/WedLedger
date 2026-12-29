@@ -8,5 +8,5 @@ with open(root + "/core/ui/src/main/kotlin/com/wedledger/core/ui/Scr.kt", "w", e
     for s in idx:
         name = ("S" + s["id"] if s["id"][0].isdigit() else {"S": "X"}.get(s["id"][0], s["id"][0]) + s["id"][1:]).replace("-", "_").replace("XUP_T01", "TIMELINE")
         f.write('    %s("%s", "%s", "%s", %s),\n' % (name, s["id"], s["folder"], s["title"].replace('"', '\\"').replace("$", "\\$"), "Tab." + tab[s["tab"]] if s["tab"] else "null"))
-    f.write("    ;\n\n    /** As in the small label of every header: SCR-081, G15. */\n    val label get() = if (id[0].isDigit()) \"SCR-$id\" else id\n\n    companion object { private val byId = entries.associateBy { it.id }; fun of(id: String): Scr? = byId[id] }\n}\n")
+    f.write("    ;\n\n    companion object { private val byId = entries.associateBy { it.id }; fun of(id: String): Scr? = byId[id] }\n}\n")
 print(len(idx), "screens")

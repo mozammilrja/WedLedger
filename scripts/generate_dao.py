@@ -17,7 +17,11 @@ out = ["package com.wedledger.core.database", "", "import androidx.room.Dao", "i
        "@Database(", "    entities = [" + ", ".join(n + "::class" for n, _, _ in found) + "],", "    version = WedLedgerDatabase.VERSION,", ")", "@TypeConverters(Converters::class)", "abstract class WedLedgerDatabase : RoomDatabase() {", "    abstract fun records(): RecordsDao", "",
        "    companion object {", "        const val NAME = \"wedledger.db\"", "        const val VERSION = 1", "        /** Every table, in the order of the definitions: parents before children. */", "        val TABLES = listOf(" + ", ".join(f'"{t}"' for _, t, _ in found) + ")", "    }", "}", "",
        "/** Adding fails when a record or a unique key exists already; nothing is ever overwritten by accident. Tables with money or stock have no delete. */", "@Dao", "interface RecordsDao {"]
+watched = []
 for n, t, compound in found:
+    writes = [(f"add(x: {n})", "add(x)", ": Long" if n == "AuditEntry" else ""), (f"addAll{n}(x: List<{n}>)", f"addAll{n}(x)", ""), (f"change(x: {n})", "change(x)", ": Int")]
+    if n not in KEEP and n != "AuditEntry": writes.append((f"delete{n}(id: String)", f"delete{n}(id)", ": Int") if n in GLOBAL else (f"delete{n}(w: String, {'name' if compound else 'id'}: String)", f"delete{n}(w, {'name' if compound else 'id'})", ": Int"))
+    watched += [f'    override suspend fun {head}{result} {{ log += "{t}"; {"return " if result else ""}dao.{call} }}' for head, call, result in writes]
     out += [f"    @Insert suspend fun add(x: {n}){': Long' if n == 'AuditEntry' else ''}", f"    @Insert suspend fun addAll{n}(x: List<{n}>)", f"    @Update suspend fun change(x: {n}): Int"]
     if n in GLOBAL:
         out += [f'    @Query("SELECT * FROM {t}") suspend fun list{n}(): List<{n}>', f'    @Query("SELECT * FROM {t}") fun watch{n}(): Flow<List<{n}>>', f'    @Query("SELECT * FROM {t} WHERE id = :id") suspend fun get{n}(id: String): {n}?']
@@ -29,6 +33,8 @@ for n, t, compound in found:
             out.append(f'    @Query("SELECT * FROM {t} WHERE weddingId = :w AND id = :id") suspend fun get{n}(w: String, id: String): {n}?')
             if n not in KEEP: out.append(f'    @Query("DELETE FROM {t} WHERE weddingId = :w AND id = :id") suspend fun delete{n}(w: String, id: String): Int')
 out += ['    /** The files of all papers that are still kept, in every wedding. */', '    @Query("SELECT fileName FROM documents WHERE archived = 0") suspend fun allDocumentFiles(): List<String>']
-out += ['    /** Only when a whole wedding is erased. */', '    @Query("DELETE FROM operations WHERE weddingId = :w") suspend fun forgetOperations(w: String)', "}", ""]
+out += ['    /** Only when a whole wedding is erased. */', '    @Query("DELETE FROM operations WHERE weddingId = :w") suspend fun forgetOperations(w: String)', "}", "",
+        "/** Does the same as [dao] and notes which tables were written to, so that only those have to be read again. */", "class WatchedDao(private val dao: RecordsDao) : RecordsDao by dao {", "    private val log = ArrayList<String>()", "",
+        "    /** How much was written so far; what [since] wants to know. */", "    val point get() = log.size", "", "    fun since(point: Int): Set<String> = log.subList(point, log.size).toSet()", ""] + watched + ['    override suspend fun forgetOperations(w: String) { log += "operations"; dao.forgetOperations(w) }', "}", ""]
 open(f"{root}/core/database/src/main/kotlin/com/wedledger/core/database/Generated.kt", "w").write("\n".join(out))
 print(len(found), "tables")

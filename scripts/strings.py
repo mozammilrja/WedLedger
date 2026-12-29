@@ -25,17 +25,17 @@ for f in sorted(glob.glob(root + "/strings/*.tsv")):
         if p[0] in own and own[p[0]] != (p[1], p[2]): sys.exit(f"{f}:{n}: {p[0]} is there twice with different texts")
         own[p[0]] = (p[1], p[2])
 used = set()
-for f in glob.glob(root + "/**/src/main/**/*.kt", recursive=True):
+for f in [f for s in ("main", "offline", "firebase") for f in glob.glob(root + f"/**/src/{s}/**/*.kt", recursive=True)]:
     if "/build/" not in f: used |= set(re.findall(r"\bR\.string\.(\w+)", open(f, encoding="utf-8").read()))
 used -= {'app_name'}; used |= set(re.findall(r"@string/(?!app_name)(\w+)", " ".join(open(f, encoding="utf-8").read() for f in glob.glob(root + "/app/src/main/**/*.xml", recursive=True) if "/values" not in f)))
 out, missing, wrong, begun = {}, [], [], []
 # Texts that get values in code: t(R.string.name, …). They need a place for them, or the value would silently be left out.
 filled = set()
-for f in glob.glob(root + "/**/src/main/**/*.kt", recursive=True):
+for f in [f for s in ("main", "offline", "firebase") for f in glob.glob(root + f"/**/src/{s}/**/*.kt", recursive=True)]:
     if "/build/" not in f: filled |= set(re.findall(r"\b(?:t|say)\(\s*R\.string\.(\w+),\s*(?=[^\s)])", open(f, encoding="utf-8").read()))
 # The other way round: t(R.string.name) without values. The gap itself would be shown on the screen.
 bare = set()
-for f in glob.glob(root + "/**/src/main/**/*.kt", recursive=True):
+for f in [f for s in ("main", "offline", "firebase") for f in glob.glob(root + f"/**/src/{s}/**/*.kt", recursive=True)]:
     if "/build/" not in f: bare |= set(re.findall(r"\b(?:t|say|words|w|s)\(\s*R\.string\.(\w+),?\s*\)", open(f, encoding="utf-8").read()))
 # The designs are full of example figures and people. None of them may get into the app as if it were real.
 SAMPLE = re.compile(r"[₹%]|\d|Rohan|Meera|Aarav|Kavita|Saffron|Royal|Noor|Heritage|Lucknow|Gulmohar|Lenscraft|Siddiqui|Prism|Awaiting Side", re.I)

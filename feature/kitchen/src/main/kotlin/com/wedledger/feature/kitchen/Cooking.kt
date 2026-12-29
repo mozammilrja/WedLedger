@@ -37,7 +37,7 @@ internal fun Screens.cooking() {
 
 @Composable
 private fun LabourContracts() =
-    kitchen2(Scr.C01) { b, k ->
+    WithKitchen(Scr.C01) { b, k ->
         val go = LocalGo.current
         val m = model()
         val l = b.contracts.filter { it.kind == ContractKind.LABOUR && it.status != ContractStatus.CANCELLED }
@@ -241,7 +241,7 @@ private fun WorkerLine.facts() =
  */
 @Composable
 private fun Helpers() =
-    kitchen2(Scr.C02) { b, k ->
+    WithKitchen(Scr.C02) { b, k ->
         val go = LocalGo.current
         val m = model()
         val l = k.byWorker.filter { !it.worker.archived }
@@ -547,7 +547,7 @@ private data class Owed(val line: WorkerLine, val billedDue: Money, val advance:
 
 @Composable
 private fun Wages() =
-    kitchen2(Scr.C03) { b, k ->
+    WithKitchen(Scr.C03) { b, k ->
         val go = LocalGo.current
         val m = model()
         val deals = b.contracts.filter { it.kind == ContractKind.LABOUR && it.status.binds }
@@ -857,7 +857,7 @@ internal fun Diet.label() =
 /** [arg]: y: one ceremony. */
 @Composable
 private fun Recipes(arg: String?) =
-    kitchen2(Scr.C04) { b, k ->
+    WithKitchen(Scr.C04) { b, k ->
         val go = LocalGo.current
         val m = model()
         val shell = LocalShell.current
@@ -1058,7 +1058,7 @@ private fun StartSheet(b: Books, k: Kitchen, y: String?, m: ScreenModel, onClose
 /** One dish: how many eat it and what goes into it. [arg]: its id, or new: and the ceremony. */
 @Composable
 private fun DishForm(arg: String) =
-    kitchen2(Scr.C04) { b, k ->
+    WithKitchen(Scr.C04) { b, k ->
         val go = LocalGo.current
         val m = model()
         val shell = LocalShell.current
@@ -1338,7 +1338,7 @@ private val RENTAL_KINDS =
 
 @Composable
 private fun Equipment() =
-    kitchen2(Scr.C05) { b, k ->
+    WithKitchen(Scr.C05) { b, k ->
         val m = model()
         val l = k.rentals
         var add by rememberSaveable { mutableStateOf<String?>(null) }
@@ -1605,7 +1605,7 @@ private val EXCESS =
 
 @Composable
 private fun FoodWaste() =
-    kitchen2(Scr.C07) { b, k ->
+    WithKitchen(Scr.C07) { b, k ->
         val go = LocalGo.current
         val served = b.ceremonies.sumOf { it.guestsServed ?: 0 }
         val back = k.moves.filter { it.kind == MoveKind.RETURNED_TO_STORE }.sumMoney { it.value }
@@ -1662,7 +1662,7 @@ private fun FoodWaste() =
  */
 @Composable
 private fun TrueCost() =
-    kitchen2(Scr.C08) { b, k ->
+    WithKitchen(Scr.C08) { b, k ->
         val go = LocalGo.current
         val m = model()
         val p = papers()

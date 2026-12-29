@@ -1,8 +1,10 @@
 package com.wedledger.app
 
 import android.app.NotificationManager
+import android.net.Uri
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.wedledger.core.backup.Step
 import com.wedledger.core.data.*
 import com.wedledger.core.database.WedLedgerDatabase
 import com.wedledger.core.localization.R
@@ -189,5 +191,50 @@ class SystemTest {
         r.go(Scr.X07, "Hall").hides("₹3,00,000")
         r.go(Scr.S022).see("Aarav & Meera", "Zoya & Tariq")
         assertEquals(300_000.rupees, r.behind { hub().of(a.wedding.id)!!.first.total.actual })
+    }
+
+    /**
+     * Stock that was used but never bought can't be entered in the app. Here it is written past the desk, as a mistake
+     * in some version might do it. The backup is a true copy all the same, and may be the only one there is.
+     */
+    @Test
+    fun aBackupWhoseSumsDisagreeComesWithAWarning() {
+        r.clean()
+        r.wedding("Aarav", "Meera", R.string.joint, "1500000")
+        val w = r.books.wedding.id
+        r.behind {
+            val dao = database().records()
+            val i = dao.listGroceryItem(w).first()
+            dao.add(
+                StockMove(
+                    "odd",
+                    w,
+                    i.id,
+                    "$w:home",
+                    MoveKind.CONSUMED,
+                    Qty(-1_000),
+                    Money(-100),
+                    LocalDate.now(),
+                    at = 1,
+                )
+            )
+        }
+        val f = File(r.app.filesDir, "check/odd.wlbackup").apply { parentFile!!.mkdirs() }
+        val desk = r.door.backups()
+        fun ended() = desk.now.value.let { it !is Step.Working && it !is Step.Idle }
+        desk.seen()
+        desk.save(Uri.fromFile(f), "lamp-river-seven-42".toCharArray(), true)
+        r.wait("the backup", 120_000, ::ended)
+        assertEquals(false, (desk.now.value as? Step.Saved)?.addsUp)
+        r.go(Scr.S294).see(r.s(R.string.saved_with_wrong_sums))
+        r.go(Scr.S296)
+        desk.seen()
+        desk.read(Uri.fromFile(f), "lamp-river-seven-42".toCharArray())
+        r.wait("the restore", 120_000, ::ended)
+        assertEquals(false, (desk.now.value as? Step.Ready)?.staged?.addsUp)
+        r.see(r.s(R.string.backup_wrong_sums), r.s(R.string.replace_))
+        desk.seen()
+        f.delete()
+        r.clean()
     }
 }

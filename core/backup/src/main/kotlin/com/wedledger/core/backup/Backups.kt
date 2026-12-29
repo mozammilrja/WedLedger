@@ -33,7 +33,15 @@ import net.zetetic.database.sqlcipher.SQLiteDatabase
 import net.zetetic.database.sqlcipher.SQLiteDatabaseHook
 
 /** A restore that was read, checked and prepared. Nothing of the app's own data has been touched so far. */
-class Staged internal constructor(val manifest: Manifest)
+class Staged
+internal constructor(
+    val manifest: Manifest,
+    /**
+     * Whether all its sums agree. If not, the user is told and decides: the file is complete and undamaged, and it may
+     * be the only one there is.
+     */
+    val addsUp: Boolean,
+)
 
 /**
  * Backups as one file that only its password opens, on this phone or any other. See [BackupCrypto] for the envelope,
@@ -83,12 +91,15 @@ constructor(
             }
         }
 
+    /** Whether all sums agree in every wedding, money and stock. */
+    suspend fun addsUp(): Boolean = withContext(io) { com.wedledger.core.data.Hub.sound(db, time.today()) }
+
     /** Whether the database in use is undamaged and its sums agree. */
     suspend fun intact(): Boolean =
         withContext(io) {
             db.openHelper.readableDatabase.query("PRAGMA quick_check").use {
                 it.moveToFirst() && it.getString(0).equals("ok", true)
-            } && com.wedledger.core.data.Hub.sound(db, time.today())
+            } && addsUp()
         }
 
     private val version: String
@@ -125,6 +136,17 @@ constructor(
                 val rows = LinkedHashMap<String, Long>()
                 val weddings = ArrayList<PackedWedding>()
                 open(copy, once).use { d ->
+                    // Restore business data only. Never transfer a writer lease, credentials or a stale outbox.
+                    val triggers =
+                        d.rawQuery("SELECT name FROM sqlite_master WHERE type='trigger' AND name GLOB 'wl_*'", null)
+                            .use { c -> buildList { while (c.moveToNext()) add(c.getString(0)) } }
+                    triggers.forEach { name ->
+                        require(name.matches(Regex("[A-Za-z0-9_]+")))
+                        d.execSQL("DROP TRIGGER `$name`")
+                    }
+                    listOf("wl_link", "wl_out", "wl_in", "wl_history", "wl_audit").forEach {
+                        d.execSQL("DROP TABLE IF EXISTS `$it`")
+                    }
                     d.names().forEach { t -> rows[t] = d.number("SELECT COUNT(*) FROM `$t`") }
                     d.rawQuery("SELECT title, startDate, mode, status FROM weddings ORDER BY createdAt", null).use { c
                         ->
@@ -170,14 +192,15 @@ constructor(
     ): Manifest {
         var begun = false
         try {
+            // Opened and closed in one block: a file opened in a block that is cancelled as it ends would stay open.
             val m =
                 withContext(io) {
-                        (context.contentResolver.openOutputStream(uri, "wt") ?: throw java.io.IOException("no stream"))
-                    }
-                    .use { out ->
-                        begun = true
-                        write(out, password, withDocuments, progress)
-                    }
+                    (context.contentResolver.openOutputStream(uri, "wt") ?: throw java.io.IOException("no stream"))
+                        .use { out ->
+                            begun = true
+                            write(out, password, withDocuments, progress)
+                        }
+                }
             val read = check(uri, password)
             if (read != m) throw BadBackup(BadBackup.Why.DAMAGED, "read back differently")
             val at = m.createdAt
@@ -234,6 +257,12 @@ constructor(
     suspend fun check(uri: Uri, password: CharArray): Manifest =
         withContext(io) { input(uri).use { BackupCrypto.decrypt(password, it) { s -> Package.read(s) } } }
 
+    /** With what Android would clear away for it, such as the caches of other apps. */
+    private fun roomLeft(): Long =
+        context.getSystemService(android.os.storage.StorageManager::class.java).let {
+            it.getAllocatableBytes(it.getUuidForPath(context.filesDir))
+        }
+
     private fun input(uri: Uri): InputStream =
         context.contentResolver.openInputStream(uri) ?: throw java.io.IOException("no stream")
 
@@ -254,7 +283,7 @@ constructor(
                                     s,
                                     { x ->
                                         val need = x.database.size * 3 + x.documents.sumOf { it.size } + SPARE
-                                        if (context.filesDir.usableSpace < need) throw BadBackup(BadBackup.Why.NO_SPACE)
+                                        if (roomLeft() < need) throw BadBackup(BadBackup.Why.NO_SPACE)
                                         if (x.schema > WedLedgerDatabase.VERSION)
                                             throw BadBackup(BadBackup.Why.NEWER_VERSION)
                                     },
@@ -276,13 +305,12 @@ constructor(
                         for ((t, n) in m.rows) if (d.number("SELECT COUNT(*) FROM `$t`") != n)
                             throw BadBackup(BadBackup.Why.INCOMPLETE, t)
                     }
-                    // Now under this phone's own key. Opening it with Room runs the migrations, and the ledger's own
-                    // proofs are the last test.
+                    // Now under this phone's own key. Opening it with Room runs the migrations, and then the ledger's
+                    // own proofs are worked out.
                     copy(arrived, DatabaseKey.raw(once), swap.stagedDatabase, key.forSqlCipher(), raw = true)
                     once.fill(0)
                     arrived.delete()
-                    sound(swap.stagedDatabase)
-                    Staged(m)
+                    Staged(m, sound(swap.stagedDatabase))
                 } catch (e: Throwable) {
                     swap.discard()
                     throw e
@@ -294,7 +322,7 @@ constructor(
 
     fun discard() = swap.discard()
 
-    private suspend fun sound(f: File) {
+    private suspend fun sound(f: File): Boolean {
         val d =
             Vault.builder(context, f.path)
                 .openHelperFactory {
@@ -302,8 +330,9 @@ constructor(
                 }
                 .build()
         try {
-            if (!Hub.sound(d, time.today())) throw BadBackup(BadBackup.Why.DOES_NOT_ADD_UP)
+            val fine = Hub.sound(d, time.today())
             d.openHelper.writableDatabase.query("PRAGMA wal_checkpoint(TRUNCATE)").use { it.moveToFirst() }
+            return fine
         } finally {
             d.close()
         }
