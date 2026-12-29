@@ -47,10 +47,13 @@ class Robot(private val rule: AndroidComposeTestRule<*, MainActivity>) {
 
     // ---- doing
     private fun named(text: String) = hasText(text, ignoreCase = true) or hasContentDescription(text, ignoreCase = true)
-    fun tap(text: String, n: Int = 0): Robot { val m = named(text) and hasClickAction() and isEnabled(); wait("button “$text”") { reach(m) }; val all = rule.onAllNodes(m); val i = if (n < 0) nodes(m).size + n else n; runCatching { all[i].performScrollTo() }; all[i].performClick(); rule.waitForIdle(); return this }
+    /** The app ignores a second tap within a third of a second, so nobody opens a page twice. A person is never that fast. */
+    private var last = 0L
+    private fun likeAPerson() { val gap = android.os.SystemClock.uptimeMillis() - last; if (gap < 380) Thread.sleep(380 - gap); last = android.os.SystemClock.uptimeMillis() }
+    fun tap(text: String, n: Int = 0): Robot { likeAPerson(); val m = named(text) and hasClickAction() and isEnabled(); wait("button “$text”") { reach(m) }; val all = rule.onAllNodes(m); val i = if (n < 0) nodes(m).size + n else n; runCatching { all[i].performScrollTo() }; all[i].performClick(); rule.waitForIdle(); return this }
     fun tap(id: Int, n: Int = 0) = tap(s(id), n)
     /** The first thing to tap whose text contains [part]: a row with a name, an amount and more. */
-    fun open(part: String, n: Int = 0): Robot { val m = (hasText(part, substring = true, ignoreCase = true) or hasContentDescription(part, substring = true, ignoreCase = true)) and hasClickAction() and hasSetTextAction().not(); wait("row with “$part”") { reach(m) }; runCatching { one(m, n).performScrollTo() }; one(m, n).performClick(); rule.waitForIdle(); return this }
+    fun open(part: String, n: Int = 0): Robot { likeAPerson(); val m = (hasText(part, substring = true, ignoreCase = true) or hasContentDescription(part, substring = true, ignoreCase = true)) and hasClickAction() and hasSetTextAction().not(); wait("row with “$part”") { reach(m) }; runCatching { one(m, n).performScrollTo() }; one(m, n).performClick(); rule.waitForIdle(); return this }
     /** Counted from the end when negative. */
     private fun one(m: SemanticsMatcher, n: Int) = rule.onAllNodes(m)[if (n < 0) nodes(m).size + n else n]
     fun type(label: String, value: String, n: Int = 0): Robot { val m = hasContentDescription(label, ignoreCase = true) and hasSetTextAction(); wait("field “$label”") { reach(m) }; runCatching { one(m, n).performScrollTo() }; one(m, n).performTextReplacement(value); rule.waitForIdle(); return this }
@@ -61,6 +64,8 @@ class Robot(private val rule: AndroidComposeTestRule<*, MainActivity>) {
         wait("choice “$option” in “$label”") { reach(o) }; rule.onAllNodes(o).onLast().performClick(); rule.waitForIdle(); return this }
     fun pick(label: Int, option: String, n: Int = 0) = pick(s(label), option, n)
     fun toggle(id: Int) = tap(s(id))
+    /** Time that only the app's own clock knows: pauses and messages in a test end when it is moved. */
+    fun later(ms: Long): Robot { rule.mainClock.advanceTimeBy(ms); rule.waitForIdle(); return this }
     fun back(): Robot { rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }; rule.waitForIdle(); return this }
     /** Straight to a screen, the way a tapped reminder opens one. */
     fun go(scr: Scr, arg: String? = null): Robot { rule.runOnUiThread { rule.activity.startActivity(Intent(rule.activity, MainActivity::class.java).putExtra(Reminders.SCREEN, scr.id).putExtra(Reminders.ARG, arg)) }; return at(scr) }
@@ -79,7 +84,7 @@ class Robot(private val rule: AndroidComposeTestRule<*, MainActivity>) {
     fun until(what: String, f: () -> Boolean) = wait(what) { f() }
 
     /** An empty app that has been introduced already. */
-    fun clean(): Robot { behind { for (w in database().records().listWedding()) setup().erase(w.id); preferences().change { com.wedledger.core.data.Prefs(onboarded = true, lang = lang, blockScreenshots = false) }; lock().pin.remove(); lock().unlocked() }; return this }
+    fun clean(): Robot { behind { for (w in database().records().listWedding()) backups().portable.forget(setup().erase(w.id)); preferences().change { com.wedledger.core.data.Prefs(onboarded = true, lang = lang, blockScreenshots = false) }; lock().pin.remove(); lock().unlocked() }; return this }
     /** A wedding made with the app's own first pages. */
     fun wedding(one: String, two: String, side: Int, budget: String, guests: String = "", city: String = "Lucknow"): Robot { go(Scr.S017); type(R.string.partner_1, one); type(R.string.partner_2, two); type(R.string.primary_city_state, city); tap(side); if (guests.isNotEmpty()) type(R.string.estimated_guests, guests); tap(R.string.set_wedding_dates); at(Scr.S018); tap(R.string.next_month); tap(R.string.next_month); tap(R.string.next_month)
         val main = java.time.YearMonth.now().plusMonths(3).atDay(14); tap(com.wedledger.core.model.Format.date(main, lang)); tap(R.string.set_initial_budget); at(Scr.S019); type(R.string.total_wedding_budget, budget); tap(R.string.create_wedding); at(Scr.S020); see(budget.toLong().let { rupees(it) }); tap(R.string.open_home_dashboard); return at(Scr.S039) }

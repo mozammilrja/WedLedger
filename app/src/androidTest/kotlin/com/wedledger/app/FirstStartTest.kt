@@ -14,8 +14,10 @@ import org.junit.runner.RunWith
 /** The first minutes with the app: twenty pages from the title to the own wedding, once in English and once in Hindi, with and without a PIN. */
 @RunWith(AndroidJUnit4::class)
 class FirstStartTest {
-    @get:Rule val rule = createAndroidComposeRule<MainActivity>(); private val r by lazy { Robot(rule) }
-    private fun fresh() { r.clean(); r.behind { preferences().change { Prefs(lang = null, blockScreenshots = false) } }; rule.activityRule.scenario.recreate(); rule.waitForIdle(); r.at(Scr.S001) }
+    /** Runs before the window opens: an app that was just installed. */
+    @get:Rule(order = 0) val installed = object : org.junit.rules.ExternalResource() { override fun before() { val c = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>(); val door = dagger.hilt.android.EntryPointAccessors.fromApplication(c, TestDoor::class.java); kotlinx.coroutines.runBlocking { for (w in door.database().records().listWedding()) door.setup().erase(w.id); door.preferences().change { Prefs(lang = null, blockScreenshots = false) } }; door.lock().pin.remove(); door.lock().unlocked(); if (android.os.Build.VERSION.SDK_INT >= 33) c.getSystemService(android.app.LocaleManager::class.java).applicationLocales = android.os.LocaleList.getEmptyLocaleList() } }
+    @get:Rule(order = 1) val rule = createAndroidComposeRule<MainActivity>(); private val r by lazy { Robot(rule) }
+    private fun fresh() { r.at(Scr.S001) }
     private fun pin(p: String) { for (c in p) r.tap(c.toString()) }
 
     @Test fun inEnglishWithAPin() { fresh(); assertTrue("nothing is there before the user makes it", r.behind { database().records().listWedding() }.isEmpty()); r.tap(R.string.get_started).at(Scr.S002).tap(R.string.next_financial_precision).at(Scr.S003).tap(R.string.next_offline_privacy).at(Scr.S004).tap(R.string.choose_language).at(Scr.S005).tap(R.string.continue_to_theme).at(Scr.S006).tap(R.string._continue).at(Scr.S007).tap(R.string.set_up_offline_mode).at(Scr.S008).tap(R.string.continue_to_permissions).at(Scr.S009)
