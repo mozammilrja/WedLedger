@@ -140,11 +140,9 @@ internal fun FamilyPage(project: String?) {
     var edit by remember { mutableStateOf<Relative?>(null) }
     var out by remember { mutableStateOf<Relative?>(null) }
     LaunchedEffect(s.signedIn, l?.project) {
-        if (s.signedIn) desk.look(b?.wedding?.id, if (l != null) Look.FAMILY else Look.OFFERS)
-    }
-    // One question after the other: the desk does one thing at a time.
-    LaunchedEffect(s.busy, s.relatives) {
-        if (s.signedIn && !s.busy && l != null && s.relatives != null && s.offers == null) desk.look(null, Look.OFFERS)
+        if (!s.signedIn) return@LaunchedEffect
+        if (l != null) desk.look(l.wedding, Look.FAMILY)
+        if (s.offers == null) desk.look(null, Look.OFFERS)
     }
     Page(Scr.CO02, title = t(R.string.family_members)) {
         answers(s)
@@ -285,7 +283,12 @@ private fun Board(project: String, me: Membership?) {
     val owner = s.links.any { it.project == project }
     val g = me?.grant
     var write by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(s.signedIn, project, g) { if (s.signedIn && (owner || g != null)) desk.board(project, g) }
+    LaunchedEffect(s.signedIn, project, g, owner) {
+        if (!s.signedIn) return@LaunchedEffect
+        if (owner || g != null) desk.board(project, g)
+        // Opened on its own, the page doesn't know yet in which families this account takes part.
+        else if (s.memberships == null) desk.look(null, Look.OFFERS)
+    }
     val leave =
         rememberAsk(t(R.string.leave_family), t(R.string.leave_family_note), t(R.string.leave_), danger = true) {
             me?.let(desk::leave)
@@ -310,6 +313,10 @@ private fun Board(project: String, me: Membership?) {
         answers(s)
         if (!s.signedIn) signInFirst(s, go)
         if (me != null) block { Note(t(R.string.board_of, me.from), Sym.Group) }
+        if (s.signedIn && !owner && me == null && s.memberships != null)
+            block {
+                Empty(Sym.Group, t(R.string.not_in_this_family), t(R.string.not_in_this_family_note), actionIcon = null)
+            }
         val l = s.posts
         if (l != null && l.isEmpty())
             block { Empty(Sym.Send, t(R.string.nothing_written_yet), t(R.string.family_board_note), actionIcon = null) }

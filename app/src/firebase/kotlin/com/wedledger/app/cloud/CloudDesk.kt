@@ -155,17 +155,22 @@ internal class LiveDesk : ViewModel(), CloudDesk {
             CloudState(there = client != null, google = client?.isLocal == false, user = accounts.ui.value.user)
         )
     override val state: StateFlow<CloudState> = all
+    private var working = false
+    /** Questions that came while something else was being done. They are asked afterwards, each of them once. */
+    private val later = LinkedHashMap<String, () -> Unit>()
 
     init {
         viewModelScope.launch {
             var last: String? = accounts.ui.value.user?.uid
             accounts.ui.collect { a ->
                 // Nothing of one account may be left on the page when another one signs in.
+                if (a.user?.uid != last) later.clear()
                 if (a.user?.uid != last)
                     all.value = CloudState(client != null, client?.isLocal == false, online = all.value.online)
                 last = a.user?.uid
-                all.update { it.copy(user = a.user, busy = a.busy, feedback = a.feedback) }
+                all.update { it.copy(user = a.user, busy = a.busy || working, feedback = a.feedback) }
                 refresh()
+                next()
             }
         }
         if (client != null) {
@@ -211,9 +216,21 @@ internal class LiveDesk : ViewModel(), CloudDesk {
         all.update { it.copy(feedback = null) }
     }
 
+    private fun next() {
+        if (all.value.busy) return
+        val key = later.keys.firstOrNull() ?: return
+        later.remove(key)?.invoke()
+    }
+
+    /** Runs [ask] now or as soon as the desk is free. */
+    private fun ask(key: String, ask: () -> Unit) {
+        if (all.value.busy) later[key] = ask else ask()
+    }
+
     private fun work(done: Feedback? = null, then: () -> Unit = {}, job: suspend (String) -> Unit) {
         val uid = all.value.user?.uid
         if (uid == null || all.value.busy || client == null) return
+        working = true
         all.update { it.copy(busy = true, feedback = null) }
         viewModelScope.launch {
             val result =
@@ -239,15 +256,19 @@ internal class LiveDesk : ViewModel(), CloudDesk {
                         else -> Feedback.ERROR
                     }
                 }
-            all.update { it.copy(busy = false, feedback = result) }
+            working = false
+            all.update { if (it.user?.uid == uid) it.copy(busy = false, feedback = result) else it.copy(busy = false) }
             refresh()
             if (result?.problem != true) then()
+            next()
         }
     }
 
     private fun family(uid: String) = Family(checkNotNull(firestoreOrNull()), uid, all.value.user?.email.orEmpty())
 
-    override fun look(wedding: String?, what: Look) {
+    override fun look(wedding: String?, what: Look) = ask("$what $wedding") { answer(wedding, what) }
+
+    private fun answer(wedding: String?, what: Look) {
         if (!all.value.signedIn) return
         val before = all.value.feedback
         // What was just said stays on the page while it is brought up to date.
@@ -395,13 +416,13 @@ internal class LiveDesk : ViewModel(), CloudDesk {
             }
         }
 
-    override fun board(project: String, g: Grant?) {
-        val before = all.value.feedback
-        work(before) { uid ->
-            val l = family(uid).posts(project, g)
-            all.update { it.copy(posts = l) }
+    override fun board(project: String, g: Grant?) =
+        ask("board") {
+            work(all.value.feedback) { uid ->
+                val l = family(uid).posts(project, g)
+                all.update { it.copy(posts = l) }
+            }
         }
-    }
 
     override fun post(
         project: String,

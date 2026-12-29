@@ -2997,6 +2997,8 @@
     <string name="not_in_ledger">%1$s खाते में नहीं</string>
     <string name="not_in_the_catalogue">सूची में नहीं</string>
     <string name="not_in_the_file">फ़ाइल में नहीं</string>
+    <string name="not_in_this_family">आप अब इस परिवार में शामिल नहीं हैं</string>
+    <string name="not_in_this_family_note">मालिक ने आपकी पहुँच बंद की है या आपने इसे छोड़ दिया है। नया निमंत्रण मिलने पर संदेश फिर दिखेंगे।</string>
     <string name="not_invited_here">यह परिवार इस समारोह में आमंत्रित नहीं है।</string>
     <string name="not_invited_yet">अभी किसी समारोह में आमंत्रित नहीं।</string>
     <string name="not_known">पता नहीं</string>

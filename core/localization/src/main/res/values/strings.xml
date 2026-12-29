@@ -2997,6 +2997,8 @@
     <string name="not_in_ledger">%1$s not in the ledger</string>
     <string name="not_in_the_catalogue">Not in the catalogue</string>
     <string name="not_in_the_file">Not in the file</string>
+    <string name="not_in_this_family">You no longer take part in this family</string>
+    <string name="not_in_this_family_note">The owner has ended your access, or you left. A new invitation opens the board again.</string>
     <string name="not_invited_here">This family isn\'t invited to this ceremony.</string>
     <string name="not_invited_yet">Not invited to any ceremony yet.</string>
     <string name="not_known">Not known</string>

@@ -53,9 +53,9 @@ class FirstStartTest {
             "nothing is there before the user makes it",
             r.behind { database().records().listWedding() }.isEmpty(),
         )
-        r.tap(R.string.get_started)
+        r.tap(R.string.begin_your_wedding_ledger)
             .at(Scr.S002)
-            .tap(R.string.next_financial_precision)
+            .tap(R.string.next_financial_clarity)
             .at(Scr.S003)
             .tap(R.string.next_offline_privacy)
             .at(Scr.S004)
@@ -119,7 +119,11 @@ class FirstStartTest {
     @Test
     fun inHindiWithoutAPin() {
         fresh()
-        r.tap(R.string.get_started).at(Scr.S002).tap(R.string.skip_introduction).at(Scr.S005).open("हिन्दी (Hindi)")
+        r.tap(R.string.begin_your_wedding_ledger)
+            .at(Scr.S002)
+            .tap(R.string.skip_introduction)
+            .at(Scr.S005)
+            .open("हिन्दी (Hindi)")
         r.lang = Lang.HI
         r.see(r.s(R.string.continue_to_theme))
         r.tap(R.string.continue_to_theme).at(Scr.S006).open(r.s(R.string.dark_mode))

@@ -232,3 +232,5 @@ you	You	आप
 you_	%1$s (you)	%1$s (आप)
 you_are_invited	You are invited	आपको बुलाया गया है
 google_drive_backup_title	Google Drive encrypted backup	Google Drive में एन्क्रिप्टेड बैकअप
+not_in_this_family	You no longer take part in this family	आप अब इस परिवार में शामिल नहीं हैं
+not_in_this_family_note	The owner has ended your access, or you left. A new invitation opens the board again.	मालिक ने आपकी पहुँच बंद की है या आपने इसे छोड़ दिया है। नया निमंत्रण मिलने पर संदेश फिर दिखेंगे।
