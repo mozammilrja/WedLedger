@@ -6,7 +6,7 @@ What WedLedger 1.0.0 doesn't do, does differently from the design, or hasn't bee
 
 - **No physical phone was used.** Everything was tested on Android 16 emulators and with automated tests on a computer. Speed, camera quality, fingerprint readers, battery use and the key stores of different makers can only be judged on real phones. The brief asked for no access to physical phones without separate permission.
 - **The release isn't signed.** No signing key existed and none was made, because it decides about all future updates. INSTALL.md says how the owner signs.
-- **Reading papers was measured on 65 painted documents.** They look like Indian bills, slips and lists, but they are drawn by a program, not photographed. The rules were improved on the same documents. OCR_BENCHMARK.md has the numbers, also for documents the rules had never seen.
+- **Reading papers was measured on 119 synthetic documents.** They look like Indian bills, slips and lists, but they are drawn by a program, not photographed. The rules were tuned on 113 documents and evaluated on six fresh ones. OCR_BENCHMARK.md has the numbers, also for documents the rules had never seen.
 - **Real handwriting is unmeasured** and will often be read wrongly. The app says so, marks what it isn't sure about, and lets everything be typed.
 - **No lawyer, accountant or scholar has checked the texts.** Tax rates, the notice period of the Special Marriage Act and the lists of ceremonies are planning aids, and the app says so where they appear.
 
@@ -14,7 +14,7 @@ What WedLedger 1.0.0 doesn't do, does differently from the design, or hasn't bee
 
 - **Urdu and Arabic can't be read** by the recognition that works offline. The photo is kept, and the figures are typed by hand.
 - **Speaking an expense** works only on phones whose maker ships Android's on-device speech recognition for English or Hindi. On other phones the page says so and offers typing. Nothing spoken is ever sent anywhere.
-- **No syncing between two phones.** The app never goes online. Two families can exchange a backup or an export, but not work on the same books at the same time.
+- **The offline edition has no sync.** A separate Firebase edition was tested against local emulators. Two families can exchange a backup or an export, but not work on the same books at the same time.
 - **No automatic reading of bank or UPI accounts.** Statements can be imported as CSV or as a photo. A screenshot of a payment never counts as proof that the money arrived.
 - **A forgotten backup password can't be recovered** by anybody.
 

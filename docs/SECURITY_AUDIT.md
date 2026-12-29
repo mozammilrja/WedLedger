@@ -1,6 +1,8 @@
-# Security audit
+# Offline edition security review
 
 As of 29 December 2026. What is claimed here was either tested on an Android 16 emulator (marked *phone*) or by automated tests on a computer (marked *computer*). No outside company has looked at the app, and no physical phone was used.
+
+The optional Firebase edition uses network access. Five automated workflows passed against local Authentication and Firestore emulators, including rejection of unauthorized ledger reads, posts outside a relative's grant and access after removal. This does not establish production Firebase configuration or live service security.
 
 ## What is to be protected, and from whom
 

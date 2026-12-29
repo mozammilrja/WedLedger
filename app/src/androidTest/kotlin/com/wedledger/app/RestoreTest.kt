@@ -173,6 +173,7 @@ class RestoreTest {
         val s = wait()
         assertTrue("$s", s is Step.Ready)
         assertEquals("nothing is changed before the yes", File(dir, "other.txt").readText(), print())
+        File(dir, "ready-to-restore").writeText("ok")
         desk.accept((s as Step.Ready).staged)
     }
 
@@ -184,6 +185,7 @@ class RestoreTest {
         r.go(Scr.S021).see(r.rupees(979_500))
         r.go(Scr.S296).see(r.s(R.string.before_the_last_restore))
         r.picture("restored")
+        File(dir, "restored-and-compared").writeText("ok")
         r.door.backups().backups.undo()
     }
 

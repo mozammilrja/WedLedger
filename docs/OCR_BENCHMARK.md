@@ -23,3 +23,9 @@ The six fresh examples cover produce, a Hindi grocery bill, catering, a UPI paym
 Run `scripts/test.sh core:reading` to replay the recorded words and enforce regression thresholds. To exercise recognition, start the project emulator with `scripts/phone.sh start 36` and run `ARGS="-e set holdout" scripts/on_phone.sh core:scan com.wedledger.core.scan.OcrBenchmark` with a freshly built test APK. Use `-e set unseen` for the 48-document group or omit ARGS for the original 65. The app writes tab-separated records under files/ocr in the scan test package. Columns give document ID, preparation milliseconds, recognition milliseconds, edge status and serialized recognition output.
 
 The six new clean scans took 7.23–13.20 seconds each for recognition alone during concurrent release compilation and emulator tests. This run exceeded the three-second target. Measure again on representative hardware without build contention.
+
+## Review examples
+
+The recognition engine returned 28,750 for a synthetic ₹8,750 payment. The parser flagged the amount for review. A Hindi invoice number was missed, and the catering bill had a wrapped line with a misread label or amount. The thermal shopping list lost one quantity. These errors are included in the results above.
+
+An isolated rerun of the clean pages gave a 4.22-second median for recognition. See [timing details](PERFORMANCE_REPORT.md).
