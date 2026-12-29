@@ -37,8 +37,13 @@ import kotlinx.coroutines.SupervisorJob
 /** The day on which the design's examples make sense: 42 days before the wedding. */
 class FixedClock(var day: LocalDate = LocalDate.of(2027, 10, 31)) : TimeSource { private var n = 0L; override fun nowMillis() = day.toEpochDay() * 86_400_000 + ++n * 1000; override fun today() = day; override fun zone(): java.time.ZoneId = ZoneOffset.UTC }
 
+/** A corner of its own for the made-up wedding: on a phone the installed app keeps its settings and files under the usual names. */
+private class Aside(base: Context) : android.content.ContextWrapper(base) { private val at = File(base.filesDir, "aside/${newId()}").apply { mkdirs() }
+    override fun getApplicationContext(): Context = this; override fun getFilesDir() = File(at, "files").apply { mkdirs() }; override fun getNoBackupFilesDir() = File(at, "none").apply { mkdirs() }; override fun getCacheDir() = File(at, "cache").apply { mkdirs() }; override fun getDatabasePath(name: String) = File(File(at, "databases").apply { mkdirs() }, name); override fun getSharedPreferences(name: String, mode: Int) = super.getSharedPreferences("aside-${at.name}-$name", mode) }
+
 /** The real repositories over a database in memory, filled with a made-up wedding whose figures are those of the design, so both can be laid side by side. */
-class World(private val context: Context, val clock: FixedClock = FixedClock()) {
+class World(real: Context, val clock: FixedClock = FixedClock()) {
+    private val context: Context = Aside(real)
     val db: WedLedgerDatabase = Room.inMemoryDatabaseBuilder(context, WedLedgerDatabase::class.java).addCallback(Vault.ForeignKeys).allowMainThreadQueries().build(); private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val desk = Desk(db, clock); val ledger = Ledger(desk); val pantry = Pantry(desk); val registry = Registry(desk); val setup = Setup(db, clock); val preferences = PreferenceStore(context, scope); val hub = Hub(db, preferences, clock, scope, Dispatchers.IO, Dispatchers.Default)
     /** Papers are kept as the app keeps them, only the key isn't in the phone's key store, which a computer doesn't have. */

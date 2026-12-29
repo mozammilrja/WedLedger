@@ -15,18 +15,20 @@ enum class Tab(val icon: String) {
 /** Where the user is: a screen and what it shows, usually the id of a record. */
 @Serializable data class At(val screen: String, val arg: String? = null)
 
-/** Moves between screens. A second tap while a screen is still opening does nothing. */
+/** Moves between screens. A second tap while a screen is still opening does nothing. [replaced] is for tests, which only want to know where it would go. */
 class Go(private val nav: NavController?, private val replaced: ((At) -> Unit)? = null) {
     private var last = 0L
     private fun once(f: () -> Unit) { val now = android.os.SystemClock.elapsedRealtime(); if (now - last > 350) { last = now; f() } }
-    operator fun invoke(s: Scr, arg: String? = null) = once { replaced?.invoke(At(s.id, arg)) ?: nav?.navigate(At(s.id, arg)) }
-    fun back() { nav?.let { if (!it.popBackStack()) it.navigate(At(Scr.S021.id)) } }
-    fun tab(t: Tab) = once { nav?.navigate(At(t.start.id)) { popUpTo(0) { inclusive = t == Tab.HOME }; if (t != Tab.HOME) popUpTo(At(Scr.S021.id)); launchSingleTop = true } }
+    /** Tells a test where this leads, or does it. */
+    private fun lead(to: At, f: (NavController) -> Unit) { if (replaced != null) replaced.invoke(to) else nav?.let(f) }
+    operator fun invoke(s: Scr, arg: String? = null) = if (replaced != null) replaced.invoke(At(s.id, arg)) else once { nav?.navigate(At(s.id, arg)) }
+    fun back() = lead(At("back")) { if (!it.popBackStack()) it.navigate(At(Scr.S021.id)) }
+    fun tab(t: Tab) = if (replaced != null) replaced.invoke(At(t.start.id)) else once { nav?.navigate(At(t.start.id)) { popUpTo(0) { inclusive = t == Tab.HOME }; if (t != Tab.HOME) popUpTo(At(Scr.S021.id)); launchSingleTop = true } }
     /** Leaves the form it is called from, so "back" doesn't lead into it again. */
-    fun instead(s: Scr, arg: String? = null) { nav?.popBackStack(); nav?.navigate(At(s.id, arg)) }
+    fun instead(s: Scr, arg: String? = null) = lead(At(s.id, arg)) { it.popBackStack(); it.navigate(At(s.id, arg)) }
     /** Back to a screen that is still open below, past everything that was opened from it. */
-    fun backTo(s: Scr) { nav?.let { if (!it.popBackStack(At(s.id), false) && !it.popBackStack()) home() } }
-    fun home() { nav?.navigate(At(Scr.S021.id)) { popUpTo(0) { inclusive = true } } }
+    fun backTo(s: Scr) = lead(At(s.id)) { if (!it.popBackStack(At(s.id), false) && !it.popBackStack()) home() }
+    fun home() = lead(At(Scr.S021.id)) { it.navigate(At(Scr.S021.id)) { popUpTo(0) { inclusive = true } } }
 }
 val LocalGo = staticCompositionLocalOf { Go(null) }
 

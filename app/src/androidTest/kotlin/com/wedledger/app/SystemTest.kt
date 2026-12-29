@@ -1,0 +1,40 @@
+package com.wedledger.app
+
+import android.app.NotificationManager
+import android.content.Context
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.wedledger.core.data.*
+import com.wedledger.core.database.WedLedgerDatabase
+import com.wedledger.core.localization.R
+import com.wedledger.core.model.*
+import com.wedledger.core.testing.Samples
+import com.wedledger.core.ui.Scr
+import java.io.File
+import java.time.LocalDate
+import net.zetetic.database.sqlcipher.SQLiteDatabase
+import org.junit.Assert.*
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/** What only a phone can prove: encryption on the disk, the key in Android's key store, the lock, notifications, and that no wedding sees another one. */
+@RunWith(AndroidJUnit4::class)
+class SystemTest {
+    @get:Rule val rule = createAndroidComposeRule<MainActivity>(); private val r by lazy { Robot(rule) }
+    private fun files() = r.app.filesDir.parentFile!!.walkTopDown().filter { it.isFile && "code_cache" !in it.path && "profile" !in it.path }.toList()
+
+    @Test fun everythingOnTheDiskIsEncrypted() { r.clean(); r.wedding("Zarminagul", "Vikramaditya", R.string.joint, "1500000"); r.expense("Chandelierhire", "77777", "Decoration", paid = "77777", ref = "UTRSECRET99"); val w = r.books.wedding.id; r.behind { documents().add(w, Side.SHARED, painted(Samples.ALL.first()).inputStream(), "Paper", "image/png", DocKind.BILL); ledger().saveMahr(w, "m", Mahr("m", w, 75_000.rupees, otherItems = "Zamzamwater")) }
+        r.behind { database().openHelper.writableDatabase.query("PRAGMA wal_checkpoint(FULL)").use { it.moveToFirst() } }; val db = r.app.getDatabasePath(WedLedgerDatabase.NAME); assertTrue(db.length() > 100_000); assertNotEquals("SQLite format 3", String(db.readBytes(), 0, 15)); val secret = listOf("Zarminagul", "Vikramaditya", "Chandelierhire", "UTRSECRET99", "Zamzamwater"); val open = files().flatMap { f -> val t = f.readText(Charsets.ISO_8859_1); val u = f.readBytes().let { String(it, Charsets.UTF_16LE) }; secret.filter { it in t || it in u }.map { "$it in ${f.path}" } }; assertEquals("readable on the disk", emptyList<String>(), open)
+        val paper = File(r.app.filesDir, "documents").listFiles().orEmpty(); assertEquals(1, paper.size); assertNotEquals("a PNG would begin like this", 0x89.toByte(), paper[0].readBytes()[0]); assertArrayEquals(byteArrayOf(0x89.toByte(), 'P'.code.toByte(), 'N'.code.toByte(), 'G'.code.toByte()), r.behind { documents().open(database().records().listDocument(w).single()).use { it.readBytes().copyOf(4) } })
+        System.loadLibrary("sqlcipher"); for (key in listOf(ByteArray(0), "x'${"00".repeat(32)}'".toByteArray())) assertThrows(Exception::class.java) { SQLiteDatabase.openDatabase(db.path, key, null, SQLiteDatabase.OPEN_READONLY, null, null).use { d -> d.rawQuery("SELECT COUNT(*) FROM sqlite_master", null).use { it.moveToFirst(); it.getLong(0) } } } }
+
+    @Test fun theLockHidesTheAppAndKeepsWhatWasTyped() { r.clean(); r.wedding("Aarav", "Meera", R.string.joint, "1500000"); r.go(Scr.S081).type(R.string.expense_amount, "123456").type(R.string.description, "Half written"); r.behind { lock().pin.set("2580"); preferences().change { it.copy(lockAfterMs = 0) } }; rule.runOnUiThread { r.door.lock().lockNow() }; r.see(r.s(R.string.enter_your_pin)); assertFalse("nothing of the page is left, not even for a screen reader", "Half written" in r.words())
+        for (c in "1111") r.tap(c.toString()); r.see("4"); Thread.sleep(600); rule.waitForIdle(); for (c in "2580") r.tap(c.toString()); r.at(Scr.S081).see("Half written").see("1,23,456"); r.behind { lock().pin.remove(); preferences().change { it.copy(lockAfterMs = 60_000) } } }
+
+    @Test fun reminderArrives() { r.clean(); r.wedding("Aarav", "Meera", R.string.joint, "1500000"); val w = r.books.wedding.id; val m = r.app.getSystemService(NotificationManager::class.java); m.cancelAll(); r.behind { ledger().saveMilestone(w, "ms", Milestone("ms", w, Side.SHARED, "Hall instalment", 125_000.rupees, LocalDate.now().minusDays(1))).let { assertTrue("$it", it is com.wedledger.core.common.Outcome.Done) }; preferences().change { it.copy(quietAtNight = false) }; reminders().refresh() }
+        r.until("the notification") { m.activeNotifications.any { it.notification.extras.getCharSequence("android.title").toString().contains("Hall instalment") || it.notification.extras.getCharSequence("android.text").toString().contains("Hall instalment") } }; val n = m.activeNotifications.first { "Hall instalment" in it.notification.extras.getCharSequence("android.title").toString() + it.notification.extras.getCharSequence("android.text") }.notification; assertEquals("the lock screen shows no amount", android.app.Notification.VISIBILITY_PRIVATE, n.visibility); assertFalse("₹" in n.publicVersion?.extras?.getCharSequence("android.text").toString()); m.cancelAll() }
+
+    @Test fun oneWeddingNeverSeesTheOther() { r.clean(); r.wedding("Aarav", "Meera", R.string.joint, "1500000"); r.expense("Hall", "300000", "Venue"); val a = r.books; r.wedding2("Zoya", "Tariq"); r.expense("Tent", "40000", "Decoration", paid = "40000"); val b = r.books; assertNotEquals(a.wedding.id, b.wedding.id); assertEquals(listOf("Tent"), b.expenses.map { it.title }); assertEquals(40_000.rupees, b.total.actual)
+        val refused = r.behind { ledger().pay(b.wedding.id, "x", NewPayment(Payment("px", b.wedding.id, Side.SHARED, 100.rupees, LocalDate.now(), Method.UPI, "x", accountId = b.wedding.id + ":cash"), listOf(a.expenses.single().id to 100.rupees))) }; assertTrue("$refused", refused is com.wedledger.core.common.Outcome.Refused); r.go(Scr.X07, "Hall").hides("₹3,00,000"); r.go(Scr.S022).see("Aarav & Meera", "Zoya & Tariq"); assertEquals(300_000.rupees, r.behind { hub().of(a.wedding.id)!!.first.total.actual }) }
+}

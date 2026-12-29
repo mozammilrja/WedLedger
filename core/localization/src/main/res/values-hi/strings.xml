@@ -220,6 +220,7 @@
     <string name="and_off">और घटे, एकमुश्त</string>
     <string name="android_no_account">ANDROID 12+ · खाता ज़रूरी नहीं</string>
     <string name="android_notification_channels">एंड्रॉइड सूचना चैनल</string>
+    <string name="android_was_asked">Android से कहा गया। भाषा वही लाता है; वेडलेजर ऑफ़लाइन रहता है।</string>
     <string name="androids_own_ear">इस फ़ोन पर Android की अपनी पहचान</string>
     <string name="anonymous_guest">बिना नाम के मेहमान</string>
     <string name="another_code">दूसरा कोड पढ़ें</string>

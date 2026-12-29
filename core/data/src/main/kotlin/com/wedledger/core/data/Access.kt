@@ -3,6 +3,7 @@ package com.wedledger.core.data
 import android.content.Context
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.sqlite.db.SupportSQLiteOpenHelper
 import com.wedledger.core.common.ApplicationScope
@@ -36,7 +37,13 @@ object Vault {
         return builder(context, name).openHelperFactory { KeyedOnFirstUse(it, key::forSqlCipher) }.build()
     }
 
-    fun builder(context: Context, name: String) = Room.databaseBuilder(context, WedLedgerDatabase::class.java, name).setJournalMode(RoomDatabase.JournalMode.WRITE_AHEAD_LOGGING).addCallback(ForeignKeys)
+    /**
+     * How an older database becomes a newer one, step by step. Version 1 is the first that was ever released, so the list is still empty. There is no fallback that would
+     * empty the database when a step is missing: the app would then refuse to open it, and SchemaTest fails long before that.
+     */
+    val MIGRATIONS: Array<Migration> = emptyArray()
+
+    fun builder(context: Context, name: String) = Room.databaseBuilder(context, WedLedgerDatabase::class.java, name).setJournalMode(RoomDatabase.JournalMode.WRITE_AHEAD_LOGGING).addMigrations(*MIGRATIONS).addCallback(ForeignKeys)
 
     object ForeignKeys : RoomDatabase.Callback() { override fun onOpen(db: SupportSQLiteDatabase) { db.execSQL("PRAGMA foreign_keys = ON") } }
 }

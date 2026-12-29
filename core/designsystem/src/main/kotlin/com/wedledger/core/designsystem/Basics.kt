@@ -112,7 +112,7 @@ fun Tag(text: String, tone: Tone = Tone.SOFT, modifier: Modifier = Modifier) {
 @Composable
 fun Panel(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, selected: Boolean = false, tone: Tone? = null, shape: Shape = Radius.card, padding: PaddingValues = PaddingValues(16.dp), gap: Dp = 8.dp, content: @Composable ColumnScope.() -> Unit) {
     val c = Wl.color; val box = when (tone) { null -> c.card; Tone.GOOD -> c.goodBox; Tone.WARN -> c.warnBox; Tone.BAD -> c.badBox; Tone.INFO -> c.infoBox; else -> c.low }
-    Column(modifier.fillMaxWidth().clip(shape).background(box).border(BorderStroke(if (selected) 2.dp else 1.dp, if (selected) c.primary else c.hairline), shape).then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier).padding(padding), Arrangement.spacedBy(gap)) { androidx.compose.runtime.CompositionLocalProvider(LocalOnCard provides (tone == null)) { content() } }
+    Column(modifier.fillMaxWidth().clip(shape).background(box).border(BorderStroke(if (selected) 2.dp else 1.dp, if (selected) c.primary else c.hairline), shape).then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick).then(if (selected) Modifier.semantics { this[androidx.compose.ui.semantics.SemanticsProperties.Selected] = true } else Modifier) else Modifier).padding(padding), Arrangement.spacedBy(gap)) { androidx.compose.runtime.CompositionLocalProvider(LocalOnCard provides (tone == null)) { content() } }
 }
 
 /** An empty place that can be filled: dashed edge, one action. */

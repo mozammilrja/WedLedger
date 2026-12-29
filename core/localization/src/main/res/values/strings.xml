@@ -220,6 +220,7 @@
     <string name="and_off">And off, fixed</string>
     <string name="android_no_account">ANDROID 12+ · NO ACCOUNT REQUIRED</string>
     <string name="android_notification_channels">Android Notification Channels</string>
+    <string name="android_was_asked">Android was asked. It loads the language itself; WedLedger stays offline.</string>
     <string name="androids_own_ear">Android\'s own recognizer on this phone</string>
     <string name="anonymous_guest">Anonymous guest</string>
     <string name="another_code">Read another code</string>

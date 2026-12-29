@@ -6,7 +6,7 @@ import com.wedledger.core.inventory.KitchenRecords
 import com.wedledger.core.model.Wedding
 
 /** All money records of a wedding. Call it inside a transaction, so the tables belong to the same moment. */
-internal suspend fun RecordsDao.money(w: Wedding): MoneyRecords = w.id.let { id ->
+suspend fun RecordsDao.money(w: Wedding): MoneyRecords = w.id.let { id ->
     MoneyRecords(
         w, listCategory(id), listCeremony(id), listMember(id), listAccount(id), listVendor(id), listQuote(id), listQuoteLine(id), listContract(id), listMilestone(id), listExpense(id), listExpenseSplit(id), listCredit(id), listPayment(id), listAllocation(id), listRefund(id),
         listDeposit(id), listDepositClose(id), listTransfer(id), listLoan(id), listLoanRepayment(id), listReimbursement(id), listContribution(id), listContributionReceipt(id), listGift(id), listBudgetChange(id),
