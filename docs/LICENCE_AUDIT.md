@@ -29,7 +29,7 @@ Everything else is below 3 % and consists of common phrases. No picture, sound, 
 **Who holds the rights?** All 198 commits of BuildLedger, the 3 of its public copy and all of WedLedger's carry the same person's name, in two spellings. Two points need the owner's confirmation:
 
 1. The commits carry an **email address at a company's domain**. If the work was done for an employer, on its time or its equipment, the employer may hold the rights. Check your contract, or get a short written release, before publishing either app.
-2. Most commits name an AI assistant as co-author. AI vendors generally leave the output to the user, but whether purely generated passages are protected by copyright at all is unsettled in many countries.
+2. Both apps were written with the help of an AI assistant. AI vendors generally leave the output to the user, but whether purely generated passages are protected by copyright at all is unsettled in many countries.
 
 BuildLedger's published version stays under the GPL for everybody who has it. Using parts of it in WedLedger changes nothing about that.
 
