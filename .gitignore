@@ -39,3 +39,6 @@ service-account*.json
 /.release.*/
 /release.old/
 /verification/handover/
+
+# Old design comparison pictures, kept on this computer only
+/BEFORE_AFTER_SCREENSHOTS/
