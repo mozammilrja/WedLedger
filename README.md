@@ -4,16 +4,78 @@ Native Kotlin and Jetpack Compose wedding planner for Android 12 and later. The 
 
 ## Screenshots
 
+Taken on an Android emulator with invented names and amounts. The app has every screen in English and Hindi, light and dark.
+
+### Start and home
+
 <table>
-<tr><td align="center"><img src="docs/screenshots/img/021_en_light.webp" width="200" alt="Home"><br>Home</td><td align="center"><img src="docs/screenshots/img/341_en_dark.webp" width="200" alt="Traditions"><br>Traditions</td><td align="center"><img src="docs/screenshots/img/061_en_light.webp" width="200" alt="Budget"><br>Budget</td><td align="center"><img src="docs/screenshots/img/141_en_dark.webp" width="200" alt="Guests"><br>Guests</td></tr>
-<tr><td align="center"><img src="docs/screenshots/img/186_en_light.webp" width="200" alt="Catering"><br>Catering</td><td align="center"><img src="docs/screenshots/img/G01_en_dark.webp" width="200" alt="Groceries"><br>Groceries</td><td align="center"><img src="docs/screenshots/img/301_hi_light.webp" width="200" alt="Bill scanning (Hindi)"><br>Bill scanning (Hindi)</td><td align="center"><img src="docs/screenshots/img/400_hi_dark.webp" width="200" alt="Settlement (Hindi)"><br>Settlement (Hindi)</td></tr>
+<tr><td align="center" valign="top"><img src="docs/screenshots/img/001_en_light.webp" width="200" alt="Splash"><br><sub>Splash</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/002_en_dark.webp" width="200" alt="Onboarding Introduction"><br><sub>Onboarding Introduction</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/017_hi_light.webp" width="200" alt="Create First Wedding"><br><sub>Create First Wedding</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/021_en_dark.webp" width="200" alt="Home Dashboard"><br><sub>Home Dashboard</sub></td></tr>
 </table>
 
-**[See all 456 screens](docs/screenshots/README.md)**, each in English and Hindi, light and dark. Taken on an Android emulator with invented names and amounts.
+### Wedding traditions
 
-### All screens
+<table>
+<tr><td align="center" valign="top"><img src="docs/screenshots/img/341_en_light.webp" width="200" alt="Wedding Tradition Selection"><br><sub>Wedding Tradition Selection</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/351_en_dark.webp" width="200" alt="Muslim Wedding Dashboard"><br><sub>Muslim Wedding Dashboard</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/363_hi_light.webp" width="200" alt="Hindu Wedding Dashboard"><br><sub>Hindu Wedding Dashboard</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/371_en_dark.webp" width="200" alt="Buddhist Wedding Dashboard"><br><sub>Buddhist Wedding Dashboard</sub></td></tr>
+<tr><td align="center" valign="top"><img src="docs/screenshots/img/379_en_light.webp" width="200" alt="Christian Wedding Dashboard"><br><sub>Christian Wedding Dashboard</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/387_en_dark.webp" width="200" alt="Sikh Anand Karaj Dashboard"><br><sub>Sikh Anand Karaj Dashboard</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/393_hi_light.webp" width="200" alt="Civil & Court Marriage Dashboard"><br><sub>Civil & Court Marriage Dashboard</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/357_en_dark.webp" width="200" alt="Mahr Overview"><br><sub>Mahr Overview</sub></td></tr>
+</table>
 
-Tap a group to open it.
+### Events and timeline
+
+<table>
+<tr><td align="center" valign="top"><img src="docs/screenshots/img/041_en_light.webp" width="200" alt="Events Dashboard"><br><sub>Events Dashboard</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/SUP-T01_en_dark.webp" width="200" alt="Universal Ceremony Timeline Sync"><br><sub>Universal Ceremony Timeline Sync</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/047_hi_light.webp" width="200" alt="Ceremony Budget Breakdown"><br><sub>Ceremony Budget Breakdown</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/256_en_dark.webp" width="200" alt="Tasks & Reminders Dashboard"><br><sub>Tasks & Reminders Dashboard</sub></td></tr>
+</table>
+
+### Budget, expenses and payments
+
+<table>
+<tr><td align="center" valign="top"><img src="docs/screenshots/img/061_en_light.webp" width="200" alt="Budget Overview"><br><sub>Budget Overview</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/081_en_dark.webp" width="200" alt="Add Expense"><br><sub>Add Expense</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/091_hi_light.webp" width="200" alt="Expense Ledger"><br><sub>Expense Ledger</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/272_en_dark.webp" width="200" alt="Budget vs Actual Variance Report"><br><sub>Budget vs Actual Variance Report</sub></td></tr>
+</table>
+
+### Guests and invitations
+
+<table>
+<tr><td align="center" valign="top"><img src="docs/screenshots/img/141_en_light.webp" width="200" alt="Guests Dashboard"><br><sub>Guests Dashboard</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/142_en_dark.webp" width="200" alt="Guest List Directory & Search"><br><sub>Guest List Directory & Search</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/149_hi_light.webp" width="200" alt="RSVP Tracking & Responses"><br><sub>RSVP Tracking & Responses</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/160_en_dark.webp" width="200" alt="Guest Check-in Scanner"><br><sub>Guest Check-in Scanner</sub></td></tr>
+</table>
+
+### Catering and kitchen
+
+<table>
+<tr><td align="center" valign="top"><img src="docs/screenshots/img/186_en_light.webp" width="200" alt="Catering & Hospitality Dashboard"><br><sub>Catering & Hospitality Dashboard</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/188_en_dark.webp" width="200" alt="Ceremony Menu Planner"><br><sub>Ceremony Menu Planner</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/201_hi_light.webp" width="200" alt="Catering Advance & Balance Due"><br><sub>Catering Advance & Balance Due</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/C01_en_dark.webp" width="200" alt="Halwai & Bawarchi Labour Contract"><br><sub>Halwai & Bawarchi Labour Contract</sub></td></tr>
+</table>
+
+### Groceries and stock
+
+<table>
+<tr><td align="center" valign="top"><img src="docs/screenshots/img/G01_en_light.webp" width="200" alt="Grocery Dashboard"><br><sub>Grocery Dashboard</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/G08_en_dark.webp" width="200" alt="Grocery Requirement List"><br><sub>Grocery Requirement List</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/G14_hi_light.webp" width="200" alt="Add Grocery Purchase"><br><sub>Add Grocery Purchase</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/G21_en_dark.webp" width="200" alt="Grocery Stock Dashboard"><br><sub>Grocery Stock Dashboard</sub></td></tr>
+</table>
+
+### Bill scanning
+
+<table>
+<tr><td align="center" valign="top"><img src="docs/screenshots/img/301_en_light.webp" width="200" alt="Smart Scan Hub"><br><sub>Smart Scan Hub</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/309_en_dark.webp" width="200" alt="Offline English & Hindi OCR Engine"><br><sub>Offline English & Hindi OCR Engine</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/318_hi_light.webp" width="200" alt="Low-Confidence Field Highlighting"><br><sub>Low-Confidence Field Highlighting</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/324_en_dark.webp" width="200" alt="Multi-Bill Bulk Upload & OCR"><br><sub>Multi-Bill Bulk Upload & OCR</sub></td></tr>
+</table>
+
+### Gifts, jewellery and settlement
+
+<table>
+<tr><td align="center" valign="top"><img src="docs/screenshots/img/221_en_light.webp" width="200" alt="Gift Dashboard"><br><sub>Gift Dashboard</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/241_en_dark.webp" width="200" alt="Gold Making & Wastage Calculator"><br><sub>Gold Making & Wastage Calculator</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/362_hi_light.webp" width="200" alt="Muslim Wedding Settlement Summary"><br><sub>Muslim Wedding Settlement Summary</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/400_en_dark.webp" width="200" alt="Universal Wedding Financial Settlement"><br><sub>Universal Wedding Financial Settlement</sub></td></tr>
+</table>
+
+### Reports, security and backup
+
+<table>
+<tr><td align="center" valign="top"><img src="docs/screenshots/img/284_en_light.webp" width="200" alt="PDF & Excel Report Generator"><br><sub>PDF & Excel Report Generator</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/291_en_dark.webp" width="200" alt="App Lock & Biometric Security"><br><sub>App Lock & Biometric Security</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/294_hi_light.webp" width="200" alt="Local Encrypted Backup"><br><sub>Local Encrypted Backup</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/296_en_dark.webp" width="200" alt="Restore From Backup"><br><sub>Restore From Backup</sub></td></tr>
+</table>
+
+### Account, sync and family (Firebase edition)
+
+<table>
+<tr><td align="center" valign="top"><img src="docs/screenshots/img/A01_en_light.webp" width="200" alt="Sign In & Guest Mode"><br><sub>Sign In & Guest Mode</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/SY01_en_dark.webp" width="200" alt="Family Cloud Sync"><br><sub>Family Cloud Sync</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/CO01_hi_light.webp" width="200" alt="Invite Family"><br><sub>Invite Family</sub></td><td align="center" valign="top"><img src="docs/screenshots/img/CO02_en_dark.webp" width="200" alt="Family Members"><br><sub>Family Members</sub></td></tr>
+</table>
+
+### All 456 screens
+
+Tap a group to open it, or see [every screen in all four versions](docs/screenshots/README.md).
 
 <!-- all screens: made by scripts/screens_page.py -->
 <details>
