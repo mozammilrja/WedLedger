@@ -1,8 +1,17 @@
-# Offline edition security review
+# Security review
 
-As of 29 December 2026. What is claimed here was either tested on an Android 16 emulator (marked *phone*) or by automated tests on a computer (marked *computer*). No outside company has looked at the app, and no physical phone was used.
+As of 30 December 2026. What is claimed here was either tested on Android 12 and 16 emulators (marked *phone*) or by automated tests on a computer (marked *computer*). No outside company has looked at the app, and no physical phone was used.
 
 The optional Firebase edition uses network access. Five automated workflows passed against local Authentication and Firestore emulators, including rejection of unauthorized ledger reads, posts outside a relative's grant and access after removal. This does not establish production Firebase configuration or live service security.
+
+## The Firebase edition
+
+- **What leaves the phone:** nothing of the ledger until a verified user switches on sync for a wedding. Then all records of that wedding go to Firestore, **including names, amounts and private Mahr entries**. Scanned pictures don't.
+- **Not end-to-end encrypted.** Google and whoever administers the Firebase project could technically read synced records. The security rules keep out every other user: only the owner's account can read the ledger; relatives see only board messages of their area. 34 tests of the rules and 6 workflows ran against local emulators, none against Google.
+- **Permissions beyond the offline edition:** `INTERNET`, `ACCESS_NETWORK_STATE`, and two that Google's messaging needs. No advertising ID.
+- **Visible to other apps:** also two pages for signing in through a browser, and two entries that only Google Play services may call.
+- **Statistics:** crash reports, performance data and announcements are off until the user acts. ML Kit may report technical usage figures without contents, and that can't be switched off. PRIVACY_POLICY.md says so.
+- **Secrets:** the release holds no emulator address, debug App Check provider, demo project or key.
 
 ## What is to be protected, and from whom
 

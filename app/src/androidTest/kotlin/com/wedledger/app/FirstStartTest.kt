@@ -1,6 +1,8 @@
 package com.wedledger.app
 
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.wedledger.core.data.Prefs
 import com.wedledger.core.localization.R
@@ -77,7 +79,11 @@ class FirstStartTest {
             .at(Scr.S012)
             .tap(R.string.continue_to_pin_security)
             .at(Scr.S013)
-        pin("1234")
+        rule.onNodeWithContentDescription(r.s(R.string.clear)).assertIsNotEnabled()
+        rule.onNodeWithContentDescription(r.s(R.string.delete_last_digit)).assertIsNotEnabled()
+        pin("19")
+        r.tap(R.string.delete_last_digit)
+        pin("234")
         r.see(r.s(R.string.err_pin_weak))
         r.tap(R.string.clear)
         pin("2580")

@@ -1,0 +1,8 @@
+e154f3c413c0889805989232ffde1519fc87f8fb386a36ae114551a534b07a4a  release/WedLedger-1.0.0-release-unsigned.apk
+4515763c0dc7dcac2630a90bfc8b35daf7531262c71cd31591c17b0833531a45  release/WedLedger-1.0.0-release-unsigned.aab
+c1f9a3e7ae2e63932e2fa78bb11c24315b6f337231f1a52ce223333de75706e3  release/WedLedger-1.0.0-debug.apk
+1f2f0e4c135915944ef62817cb002e81f53ea714b5fe8069e1224f332c1884ce  release/WedLedger-1.0.0-verify.apk
+4dd3a03a9ae2e6a9b022eca280935ceb52814dc04a56b5665ffccd1273d0799d  release/WedLedger-1.0.0-mapping.txt
+fd2fb7e2a16a8d7581efb1277dd8860fb2fd6a8e5cc0db0d90eafc9997464ecc  app/build/outputs/apk/firebase/debug/app-firebase-debug.apk
+d0d0a69a488cf8bc937c5cbe1de336ba5e81ccef022efc9f5e0136f2b4403f92  app/build/outputs/apk/firebase/release/app-firebase-release-unsigned.apk
+a32b674d117079d8afdf639feb522e4b6e43f1a3f4f720ba640ed4550a7ca6f4  app/build/outputs/bundle/firebaseRelease/app-firebase-release.aab

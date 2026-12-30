@@ -2,8 +2,19 @@ package com.wedledger.app
 
 import android.app.NotificationManager
 import android.net.Uri
+import android.view.WindowInsets
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.uiautomator.UiDevice
 import com.wedledger.core.backup.Step
 import com.wedledger.core.data.*
 import com.wedledger.core.database.WedLedgerDatabase
@@ -33,6 +44,39 @@ class SystemTest {
             .walkTopDown()
             .filter { it.isFile && "code_cache" !in it.path && "profile" !in it.path }
             .toList()
+
+    @Test
+    fun backDismissesKeyboardAndPreservesTheForm() {
+        r.clean()
+        r.go(Scr.S017)
+        val field = rule.onNode(hasContentDescription(r.s(R.string.partner_1)) and hasSetTextAction())
+        field.performClick().performTextInput("Nisha")
+        fun keyboard() = rule.runOnIdle {
+            rule.activity.window.decorView.rootWindowInsets.isVisible(WindowInsets.Type.ime())
+        }
+        r.until("software keyboard opens") { keyboard() }
+        UiDevice.getInstance(InstrumentationRegistry.getInstrumentation()).pressBack()
+        r.until("software keyboard closes") { !keyboard() }
+        r.at(Scr.S017).see("Nisha")
+        r.type(R.string.partner_2, "Dev").tap(R.string.joint).tap(R.string.set_wedding_dates).at(Scr.S018)
+        r.back().at(Scr.S017).see("Nisha", "Dev")
+    }
+
+    /** Two quick taps on one button: the page opens once, so one step back leads to where the taps were. */
+    @Test
+    fun aDoubleTapOpensAPageOnce() {
+        r.clean()
+        r.go(Scr.S017)
+        r.type(R.string.partner_1, "Nisha").type(R.string.partner_2, "Dev").tap(R.string.joint)
+        val button = rule.onNode(hasText(r.s(R.string.set_wedding_dates), ignoreCase = true) and hasClickAction())
+        button.performTouchInput {
+            click()
+            advanceEventTime(90)
+            click()
+        }
+        r.at(Scr.S018)
+        r.back().at(Scr.S017).see("Nisha", "Dev")
+    }
 
     @Test
     fun everythingOnTheDiskIsEncrypted() {
@@ -225,7 +269,7 @@ class SystemTest {
         desk.seen()
         desk.save(Uri.fromFile(f), "lamp-river-seven-42".toCharArray(), true)
         r.wait("the backup", 120_000, ::ended)
-        assertEquals(false, (desk.now.value as? Step.Saved)?.addsUp)
+        assertEquals("${desk.now.value}", false, (desk.now.value as? Step.Saved)?.addsUp)
         r.go(Scr.S294).see(r.s(R.string.saved_with_wrong_sums))
         r.go(Scr.S296)
         desk.seen()

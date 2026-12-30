@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">WedLedger</string>
-    <color name="start_background">#F7F7F8</color>
-    <color name="mark">#141416</color>
+    <color name="start_background">#FBF7F0</color>
+    <color name="mark">#561930</color>
+    <color name="mark_ring">#B08A4A</color>
     <color name="icon_background">#FFFFFF</color>
     <style name="Theme.WedLedger" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/start_background</item>

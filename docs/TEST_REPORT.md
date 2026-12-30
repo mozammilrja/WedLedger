@@ -1,3 +1,7 @@
+# Tests
+
+**The results that count for the release are in FINAL_ACCEPTANCE_REPORT.md and DEVICE_COMPATIBILITY_REPORT.md (30 December 2026).** What follows is the earlier record.
+
 # Verification on 29 December 2026
 
 ## Local checks

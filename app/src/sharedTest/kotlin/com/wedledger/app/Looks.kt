@@ -55,15 +55,19 @@ internal object Looks {
             else "differs in details"
     }
 
-    /** The accepted pictures by name. Empty on a phone, whose own graphics draw a little differently. */
-    val accepted: Map<String, String> by lazy {
+    /**
+     * The accepted pictures by name. Empty on a phone, whose own graphics draw a little differently. Where the edition
+     * with an account says something else, looks-edition.tsv has its own.
+     */
+    val accepted: Map<String, String> by lazy { read("/looks.tsv") + read("/looks-edition.tsv") }
+
+    private fun read(file: String): Map<String, String> =
         Looks::class
             .java
-            .getResourceAsStream("/looks.tsv")
+            .getResourceAsStream(file)
             ?.bufferedReader()
             ?.useLines { l ->
                 l.filter { "\t" in it }.associate { it.substringBefore('\t') to it.substringAfter('\t') }
             }
             .orEmpty()
-    }
 }

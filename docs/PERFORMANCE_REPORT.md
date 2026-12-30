@@ -1,5 +1,19 @@
 # Performance evidence
 
+30 December 2026, final code, 10,000 bills and payments. Emulators on a computer, not phones.
+
+| | Android 12 | Android 16 |
+|---|---:|---:|
+| Opening the home page | 183 ms | 200 ms |
+| Totals of the first page | 88 ms | 45 ms |
+| Saving one more bill | 979 ms | 943 ms |
+| Backup, with reading it back | 6.4 s | 6.1 s |
+| Restore up to the question | 4.4 s | 4.0 s |
+| Memory in use | 172 MB | 185 MB |
+| Cold start, shrunk release | 1.3 to 2.0 s | about 1.0 to 1.1 s; the first start after installing took 4.1 s |
+
+The rest of this page is the earlier record.
+
 These are earlier emulator measurements from verification/reports/measured.txt. They have not been reproduced on physical hardware or the current minified build.
 
 | Operation | Recorded time |

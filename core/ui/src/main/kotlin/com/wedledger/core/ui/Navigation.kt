@@ -35,12 +35,15 @@ enum class Tab(val icon: String) {
 class Go(private val nav: NavController?, private val replaced: ((At) -> Unit)? = null) {
     private var last = 0L
 
+    /**
+     * The second of two quick taps often lands on the next page, where a button stands in the same place. So nothing
+     * opens within the time of a double tap.
+     */
     private fun once(f: () -> Unit) {
         val now = android.os.SystemClock.elapsedRealtime()
-        if (now - last > 350) {
-            last = now
-            f()
-        }
+        if (now - last <= android.view.ViewConfiguration.getDoubleTapTimeout()) return
+        last = now
+        f()
     }
 
     /** Tells a test where this leads, or does it. */
@@ -48,21 +51,27 @@ class Go(private val nav: NavController?, private val replaced: ((At) -> Unit)? 
         if (replaced != null) replaced.invoke(to) else nav?.let(f)
     }
 
-    operator fun invoke(s: Scr, arg: String? = null) =
-        if (replaced != null) replaced.invoke(At(s.id, arg)) else once { nav?.navigate(At(s.id, arg)) }
+    operator fun invoke(s: Scr, arg: String? = null) {
+        val to = At(s.id, arg)
+        if (replaced != null) replaced.invoke(to) else once { nav?.navigate(to) }
+    }
 
-    fun back() = lead(At("back")) { if (!it.popBackStack()) it.navigate(At(Scr.S021.id)) }
+    fun back() {
+        lead(At("back")) { if (!it.popBackStack()) it.navigate(At(Scr.S021.id)) }
+    }
 
-    fun tab(t: Tab) =
-        if (replaced != null) replaced.invoke(At(t.start.id))
+    fun tab(t: Tab) {
+        val to = At(t.start.id)
+        if (replaced != null) replaced.invoke(to)
         else
             once {
-                nav?.navigate(At(t.start.id)) {
+                nav?.navigate(to) {
                     popUpTo(0) { inclusive = t == Tab.HOME }
                     if (t != Tab.HOME) popUpTo(At(Scr.S021.id))
                     launchSingleTop = true
                 }
             }
+    }
 
     /** Leaves the form it is called from, so "back" doesn't lead into it again. */
     fun instead(s: Scr, arg: String? = null) =

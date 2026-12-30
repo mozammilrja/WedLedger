@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="start_background">#121214</color>
-    <color name="mark">#F4F4F5</color>
-    <color name="icon_background">#18181B</color>
+    <color name="start_background">#17111B</color>
+    <color name="mark">#F7EFE4</color>
+    <color name="mark_ring">#E4C28C</color>
+    <color name="icon_background">#221A27</color>
 </resources>

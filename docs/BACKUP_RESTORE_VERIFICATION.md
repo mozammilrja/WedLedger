@@ -1,4 +1,10 @@
-# Backup and restore on Android 36
+# Backup and restore
+
+## Android 12, 30 December 2026
+
+The first run on Android 12 showed that **every backup failed there** (`ZipException: invalid block type` while reading it back). The app noticed, reported the failure and kept no damaged file as a good one. After the fix (DEVICE_COMPATIBILITY_REPORT.md) the whole cycle passed: save, erase the app, refuse a wrong password, restore, compare every sum and paper, undo, file picker. A backup of 10,000 bills took 6.4 s to make and check, and 4.4 s to restore up to the question.
+
+## Android 16
 
 The isolated verification build saved a 1,511,557-byte encrypted backup. The fixture included three expenses, two payments, three documents and a stock movement. The harness cleared the verification package before importing the archive into an empty installation.
 

@@ -1,5 +1,8 @@
 package com.wedledger.feature.guests
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -7,6 +10,8 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.wedledger.core.camera.CodeScanner
 import com.wedledger.core.common.Issue
@@ -453,12 +458,36 @@ private fun Gate() {
                 }
             }
         block {
-            Figure(
-                t(R.string.gate_reception),
-                "${x?.arrived ?: 0} / ${x?.attending ?: 0}",
-                t(R.string.gate_note),
-                unit = t(R.string.checked_in),
-            )
+            Panel {
+                Caps(t(R.string.gate_reception), Modifier.align(Alignment.CenterHorizontally))
+                if (!scan) {
+                    val ink = if (Wl.color.dark) Wl.color.text else Wl.color.onInverse
+                    Column(
+                        Modifier.align(Alignment.CenterHorizontally)
+                            .width(160.dp)
+                            .heightIn(min = 160.dp)
+                            .clip(Radius.tile)
+                            .background(if (Wl.color.dark) Wl.color.surface else Wl.color.inverse)
+                            .border(1.dp, Wl.color.outline, Radius.tile)
+                            .clickable(role = Role.Button) {
+                                scan = true
+                                note = ""
+                            }
+                            .padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Icon(Sym.QrCodeScanner, 48.dp, ink)
+                        Caps(t(R.string.scan_pass), color = ink)
+                    }
+                }
+                Txt(
+                    "${x?.arrived ?: 0} / ${x?.attending ?: 0} · ${t(R.string.checked_in)}",
+                    Wl.type.headlineS,
+                    modifier = Modifier.align(Alignment.CenterHorizontally),
+                )
+                Txt(t(R.string.gate_note), Wl.type.body, Wl.color.soft)
+            }
         }
         if (note.isNotBlank()) block { Note(note, Sym.Error, Tone.BAD) }
         block { m.Refusal() }

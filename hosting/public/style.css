@@ -1,27 +1,27 @@
 :root {
   color-scheme: light dark;
-  --paper: #f7f7f8;
+  --paper: #fbf7f0;
   --ink: #151518;
   --muted: #54545c;
   --card: #fff;
-  --line: #d6d6db;
-  --red: #ad0013;
+  --line: #e2d6d2;
+  --red: #561930;
   --action: #fff;
-  --dots: #cccbd0;
+  --dots: #e2d6c6;
   --round: 24px;
   --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
   font: 107%/1.6 system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #101012;
+    --paper: #17111b;
     --ink: #f6f6f8;
     --muted: #b7b7c1;
-    --card: #1b1b1e;
-    --line: #39393f;
-    --red: #ff6b69;
+    --card: #221a27;
+    --line: #40354a;
+    --red: #e4c28c;
     --action: #17171a;
-    --dots: #49494f;
+    --dots: #40354a;
   }
 }
 * { box-sizing: border-box }

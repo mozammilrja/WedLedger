@@ -1,4 +1,6 @@
-# Offline release candidate 1.0.0
+# Release 1.0.0: technical checks
+
+What the owner still has to do is in OWNER_CHECKLIST.md. These checks run in `scripts/release.sh` for both editions.
 
 - [x] Build debug and verification APKs, unsigned production APK and unsigned Android App Bundle.
 - [x] Verify debug and verification APK signatures with apksigner.

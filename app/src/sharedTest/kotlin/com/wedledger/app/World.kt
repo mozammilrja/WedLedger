@@ -2000,7 +2000,7 @@ class World(real: Context, val clock: FixedClock = FixedClock()) {
         add("Lawn agreement", DocKind.CONTRACT, "vendor", "lawn", false, "Agreement for two days")
         add("Hallmark card", DocKind.BILL, "jewellery", "j1", false, "HUID 9A4K21", "916   84.200 g")
         add("Invitation card", DocKind.INVITATION, "ceremony", "reception")
-        add("Family portrait", DocKind.PHOTO)
+        add("Family portrait", DocKind.PHOTO, "ceremony", "reception")
         add("Identity card", DocKind.IDENTITY, "household", "h2")
         secret = add("Agreement about Mahr", DocKind.NIKAHNAMA, private = true)
         registry
@@ -2533,11 +2533,11 @@ class World(real: Context, val clock: FixedClock = FixedClock()) {
             "S052",
             "S053",
             "S054",
-            "S055",
-            "S056",
             "S057",
             "S058",
             "S060" -> "mehndi"
+            "S055",
+            "S056" -> "reception"
             "S082",
             "S083" -> "e5"
             "S092" -> "m:i2"
@@ -2602,7 +2602,7 @@ class World(real: Context, val clock: FixedClock = FixedClock()) {
     private fun no(s: String) = if (s[0] == 'S') s.drop(1).toIntOrNull() ?: 0 else 0
 
     /** Whether a screen is about food. */
-    fun isPlanning(s: String) = no(s) in 256..270
+    fun isPlanning(s: String) = s == "S037" || no(s) in 256..270
 
     fun isTravel(s: String) = no(s) in 206..235
 
@@ -2610,7 +2610,7 @@ class World(real: Context, val clock: FixedClock = FixedClock()) {
 
     fun isScan(s: String) = no(s) in 301..340 || s == "G07" || s == "G17" || s == "X02" || s == "X04"
 
-    fun isPapers(s: String) = no(s) in 279..285
+    fun isPapers(s: String) = no(s) in 279..285 || s in setOf("S055", "S056", "S109", "S124")
 
     fun isKitchen(s: String) = s[0] == 'G' || s[0] == 'C' || s == "X06" || s == "X07" || no(s) in 186..205
 

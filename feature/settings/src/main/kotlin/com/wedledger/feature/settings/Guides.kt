@@ -226,7 +226,7 @@ private fun Versions() {
                         t(if (online) R.string.internet_asked_note else R.string.internet_impossible_note),
                         plainSub = true,
                         tag = t(if (online) R.string.asked_for else R.string.none),
-                        tagTone = if (online) Tone.BAD else Tone.GOOD,
+                        tagTone = if (online) Tone.PLAIN else Tone.GOOD,
                     )
                 },
                 if (b != null)

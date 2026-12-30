@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="What WedLedger keeps on your phone, what the Firebase edition sends, and how to delete it.">
+<title>Privacy policy · WedLedger</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/mark.svg">
+</head>
+<body>
+<header>
+  <a class="brand" href="/"><img src="/mark.svg" alt="">WedLedger</a>
+  <nav aria-label="Main"><a href="/#features">Features</a><a href="/#backup">Backups</a><a href="/#support">Help</a><a class="lang" lang="hi" href="/hi">हिन्दी</a></nav>
+</header>
+<main>
+<article>
+<h1>Privacy policy</h1>
+<p>WedLedger is a wedding ledger. It has no ads, sells no data and needs no account. Version 1.0.0, both editions. Effective: [[DATE]].</p>
+<p>Responsible: [[OWNER_NAME]], [[OWNER_ADDRESS]], [[CONTACT_EMAIL]].</p>
+<h2>What stays on your phone</h2>
+<p>Everything you enter: weddings, budgets, expenses, payments, guests, gifts, private Mahr records, scanned papers and photos. The database and the papers are encrypted with a key held by the phone’s own key store. Bills are read on the phone. Pictures of them are not sent to anyone for reading.</p>
+<h2>Offline edition</h2>
+<p>It has no permission to use the internet, so it cannot send us or anyone else anything. Data leaves the phone only when you share or save a file yourself.</p>
+<h2>Firebase edition without signing in</h2>
+<p>Your ledger stays on the phone. Google’s libraries inside the app can still contact Google: Firebase assigns this installation an identifier, and ML Kit, which reads the text on papers, may report technical usage figures such as device model, app version and speed. These do not contain your papers or what was read from them.</p>
+<h2>Firebase edition when you sign in</h2>
+<ul>
+<li><strong>Account:</strong> your email address, a user ID, whether the address is confirmed, and with Google sign-in the basic profile Google passes on. Google Firebase Authentication keeps these. We never see your password.</li>
+<li><strong>Sync, only for weddings you switch on:</strong> the records of that wedding are stored in Google Cloud Firestore. That includes amounts, names, telephone numbers and addresses of guests, the tradition you chose and private entries such as Mahr. Only your account can read them through the app. Scanned pictures and documents are not uploaded by sync.</li>
+<li><strong>Family board:</strong> relatives you invite by email see only the short messages posted for their area and side. They cannot open your ledger.</li>
+<li><strong>Google Drive backup, only when you start it:</strong> one encrypted file goes into the app’s private folder in your own Drive. It is encrypted on the phone with your backup password. Neither Google nor we know that password.</li>
+<li><strong>Announcements and performance measurements:</strong> both are off until you switch them on. Crash reports are kept on the phone and sent only if you press “send”.</li>
+</ul>
+<p>Data travels over encrypted connections and Google encrypts it at rest. Synced records are <strong>not end-to-end encrypted</strong>: Google, and whoever administers this app’s Firebase project, could technically access them. If that is not acceptable, use the offline edition or leave sync off.</p>
+<h2>Permissions</h2>
+<p>Camera for bills and entry passes, microphone for speaking an expense with Android’s on-device recognition, notifications for reminders, fingerprint or face to unlock. Each can be refused; the rest keeps working.</p>
+<h2>Who receives data</h2>
+<p>Google, as our service provider for Firebase, and Google Drive if you connect it. Nobody else. We do not use data for advertising or profiling. Google may process data outside your country.</p>
+<h2>How long, and how to delete</h2>
+<p>Records in the cloud stay until you delete the cloud copy or your account. Both are in the app; see <a href="/delete-account">deleting your account</a>. Records on the phone stay until you delete them or uninstall.</p>
+<h2>Other people’s data</h2>
+<p>You enter details about guests, relatives and vendors. Enter only what you need, and tell people if you sync it.</p>
+<h2>Children</h2>
+<p>WedLedger is meant for adults planning a wedding and is not directed at children.</p>
+<h2>Your rights and changes</h2>
+<p>You can export, correct and delete your data in the app at any time. For any question or complaint write to [[CONTACT_EMAIL]]. If this policy changes, the new version appears here with its date.</p>
+</article>
+</main>
+<footer>
+  <a class="brand" href="/"><img src="/mark.svg" alt="">WedLedger</a>
+  <nav aria-label="Policies"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/delete-account">Delete account</a><a href="/#faq">FAQ</a></nav>
+</footer>
+</body>
+</html>

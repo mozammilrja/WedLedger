@@ -4,11 +4,15 @@ What WedLedger 1.0.0 doesn't do, does differently from the design, or hasn't bee
 
 ## Not proven
 
-- **No physical phone was used.** Everything was tested on Android 16 emulators and with automated tests on a computer. Speed, camera quality, fingerprint readers, battery use and the key stores of different makers can only be judged on real phones. The brief asked for no access to physical phones without separate permission.
-- **The release isn't signed.** No signing key existed and none was made, because it decides about all future updates. INSTALL.md says how the owner signs.
+- **No physical phone was used.** Everything was tested on Android 12 and Android 16 emulators and with automated tests on a computer. Speed, camera quality, fingerprint readers, battery use and the key stores of different makers can only be judged on real phones. The brief asked for no access to physical phones without separate permission.
+- **The release isn't signed.** No signing key existed and none was made, because it decides about all future updates. SIGNING_GUIDE.md says how the owner signs.
 - **Reading papers was measured on 119 synthetic documents.** They look like Indian bills, slips and lists, but they are drawn by a program, not photographed. The rules were tuned on 113 documents and evaluated on six fresh ones. OCR_BENCHMARK.md has the numbers, also for documents the rules had never seen.
 - **Real handwriting is unmeasured** and will often be read wrongly. The app says so, marks what it isn't sure about, and lets everything be typed.
 - **No lawyer, accountant or scholar has checked the texts.** Tax rates, the notice period of the Special Marriage Act and the lists of ceremonies are planning aids, and the app says so where they appear.
+
+- **No live Firebase project and no Google account was used.** Sync, family board and account deletion ran against Firebase's emulators on one computer. Google sign-in, Drive backup, App Check and messages have never run against Google.
+- **Android 13, 14, 15 and 17 weren't tested.**
+- **The privacy policy and terms are drafts** with `[[…]]` for the owner to fill in, and no lawyer has read them.
 
 ## Not possible
 

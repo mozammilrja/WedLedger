@@ -79,23 +79,22 @@ internal object Package {
         document: (String) -> InputStream,
         progress: (Int, Int) -> Unit = { _, _ -> },
     ) {
-        val z = ZipOutputStream(out)
-        fun put(name: String, level: Int, input: InputStream, sum: String) {
-            z.setLevel(level)
+        // Encrypted data and photos don't get any smaller; trying would only cost time. The level must stay the same
+        // from beginning to end: changed between two files, Android 12 writes a stream that nobody can read.
+        val z = ZipOutputStream(out).apply { setLevel(Deflater.NO_COMPRESSION) }
+        fun put(name: String, input: InputStream, sum: String) {
             z.putNextEntry(ZipEntry(name).apply { time = 315_532_800_000L })
             val d = MessageDigest.getInstance("SHA-256")
             DigestInputStream(input, d).use { it.copyTo(z, 1 shl 16) }
             z.closeEntry()
             if (d.digest().text() != sum) throw BadBackup(BadBackup.Why.DAMAGED, name)
         }
-        z.setLevel(Deflater.BEST_SPEED)
         z.putNextEntry(ZipEntry(MANIFEST).apply { time = 315_532_800_000L })
         z.write(json.encodeToString(Manifest.serializer(), m).toByteArray())
         z.closeEntry()
-        // Encrypted data and photos don't get any smaller; trying would only cost time.
-        put(DATABASE, Deflater.NO_COMPRESSION, database.inputStream(), m.database.sha256)
+        put(DATABASE, database.inputStream(), m.database.sha256)
         m.documents.forEachIndexed { i, f ->
-            put(DOCUMENTS + f.name, Deflater.NO_COMPRESSION, document(f.name), f.sha256)
+            put(DOCUMENTS + f.name, document(f.name), f.sha256)
             progress(i + 1, m.documents.size)
         }
         z.finish()

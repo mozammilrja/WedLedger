@@ -57,6 +57,13 @@ for pattern, what in [(r"AIza[0-9A-Za-z_\-]{35}", "a Google API key"), (r"-----B
         if re.search(pattern, t):
             bad.append(f"{what}: {t[:12]}…")
 
+# 3b. What only the development builds of the Firebase edition have.
+for w in ["10.0.2.2", "demo-wedledger", "wedledger-emulators", "com/google/firebase/appcheck/debug"]:
+    if any(w in t for t in texts) or w.encode() in resources:
+        bad.append(f"development setup: {w}")
+if any(l.startswith("com.google.firebase.appcheck.debug.") for l in kept):
+    bad.append("development setup: the debug provider of App Check")
+
 # 4. Files that don't belong into an app.
 for n in names:
     if re.search(r"(^|/)(test|tests|fixture|fixtures|sample|samples|demo|ocr_words|words_(scan|photo|thermal))[/._]", n, re.I) or n.endswith((".tsv", ".jks", ".keystore", ".properties.bak", ".db")):

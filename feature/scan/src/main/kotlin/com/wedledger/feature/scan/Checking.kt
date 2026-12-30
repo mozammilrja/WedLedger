@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
@@ -1489,6 +1490,7 @@ private fun MatchVendor(arg: String?) =
                         x.why.text(),
                         plainSub = true,
                         value = "${x.sure}%",
+                        modifier = Modifier.semantics { selected = x.id == v?.id },
                         tag = if (x.id == v?.id) t(R.string.chosen) else null,
                         tagTone = Tone.GOOD,
                         onClick = if (o.done) null else ({ take(x.id) }),

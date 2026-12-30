@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What is true only of the offline edition, said correctly for this one. These take the place of the texts of the same name in core/localization. -->
+<resources>
+    <string name="about_note">भारतीय शादियों की हिसाब-किताब की ऐप। इंटरनेट और खाते के बिना भी चलती है। कोई विज्ञापन नहीं।</string>
+    <string name="android_was_asked">Android से कहा गया है। वह भाषा ख़ुद लोड करता है।</string>
+    <string name="backup_only_when_you_want_note">आप जब चाहें एन्क्रिप्टेड बैकअप बनाएँ और जहाँ चाहें रखें। जब तक आप साइन इन करके सिंक चालू न करें, आपके हिसाब का कुछ भी क्लाउड में नहीं जाता।</string>
+    <string name="denomination_private">किसी साझा रिपोर्ट में नहीं। इस शादी का सिंक चालू करने पर यह आपके खाते में भी जाता है।</string>
+    <string name="kept_private_multi">किसी साझा रिपोर्ट में नहीं · कई चुन सकते हैं</string>
+    <string name="engine_note_new">दोनों मॉडल ऐप का हिस्सा हैं। आपके काग़ज़ इसी फ़ोन पर पढ़े जाते हैं और इसके लिए कहीं भेजे नहीं जाते।</string>
+    <string name="no_account_creation_no_mandatory_internet">खाता और इंटरनेट ज़रूरी नहीं। रिकॉर्ड क्लाउड में तभी जाते हैं जब आप साइन इन करके सिंक चालू करें।</string>
+    <string name="no_cloud_note">यह बैकअप केवल आपके चुने फ़ोल्डर में जाता है। अगर कोई दूसरी ऐप उस फ़ोल्डर को क्लाउड में रखती है, तो अपलोड वही करती है और उसे केवल एन्क्रिप्टेड फ़ाइल मिलती है।</string>
+    <string name="no_support_line_note">ऐप की कोई हेल्पलाइन नहीं है। यह जो कुछ कर सकती है, यहाँ समझाया गया है।</string>
+    <string name="no_wedding_note">शादी बनाएँ और उसका बजट, बिल, भुगतान और मेहमान यहाँ रखें। जब तक आप सिंक चालू न करें, सब इसी फ़ोन पर रहता है।</string>
+    <string name="on_device_encrypted_note">बिल, महर के रिकॉर्ड और धार्मिक चुनाव आपके फ़ोन पर रहते हैं और ऐसी कुंजी से एन्क्रिप्ट होते हैं जो फ़ोन से बाहर नहीं जाती। सिंक चालू करने पर रिकॉर्ड आपके खाते में भी जाते हैं।</string>
+    <string name="policy_offline">आपका हिसाब इस फ़ोन से तभी जाता है जब आप सिंक करें</string>
+    <string name="policy_offline_note">सिंक चालू होने पर उस शादी के सभी रिकॉर्ड Google Firebase पर आपके खाते में जाते हैं: नाम, राशियाँ, महर और निजी नोट। रास्ते में वे एन्क्रिप्टेड होते हैं, पर एंड-टू-एंड नहीं: Google और इस ऐप की सेवा चलाने वाला तकनीकी रूप से उन्हें पढ़ सकता है। साइन इन किए बिना भी Google की लाइब्रेरी इस इंस्टॉलेशन को एक पहचान देती हैं और फ़ोन के मॉडल जैसी तकनीकी जानकारी भेज सकती हैं। काग़ज़ों में लिखी बातें कभी नहीं। कोई विज्ञापन नहीं है।</string>
+    <string name="privacy_and_offline_data_policy">निजता और डेटा नीति</string>
+    <string name="settings_hub_note">इस फ़ोन पर एन्क्रिप्टेड। सिंक केवल आपके चालू करने पर। अंग्रेज़ी और हिन्दी।</string>
+    <string name="terms_on_the_web_note">ये दोनों केवल Google ख़ुद प्रकाशित करता है। छूने पर आपका ब्राउज़र खुलता है।</string>
+    <string name="internet_asked_note">साइन इन, सिंक और Drive बैकअप के लिए, और Google की लाइब्रेरी इसका इस्तेमाल करती हैं।</string>
+    <string name="storage_note">ऐप इस फ़ोन पर जो कुछ रखता है</string>
+    <string name="local_first">पहले फ़ोन पर</string>
+</resources>

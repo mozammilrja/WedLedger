@@ -11,6 +11,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -265,6 +266,7 @@ internal fun Choice(title: String, note: String?, on: Boolean, onClick: () -> Un
     Line(
         title,
         note,
+        modifier = Modifier.semantics { selected = on },
         plainSub = true,
         onClick = onClick,
         trailing = {
@@ -273,7 +275,6 @@ internal fun Choice(title: String, note: String?, on: Boolean, onClick: () -> Un
                 20.dp,
                 if (on) Wl.color.good else Wl.color.outline,
                 on,
-                label = if (on) t(R.string.chosen) else null,
             )
         },
     )

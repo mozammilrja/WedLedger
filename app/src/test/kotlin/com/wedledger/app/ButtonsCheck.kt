@@ -56,6 +56,14 @@ abstract class Pressing(private val part: Int) {
     fun press() {
         val dir = File(System.getProperty("shotsDir")!!).apply { mkdirs() }
         val only = System.getProperty("shots").orEmpty().split(',').filter { it.isNotBlank() }
+        // World isolates its files with a ContextWrapper, so on-demand lookup cannot
+        // see the real Application provider. Keep scheduled jobs inside the test.
+        val context = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
+        try {
+            androidx.work.WorkManager.getInstance(context)
+        } catch (_: IllegalStateException) {
+            androidx.work.WorkManager.initialize(context, androidx.work.Configuration.Builder().setExecutor {}.build())
+        }
         val stage = Theatre(rule, outside = true, quick = true)
         val mine =
             stage.screens.known

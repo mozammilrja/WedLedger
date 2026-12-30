@@ -2,6 +2,7 @@ package com.wedledger.app
 
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.wedledger.app.cloud.HAS_CLOUD
 import com.wedledger.core.ui.Scr
 import java.io.File
 import org.junit.Assert.assertEquals
@@ -24,7 +25,9 @@ class EveryScreenTest {
         val bad = ArrayList<String>()
         val ms = StringBuilder()
         r.go(Scr.S021.takeIf { name != "empty" } ?: Scr.S017)
-        for (s in Scr.entries) try {
+        val expected = Scr.entries.filter { HAS_CLOUD || !it.cloud }
+        assertEquals(expected.toSet(), allScreens().known)
+        for (s in expected) try {
             val from = System.nanoTime()
             r.go(s, arg(s))
             ms.append(s.id).append('\t').append((System.nanoTime() - from) / 1_000_000).append('\n')
@@ -33,7 +36,7 @@ class EveryScreenTest {
         }
         File(dir, "opened-$name.txt").writeText(ms.toString())
         assertEquals(emptyList<String>(), bad)
-        assertEquals(447, ms.lines().count { it.isNotBlank() })
+        assertEquals(expected.size, ms.lines().count { it.isNotBlank() })
     }
 
     @Test

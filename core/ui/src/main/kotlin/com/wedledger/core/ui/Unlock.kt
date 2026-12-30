@@ -14,6 +14,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -111,6 +112,7 @@ fun PinDots(count: Int, of: Int = 4, wrong: Boolean = false) {
 
 @Composable
 fun PinPad(
+    digits: Int,
     onDigit: (Char) -> Unit,
     onClear: () -> Unit,
     onBack: () -> Unit,
@@ -120,19 +122,22 @@ fun PinPad(
     LimitedLetters(1.3f) {
         Column(Modifier.widthIn(max = 300.dp), Arrangement.spacedBy(8.dp)) {
             @Composable
-            fun RowScope.Key(say: String, tone: Boolean, onClick: () -> Unit, content: @Composable () -> Unit) =
+            fun RowScope.Key(say: String, tone: Boolean, onClick: () -> Unit, content: @Composable () -> Unit) {
+                val active = enabled && if (tone) digits > 0 else digits < 4
                 Box(
                     Modifier.weight(1f)
                         .heightIn(min = 56.dp)
+                        .alpha(if (active) 1f else 0.55f)
                         .clip(Radius.card)
                         .background(if (tone) Wl.color.tone else Wl.color.card)
                         .then(if (tone) Modifier else Modifier.border(1.dp, Wl.color.hairline, Radius.card))
-                        .clickable(enabled, role = Role.Button, onClick = felt(HapticFeedbackType.KeyboardTap, onClick))
+                        .clickable(active, role = Role.Button, onClick = felt(HapticFeedbackType.KeyboardTap, onClick))
                         .semantics { contentDescription = say },
                     Alignment.Center,
                 ) {
                     content()
                 }
+            }
             for (r in listOf("123", "456", "789")) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (d in r) Key(d.toString(), false, { onDigit(d) }) { Txt(d.toString(), Wl.type.key) }
             }
@@ -230,10 +235,11 @@ fun LockScreen(lock: AppLock) {
             }
         }
         PinPad(
+            pin.length,
             ::digit,
             { pin = "" },
             { pin = pin.dropLast(1) },
-            wait <= 0,
+            wait <= 0 && !busy,
             if (prefs.biometric && unlock.hasBiometrics)
                 { m ->
                     Box(m.heightIn(min = 56.dp), Alignment.Center) {
@@ -289,6 +295,7 @@ fun PinSheet(title: String, lock: AppLock, onClose: () -> Unit, onRight: () -> U
                     }
             }
             PinPad(
+                pin.length,
                 { d ->
                     if (!busy && pin.length < 4) {
                         pin += d
@@ -318,7 +325,7 @@ fun PinSheet(title: String, lock: AppLock, onClose: () -> Unit, onRight: () -> U
                 },
                 { pin = "" },
                 { pin = pin.dropLast(1) },
-                wait <= 0,
+                wait <= 0 && !busy,
             )
         }
     }

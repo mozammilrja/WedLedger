@@ -1,8 +1,10 @@
 package com.wedledger.app.cloud
 
+import android.os.ParcelFileDescriptor
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import com.google.firebase.firestore.FirebaseFirestoreException
 import com.wedledger.app.MainActivity
 import com.wedledger.app.Robot
@@ -17,8 +19,12 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.time.LocalDate
 import java.util.UUID
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withTimeout
+import net.zetetic.database.sqlcipher.SupportOpenHelperFactory
 import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.*
@@ -93,6 +99,8 @@ class CloudTest {
     private inner class Second(private val w: String) {
         val db =
             Room.inMemoryDatabaseBuilder(r.app, WedLedgerDatabase::class.java)
+                // The same SQLCipher as in the app: Android 12's own SQLite can't build JSON.
+                .openHelperFactory(SupportOpenHelperFactory(ByteArray(32) { 7 }))
                 .addCallback(Vault.ForeignKeys)
                 .build()
                 .also { open += it }
@@ -308,6 +316,50 @@ class CloudTest {
         c.setRequestProperty("Authorization", "Bearer owner")
         assertEquals(404, c.responseCode)
         runBlocking { assertTrue(runCatching { auth.signInWithEmailAndPassword(email, WORD).await() }.isFailure) }
+    }
+
+    @Test
+    fun f_offlineEditSurvivesReconnectAndRetry() {
+        person()
+        r.wedding("Veena", "Nikhil", R.string.joint, "900000")
+        val w = wedding
+        runBlocking {
+            val project = Sync.store(uid).create(w)
+            Sync.journal.attach(uid, project, w, restoring = false)
+            Sync.run(uid, project, manual = true)
+            assertEquals("synced", link(w)!!.state)
+            flightMode(true)
+            try {
+                r.behind { ledger().addExpense(w, "offline", bill("stage", w, 25000)) }.ok()
+                Sync.run(uid, project, manual = true)
+                assertEquals("offline", link(w)!!.state)
+                assertEquals(25000.rupees, r.books.total.actual)
+                assertTrue(
+                    "${link(w)} ${Sync.journal.history(link(w)!!)}",
+                    Sync.journal.pending(link(w)!!).isNotEmpty(),
+                )
+            } finally {
+                flightMode(false)
+            }
+            repeat(2) { Sync.run(uid, project, manual = true) }
+            assertEquals("synced", link(w)!!.state)
+            val restored = Second(w)
+            restored.store.restore(project, restored.journal)
+            restored.fetch()
+            assertEquals(1, restored.books().expenses.size)
+            assertEquals(25000.rupees, restored.books().total.actual)
+        }
+    }
+
+    /** Really offline: Firestore's own disableNetwork() lets transactions through. */
+    private suspend fun flightMode(on: Boolean) {
+        val shell = InstrumentationRegistry.getInstrumentation().uiAutomation
+        ParcelFileDescriptor.AutoCloseInputStream(
+                shell.executeShellCommand("cmd connectivity airplane-mode ${if (on) "enable" else "disable"}")
+            )
+            .use { it.readBytes() }
+        withTimeout(40_000) { Sync.online.first { it != on } }
+        if (!on) delay(1_000)
     }
 
     private suspend fun refused(f: suspend () -> Unit) {

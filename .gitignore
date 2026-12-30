@@ -32,3 +32,9 @@ firebase-debug*.log
 *-debug.log
 firebase-tests/node_modules/
 service-account*.json
+
+/verification/v2/
+
+/.release.*/
+/release.old/
+/verification/handover/

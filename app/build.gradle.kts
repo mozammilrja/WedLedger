@@ -6,16 +6,6 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
-    id("com.google.firebase.crashlytics") version "3.0.8" apply false
-}
-
-// No credentials, uploads or Firebase initialization are required for a local build.
-if (
-    file("src/firebaseRelease/res/values/firebase_client.xml").exists() ||
-        file("src/firebaseDebug/res/values/firebase_client.xml").exists()
-) {
-    apply(plugin = "com.google.firebase.crashlytics")
-    tasks.matching { it.name.startsWith("uploadCrashlytics") }.configureEach { enabled = false }
 }
 
 // Release signing comes from outside git (docs/RELEASE_CHECKLIST.md): an untracked release-keystore.properties with
@@ -75,6 +65,9 @@ android {
         release {
             // Phones only. The x86 libraries are for emulators and would add some 30 MB.
             ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
+            // scripts/release_try.sh starts the shrunk app on an emulator. Such a build is never handed over:
+            // scripts/release_check.py refuses it.
+            if (providers.gradleProperty("emulatorAbi").isPresent) ndk { abiFilters += "x86_64" }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
@@ -92,6 +85,9 @@ android {
     // The made-up wedding that tests and screenshots use. It is in no build of the app.
     sourceSets["test"].kotlin.directories.add("src/sharedTest/kotlin")
     sourceSets["androidTest"].kotlin.directories.add("src/sharedTest/kotlin")
+    for (suite in listOf("testFirebase", "androidTestFirebase")) {
+        sourceSets.maybeCreate(suite).kotlin.directories.add("src/sharedFirebaseTest/kotlin")
+    }
     testOptions { unitTests.isIncludeAndroidResources = true }
     buildFeatures {
         compose = true
@@ -130,7 +126,7 @@ androidComponents {
 tasks.withType<Test>().configureEach {
     // Drawing screens is split over processes; -Pshots=S021,S041 draws only those, -Pfull draws both languages and
     // themes.
-    maxParallelForks = 3
+    maxParallelForks = providers.gradleProperty("testForks").getOrElse("3").toInt()
     maxHeapSize = "1g"
     systemProperty("shots", providers.gradleProperty("shots").getOrElse(""))
     systemProperty("full", providers.gradleProperty("full").isPresent.toString())

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What is true only of the offline edition, said correctly for this one. These take the place of the texts of the same name in core/localization. -->
+<resources>
+    <string name="about_note">An account book for Indian weddings. Works without internet and without an account. No ads.</string>
+    <string name="android_was_asked">Android was asked. It loads the language itself.</string>
+    <string name="backup_only_when_you_want_note">You make an encrypted backup when you want and keep it where you want. Nothing of your ledger goes to the cloud unless you sign in and switch on sync.</string>
+    <string name="denomination_private">In no shared report. If you sync this wedding, it goes to your account too.</string>
+    <string name="kept_private_multi">In no shared report · choose several</string>
+    <string name="engine_note_new">Both models are part of the app. Your papers are read on this phone and not sent anywhere for it.</string>
+    <string name="no_account_creation_no_mandatory_internet">No account and no internet needed. Your records go to the cloud only if you sign in and switch on sync.</string>
+    <string name="no_cloud_note">This backup goes only into the folder you choose. If another app keeps that folder in a cloud, that app does the upload, and it only gets the encrypted file.</string>
+    <string name="no_support_line_note">The app has no support line. Everything it can do is explained here.</string>
+    <string name="no_wedding_note">Create a wedding to keep its budget, bills, payments and guests here. It stays on this phone until you switch on sync.</string>
+    <string name="on_device_encrypted_note">Bills, Mahr records and religious choices are kept on your phone, encrypted with a key that never leaves it. If you switch on sync, the records also go to your account.</string>
+    <string name="policy_offline">Your ledger leaves this phone only if you sync it</string>
+    <string name="policy_offline_note">With sync on, all records of that wedding go to your account at Google Firebase: names, amounts, Mahr and private notes. They are encrypted on the way, but not end to end: Google and whoever runs this app\'s service could technically read them. Even without signing in, Google\'s libraries give this installation an identifier and may report technical figures such as the phone\'s model. Never the contents of your papers. There is no advertising.</string>
+    <string name="privacy_and_offline_data_policy">Privacy &amp; Data Policy</string>
+    <string name="settings_hub_note">Encrypted on this phone. Sync only when you switch it on. English and Hindi.</string>
+    <string name="terms_on_the_web_note">These two are published only by Google itself. A tap opens your browser.</string>
+    <string name="internet_asked_note">Used for signing in, syncing and Drive backup, and by Google\'s libraries.</string>
+    <string name="storage_note">What the app keeps on this phone</string>
+    <string name="local_first">Local first</string>
+</resources>

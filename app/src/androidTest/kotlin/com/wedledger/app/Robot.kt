@@ -116,6 +116,11 @@ class Robot(private val rule: AndroidComposeTestRule<*, MainActivity>) {
     private fun likeAPerson() {
         val gap = android.os.SystemClock.uptimeMillis() - last
         if (gap < 380) Thread.sleep(380 - gap)
+    }
+
+    /** The pause counts from when the app has dealt with the tap, not from before it: a busy emulator needs a while. */
+    private fun tapped() {
+        rule.waitForIdle()
         last = android.os.SystemClock.uptimeMillis()
     }
 
@@ -127,7 +132,7 @@ class Robot(private val rule: AndroidComposeTestRule<*, MainActivity>) {
         val i = if (n < 0) nodes(m).size + n else n
         runCatching { all[i].performScrollTo() }
         all[i].performClick()
-        rule.waitForIdle()
+        tapped()
         return this
     }
 
@@ -144,7 +149,7 @@ class Robot(private val rule: AndroidComposeTestRule<*, MainActivity>) {
         wait("row with “$part”") { reach(m) }
         runCatching { one(m, n).performScrollTo() }
         one(m, n).performClick()
-        rule.waitForIdle()
+        tapped()
         return this
     }
 

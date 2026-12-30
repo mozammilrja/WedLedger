@@ -131,7 +131,8 @@ abstract class Drawing(private val part: Int, private val parts: Int = PARTS, pr
                             looks += "$file\t$look"
                             Looks.change(Looks.accepted[file], look)?.let {
                                 changes += "$file: $it"
-                                if (it.visible && option("accept") != "true") problems += "$file: $it"
+                                if (it.visible && scr !in MEASURED && option("accept") != "true")
+                                    problems += "$file: $it"
                             }
                         }
                     }
@@ -260,6 +261,11 @@ abstract class Drawing(private val part: Int, private val parts: Int = PARTS, pr
 /** Findings that are looked at by hand and don't stop the run. */
 private val KNOWN =
     listOf(": broken word", ": cut off", ": small", ": outside", ": on top", ": not translated", ": nameless")
+/**
+ * These show what is true just now: how long something took, the time of day, the size of the installed app. No two
+ * pictures of them are alike, so only their other checks count.
+ */
+private val MEASURED = setOf(Scr.X02, Scr.S265, Scr.S293, Scr.S309, Scr.S338)
 /** What the made-up family itself typed in English. */
 private val DATA = setOf<String>()
 /** How many processes share the work. */

@@ -23,6 +23,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
@@ -80,7 +82,11 @@ private fun Splash() {
         Modifier.fillMaxSize()
             .background(Wl.color.surface)
             .safeDrawingPadding()
-            .semantics { paneTitle = Scr.S001.title }
+            .semantics {
+                paneTitle = Scr.S001.title
+                testTagsAsResourceId = true
+                testTag = "screen-${Scr.S001.id}"
+            }
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 16.dp, vertical = 8.dp),
         Arrangement.spacedBy(24.dp, Alignment.CenterVertically),
@@ -564,7 +570,7 @@ private fun PinPage(
                         else Txt(message, Wl.type.body, Wl.color.bad, align = TextAlign.Center)
                     }
             }
-            PinPad({ if (pin.length < 4) onPin(pin + it) }, { onPin("") }, { onPin(pin.dropLast(1)) })
+            PinPad(pin.length, { if (pin.length < 4) onPin(pin + it) }, { onPin("") }, { onPin(pin.dropLast(1)) })
             Spacer(Modifier.height(16.dp))
         }
     }

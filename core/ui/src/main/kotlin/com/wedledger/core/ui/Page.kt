@@ -18,6 +18,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -26,12 +27,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.semantics.testTagsAsResourceId
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.wedledger.core.data.Hub
@@ -221,10 +225,10 @@ fun Frame(
                     Modifier.fillMaxWidth()
                         .padding(horizontal = 16.dp)
                         .then(
-                            if (tabs) Modifier.imePadding()
+                            if (tabs) Modifier.windowInsetsPadding(keyboard())
                             else
                                 Modifier.windowInsetsPadding(
-                                    WindowInsets.ime.union(WindowInsets.navigationBars).only(WindowInsetsSides.Bottom)
+                                    keyboard().union(WindowInsets.navigationBars).only(WindowInsetsSides.Bottom)
                                 )
                         )
                 ) {
@@ -233,6 +237,27 @@ fun Frame(
                 }
         }
         if (tabs) TabBar(scr.tab ?: Tab.entries.find { it.start == scr } ?: Tab.HOME)
+    }
+}
+
+/**
+ * The room the keyboard takes. With a keyboard plugged in, Android 12 can report the hidden one on the screen as high
+ * as the whole window, and a page that made room for it would be empty. No keyboard leaves less than a quarter free.
+ */
+@Composable
+private fun keyboard(): WindowInsets {
+    val ime = WindowInsets.ime
+    val most = LocalWindowInfo.current.containerSize.height * 3 / 4
+    return remember(ime, most) {
+        object : WindowInsets {
+            override fun getLeft(density: Density, layoutDirection: LayoutDirection) = 0
+
+            override fun getTop(density: Density) = 0
+
+            override fun getRight(density: Density, layoutDirection: LayoutDirection) = 0
+
+            override fun getBottom(density: Density) = ime.getBottom(density).takeIf { it <= most } ?: 0
+        }
     }
 }
 
@@ -435,7 +460,7 @@ fun Sheet(
         scrimColor = androidx.compose.ui.graphics.Color(0x99000000),
     ) {
         Column(
-            Modifier.fillMaxWidth().imePadding().padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+            Modifier.fillMaxWidth().windowInsetsPadding(keyboard()).padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
             Arrangement.spacedBy(12.dp),
         ) {
             Txt(title, Wl.type.titleL)
