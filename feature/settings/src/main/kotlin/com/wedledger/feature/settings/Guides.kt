@@ -160,7 +160,8 @@ private fun flow(p: String): String {
     }
 }
 
-private class Terms(val key: String, val name: String, val file: Int)
+/** [of]: the library they belong to, when only one edition of the app contains it. */
+private class Terms(val key: String, val name: String, val file: Int, val of: String? = null)
 
 private val TERMS =
     listOf(
@@ -168,14 +169,36 @@ private val TERMS =
         Terms("ofl", "SIL Open Font License 1.1", com.wedledger.feature.settings.R.raw.licence_ofl),
         Terms("sqlcipher", "BSD · SQLCipher", com.wedledger.feature.settings.R.raw.licence_sqlcipher),
         Terms("protobuf", "BSD · Protocol Buffers", com.wedledger.feature.settings.R.raw.licence_protobuf),
-        Terms("checker", "MIT · Checker Framework", com.wedledger.feature.settings.R.raw.licence_checker),
+        Terms(
+            "checker",
+            "MIT · Checker Framework",
+            com.wedledger.feature.settings.R.raw.licence_checker,
+            "org.checkerframework:checker-qual",
+        ),
+        Terms("re2j", "BSD · RE2/J", com.wedledger.feature.settings.R.raw.licence_re2j, "com.google.re2j:re2j"),
+        Terms(
+            "sniffer",
+            "MIT · Animal Sniffer",
+            com.wedledger.feature.settings.R.raw.licence_sniffer,
+            "org.codehaus.mojo:animal-sniffer-annotations",
+        ),
     )
 
 /** Terms that their owners only publish on the web. They open in the browser and only when tapped. */
 private val ONLINE =
     listOf(
-        "Google ML Kit" to "https://developers.google.com/ml-kit/terms",
-        "Android SDK" to "https://developer.android.com/studio/terms",
+        Triple("Google ML Kit", "https://developers.google.com/ml-kit/terms", null),
+        Triple("Android SDK", "https://developer.android.com/studio/terms", null),
+        Triple(
+            "Google Play Core",
+            "https://developer.android.com/guide/playcore/license",
+            "com.google.android.play:core-common",
+        ),
+        Triple(
+            "Play Integrity",
+            "https://developer.android.com/google/play/integrity/overview#tos",
+            "com.google.android.play:integrity",
+        ),
     )
 
 @Composable
@@ -297,11 +320,13 @@ private fun Libraries() {
         Json { ignoreUnknownKeys = true }
             .decodeFromString(Licences.serializer(), c.raw(com.wedledger.feature.settings.R.raw.licences))
     }
+    fun has(library: String?) = library == null || all.libraries.any { it.group + ":" + it.name == library }
     Page(Scr.S300) {
         block { Heading(t(R.string.open_source_licenses), t(R.string.libraries_n, all.libraries.size)) }
         block {
             Rows(
-                *TERMS.map { x -> @Composable { Line(x.name, arrow = true, onClick = { go(Scr.S300, "t:" + x.key) }) } }
+                *TERMS.filter { has(it.of) }
+                    .map { x -> @Composable { Line(x.name, arrow = true, onClick = { go(Scr.S300, "t:" + x.key) }) } }
                     .toTypedArray()
             )
         }
@@ -315,7 +340,8 @@ private fun Libraries() {
         block {
             val a = LocalActions.current
             Rows(
-                *ONLINE.map { (n, u) ->
+                *ONLINE.filter { has(it.third) }
+                    .map { (n, u) ->
                         @Composable {
                             Line(
                                 n,

@@ -3293,7 +3293,7 @@
   },
   {
    "type": "library",
-   "name": "Instrument Sans",
+   "name": "Playfair Display",
    "licenses": [
     {
      "license": {
@@ -3304,7 +3304,7 @@
   },
   {
    "type": "library",
-   "name": "Wix Madefor Display",
+   "name": "Plus Jakarta Sans",
    "licenses": [
     {
      "license": {
@@ -3315,7 +3315,7 @@
   },
   {
    "type": "library",
-   "name": "Source Code Pro",
+   "name": "Spline Sans Mono",
    "licenses": [
     {
      "license": {
@@ -3327,6 +3327,17 @@
   {
    "type": "library",
    "name": "Noto Sans Devanagari",
+   "licenses": [
+    {
+     "license": {
+      "id": "OFL-1.1"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "Noto Serif Devanagari",
    "licenses": [
     {
      "license": {

@@ -1,5 +1,7 @@
 # Setting up Firebase (owner)
 
+**State: not set up.** No Firebase project, no Google client and no certificate of a release key exist. Until you finish steps 1 to 6 and build again, the Firebase edition is an app without a cloud, not a cloud app.
+
 For the Firebase edition only. The offline edition needs none of this. Everything here fits the free Spark plan. **Never press "Upgrade", never attach a billing account.**
 
 Limits and rules were read on Google's own pages on 30 December 2026. They can change; check <https://firebase.google.com/pricing> before you start.
@@ -43,10 +45,12 @@ Google sign-in and App Check only work when Firebase knows the certificate. Unde
 | Certificate | Where to read it |
 |---|---|
 | Debug | `keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey` (password `android`) |
-| Your own key (APKs you hand out) | `keytool -list -v -keystore /safe/place/wedledger-upload.jks -alias wedledger` |
+| Your app key (APKs you hand out; way B or C in [SIGNING_GUIDE.md](SIGNING_GUIDE.md)) | `keytool -list -v -keystore ~/wedledger-signing/wedledger-app.jks -alias wedledger-app` |
 | Google Play's key or keys (installs from Play) | Play Console, on the Play app signing page. New apps may show several certificates; add every one. |
 
-Play's certificate differs from yours. Forgetting it is the usual reason why Google sign-in works on your desk and fails for people who installed from Play.
+The upload key's fingerprint is not needed: nobody installs anything signed with it.
+
+With way A, Play's certificate differs from yours. Forgetting it is the usual reason why Google sign-in works on your desk and fails for people who installed from Play.
 
 ## 4. Put the configuration into the app
 
@@ -63,6 +67,8 @@ Play's certificate differs from yours. Forgetting it is the usual reason why Goo
    scripts/gw :app:assembleFirebaseDebug
    scripts/release.sh
    ```
+
+`git status` must show no new file afterwards. If it does, stop: something with your project's values would get into git.
 
 This was tried with invented values: the release builds, starts and shows its sign-in page.
 

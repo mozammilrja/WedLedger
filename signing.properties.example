@@ -1,0 +1,6 @@
+# Copy this file to release-keystore.properties (the app's own key) and, if you use a separate one for uploads to
+# Google Play, to upload-keystore.properties. Git ignores both. Fill in the values there, never here. See docs/SIGNING_GUIDE.md.
+storeFile=/path/outside/the/project/wedledger-app.jks
+storePassword=
+keyAlias=wedledger-app
+keyPassword=

@@ -987,22 +987,27 @@
 ],
 "fonts": [
 {
-"name": "Instrument Sans",
+"name": "Playfair Display",
 "licence": "OFL-1.1",
-"url": "https://github.com/Instrument/instrument-sans"
+"url": "https://github.com/clauseggers/Playfair-Display"
 },
 {
-"name": "Wix Madefor Display",
+"name": "Plus Jakarta Sans",
 "licence": "OFL-1.1",
-"url": "https://github.com/wix-incubator/wixmadefor"
+"url": "https://github.com/tokotype/PlusJakartaSans"
 },
 {
-"name": "Source Code Pro",
+"name": "Spline Sans Mono",
 "licence": "OFL-1.1",
-"url": "https://github.com/adobe-fonts/source-code-pro"
+"url": "https://github.com/SorkinType/SplineSansMono"
 },
 {
 "name": "Noto Sans Devanagari",
+"licence": "OFL-1.1",
+"url": "https://github.com/notofonts/devanagari"
+},
+{
+"name": "Noto Serif Devanagari",
 "licence": "OFL-1.1",
 "url": "https://github.com/notofonts/devanagari"
 },

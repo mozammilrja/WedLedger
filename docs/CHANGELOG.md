@@ -1,5 +1,9 @@
 # Changes for 1.0.0
 
+- Licence page: names the fonts that are really in the app, with their copyright lines. The Firebase edition lists its own 221 libraries, with the texts of RE2/J and Animal Sniffer, and has a parts list (SBOM) of its own.
+- Signing: a separate upload key for Google Play is possible (`upload-keystore.properties`). The build refuses incomplete signing files and BuildLedger's key.
+- Tests: the robot only taps what is in sight. That was the cause of a scenario that failed now and then; `TapWhileKeyboardTest` repeats the situation 20 times.
+- Tests: the reading benchmark has a fixed typeface of its own and can print the papers in others; `OcrTiming` measures each step. `CORES=8` sets the emulator's processor cores.
 - Fixed: on Android 12 every encrypted backup failed. The compression level now stays the same through the whole archive. Backups made earlier on newer Android versions can still be read.
 - Fixed: with a hardware keyboard on Android 12 a form could be squeezed to nothing.
 - Fixed: a double tap could open the next page's button. The test robot now measures its pauses correctly, which was the real cause of the earlier flaky onboarding test.

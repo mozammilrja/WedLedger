@@ -25,6 +25,7 @@
 | 5 | On Android 12 a form could turn blank with a hardware keyboard | medium |
 | 6 | The website linked to privacy, terms, account deletion and Hindi pages that didn't exist | medium |
 | 7 | Icon and start screen still had the colours of the first design | low |
+| 8 | The licence page left out three fonts and all libraries that only the Firebase edition has | medium, legal |
 
 Details and proof: DEVICE_COMPATIBILITY_REPORT.md.
 
@@ -36,7 +37,7 @@ Details and proof: DEVICE_COMPATIBILITY_REPORT.md.
 | `:app:testFirebaseVerifyUnitTest`, complete and unfiltered | **44 of 44**, 0 skipped, including the cloud pages |
 | Unit tests of all modules | 209 of 209 |
 | Firestore security rules, local emulator | 34 of 34 |
-| On Android 12 and 16 | see DEVICE_COMPATIBILITY_REPORT.md; one robot slip on Android 12, 5 of 5 on repetition |
+| On Android 12 and 16 | see DEVICE_COMPATIBILITY_REPORT.md; the one failure on Android 12 is explained there |
 | Android lint | 0 errors in both editions (267 and 27 warnings) |
 | Crashes and "not responding" on the emulators | 0 |
 
@@ -61,7 +62,9 @@ Exact sizes and checksums are in SHA256SUMS.txt. For both editions `scripts/rele
 
 - No physical phone, no live Firebase project, no Google account, no publication, no signing key.
 - Android 13, 14, 15 and 17 weren't tested.
-- Reading a page took about 4 s on the emulator, more than the 3 s aimed for. Handwriting is unmeasured.
+- Reading a full bill takes about 1.1 s on an emulator with four or more cores and about 7 s with three (PERFORMANCE_REPORT.md). On a phone it is unknown.
+- How well bills are read depends on their typeface: 98.5 %, 94.1 % or 83.8 % of the fields, with up to two wrong values marked as certain (OCR_BENCHMARK.md). Handwriting is not supported.
+- WedLedger has no licence yet (LICENCE_AUDIT.md).
 - Saving one more bill in a ledger of 10,000 takes about 1 s.
 
 What you have to do: OWNER_CHECKLIST.md.

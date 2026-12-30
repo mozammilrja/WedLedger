@@ -8,8 +8,12 @@ import android.graphics.LinearGradient
 import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Shader
+import android.graphics.Typeface
+import android.graphics.fonts.Font
+import android.graphics.fonts.FontFamily
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.wedledger.core.designsystem.R
 import com.wedledger.core.designsystem.WlFonts
 import com.wedledger.core.reading.Filter
 import com.wedledger.core.reading.PaperFinder
@@ -33,14 +37,41 @@ import org.junit.runner.RunWith
  * Made-up documents, drawn as pictures, spoiled in different ways and read by the real text recognition. The pictures
  * are painted, not photographed: the numbers say how the whole chain copes with print, angle, shadow and noise, but not
  * how it copes with handwriting or with a certain camera. Without an option these are the 65 documents the reading
- * rules were written with; "-e set unseen" takes the ones they were not.
+ * rules were written with; "-e set unseen" takes the ones they were not. "-e print roboto" and "-e print jakarta" print
+ * them in another typeface. That matters a lot: see docs/OCR_BENCHMARK.md.
  */
 @RunWith(AndroidJUnit4::class)
 class OcrBenchmark {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private val out =
         File(InstrumentationRegistry.getInstrumentation().targetContext.filesDir, "ocr").apply { mkdirs() }
-    private val fonts by lazy { WlFonts(context) }
+    private val print = InstrumentationRegistry.getArguments().getString("print") ?: "instrument"
+    private val plain by lazy { face(400) }
+    private val strong by lazy { face(600) }
+
+    /** The typeface of the papers must not follow the app's own: when that changed, so did every result. */
+    private fun face(weight: Int): Typeface {
+        fun font(id: Int) =
+            FontFamily.Builder(
+                    Font.Builder(context.resources, id)
+                        .setWeight(weight)
+                        .setFontVariationSettings("'wght' $weight")
+                        .build()
+                )
+                .build()
+        return when (print) {
+            "roboto" -> Typeface.create(Typeface.create("sans-serif", Typeface.NORMAL), weight, false)
+            "jakarta" -> WlFonts(context).let { if (weight == 400) it.plain else it.strong }
+            "instrument" ->
+                Typeface.CustomFallbackBuilder(font(R.font.instrument_sans))
+                    .addCustomFallback(font(R.font.wix_madefor_display))
+                    .addCustomFallback(font(R.font.noto_sans_devanagari))
+                    .setSystemFallback("sans-serif")
+                    .build()
+            else -> error("Unknown typeface $print")
+        }
+    }
+
     private val reader = TextReader()
     private val corpus = InstrumentationRegistry.getArguments().getString("set")
     private val samples =
@@ -50,7 +81,7 @@ class OcrBenchmark {
             null -> Samples.ALL
             else -> error("Unknown OCR corpus $corpus")
         }
-    private val mark = corpus?.let { "${it}_" }.orEmpty()
+    private val mark = corpus?.let { "${it}_" }.orEmpty() + if (print == "instrument") "" else "${print}_"
 
     enum class Look {
         SCAN,
@@ -64,7 +95,7 @@ class OcrBenchmark {
         c.drawColor(paper)
         val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = ink }
         for (x in s.prints) {
-            p.typeface = if (x.bold) fonts.strong else fonts.plain
+            p.typeface = if (x.bold) strong else plain
             p.textSize = x.size * k
             p.textAlign = if (x.end) Paint.Align.RIGHT else Paint.Align.LEFT
             c.drawText(x.text, x.x * k, (x.y + x.size) * k, p)
@@ -212,8 +243,9 @@ class OcrBenchmark {
         val text = "$mark$look: ${Score.summary(scores)}"
         android.util.Log.i("WLBENCH", text)
         File(out, "${mark}summary_${look.name.lowercase()}.txt").writeText(text)
-        // Nothing is demanded of the unseen ones: what comes out is the result.
-        if (corpus == null) assertTrue(text, scores.sumOf { it.fieldsRight } >= scores.sumOf { it.fields } * 0.9)
+        // Nothing is demanded of the unseen ones or of another typeface: what comes out is the result.
+        if (corpus == null && print == "instrument")
+            assertTrue(text, scores.sumOf { it.fieldsRight } >= scores.sumOf { it.fields } * 0.9)
     }
 
     @Test fun scan() = run(Look.SCAN)

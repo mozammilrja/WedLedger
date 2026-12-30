@@ -8,20 +8,34 @@ plugins {
     alias(libs.plugins.hilt)
 }
 
-// Release signing comes from outside git (docs/RELEASE_CHECKLIST.md): an untracked release-keystore.properties with
-// storeFile, storePassword, keyAlias and
-// keyPassword, or the environment variables WL_KEYSTORE_FILE, WL_KEYSTORE_PASSWORD, WL_KEY_ALIAS and WL_KEY_PASSWORD.
-// Without them the release stays unsigned.
+// Release signing comes from outside git (docs/SIGNING_GUIDE.md): an untracked file release-keystore.properties with
+// storeFile, storePassword, keyAlias and keyPassword, or the environment variables WL_KEYSTORE_FILE,
+// WL_KEYSTORE_PASSWORD, WL_KEY_ALIAS and WL_KEY_PASSWORD. Without them the release stays unsigned.
+// -Psigning=upload-keystore takes upload-keystore.properties instead: the key that only proves uploads to Google Play.
+val signingFile = providers.gradleProperty("signing").getOrElse("release-keystore")
 val signing =
     Properties().apply {
-        rootProject.file("release-keystore.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
-        for ((env, key) in
-            listOf(
-                "WL_KEYSTORE_FILE" to "storeFile",
-                "WL_KEYSTORE_PASSWORD" to "storePassword",
-                "WL_KEY_ALIAS" to "keyAlias",
-                "WL_KEY_PASSWORD" to "keyPassword",
-            )) System.getenv(env)?.let { setProperty(key, it) }
+        val file = rootProject.file("$signingFile.properties")
+        if (file.exists()) file.inputStream().use { load(it) }
+        else if (signingFile != "release-keystore") throw GradleException("$signingFile.properties is missing")
+        if (signingFile == "release-keystore")
+            for ((env, key) in
+                listOf(
+                    "WL_KEYSTORE_FILE" to "storeFile",
+                    "WL_KEYSTORE_PASSWORD" to "storePassword",
+                    "WL_KEY_ALIAS" to "keyAlias",
+                    "WL_KEY_PASSWORD" to "keyPassword",
+                )) System.getenv(env)?.let { setProperty(key, it) }
+        if (isNotEmpty()) {
+            val lacking =
+                listOf("storeFile", "storePassword", "keyAlias", "keyPassword").filter {
+                    getProperty(it).isNullOrBlank()
+                }
+            if (lacking.isNotEmpty()) throw GradleException("Release signing lacks: $lacking")
+            // One leaked key must never cost two apps.
+            if (listOf("storeFile", "keyAlias").any { "buildledger" in getProperty(it).lowercase() })
+                throw GradleException("WedLedger has a key of its own; BuildLedger's must not sign it")
+        }
     }
 
 android {

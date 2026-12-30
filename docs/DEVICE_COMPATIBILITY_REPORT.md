@@ -33,13 +33,29 @@ Run on the existing emulator `buildledger31`, started read-only. Its files were 
 | Shrunk release build: onboarding, wedding, three forced stops | passed | passed |
 | Crashes and "not responding" in the logs | 0 | 0 |
 
-*Note:* in one scenario of the Firebase edition a selection list didn't open for the test robot. The same test then passed five times out of five there, and in both full offline runs. It is treated as a timing slip of the robot, not as proven harmless.
+*Note:* in one scenario of the Firebase edition a selection list didn't open for the test robot. The same test then passed five times out of five there, and in both full offline runs. The cause was found later, see below.
 
 Not possible on this emulator, because it has no Google Play services: choosing a Google account and connecting Drive. Their entry pages open.
 
 The notification permission doesn't exist before Android 13. The app doesn't ask for it on Android 12, and reminders arrive.
 
-After this run only texts of the Firebase edition, one colour and the Crashlytics build setting changed. Those were tested on Android 16, not again on Android 12.
+### Repeated with the final code, 30 December, afternoon
+
+The run was **stopped by the owner before the end**, so the Firebase edition is only partly repeated.
+
+| | Offline | Firebase edition |
+|---|---|---|
+| Onboarding | 2 of 2 | 2 of 2 |
+| System | 7 of 7 | 7 of 7 |
+| Scenarios | 10 of 10 | 10 of 10 |
+| Every screen | 2 of 2 | **not repeated** |
+| Two lists with the keyboard open, 20 rounds | passed | **not repeated on the final build**; 20 of 20 on the build before |
+| 10,000 bills | 5 of 5 | – |
+| Backup cycle | 6 of 6 | – |
+| Cloud against local emulators | – | **not repeated** |
+| Crashes, "not responding" | 0 | not counted |
+
+**The scenario that failed once is explained: a fault of the test, not of the app.** It was provoked again in 1 of 18 rounds. After a list closes, the keyboard comes back at a moment that varies and covers the next field. In the failing round that field had a visible height of 0, and the robot tapped it all the same. A person can't tap what is hidden. The robot now waits until a field is in sight and still; it never repeats a tap, so a tap the app swallows would still fail.
 
 ### Speed on this emulator
 

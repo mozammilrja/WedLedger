@@ -6,7 +6,8 @@ What WedLedger 1.0.0 doesn't do, does differently from the design, or hasn't bee
 
 - **No physical phone was used.** Everything was tested on Android 12 and Android 16 emulators and with automated tests on a computer. Speed, camera quality, fingerprint readers, battery use and the key stores of different makers can only be judged on real phones. The brief asked for no access to physical phones without separate permission.
 - **The release isn't signed.** No signing key existed and none was made, because it decides about all future updates. SIGNING_GUIDE.md says how the owner signs.
-- **Reading papers was measured on 119 synthetic documents.** They look like Indian bills, slips and lists, but they are drawn by a program, not photographed. The rules were tuned on 113 documents and evaluated on six fresh ones. OCR_BENCHMARK.md has the numbers, also for documents the rules had never seen.
+- **Reading papers was measured on 119 synthetic documents.** They look like Indian bills, slips and lists, but they are drawn by a program, not photographed. The rules were tuned on 113 documents and evaluated on six fresh ones. OCR_BENCHMARK.md has the numbers, also for documents the rules had never seen. **They depend on the typeface:** 98.5 % of the fields were right in the one the rules were tuned on, 94.1 % and 83.8 % in two others, and up to two wrong values were marked as certain. Real bills will be read worse than the best figure.
+- **Reading time on a phone is unknown.** On emulators a full bill took about 1.1 s with four or more processor cores and about 7 s with three.
 - **Real handwriting is unmeasured** and will often be read wrongly. The app says so, marks what it isn't sure about, and lets everything be typed.
 - **No lawyer, accountant or scholar has checked the texts.** Tax rates, the notice period of the Special Marriage Act and the lists of ceremonies are planning aids, and the app says so where they appear.
 

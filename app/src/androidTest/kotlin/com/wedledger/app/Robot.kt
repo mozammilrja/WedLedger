@@ -124,6 +124,23 @@ class Robot(private val rule: AndroidComposeTestRule<*, MainActivity>) {
         last = android.os.SystemClock.uptimeMillis()
     }
 
+    /**
+     * Brings the thing into sight and waits until it stays there. When a list closes, the keyboard may come back and
+     * push the field that is next out of sight; a tap would then go nowhere. Nobody taps what they can't see. The tap
+     * itself is never repeated: one that the app swallows still fails the test.
+     */
+    private fun inSight(find: () -> SemanticsNodeInteraction) {
+        var before = androidx.compose.ui.geometry.Rect.Zero
+        val until = android.os.SystemClock.uptimeMillis() + 5_000
+        while (android.os.SystemClock.uptimeMillis() < until) {
+            rule.waitForIdle()
+            val now = runCatching { find().fetchSemanticsNode().boundsInWindow }.getOrNull() ?: return
+            if (now.isEmpty) runCatching { find().performScrollTo() } else if (now == before) return
+            before = now
+            Thread.sleep(60)
+        }
+    }
+
     fun tap(text: String, n: Int = 0): Robot {
         likeAPerson()
         val m = named(text) and hasClickAction() and isEnabled()
@@ -131,6 +148,7 @@ class Robot(private val rule: AndroidComposeTestRule<*, MainActivity>) {
         val all = rule.onAllNodes(m)
         val i = if (n < 0) nodes(m).size + n else n
         runCatching { all[i].performScrollTo() }
+        inSight { all[i] }
         all[i].performClick()
         tapped()
         return this
@@ -148,6 +166,7 @@ class Robot(private val rule: AndroidComposeTestRule<*, MainActivity>) {
                 hasSetTextAction().not()
         wait("row with “$part”") { reach(m) }
         runCatching { one(m, n).performScrollTo() }
+        inSight { one(m, n) }
         one(m, n).performClick()
         tapped()
         return this
@@ -172,6 +191,7 @@ class Robot(private val rule: AndroidComposeTestRule<*, MainActivity>) {
         val m = hasContentDescription("$label:", substring = true, ignoreCase = true) and hasClickAction()
         wait("list “$label”") { reach(m) }
         runCatching { one(m, n).performScrollTo() }
+        inSight { one(m, n) }
         one(m, n).performClick()
         rule.waitForIdle()
         val o =
@@ -184,6 +204,7 @@ class Robot(private val rule: AndroidComposeTestRule<*, MainActivity>) {
             if (nodes(q).isNotEmpty()) rule.onAllNodes(q).onLast().performTextReplacement(option)
         }
         wait("choice “$option” in “$label”") { reach(o) }
+        inSight { rule.onAllNodes(o).onLast() }
         rule.onAllNodes(o).onLast().performClick()
         rule.waitForIdle()
         return this

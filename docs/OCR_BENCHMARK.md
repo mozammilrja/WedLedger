@@ -18,14 +18,35 @@ The first two groups use saved emulator recognition output and the current parse
 
 The six fresh examples cover produce, a Hindi grocery bill, catering, a UPI payment, a shopping list and a gift envelope. They were written by the developer after the parser changes. Classification matched all six in every rendering. Twenty fields are too few to validate language-specific targets or estimate real-world reliability. Review all financial values before posting.
 
+## The typeface matters: a correction
+
+Up to now this page left out something important. The test papers were printed in the app's own typeface of design 1, Instrument Sans, and the reading rules were tuned on that. On 30 December 2026 the same clean papers were read again on Android 16 in other typefaces:
+
+| Typeface of the papers | 65 documents: fields | Lines | Wrong but marked certain |
+|---|---:|---:|---:|
+| Instrument Sans (as in the table above) | 201/204 (98.5 %) | 106/107 | 0 |
+| Roboto, a common plain typeface | 192/204 (94.1 %) | 105/107 | **1** |
+| Plus Jakarta Sans, where "1" is easily lost | 171/204 (83.8 %) | 97/107 | **2** |
+
+The 48 additional documents in Plus Jakarta Sans: 181/203 fields (89.2 %), 182/210 lines, 1 wrong but marked certain.
+
+Three consequences:
+
+- **Expect real bills to be read worse than the first table says.** Its numbers are the best case.
+- **"Marked as certain" is not a guarantee.** A date read as 1 instead of 11 December was marked certain. Every amount and date has to be compared with the paper before saving; the app asks for that.
+- The app itself didn't get worse: with the old typeface the numbers are exactly the same as before.
+
+The benchmark now has a fixed typeface of its own; `-e print roboto` and `-e print jakarta` choose the others.
+
+**Handwriting is not supported.** It was never measured, and no claim is made.
+
 ## Reproduction
 
 Run `scripts/test.sh core:reading` to replay the recorded words and enforce regression thresholds. To exercise recognition, start the project emulator with `scripts/phone.sh start 36` and run `ARGS="-e set holdout" scripts/on_phone.sh core:scan com.wedledger.core.scan.OcrBenchmark` with a freshly built test APK. Use `-e set unseen` for the 48-document group or omit ARGS for the original 65. The app writes tab-separated records under files/ocr in the scan test package. Columns give document ID, preparation milliseconds, recognition milliseconds, edge status and serialized recognition output.
 
-The six new clean scans took 7.23–13.20 seconds each for recognition alone during concurrent release compilation and emulator tests. This run exceeded the three-second target. Measure again on representative hardware without build contention.
+Times are in [PERFORMANCE_REPORT.md](PERFORMANCE_REPORT.md).
 
 ## Review examples
 
 The recognition engine returned 28,750 for a synthetic ₹8,750 payment. The parser flagged the amount for review. A Hindi invoice number was missed, and the catering bill had a wrapped line with a misread label or amount. The thermal shopping list lost one quantity. These errors are included in the results above.
 
-An isolated rerun of the clean pages gave a 4.22-second median for recognition. See [timing details](PERFORMANCE_REPORT.md).

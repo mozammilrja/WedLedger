@@ -13,7 +13,7 @@ case "${1:-}" in
     mkdir -p "$ANDROID_AVD_HOME"; if [ ! -d "$ANDROID_AVD_HOME/$name.avd" ]; then echo no | "$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/avdmanager | head -1)" create avd -n "$name" -k "$image" -d medium_phone > /dev/null || exit 1
       printf 'hw.ramSize=2048\nhw.cpu.ncore=3\nvm.heapSize=256\ndisk.dataPartition.size=4G\nhw.keyboard=yes\nhw.camera.back=virtualscene\nhw.audioInput=no\nhw.audioOutput=no\nfastboot.forceColdBoot=yes\n' >> "$ANDROID_AVD_HOME/$name.avd/config.ini"; fi
     "$ADB" --one-device no-phone-here start-server > /dev/null 2>&1
-    nohup "$ANDROID_HOME/emulator/emulator" -avd "$name" -port "$PORT" ${WINDOW:--no-window} -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 2048 -cores 3 > verification/avd/log.txt 2>&1 &
+    nohup "$ANDROID_HOME/emulator/emulator" -avd "$name" -port "$PORT" ${WINDOW:--no-window} -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 2048 -cores "${CORES:-3}" > verification/avd/log.txt 2>&1 &
     for i in $(seq 120); do [ "$("$ADB" -s "$SERIAL" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && { "$ADB" -s "$SERIAL" shell 'settings put global window_animation_scale 0; settings put global transition_animation_scale 0; settings put global animator_duration_scale 0' ; echo "ready after about $((i * 2)) s"; exit 0; }; sleep 2; done; echo "didn't start"; tail -5 verification/avd/log.txt; exit 1;;
   stop) "$ADB" -s "$SERIAL" emu kill 2>/dev/null; "$ADB" kill-server 2>/dev/null; echo stopped;;
   *) sed -n 2,3p "$0";;
